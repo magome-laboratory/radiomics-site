@@ -1,0 +1,241 @@
+/* ============================================================================
+ * ibsi_morph3d.js — IBSI Morphology (3D) feature engine
+ *  29 morphology features. Validated against the IBSI digital phantom
+ *  (Vmesh=556, Surf=388, Sphericity=0.843, ConvexHull density=0.961, ...).
+ *
+ *  ROI 表現: { nx, ny, nz, sp:[sx,sy,sz], mask:Uint8Array, img:Float64Array }
+ *    index = z*ny*nx + y*nx + x ;  mask[idx]∈{0,1} ;  img は強度（任意）
+ *
+ *  メッシュは mask をゼロ1層パディングし marching cubes (iso=0.5) で生成。
+ *  体積=発散定理、表面積=三角形面積和。
+ * ========================================================================== */
+(function (global) {
+'use strict';
+
+/* ---- Marching cubes tables (Lorensen/Bourke) ---- */
+const ET=[0x0,0x109,0x203,0x30a,0x406,0x50f,0x605,0x70c,0x80c,0x905,0xa0f,0xb06,0xc0a,0xd03,0xe09,0xf00,0x190,0x99,0x393,0x29a,0x596,0x49f,0x795,0x69c,0x99c,0x895,0xb9f,0xa96,0xd9a,0xc93,0xf99,0xe90,0x230,0x339,0x33,0x13a,0x636,0x73f,0x435,0x53c,0xa3c,0xb35,0x83f,0x936,0xe3a,0xf33,0xc39,0xd30,0x3a0,0x2a9,0x1a3,0xaa,0x7a6,0x6af,0x5a5,0x4ac,0xbac,0xaa5,0x9af,0x8a6,0xfaa,0xea3,0xda9,0xca0,0x460,0x569,0x663,0x76a,0x66,0x16f,0x265,0x36c,0xc6c,0xd65,0xe6f,0xf66,0x86a,0x963,0xa69,0xb60,0x5f0,0x4f9,0x7f3,0x6fa,0x1f6,0xff,0x3f5,0x2fc,0xdfc,0xcf5,0xfff,0xef6,0x9fa,0x8f3,0xbf9,0xaf0,0x650,0x759,0x453,0x55a,0x256,0x35f,0x55,0x15c,0xe5c,0xf55,0xc5f,0xd56,0xa5a,0xb53,0x859,0x950,0x7c0,0x6c9,0x5c3,0x4ca,0x3c6,0x2cf,0x1c5,0xcc,0xfcc,0xec5,0xdcf,0xcc6,0xbca,0xac3,0x9c9,0x8c0,0x8c0,0x9c9,0xac3,0xbca,0xcc6,0xdcf,0xec5,0xfcc,0xcc,0x1c5,0x2cf,0x3c6,0x4ca,0x5c3,0x6c9,0x7c0,0x950,0x859,0xb53,0xa5a,0xd56,0xc5f,0xf55,0xe5c,0x15c,0x55,0x35f,0x256,0x55a,0x453,0x759,0x650,0xaf0,0xbf9,0x8f3,0x9fa,0xef6,0xfff,0xcf5,0xdfc,0x2fc,0x3f5,0xff,0x1f6,0x6fa,0x7f3,0x4f9,0x5f0,0xb60,0xa69,0x963,0x86a,0xf66,0xe6f,0xd65,0xc6c,0x36c,0x265,0x16f,0x66,0x76a,0x663,0x569,0x460,0xca0,0xda9,0xea3,0xfaa,0x8a6,0x9af,0xaa5,0xbac,0x4ac,0x5a5,0x6af,0x7a6,0xaa,0x1a3,0x2a9,0x3a0,0xd30,0xc39,0xf33,0xe3a,0x936,0x83f,0xb35,0xa3c,0x53c,0x435,0x73f,0x636,0x13a,0x33,0x339,0x230,0xe90,0xf99,0xc93,0xd9a,0xa96,0xb9f,0x895,0x99c,0x69c,0x795,0x49f,0x596,0x29a,0x393,0x99,0x190,0xf00,0xe09,0xd03,0xc0a,0xb06,0xa0f,0x905,0x80c,0x70c,0x605,0x50f,0x406,0x30a,0x203,0x109,0x0];
+const TT=[[],[0,8,3],[0,1,9],[1,8,3,9,8,1],[1,2,10],[0,8,3,1,2,10],[9,2,10,0,2,9],[2,8,3,2,10,8,10,9,8],[3,11,2],[0,11,2,8,11,0],[1,9,0,2,3,11],[1,11,2,1,9,11,9,8,11],[3,10,1,11,10,3],[0,10,1,0,8,10,8,11,10],[3,9,0,3,11,9,11,10,9],[9,8,10,10,8,11],[4,7,8],[4,3,0,7,3,4],[0,1,9,8,4,7],[4,1,9,4,7,1,7,3,1],[1,2,10,8,4,7],[3,4,7,3,0,4,1,2,10],[9,2,10,9,0,2,8,4,7],[2,10,9,2,9,7,2,7,3,7,9,4],[8,4,7,3,11,2],[11,4,7,11,2,4,2,0,4],[9,0,1,8,4,7,2,3,11],[4,7,11,9,4,11,9,11,2,9,2,1],[3,10,1,3,11,10,7,8,4],[1,11,10,1,4,11,1,0,4,7,11,4],[4,7,8,9,0,11,9,11,10,11,0,3],[4,7,11,4,11,9,9,11,10],[9,5,4],[9,5,4,0,8,3],[0,5,4,1,5,0],[8,5,4,8,3,5,3,1,5],[1,2,10,9,5,4],[3,0,8,1,2,10,4,9,5],[5,2,10,5,4,2,4,0,2],[2,10,5,3,2,5,3,5,4,3,4,8],[9,5,4,2,3,11],[0,11,2,0,8,11,4,9,5],[0,5,4,0,1,5,2,3,11],[2,1,5,2,5,8,2,8,11,4,8,5],[10,3,11,10,1,3,9,5,4],[4,9,5,0,8,1,8,10,1,8,11,10],[5,4,0,5,0,11,5,11,10,11,0,3],[5,4,8,5,8,10,10,8,11],[9,7,8,5,7,9],[9,3,0,9,5,3,5,7,3],[0,7,8,0,1,7,1,5,7],[1,5,3,3,5,7],[9,7,8,9,5,7,10,1,2],[10,1,2,9,5,0,5,3,0,5,7,3],[8,0,2,8,2,5,8,5,7,10,5,2],[2,10,5,2,5,3,3,5,7],[7,9,5,7,8,9,3,11,2],[9,5,7,9,7,2,9,2,0,2,7,11],[2,3,11,0,1,8,1,7,8,1,5,7],[11,2,1,11,1,7,7,1,5],[9,5,8,8,5,7,10,1,3,10,3,11],[5,7,0,5,0,9,7,11,0,1,0,10,11,10,0],[11,10,0,11,0,3,10,5,0,8,0,7,5,7,0],[11,10,5,7,11,5],[10,6,5],[0,8,3,5,10,6],[9,0,1,5,10,6],[1,8,3,1,9,8,5,10,6],[1,6,5,2,6,1],[1,6,5,1,2,6,3,0,8],[9,6,5,9,0,6,0,2,6],[5,9,8,5,8,2,5,2,6,3,2,8],[2,3,11,10,6,5],[11,0,8,11,2,0,10,6,5],[0,1,9,2,3,11,5,10,6],[5,10,6,1,9,2,9,11,2,9,8,11],[6,3,11,6,5,3,5,1,3],[0,8,11,0,11,5,0,5,1,5,11,6],[3,11,6,0,3,6,0,6,5,0,5,9],[6,5,9,6,9,11,11,9,8],[5,10,6,4,7,8],[4,3,0,4,7,3,6,5,10],[1,9,0,5,10,6,8,4,7],[10,6,5,1,9,7,1,7,3,7,9,4],[6,1,2,6,5,1,4,7,8],[1,2,5,5,2,6,3,0,4,3,4,7],[8,4,7,9,0,5,0,6,5,0,2,6],[7,3,9,7,9,4,3,2,9,5,9,6,2,6,9],[3,11,2,7,8,4,10,6,5],[5,10,6,4,7,2,4,2,0,2,7,11],[0,1,9,4,7,8,2,3,11,5,10,6],[9,2,1,9,11,2,9,4,11,7,11,4,5,10,6],[8,4,7,3,11,5,3,5,1,5,11,6],[5,1,11,5,11,6,1,0,11,7,11,4,0,4,11],[0,5,9,0,6,5,0,3,6,11,6,3,8,4,7],[6,5,9,6,9,11,4,7,9,7,11,9],[10,4,9,6,4,10],[4,10,6,4,9,10,0,8,3],[10,0,1,10,6,0,6,4,0],[8,3,1,8,1,6,8,6,4,6,1,10],[1,4,9,1,2,4,2,6,4],[3,0,8,1,2,9,2,4,9,2,6,4],[0,2,4,4,2,6],[8,3,2,8,2,4,4,2,6],[10,4,9,10,6,4,11,2,3],[0,8,2,2,8,11,4,9,10,4,10,6],[3,11,2,0,1,6,0,6,4,6,1,10],[6,4,1,6,1,10,4,8,1,2,1,11,8,11,1],[9,6,4,9,3,6,9,1,3,11,6,3],[8,11,1,8,1,0,11,6,1,9,1,4,6,4,1],[3,11,6,3,6,0,0,6,4],[6,4,8,11,6,8],[7,10,6,7,8,10,8,9,10],[0,7,3,0,10,7,0,9,10,6,7,10],[10,6,7,1,10,7,1,7,8,1,8,0],[10,6,7,10,7,1,1,7,3],[1,2,6,1,6,8,1,8,9,8,6,7],[2,6,9,2,9,1,6,7,9,0,9,3,7,3,9],[7,8,0,7,0,6,6,0,2],[7,3,2,6,7,2],[2,3,11,10,6,8,10,8,9,8,6,7],[2,0,7,2,7,11,0,9,7,6,7,10,9,10,7],[1,8,0,1,7,8,1,10,7,6,7,10,2,3,11],[11,2,1,11,1,7,10,6,1,6,7,1],[8,9,6,8,6,7,9,1,6,11,6,3,1,3,6],[0,9,1,11,6,7],[7,8,0,7,0,6,3,11,0,11,6,0],[7,11,6],[7,6,11],[3,0,8,11,7,6],[0,1,9,11,7,6],[8,1,9,8,3,1,11,7,6],[10,1,2,6,11,7],[1,2,10,3,0,8,6,11,7],[2,9,0,2,10,9,6,11,7],[6,11,7,2,10,3,10,8,3,10,9,8],[7,2,3,6,2,7],[7,0,8,7,6,0,6,2,0],[2,7,6,2,3,7,0,1,9],[1,6,2,1,8,6,1,9,8,8,7,6],[10,7,6,10,1,7,1,3,7],[10,7,6,1,7,10,1,8,7,1,0,8],[0,3,7,0,7,10,0,10,9,6,10,7],[7,6,10,7,10,8,8,10,9],[6,8,4,11,8,6],[3,6,11,3,0,6,0,4,6],[8,6,11,8,4,6,9,0,1],[9,4,6,9,6,3,9,3,1,11,3,6],[6,8,4,6,11,8,2,10,1],[1,2,10,3,0,11,0,6,11,0,4,6],[4,11,8,4,6,11,0,2,9,2,10,9],[10,9,3,10,3,2,9,4,3,11,3,6,4,6,3],[8,2,3,8,4,2,4,6,2],[0,4,2,4,6,2],[1,9,0,2,3,4,2,4,6,4,3,8],[1,9,4,1,4,2,2,4,6],[8,1,3,8,6,1,8,4,6,6,10,1],[10,1,0,10,0,6,6,0,4],[4,6,3,4,3,8,6,10,3,0,3,9,10,9,3],[10,9,4,6,10,4],[4,9,5,7,6,11],[0,8,3,4,9,5,11,7,6],[5,0,1,5,4,0,7,6,11],[11,7,6,8,3,4,3,5,4,3,1,5],[9,5,4,10,1,2,7,6,11],[6,11,7,1,2,10,0,8,3,4,9,5],[7,6,11,5,4,10,4,2,10,4,0,2],[3,4,8,3,5,4,3,2,5,10,5,2,11,7,6],[7,2,3,7,6,2,5,4,9],[9,5,4,0,8,6,0,6,2,6,8,7],[3,6,2,3,7,6,1,5,0,5,4,0],[6,2,8,6,8,7,2,1,8,4,8,5,1,5,8],[9,5,4,10,1,6,1,7,6,1,3,7],[1,6,10,1,7,6,1,0,7,8,7,0,9,5,4],[4,0,10,4,10,5,0,3,10,6,10,7,3,7,10],[7,6,10,7,10,8,5,4,10,4,8,10],[6,9,5,6,11,9,11,8,9],[3,6,11,0,6,3,0,5,6,0,9,5],[0,11,8,0,5,11,0,1,5,5,6,11],[6,11,3,6,3,5,5,3,1],[1,2,10,9,5,11,9,11,8,11,5,6],[0,11,3,0,6,11,0,9,6,5,6,9,1,2,10],[11,8,5,11,5,6,8,0,5,10,5,2,0,2,5],[6,11,3,6,3,5,2,10,3,10,5,3],[5,8,9,5,2,8,5,6,2,3,8,2],[9,5,6,9,6,0,0,6,2],[1,5,8,1,8,0,5,6,8,3,8,2,6,2,8],[1,5,6,2,1,6],[1,3,6,1,6,10,3,8,6,5,6,9,8,9,6],[10,1,0,10,0,6,9,5,0,5,6,0],[0,3,8,5,6,10],[10,5,6],[11,5,10,7,5,11],[11,5,10,11,7,5,8,3,0],[5,11,7,5,10,11,1,9,0],[10,7,5,10,11,7,9,8,1,8,3,1],[11,1,2,11,7,1,7,5,1],[0,8,3,1,2,7,1,7,5,7,2,11],[9,7,5,9,2,7,9,0,2,2,11,7],[7,5,2,7,2,11,5,9,2,3,2,8,9,8,2],[2,5,10,2,3,5,3,7,5],[8,2,0,8,5,2,8,7,5,10,2,5],[9,0,1,5,10,3,5,3,7,3,10,2],[9,8,2,9,2,1,8,7,2,10,2,5,7,5,2],[1,3,5,3,7,5],[0,8,7,0,7,1,1,7,5],[9,0,3,9,3,5,5,3,7],[9,8,7,5,9,7],[5,8,4,5,10,8,10,11,8],[5,0,4,5,11,0,5,10,11,11,3,0],[0,1,9,8,4,10,8,10,11,10,4,5],[10,11,4,10,4,5,11,3,4,9,4,1,3,1,4],[2,5,1,2,8,5,2,11,8,4,5,8],[0,4,11,0,11,3,4,5,11,2,11,1,5,1,11],[0,2,5,0,5,9,2,11,5,4,5,8,11,8,5],[9,4,5,2,11,3],[2,5,10,3,5,2,3,4,5,3,8,4],[5,10,2,5,2,4,4,2,0],[3,10,2,3,5,10,3,8,5,4,5,8,0,1,9],[5,10,2,5,2,4,1,9,2,9,4,2],[8,4,5,8,5,3,3,5,1],[0,4,5,1,0,5],[8,4,5,8,5,3,9,0,5,0,3,5],[9,4,5],[4,11,7,4,9,11,9,10,11],[0,8,3,4,9,7,9,11,7,9,10,11],[1,10,11,1,11,4,1,4,0,7,4,11],[3,1,4,3,4,8,1,10,4,7,4,11,10,11,4],[4,11,7,9,11,4,9,2,11,9,1,2],[9,7,4,9,11,7,9,1,11,2,11,1,0,8,3],[11,7,4,11,4,2,2,4,0],[11,7,4,11,4,2,8,3,4,3,2,4],[2,9,10,2,7,9,2,3,7,7,4,9],[9,10,7,9,7,4,10,2,7,8,7,0,2,0,7],[3,7,10,3,10,2,7,4,10,1,10,0,4,0,10],[1,10,2,8,7,4],[4,9,1,4,1,7,7,1,3],[4,9,1,4,1,7,0,8,1,8,7,1],[4,0,3,7,4,3],[4,8,7],[9,10,8,10,11,8],[3,0,9,3,9,11,11,9,10],[0,1,10,0,10,8,8,10,11],[3,1,10,11,3,10],[1,2,11,1,11,9,9,11,8],[3,0,9,3,9,11,1,2,9,2,11,9],[0,2,11,8,0,11],[3,2,11],[2,3,8,2,8,10,10,8,9],[9,10,2,0,9,2],[2,3,8,2,8,10,0,1,8,1,10,8],[1,10,2],[1,3,8,9,1,8],[0,9,1],[0,3,8],[]];
+const CORN=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
+const EDG=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+
+/* mask3d: function (x,y,z)->0/1 over padded grid; dims padded; sp spacing [sx,sy,sz]
+   returns {verts:[[x,y,z]...], area, volume} */
+function marchingCubes(get, NX, NY, NZ, sp) {
+  let area = 0, vol = 0; const verts = [];
+  const cval = new Array(8);
+  for (let z = 0; z < NZ - 1; z++) for (let y = 0; y < NY - 1; y++) for (let x = 0; x < NX - 1; x++) {
+    let ci = 0;
+    for (let c = 0; c < 8; c++) { const v = get(x + CORN[c][0], y + CORN[c][1], z + CORN[c][2]); cval[c] = v; if (v < 0.5) ci |= (1 << c); }
+    const em = ET[ci]; if (em === 0) continue;
+    const ev = {};
+    for (let e = 0; e < 12; e++) if (em & (1 << e)) {
+      const a = EDG[e][0], b = EDG[e][1];
+      ev[e] = [(x + (CORN[a][0] + CORN[b][0]) / 2) * sp[0], (y + (CORN[a][1] + CORN[b][1]) / 2) * sp[1], (z + (CORN[a][2] + CORN[b][2]) / 2) * sp[2]];
+    }
+    const tri = TT[ci];
+    for (let t = 0; t < tri.length; t += 3) {
+      const v0 = ev[tri[t]], v1 = ev[tri[t + 1]], v2 = ev[tri[t + 2]];
+      verts.push(v0, v1, v2);
+      // area
+      const e1 = sub(v1, v0), e2 = sub(v2, v0), cr = cross(e1, e2);
+      area += 0.5 * norm(cr);
+      // signed volume (divergence theorem)
+      vol += dot(v0, cross(v1, v2)) / 6;
+    }
+  }
+  return { verts, area, volume: Math.abs(vol) };
+}
+
+const sub = (a, b) => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const norm = a => Math.sqrt(dot(a, a));
+
+/* 3x3 symmetric eigen-decomposition (Jacobi). Returns {val:[λ1>=λ2>=λ3], vec:[v1,v2,v3]} */
+function eig3(A) {
+  let a = [[A[0][0],A[0][1],A[0][2]],[A[1][0],A[1][1],A[1][2]],[A[2][0],A[2][1],A[2][2]]];
+  let V = [[1,0,0],[0,1,0],[0,0,1]];
+  for (let iter = 0; iter < 100; iter++) {
+    let p = 0, q = 1, off = Math.abs(a[0][1]);
+    if (Math.abs(a[0][2]) > off) { p = 0; q = 2; off = Math.abs(a[0][2]); }
+    if (Math.abs(a[1][2]) > off) { p = 1; q = 2; off = Math.abs(a[1][2]); }
+    if (off < 1e-12) break;
+    const app = a[p][p], aqq = a[q][q], apq = a[p][q];
+    const phi = 0.5 * Math.atan2(2 * apq, aqq - app);
+    const c = Math.cos(phi), s = Math.sin(phi);
+    for (let k = 0; k < 3; k++) { const akp = a[k][p], akq = a[k][q]; a[k][p] = c*akp - s*akq; a[k][q] = s*akp + c*akq; }
+    for (let k = 0; k < 3; k++) { const apk = a[p][k], aqk = a[q][k]; a[p][k] = c*apk - s*aqk; a[q][k] = s*apk + c*aqk; }
+    for (let k = 0; k < 3; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = c*vkp - s*vkq; V[k][q] = s*vkp + c*vkq; }
+  }
+  const items = [0,1,2].map(i => ({ l: a[i][i], v: [V[0][i], V[1][i], V[2][i]] }));
+  items.sort((x, y) => y.l - x.l);
+  return { val: items.map(o => o.l), vec: items.map(o => o.v) };
+}
+function eig3sym(A) { return eig3(A).val; }
+
+/* 3D convex hull (incremental, with tiny jitter to avoid voxel coplanarity).
+   returns {volume, area} */
+function convexHull3D(rawPoints) {
+  // dedupe (mesh vertices are shared across triangles → many duplicates)
+  const seen = new Set(); const points = [];
+  for (const p of rawPoints) { const k = p[0].toFixed(4) + ',' + p[1].toFixed(4) + ',' + p[2].toFixed(4); if (!seen.has(k)) { seen.add(k); points.push(p); } }
+  const n = points.length;
+  if (n < 4) return { volume: 0, area: 0 };
+  // jitter
+  let seed = 12345; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed / 4294967296 - 0.5) * 1e-6; };
+  const P = points.map(p => [p[0] + rnd(), p[1] + rnd(), p[2] + rnd()]);
+  // initial tetra: find 4 non-coplanar
+  let i0 = 0, i1 = 1;
+  let i2 = -1;
+  for (let i = 2; i < n; i++) { const c = cross(sub(P[i1], P[i0]), sub(P[i], P[i0])); if (norm(c) > 1e-9) { i2 = i; break; } }
+  if (i2 < 0) return { volume: 0, area: 0 };
+  let nrm = cross(sub(P[i1], P[i0]), sub(P[i2], P[i0])); let i3 = -1;
+  for (let i = 2; i < n; i++) { if (i === i2) continue; if (Math.abs(dot(sub(P[i], P[i0]), nrm)) > 1e-9) { i3 = i; break; } }
+  if (i3 < 0) return { volume: 0, area: 0 };
+  // faces: each {a,b,c} indices with outward normal
+  let faces = [];
+  function addFace(a, b, c, interior) {
+    let no = cross(sub(P[b], P[a]), sub(P[c], P[a]));
+    if (dot(sub(interior, P[a]), no) > 0) { const t = b; b = c; c = t; no = cross(sub(P[b], P[a]), sub(P[c], P[a])); }
+    const ln = norm(no) || 1; faces.push({ a, b, c, n: [no[0]/ln, no[1]/ln, no[2]/ln] }); // normalized -> visibility dot is true distance
+  }
+  const VEPS = 1e-4; // mm: points within this of a face are coplanar (ignore jitter)
+  const cen = [(P[i0][0]+P[i1][0]+P[i2][0]+P[i3][0])/4,(P[i0][1]+P[i1][1]+P[i2][1]+P[i3][1])/4,(P[i0][2]+P[i1][2]+P[i2][2]+P[i3][2])/4];
+  addFace(i0,i1,i2,cen); addFace(i0,i1,i3,cen); addFace(i0,i2,i3,cen); addFace(i1,i2,i3,cen);
+  const used = new Set([i0,i1,i2,i3]);
+  for (let i = 0; i < n; i++) {
+    if (used.has(i)) continue;
+    const p = P[i];
+    const vis = faces.filter(f => dot(sub(p, P[f.a]), f.n) > VEPS);
+    if (vis.length === 0) continue;
+    // horizon edges (edges bordering exactly one visible face)
+    const edgeCount = new Map();
+    const key = (u, v) => u < v ? u + '_' + v : v + '_' + u;
+    for (const f of vis) { for (const [u, v] of [[f.a,f.b],[f.b,f.c],[f.c,f.a]]) { const k = key(u, v); edgeCount.set(k, (edgeCount.get(k) || 0) + 1); } }
+    const visSet = new Set(vis);
+    faces = faces.filter(f => !visSet.has(f));
+    // interior reference point = centroid of remaining + p (approx); use overall centroid
+    for (const f of vis) {
+      for (const [u, v] of [[f.a,f.b],[f.b,f.c],[f.c,f.a]]) {
+        if (edgeCount.get(key(u, v)) === 1) addFace(u, v, i, cen);
+      }
+    }
+    used.add(i);
+  }
+  let vol = 0, area = 0;
+  for (const f of faces) {
+    const v0 = P[f.a], v1 = P[f.b], v2 = P[f.c];
+    area += 0.5 * norm(cross(sub(v1, v0), sub(v2, v0)));
+    vol += dot(v0, cross(v1, v2)) / 6;
+  }
+  return { volume: Math.abs(vol), area };
+}
+
+/* main: roi = {nx,ny,nz,sp:[sx,sy,sz],mask:Uint8Array,img:Float64Array(optional)} */
+function morphology(roi) {
+  const { nx, ny, nz, mask } = roi;
+  const sp = roi.sp || [1, 1, 1];
+  const Vk = sp[0] * sp[1] * sp[2];
+  const idx = (x, y, z) => z * ny * nx + y * nx + x;
+  // padded accessor
+  const get = (x, y, z) => { const xi = x - 1, yi = y - 1, zi = z - 1; if (xi < 0 || yi < 0 || zi < 0 || xi >= nx || yi >= ny || zi >= nz) return 0; return mask[idx(xi, yi, zi)] ? 1 : 0; };
+  const mc = marchingCubes(get, nx + 2, ny + 2, nz + 2, sp);
+  const Vmesh = mc.volume, Surf = mc.area;
+  // voxel positions (mm) & intensities
+  const pos = [], inten = [];
+  for (let z = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) if (mask[idx(x, y, z)]) {
+    pos.push([x * sp[0], y * sp[1], z * sp[2]]);
+    inten.push(roi.img ? roi.img[idx(x, y, z)] : 0);
+  }
+  const Nv = pos.length;
+  const Vvox = Nv * Vk;
+  // centroids
+  const mean = [0,0,0]; for (const p of pos) { mean[0]+=p[0]; mean[1]+=p[1]; mean[2]+=p[2]; } mean[0]/=Nv; mean[1]/=Nv; mean[2]/=Nv;
+  // covariance
+  const C = [[0,0,0],[0,0,0],[0,0,0]];
+  for (const p of pos) { const d = sub(p, mean); for (let a=0;a<3;a++) for (let b=0;b<3;b++) C[a][b] += d[a]*d[b]; }
+  for (let a=0;a<3;a++) for (let b=0;b<3;b++) C[a][b] /= Nv;
+  const ed = eig3(C); const ev = ed.val; const evec = ed.vec;
+  const l1 = Math.max(ev[0],1e-12), l2 = Math.max(ev[1],1e-12), l3 = Math.max(ev[2],1e-12);
+  const major = 4*Math.sqrt(l1), minor = 4*Math.sqrt(l2), least = 4*Math.sqrt(l3);
+  // mesh verts for max diameter & convex hull (dedup lightly)
+  const mv = mc.verts;
+  // convex hull
+  const hull = convexHull3D(mv);
+  // max 3D diameter: brute force over hull-relevant points (use mesh verts, subsample if huge)
+  let pts = mv; if (pts.length > 1200) { pts = []; for (let i = 0; i < mv.length; i += Math.ceil(mv.length / 1200)) pts.push(mv[i]); }
+  let maxd2 = 0; for (let i = 0; i < pts.length; i++) for (let j = i+1; j < pts.length; j++) { const dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1],dz=pts[i][2]-pts[j][2],d2=dx*dx+dy*dy+dz*dz; if (d2>maxd2) maxd2=d2; }
+  const maxDiam = Math.sqrt(maxd2);
+  // intensity-weighted COM
+  let comShift = 0;
+  if (roi.img) { let sw=0; const com=[0,0,0]; for (let i=0;i<Nv;i++){ const w=inten[i]; sw+=w; com[0]+=w*pos[i][0]; com[1]+=w*pos[i][1]; com[2]+=w*pos[i][2]; } if (sw!==0){ com[0]/=sw;com[1]/=sw;com[2]/=sw; comShift=norm(sub(mean,com)); } }
+  // AABB
+  let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9]; for (const p of pos){ for(let a=0;a<3;a++){ if(p[a]<mn[a])mn[a]=p[a]; if(p[a]>mx[a])mx[a]=p[a]; } }
+  const ext=[mx[0]-mn[0]+sp[0],mx[1]-mn[1]+sp[1],mx[2]-mn[2]+sp[2]];
+  const Vaabb=ext[0]*ext[1]*ext[2], Aaabb=2*(ext[0]*ext[1]+ext[1]*ext[2]+ext[0]*ext[2]);
+  // AEE (semi-axes 2√λ)
+  const ea=2*Math.sqrt(l1),eb=2*Math.sqrt(l2),ec=2*Math.sqrt(l3);
+  const Vaee=4/3*Math.PI*ea*eb*ec;
+  const pe=1.6075; const Aee=4*Math.PI*Math.pow((Math.pow(ea*eb,pe)+Math.pow(ea*ec,pe)+Math.pow(eb*ec,pe))/3,1/pe);
+  // OMBB (PCA-oriented bounding box, approximation) & MVEE (approx enclosing ellipsoid)
+  let pmin=[1e9,1e9,1e9],pmax=[-1e9,-1e9,-1e9];
+  for (const p of pos){ const d=sub(p,mean); for(let a=0;a<3;a++){ const pr=dot(d,evec[a]); if(pr<pmin[a])pmin[a]=pr; if(pr>pmax[a])pmax[a]=pr; } }
+  const od=[pmax[0]-pmin[0]+sp[0],pmax[1]-pmin[1]+sp[1],pmax[2]-pmin[2]+sp[2]];
+  let Vombb=od[0]*od[1]*od[2], Aombb=2*(od[0]*od[1]+od[1]*od[2]+od[0]*od[2]);
+  // 真の最小有向境界箱は ≤ AABB。PCA配向箱が AABB を超える場合は AABB を採用（近似）
+  if (Vombb > Vaabb) { Vombb = Vaabb; Aombb = Aaabb; }
+  // MVEE approx: PCA-aligned ellipsoid scaled to enclose all voxel centers
+  const ax=[Math.max(Math.abs(pmin[0]),Math.abs(pmax[0]))+sp[0]/2,Math.max(Math.abs(pmin[1]),Math.abs(pmax[1]))+sp[1]/2,Math.max(Math.abs(pmin[2]),Math.abs(pmax[2]))+sp[2]/2];
+  let scale=1; for (const p of pos){ const d=sub(p,mean); let s=0; for(let a=0;a<3;a++){ const pr=dot(d,evec[a])/ax[a]; s+=pr*pr; } if(s>scale)scale=s; }
+  scale=Math.sqrt(scale); const ma=ax[0]*scale,mb=ax[1]*scale,mc2=ax[2]*scale;
+  const Vmvee=4/3*Math.PI*ma*mb*mc2;
+  const Amvee=4*Math.PI*Math.pow((Math.pow(ma*mb,1.6075)+Math.pow(ma*mc2,1.6075)+Math.pow(mb*mc2,1.6075))/3,1/1.6075);
+  // Moran's I & Geary's C
+  let moran=0,geary=0;
+  if (roi.img && Nv>1) {
+    const mi=inten.reduce((a,b)=>a+b,0)/Nv; let denom=0; for(const v of inten) denom+=(v-mi)*(v-mi);
+    let Ws=0,numI=0,numC=0;
+    for (let i=0;i<Nv;i++) for (let j=0;j<Nv;j++) if(i!==j){ const dx=pos[i][0]-pos[j][0],dy=pos[i][1]-pos[j][1],dz=pos[i][2]-pos[j][2]; const w=1/Math.sqrt(dx*dx+dy*dy+dz*dz); Ws+=w; numI+=w*(inten[i]-mi)*(inten[j]-mi); numC+=w*(inten[i]-inten[j])*(inten[i]-inten[j]); }
+    moran = denom>0 ? (Nv/Ws)*numI/denom : 0;
+    geary = denom>0 ? ((Nv-1)/(2*Ws))*numC/denom : 0;
+  }
+  const meanI = roi.img ? inten.reduce((a,b)=>a+b,0)/Nv : 0;
+  const sphericity = Math.pow(36*Math.PI*Vmesh*Vmesh,1/3)/Surf;
+  return {
+    'Volume (mesh)': Vmesh,
+    'Volume (voxel counting)': Vvox,
+    'Surface area (mesh)': Surf,
+    'Surface to volume ratio': Surf/Vmesh,
+    'Compactness 1': Vmesh/(Math.sqrt(Math.PI)*Math.pow(Surf,1.5)),
+    'Compactness 2': 36*Math.PI*Vmesh*Vmesh/Math.pow(Surf,3),
+    'Spherical disproportion': Surf/Math.pow(36*Math.PI*Vmesh*Vmesh,1/3),
+    'Sphericity': sphericity,
+    'Asphericity': Math.pow(Math.pow(Surf,3)/(36*Math.PI*Vmesh*Vmesh),1/3)-1,
+    'Centre of mass shift': comShift,
+    'Maximum 3D diameter': maxDiam,
+    'Major axis length': major,
+    'Minor axis length': minor,
+    'Least axis length': least,
+    'Elongation': Math.sqrt(l2/l1),
+    'Flatness': Math.sqrt(l3/l1),
+    'Volume density (AABB)': Vmesh/Vaabb,
+    'Area density (AABB)': Surf/Aaabb,
+    'Volume density (AEE)': Vmesh/Vaee,
+    'Area density (AEE)': Surf/Aee,
+    'Volume density (OMBB)': Vombb>0?Vmesh/Vombb:NaN,
+    'Area density (OMBB)': Aombb>0?Surf/Aombb:NaN,
+    'Volume density (MVEE)': Vmvee>0?Vmesh/Vmvee:NaN,
+    'Area density (MVEE)': Amvee>0?Surf/Amvee:NaN,
+    'Volume density (convex hull)': hull.volume>0?Vmesh/hull.volume:NaN,
+    'Area density (convex hull)': hull.area>0?Surf/hull.area:NaN,
+    'Integrated intensity': Vmesh*meanI,
+    "Moran's I": moran,
+    "Geary's C": geary,
+    _mesh: mc, _hull: hull, _Nv: Nv
+  };
+}
+
+const M = { marchingCubes, eig3sym, convexHull3D, morphology };
+if (typeof module !== 'undefined' && module.exports) module.exports = M;
+global.IBSI_MORPH = M;
+})(typeof window !== 'undefined' ? window : globalThis);

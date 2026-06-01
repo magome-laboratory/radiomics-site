@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ===== SEO ===== -->
+  <title>Radiomics大全 | レディオミクス特徴量をインタラクティブに学ぶ（IBSI準拠）</title>
+  <meta name="description" content="Radiomics（レディオミクス）の特徴量を、合成画像でリアルタイムに体験しながら学べる無料の教育サイト。強度統計・GLCM・GLRLM・GLSZM・形状など、IBSI準拠の全11グループ172特徴量を、定義式と算出例つきで解説します。駒澤大学 馬込研究室。">
+  <meta name="keywords" content="Radiomics,レディオミクス,放射線治療,医用画像,テクスチャ解析,IBSI,特徴量,GLCM,GLRLM,GLSZM,NGTDM,first-order,histogram,腫瘍,画像バイオマーカー,機械学習,駒澤大学,馬込研究室">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Radiomics大全">
+  <meta property="og:title" content="Radiomics大全 | レディオミクス特徴量をインタラクティブに学ぶ">
+  <meta property="og:description" content="IBSI準拠の全172特徴量を、合成画像でリアルタイムに体験しながら学べる教育サイト。駒澤大学 馬込研究室。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Radiomics大全 | レディオミクス特徴量をインタラクティブに学ぶ">
+  <meta name="twitter:description" content="IBSI準拠の全172特徴量を合成画像で体験。駒澤大学 馬込研究室。">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"Radiomics大全",
+    "inLanguage":"ja",
+    "description":"Radiomics（レディオミクス）特徴量をインタラクティブに学べるIBSI準拠の教育サイト",
+    "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"},
+    "about":["Radiomics","Medical imaging","Texture analysis","IBSI"]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets.css?v=9">
+  <style>
+    :root{
+      --fam:#4338ca;--fam-dark:#312e81;
+      --hero1:#0d3d6e;--hero2:#6d28d9;--hero3:#0891b2;--hero-span:#a5f3fc;
+      --hl1:#eef2ff;--hl2:#e0e7ff;--hl-border:#4338ca;--hl-text:#312e81;
+      --cmp-even:#f5f3ff;--footer-bg:#1e1b4b;
+    }
+    .hero h1{font-size:clamp(2.2rem,7vw,4rem);letter-spacing:.02em}
+    .hero .lead{font-size:clamp(1rem,2.3vw,1.3rem);margin-top:6px}
+    .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+    .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 22px;min-width:120px}
+    .stat .n{font-size:1.8rem;font-weight:800;color:#fff}
+    .stat .l{font-size:.78rem;opacity:.85}
+    .cta{display:inline-block;margin-top:26px;background:#fff;color:var(--fam-dark);font-weight:800;padding:12px 28px;border-radius:30px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .15s}
+    .cta:hover{transform:translateY(-2px)}
+    .workflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;counter-reset:step}
+    .wf-step{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 16px;position:relative}
+    .wf-step::before{counter-increment:step;content:counter(step);position:absolute;top:-12px;left:16px;width:26px;height:26px;border-radius:50%;background:var(--fam);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+    .wf-step h4{margin:6px 0 6px;color:var(--fam-dark);font-size:.98rem}
+    .wf-step p{font-size:.82rem;color:var(--muted)}
+    .wf-img{width:56px;height:56px;border-radius:8px;border:1px solid var(--border);image-rendering:pixelated;display:block;margin:4px 0 8px;background:#0d1117}
+    .families{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .fam-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--c);border-radius:12px;padding:16px 18px;transition:transform .15s,box-shadow .15s}
+    .fam-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.1)}
+    .fam-card .fc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+    .fam-card .fc-jp{font-weight:800;color:var(--fam-dark);font-size:1.02rem}
+    .fam-card .fc-cnt{font-size:.72rem;font-weight:700;color:#fff;background:var(--c);border-radius:20px;padding:2px 10px;white-space:nowrap}
+    .fam-card .fc-en{font-size:.74rem;color:var(--muted);margin-top:2px}
+    .fam-card .fc-desc{font-size:.82rem;color:var(--text);margin-top:8px}
+    .fam-card .fc-soon{font-size:.7rem;color:var(--muted);font-weight:700;margin-top:8px}
+    .fam-card.soon{opacity:.72}
+    .credit-card{background:linear-gradient(135deg,#eef2ff,#e0f2fe);border:1px solid #c7d2fe}
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">医用画像 × 定量解析 · IBSI準拠の学習サイト</div>
+    <h1>Radiomics<span>大全</span></h1>
+    <p class="lead">医療画像に隠れた“数えきれない数字”を、<strong>触って・動かして・直感で</strong>理解する。</p>
+    <div class="stats">
+      <div class="stat"><div class="n">11</div><div class="l">特徴量グループ</div></div>
+      <div class="stat"><div class="n">172</div><div class="l">IBSI特徴量</div></div>
+      <div class="stat"><div class="n">∞</div><div class="l">リアルタイム計算</div></div>
+    </div>
+    <a class="cta" href="radiomics_shape.html">▶ 形状（Morphology）特徴量から始める</a>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" data-active="home"></nav>
+
+<main>
+
+  <!-- What is Radiomics -->
+  <section id="what" style="margin-top:32px">
+    <div class="section-label">はじめに</div>
+    <h2>Radiomics（レディオミクス）とは？</h2>
+    <div class="card">
+      <p>CT・MRI・PET などの医療画像は、医師が“見て”診断するもの——そう思っていませんか？　<strong>Radiomics</strong> は、その画像から<strong>人間の目では捉えきれない膨大な数値特徴量</strong>を自動抽出し、腫瘍の性質・治療効果・予後を定量的に読み解く新しい学問分野です。</p>
+      <div class="highlight">1枚の腫瘍画像が、数百〜数千の数字に変わる。その数字が、目に見えない“がんの個性”を語り出す——それが Radiomics の世界です。</div>
+      <p>たとえば同じ大きさの腫瘍でも、内部が<strong>均一か・まだらか</strong>、輪郭が<strong>滑らかか・トゲトゲか</strong>で、悪性度や治療への反応は大きく異なります。Radiomics はこうした「テクスチャ（質感）」や「形状」を <strong>Mean・Entropy・Contrast・Sphericity</strong> といった特徴量に翻訳し、機械学習や統計モデルと組み合わせることで、<strong>非侵襲の画像バイオマーカー</strong>を生み出します。</p>
+      <p style="margin-bottom:0">本サイトでは、これらの特徴量を<strong>合成画像を動かしながらリアルタイムに計算</strong>して体験できます。「数式の意味」と「画像が変わると数値がどう動くか」を、同時に・直感的に掴んでください。</p>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="flow">
+    <div class="section-label">全体像</div>
+    <h2>Radiomics のワークフロー</h2>
+    <div class="card">
+      <div class="workflow">
+        <div class="wf-step"><h4>画像取得</h4><canvas class="wf-img" id="wf1" width="48" height="48"></canvas><p>CT / MRI / PET で腫瘍を撮像（再構成条件の標準化が重要）。画像は<strong>ボクセル</strong>（最小単位＝3D版の画素）の集まり。</p></div>
+        <div class="wf-step"><h4>領域抽出 (ROI: Region of Interest)</h4><canvas class="wf-img" id="wf2" width="48" height="48"></canvas><p>腫瘍など関心領域を区切る（手動／自動セグメンテーション）。赤線が ROI。</p></div>
+        <div class="wf-step"><h4>前処理・離散化</h4><canvas class="wf-img" id="wf3" width="48" height="48"></canvas><p>リサンプリング・強度の正規化・グレーレベル離散化（IBSI準拠）。必要に応じて画像フィルタも適用（下記）。</p></div>
+        <div class="wf-step"><h4>特徴量抽出</h4><canvas class="wf-img" id="wf4" width="48" height="48"></canvas><p>強度・テクスチャ・形状から数百の特徴量を算出。<strong>本サイトの主役</strong>。</p></div>
+        <div class="wf-step"><h4>モデル構築</h4><canvas class="wf-img" id="wf5" width="48" height="48"></canvas><p>機械学習・統計で診断/予後/治療効果を予測する画像バイオマーカーへ。</p></div>
+      </div>
+      <div class="note" style="margin-top:18px">特徴量の定義が研究間でバラバラだと結果が再現しません。そこで <strong>IBSI（Image Biomarker Standardisation Initiative）</strong> が特徴量の標準定義と参照値を定めました。本サイトの計算は IBSI のデジタルファントム参照値で検証しています。</div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3 style="margin-top:0">前処理フィルタ ― LoG・ウェーブレット（応用）</h3>
+      <p>特徴量は元画像だけでなく、<strong>フィルタを掛けて強調した「派生画像」</strong>からも抽出できます。これにより、元画像では見えにくいスケール（粗い／細かい構造）の情報を取り出せます。代表的な2つを紹介します。</p>
+      <div class="lab-grid" style="grid-template-columns:1fr 1fr">
+        <div class="note" style="margin:0">
+          <strong style="color:var(--fam-dark)">LoG フィルタ（Laplacian of Gaussian）</strong><br>
+          ガウスぼかしの後にラプラシアン（2階微分）を掛け、<strong>エッジや斑点状の構造を強調</strong>するフィルタです。パラメータ σ（シグマ）を小さくすると細かな質感が、大きくすると粗い構造が際立ちます。σ を変えた複数枚の派生画像から特徴量を取り、マルチスケールに腫瘍内部の不均一性を捉えます。
+        </div>
+        <div class="note" style="margin:0">
+          <strong style="color:var(--fam-dark)">ウェーブレット変換（Wavelet）</strong><br>
+          画像を<strong>低周波（おおまかな濃淡 = L）と高周波（細部・エッジ = H）</strong>に分解します。2D では各軸に L／H を掛け合わせ <strong>LL・LH・HL・HH</strong> の4成分（3D では8成分）に分け、各成分の画像から特徴量を抽出。方向や周波数ごとのテクスチャを別々に評価できます。
+        </div>
+      </div>
+      <div class="canvases-row" style="justify-content:center;gap:20px;align-items:flex-start;margin-top:16px">
+        <div class="canvas-box"><label>元画像</label><canvas id="ppBase" width="64" height="64" style="width:104px;height:104px;border:1px solid var(--border);border-radius:8px;image-rendering:pixelated"></canvas></div>
+        <div class="canvas-box"><label>LoG フィルタ（σ=1.4）</label><canvas id="ppLoG" width="64" height="64" style="width:104px;height:104px;border:1px solid var(--border);border-radius:8px;image-rendering:pixelated"></canvas></div>
+        <div class="canvas-box"><label>ウェーブレット（4成分）</label><canvas id="ppWav" width="64" height="64" style="width:104px;height:104px;border:1px solid var(--border);border-radius:8px;image-rendering:pixelated"></canvas></div>
+      </div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:6px;text-align:center">合成画像にフィルタを適用した例。LoG はエッジ・斑点を強調。ウェーブレットは4成分（左上 LL＝低周波／その他＝高周波）に分解（差分成分は見やすく強調表示）。</div>
+      <div class="note" style="margin-top:12px">いずれも「<strong>フィルタ → 派生画像 → 特徴量抽出</strong>」という流れで、抽出する特徴量の種類（強度統計や GLCM など）は本サイトで学ぶものと同じです。フィルタの定義も IBSI（畳み込みフィルタの章）で標準化が進められています。</div>
+    </div>
+  </section>
+
+  <!-- Families -->
+  <section id="families">
+    <div class="section-label">特徴量カタログ</div>
+    <h2>11グループ・172特徴量を探検する</h2>
+    <div class="families">
+      <a class="fam-card" href="radiomics_shape.html" style="--c:#c62828">
+        <div class="fc-top"><span class="fc-jp">① 形状（Morphology）</span><span class="fc-cnt">29</span></div>
+        <div class="fc-en">Morphological features</div>
+        <div class="fc-desc">体積・表面積・球形度・伸長度・扁平度など、ROIの幾何学的性質。</div>
+      </a>
+      <a class="fam-card" href="radiomics_intensity_stats.html#local" style="--c:#06b6d4">
+        <div class="fc-top"><span class="fc-jp">② 局所強度</span><span class="fc-cnt">2</span></div>
+        <div class="fc-en">Local intensity features</div>
+        <div class="fc-desc">局所/全体の強度ピーク。周辺ボクセルとの関係を見る。</div>
+      </a>
+      <a class="fam-card" href="radiomics_intensity_stats.html" style="--c:#1a5fa8">
+        <div class="fc-top"><span class="fc-jp">③ 強度統計</span><span class="fc-cnt">18</span></div>
+        <div class="fc-en">Intensity-based statistical features</div>
+        <div class="fc-desc">平均・分散・歪度・尖度・エネルギーなど、輝度分布そのものの統計量。</div>
+      </a>
+      <a class="fam-card" href="radiomics_ih.html" style="--c:#0e7490">
+        <div class="fc-top"><span class="fc-jp">④ 強度ヒストグラム</span><span class="fc-cnt">23</span></div>
+        <div class="fc-en">Intensity histogram features</div>
+        <div class="fc-desc">離散化後のヒストグラムから算出。エントロピー・一様性など。</div>
+      </a>
+      <a class="fam-card" href="radiomics_ih.html#ivh" style="--c:#0891b2">
+        <div class="fc-top"><span class="fc-jp">⑤ 強度体積ヒストグラム</span><span class="fc-cnt">5</span></div>
+        <div class="fc-en">Intensity-volume histogram features</div>
+        <div class="fc-desc">線量体積ヒストグラムに着想を得た強度–体積関係の指標。</div>
+      </a>
+      <a class="fam-card" href="radiomics_glcm.html" style="--c:#7b1fa2">
+        <div class="fc-top"><span class="fc-jp">⑥ GLCM 共起行列</span><span class="fc-cnt">25</span></div>
+        <div class="fc-en">Grey level co-occurrence matrix</div>
+        <div class="fc-desc">隣接ペアの輝度共起から、コントラスト・相関・均一性など。</div>
+      </a>
+      <a class="fam-card" href="radiomics_glrlm.html" style="--c:#2e7d32">
+        <div class="fc-top"><span class="fc-jp">⑦ GLRLM ランレングス</span><span class="fc-cnt">16</span></div>
+        <div class="fc-en">Grey level run length matrix</div>
+        <div class="fc-desc">同じ輝度が連続する「ラン」の長さ分布から質感を測る。</div>
+      </a>
+      <a class="fam-card" href="radiomics_glszm.html" style="--c:#d97706">
+        <div class="fc-top"><span class="fc-jp">⑧ GLSZM サイズゾーン</span><span class="fc-cnt">16</span></div>
+        <div class="fc-en">Grey level size zone matrix</div>
+        <div class="fc-desc">同一輝度の連結領域（ゾーン）の大きさ分布を捉える。</div>
+      </a>
+      <a class="fam-card" href="radiomics_gldzm.html" style="--c:#b45309">
+        <div class="fc-top"><span class="fc-jp">⑨ GLDZM 距離ゾーン</span><span class="fc-cnt">16</span></div>
+        <div class="fc-en">Grey level distance zone matrix</div>
+        <div class="fc-desc">ゾーンの「ROI境界からの距離」を加味した行列。</div>
+      </a>
+      <a class="fam-card" href="radiomics_ngtdm.html" style="--c:#9d174d">
+        <div class="fc-top"><span class="fc-jp">⑩ NGTDM 近傍差分</span><span class="fc-cnt">5</span></div>
+        <div class="fc-en">Neighbourhood grey tone difference matrix</div>
+        <div class="fc-desc">粗さ・コントラスト・複雑さなど、近傍との差に基づく指標。</div>
+      </a>
+      <a class="fam-card" href="radiomics_ngldm.html" style="--c:#6d28d9">
+        <div class="fc-top"><span class="fc-jp">⑪ NGLDM 依存行列</span><span class="fc-cnt">17</span></div>
+        <div class="fc-en">Neighbouring grey level dependence matrix</div>
+        <div class="fc-desc">近傍で似た輝度がいくつ「依存」するかの分布。</div>
+      </a>
+      <div class="fam-card" style="--c:#475569;cursor:default">
+        <div class="fc-top"><span class="fc-jp">合計</span><span class="fc-cnt">172</span></div>
+        <div class="fc-en">IBSI standardised features</div>
+        <div class="fc-desc">全11グループを公開。すべてインタラクティブに体験でき、計算は IBSI デジタルファントムで検証しています。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coverage table -->
+  <section id="coverage">
+    <div class="section-label">網羅状況</div>
+    <h2>IBSI 172特徴量 網羅チェック</h2>
+    <div class="card cmp-wrap">
+      <table class="cmp-table" style="--fam:#4338ca">
+        <thead><tr><th>グループ</th><th>特徴量数</th><th>集約方式<br>(本サイト)</th><th>ページ</th></tr></thead>
+        <tbody>
+          <tr><td>Shape 形状<span class="cmp-en">Morphological features</span></td><td>29</td><td>3D</td><td><a href="radiomics_shape.html">Shape</a></td></tr>
+          <tr><td>局所強度<span class="cmp-en">Local intensity features</span></td><td>2</td><td>2D近似</td><td><a href="radiomics_intensity_stats.html#local">局所強度</a></td></tr>
+          <tr><td>強度統計<span class="cmp-en">Intensity-based statistics</span></td><td>18</td><td>—</td><td><a href="radiomics_intensity_stats.html">強度統計</a></td></tr>
+          <tr><td>IH 強度ヒストグラム<span class="cmp-en">Intensity histogram</span></td><td>23</td><td>2D</td><td><a href="radiomics_ih.html">Histogram</a></td></tr>
+          <tr><td>IVH 強度体積ヒストグラム<span class="cmp-en">Intensity-volume histogram</span></td><td>5</td><td>—</td><td><a href="radiomics_ih.html#ivh">IVH</a></td></tr>
+          <tr><td>GLCM 共起行列<span class="cmp-en">Grey level co-occurrence matrix</span></td><td>25</td><td>2D averaged</td><td><a href="radiomics_glcm.html">GLCM</a></td></tr>
+          <tr><td>GLRLM ランレングス<span class="cmp-en">Grey level run length matrix</span></td><td>16</td><td>2D averaged</td><td><a href="radiomics_glrlm.html">GLRLM</a></td></tr>
+          <tr><td>GLSZM サイズゾーン<span class="cmp-en">Grey level size zone matrix</span></td><td>16</td><td>2D</td><td><a href="radiomics_glszm.html">GLSZM</a></td></tr>
+          <tr><td>GLDZM 距離ゾーン<span class="cmp-en">Grey level distance zone matrix</span></td><td>16</td><td>2D</td><td><a href="radiomics_gldzm.html">GLDZM</a></td></tr>
+          <tr><td>NGTDM 近傍トーン差分<span class="cmp-en">Neighbourhood grey tone difference matrix</span></td><td>5</td><td>2D</td><td><a href="radiomics_ngtdm.html">NGTDM</a></td></tr>
+          <tr><td>NGLDM 近傍依存<span class="cmp-en">Neighbouring grey level dependence matrix</span></td><td>17</td><td>2D</td><td><a href="radiomics_ngldm.html">NGLDM</a></td></tr>
+          <tr style="font-weight:800"><td>合計 Total</td><td>172</td><td>—</td><td>全11グループ</td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:12px;text-align:left">
+        <strong>「集約方式」とは？</strong> テクスチャ行列やヒストグラムを画像全体から<strong>どうまとめて計算するか</strong>の方式です。<strong>2D</strong>＝スライスごとに計算して平均、<strong>2D averaged</strong>＝さらに面内の複数方向でも平均、<strong>3D</strong>＝立体としてまとめて計算。<strong>「—」</strong>＝方向やスライスに依存しない（行列を作らない）ため集約の概念がない特徴量（強度統計・IVH・局所強度）。<br>
+        ※ ここに示した 2D / 3D は<strong>本サイトでの計算方法</strong>です。IBSI の定義上、ほとんどのテクスチャ・ヒストグラム特徴量は<strong>2D でも 3D でも計算でき</strong>ます。「2D」と書いた特徴量が 2D 専用という意味ではありません（本サイトは分かりやすさと速度のため主に 2D を採用しています）。
+      </div>
+    </div>
+  </section>
+
+  <!-- About / credit / disclaimer -->
+  <section id="about">
+    <div class="section-label">このサイトについて</div>
+    <h2>作成者・ご利用にあたって</h2>
+    <div class="card credit-card">
+      <p style="font-size:1.05rem;font-weight:700;color:var(--fam-dark);margin-bottom:6px">駒澤大学 医療健康科学部　馬込研究室</p>
+      <p>本サイト「<strong>Radiomics大全</strong>」は、放射線治療・医用画像解析の教育普及を目的に <strong>馬込研究室</strong> が作成しています。研究室の活動については
+        <a href="https://magome.wixsite.com/laboratory" target="_blank" rel="noopener">https://magome.wixsite.com/laboratory</a> をご覧ください。</p>
+      <div class="highlight" style="--hl1:#fff7ed;--hl2:#fef3c7;--hl-border:#d97706;--hl-text:#7c2d12">
+        ⚠ 本サイトの内容には<strong>一部に誤りが含まれている可能性</strong>があります。発見された誤りについては<strong>随時修正していく予定</strong>です。情報は教育・参考目的であり、計算値の正確性を保証するものではありません。
+      </div>
+      <p style="margin-bottom:0;font-size:.86rem;color:var(--muted)">計算は <a href="https://theibsi.github.io/" target="_blank" rel="noopener">IBSI（Image Biomarker Standardisation Initiative）</a>の特徴量定義に準拠し、公開デジタルファントムの参照値で検証しています。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="ibsi_engine.js"></script>
+<script src="site.js?v=9"></script>
+<script>
+/* 前処理フィルタの例（LoG・ウェーブレット）を合成画像から生成 */
+(function(){
+  var N=64;
+  function clamp(v){return v<0?0:v>255?255:v;}
+  var base=new Float64Array(N*N);
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    var v=128+55*Math.sin(x/5.5)*Math.cos(y/6.5);
+    var dx=x-22,dy=y-24; if(dx*dx+dy*dy<80) v+=70;
+    var ex=x-44,ey=y-42; if(ex*ex+ey*ey<46) v-=70;
+    base[y*N+x]=clamp(v);
+  }
+  function draw(id,arr){var c=document.getElementById(id);if(!c)return;var ctx=c.getContext('2d');var im=ctx.createImageData(N,N);for(var i=0;i<N*N;i++){var v=clamp(arr[i]);im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}ctx.putImageData(im,0,0);}
+  draw('ppBase',base);
+  function gauss(arr,s){var r=3,k=[],sum=0,t;for(t=-r;t<=r;t++){var w=Math.exp(-t*t/(2*s*s));k.push(w);sum+=w;}for(var i=0;i<k.length;i++)k[i]/=sum;
+    var tmp=new Float64Array(N*N),out=new Float64Array(N*N),x,y;
+    for(y=0;y<N;y++)for(x=0;x<N;x++){var a=0;for(t=-r;t<=r;t++){var xx=Math.min(N-1,Math.max(0,x+t));a+=arr[y*N+xx]*k[t+r];}tmp[y*N+x]=a;}
+    for(y=0;y<N;y++)for(x=0;x<N;x++){var b=0;for(t=-r;t<=r;t++){var yy=Math.min(N-1,Math.max(0,y+t));b+=tmp[yy*N+x]*k[t+r];}out[y*N+x]=b;}
+    return out;}
+  var bl=gauss(base,1.4),lg=new Float64Array(N*N),i,x,y;
+  for(y=0;y<N;y++)for(x=0;x<N;x++){var c0=bl[y*N+x],l=bl[y*N+Math.max(0,x-1)],rr=bl[y*N+Math.min(N-1,x+1)],u=bl[Math.max(0,y-1)*N+x],d=bl[Math.min(N-1,y+1)*N+x];lg[y*N+x]=4*c0-l-rr-u-d;}
+  var mx=1;for(i=0;i<N*N;i++){var aa=Math.abs(lg[i]);if(aa>mx)mx=aa;}
+  var lgD=new Float64Array(N*N);for(i=0;i<N*N;i++){var t=lg[i]/mx;lgD[i]=128+(t<0?-1:1)*Math.pow(Math.abs(t),1.25)*72;}
+  draw('ppLoG',lgD);
+  var wav=new Float64Array(N*N),H=N/2;
+  for(y=0;y<H;y++)for(x=0;x<H;x++){
+    var a=base[(2*y)*N+2*x],b=base[(2*y)*N+2*x+1],c=base[(2*y+1)*N+2*x],e=base[(2*y+1)*N+2*x+1];
+    wav[y*N+x]=clamp((a+b+c+e)/4);
+    wav[y*N+(x+H)]=clamp(128+((a-b+c-e)/4)*1.5);
+    wav[(y+H)*N+x]=clamp(128+((a+b-c-e)/4)*1.5);
+    wav[(y+H)*N+(x+H)]=clamp(128+((a-b-c+e)/4)*2.2);
+  }
+  draw('ppWav',wav);
+})();
+</script>
+<script>
+/* ワークフロー各段階の小図（前処理フィルタ図と統一） */
+(function(){var N=48;function cl(v){return v<0?0:v>255?255:v;}
+ var img=new Float64Array(N*N);for(var y=0;y<N;y++)for(var x=0;x<N;x++){var dx=x-24,dy=y-23,r=Math.sqrt(dx*dx+dy*dy);img[y*N+x]=cl(60+(r<15?95:0)+22*Math.sin(x/3)*Math.cos(y/3.4));}
+ function g(id){var c=document.getElementById(id);return c?c.getContext('2d'):null;}
+ function gray(ctx){var im=ctx.createImageData(N,N);for(var i=0;i<N*N;i++){var v=cl(img[i]);im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}ctx.putImageData(im,0,0);}
+ var c1=g('wf1');if(c1)gray(c1);
+ var c2=g('wf2');if(c2){gray(c2);c2.strokeStyle='#ef4444';c2.lineWidth=2;c2.beginPath();c2.arc(24,23,15.5,0,6.283);c2.stroke();}
+ var c3=g('wf3');if(c3){var im=c3.createImageData(N,N);for(var y=0;y<N;y++)for(var x=0;x<N;x++){var i=y*N+x,dx=x-24,dy=y-23,r=Math.sqrt(dx*dx+dy*dy),v;if(r<15){v=Math.floor(img[i]/55)*70+25;}else v=22;v=cl(v);im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}c3.putImageData(im,0,0);}
+ var c4=g('wf4');if(c4){c4.fillStyle='#0d1117';c4.fillRect(0,0,N,N);for(var a=0;a<5;a++)for(var b=0;b<5;b++){var t=Math.abs(Math.sin(a*1.4+b*0.8));c4.fillStyle='rgb('+Math.round(70+150*t)+','+Math.round(45+55*t)+','+Math.round(120+110*t)+')';c4.fillRect(4+a*8,4+b*8,7,7);}}
+ var c5=g('wf5');if(c5){c5.fillStyle='#fff';c5.fillRect(0,0,N,N);c5.strokeStyle='#cbd5e1';c5.lineWidth=1;c5.beginPath();c5.moveTo(5,N-5);c5.lineTo(N-3,N-5);c5.moveTo(5,N-5);c5.lineTo(5,3);c5.stroke();c5.strokeStyle='#4338ca';c5.lineWidth=2;c5.beginPath();for(var p=0;p<=40;p++){var xx=p/40,yy=1/(1+Math.exp(-(xx-0.5)*12)),X=5+xx*(N-9),Y=(N-5)-yy*(N-11);if(p===0)c5.moveTo(X,Y);else c5.lineTo(X,Y);}c5.stroke();}
+})();
+</script>
+</body>
+</html>

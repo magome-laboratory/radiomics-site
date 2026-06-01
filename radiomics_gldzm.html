@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLDZM（距離ゾーン行列）特徴量とは？ 16特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="RadiomicsのGLDZM（グレーレベル距離ゾーン行列）テクスチャ特徴量16種を、合成画像でリアルタイムに学べます。ゾーンのROI境界からの距離に基づく小距離/大距離強調などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <meta name="keywords" content="GLDZM,距離ゾーン,distance zone matrix,Radiomics,テクスチャ解析,small distance emphasis,IBSI,医用画像,馬込研究室">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics大全">
+  <meta property="og:title" content="GLDZM（距離ゾーン行列）特徴量とは？ | Radiomics大全">
+  <meta property="og:description" content="ROI境界からの距離に基づくGLDZM特徴量16種を合成画像で体験。IBSI準拠。">
+  <meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"GLDZM（グレーレベル距離ゾーン行列）特徴量","inLanguage":"ja","about":"Radiomics GLDZM (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全"},"author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}</script>
+  <link rel="stylesheet" href="assets.css?v=9">
+  <style>
+    :root{--fam:#b45309;--fam-dark:#7c2d12;--hero1:#7c2d12;--hero2:#b45309;--hero3:#0e7490;--hero-span:#fde68a;
+      --hl1:#fef3c7;--hl2:#cffafe;--hl-border:#b45309;--hl-text:#7c2d12;--cmp-even:#fffbeb;--footer-bg:#7c2d12;}
+    #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    #distCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    .feat-val .fval{color:#7c2d12}
+  </style>
+</head>
+<body>
+<div class="hero"><div class="hero-content">
+  <div class="hero-badge">テクスチャ解析 · Radiomics · IBSI準拠</div>
+  <h1>GLDZM<br><span>距離ゾーン特徴量</span></h1>
+  <p>Gray Level Distance Zone Matrix から算出される <strong>IBSI 16特徴量</strong>を、ゾーンとROI境界からの距離マップでリアルタイムに体験できます。</p>
+</div></div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/></svg>
+
+<nav class="sticky-nav" data-active="gldzm"></nav>
+
+<main>
+  <section style="margin-top:32px">
+    <div class="section-label">概要</div>
+    <h2>GLDZM（グレーレベル距離ゾーン行列）とは？</h2>
+    <div class="card">
+      <p><strong>GLDZM</strong>は、GLSZM と同じ<strong>連結ゾーン</strong>（同一輝度・8連結）を、その<strong>ROI（Region of Interest、関心領域）境界からの距離</strong>で分類した行列です。要素 \(d_{ij}\) は「輝度 \(i\)・距離 \(j\) のゾーン数」。距離は4連結の反復エロージョンで定義され、境界のボクセルが距離1です。IBSI <strong>GLDZM</strong> グループは<strong>16特徴量</strong>。</p>
+      <div class="highlight">GLSZMが「ゾーンの大きさ」を見るのに対し、GLDZMは「ゾーンがROIの中心寄りか辺縁寄りか」を捉えます。腫瘍内の位置と輝度の関係を表現します。</div>
+      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均）、離散化 FBN（既定 \(N_g=32\)）。右の<strong>ゾーン距離マップ</strong>は、各連結ゾーンに割り当てられる距離 \(j\)（ゾーン内ボクセルの境界距離の最小値）で塗り分けたものです。<strong>パターンを変えるとゾーンが変わるため、マップも変化します。</strong></p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">インタラクティブ実験台</div>
+    <h2>画像パターンを変えて16特徴量を観察</h2>
+    <div class="card"><div class="lab-grid">
+      <div>
+        <label>画像パターンを選択</label>
+        <div class="pattern-btns">
+          <button class="pat-btn active" data-pat="uniform">均一</button>
+          <button class="pat-btn" data-pat="fine-noise">細ノイズ</button>
+          <button class="pat-btn" data-pat="rings">同心リング</button>
+          <button class="pat-btn" data-pat="center">中心スポット</button>
+          <button class="pat-btn" data-pat="nested">入れ子リング</button>
+          <button class="pat-btn" data-pat="spots">斑点</button>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+          <div><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
+          <div><label style="display:block;margin-bottom:4px">ゾーン距離マップ（境界接=暗, 中心の塊=明）</label><canvas id="distCanvas" width="64" height="64"></canvas></div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:8px">IBSI GLDZM特徴量（16・2D）</label>
+        <div class="feat-panel" id="featPanel"></div>
+        <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・ゾーン8連結・距離4連結</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">仕組み</div>
+    <h2>GLDZM行列 \(d_{ij}\) の作り方</h2>
+    <div class="card">
+      <p>GLDZM は、画像を「<strong>同じ輝度でつながった領域＝ゾーン</strong>」（8連結）に分け、各ゾーンに <strong>輝度 \(i\)</strong> と <strong>距離 \(j\)</strong> の2つの値を与えて数え上げた行列です。</p>
+      <ol class="mat-steps">
+        <li>同じ輝度で<strong>つながったゾーン</strong>を見つける（GLSZM と同じ）。</li>
+        <li>各ボクセルの <strong>ROI境界からの距離</strong> を求める（境界に接する=1、内側ほど大きい）。</li>
+        <li>各ゾーンの <strong>距離 \(j\)</strong> ＝ そのゾーンに属するボクセルの距離の<strong>最小値</strong>（最も外側に近い部分）。</li>
+        <li>「輝度 \(i\)・距離 \(j\)」の組み合わせごとに<strong>ゾーン数</strong>を数える → 行列 \(d_{ij}\)。</li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">下は <strong>5×5・3階調</strong>の簡単な例。中央の単独ゾーン（輝度3）は境界から遠い（距離3）、周囲の2つのゾーンは境界に接する（距離1）。</p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell" style="background:#fde68a">2</td><td class="gcell" style="background:#fde68a">2</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell" style="background:#fde68a">2</td><td class="gcell" style="background:#fde68a">2</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell">1</td><td class="gcell hl" style="background:#fca5a5">3</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+          </table>
+          <figcaption>① 合成画像（輝度 \(i\)）<br>3ゾーン: 輝度1・2・3</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td></tr>
+            <tr><td class="mcell">1</td><td class="mcell">2</td><td class="mcell">2</td><td class="mcell">2</td><td class="mcell">1</td></tr>
+            <tr><td class="mcell">1</td><td class="mcell">2</td><td class="mcell hl">3</td><td class="mcell">2</td><td class="mcell">1</td></tr>
+            <tr><td class="mcell">1</td><td class="mcell">2</td><td class="mcell">2</td><td class="mcell">2</td><td class="mcell">1</td></tr>
+            <tr><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td></tr>
+          </table>
+          <figcaption>② 境界からの距離（距離 \(j\)）<br>（中心ほど大きい）</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th></th><th>j=1</th><th>j=2</th><th>j=3</th></tr>
+            <tr><th>i=1</th><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell">0</td></tr>
+            <tr><th>i=2</th><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell">0</td></tr>
+            <tr><th>i=3</th><td class="mcell">0</td><td class="mcell">0</td><td class="mcell pos">1</td></tr>
+          </table>
+          <figcaption>③ 行列 \(d_{ij}\)<br>輝度3のゾーンは距離3に1個</figcaption>
+        </figure>
+      </div>
+      <div class="legend-dots">
+        <span><i style="background:#fff"></i>輝度1</span><span><i style="background:#fde68a"></i>輝度2</span><span><i style="background:#fca5a5"></i>輝度3</span>
+        <span><i style="background:var(--hl1);border-color:var(--fam)"></i>着目ゾーン/セル</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">特徴量解説</div>
+    <h2>16特徴量の意味</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>以下の16特徴量は、すべて上で作った距離ゾーン行列 \(d_{ij}\) から計算します</strong>（画像から直接ではなく、行列を1つの数値に要約したものです）。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
+    <div class="feat-cards" id="explainCards"></div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">まとめ</div>
+    <h2>画像パターン × 全16特徴量 比較表</h2>
+    <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全16特徴量をライブ算出</strong>し（2D, \(N_g=32\)）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバーで表示）。</p></div>
+  </section>
+</main>
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="ibsi_engine.js"></script>
+<script src="site.js?v=9"></script>
+<script>
+const SIZE=64,NG=32;
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function seeded(s){s=s>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n),rng=seeded(7);const c=(n-1)/2;
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;const r=Math.sqrt((row-c)**2+(col-c)**2);
+    switch(pat){case 'uniform':v=128;break;case 'fine-noise':v=clamp(Math.floor(rng()*256));break;
+      case 'rings':v=(Math.floor(r/5)%2===0)?60:200;break;
+      case 'center':{const sx=col-c,sy=row-c;v=(sx*sx+sy*sy<49)?220:70;break;}
+      case 'nested':{const ch=Math.max(Math.abs(row-c),Math.abs(col-c));v=(Math.floor(ch/5)%2===0)?70:200;break;}
+      case 'spots':{v=60;const sp=[[31,31,6],[22,38,4],[40,26,4],[14,16,4],[48,20,5],[30,46,6],[50,50,4],[18,44,3]];for(const s of sp){const ddy=row-s[0],ddx=col-s[1];if(ddx*ddx+ddy*ddy<s[2]*s[2]){v=210;break;}}break;}default:v=128;}
+    px[i]=clamp(v);}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+
+/* IBSI GLDZM 16特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
+const EXPLAIN=[
+  {ab:'SDE',jp:'小距離強調',en:'Small distance emphasis',
+   desc:'ゾーンが ROI 境界の近く（距離 \\(j\\) が小さい）にあるほど大きくなる。',
+   up:'境界付近に小さなゾーンが多い（辺縁に細かな構造）',down:'ゾーンが中心部に集まっている',
+   tex:'\\mathrm{SDE}=\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{d_{ij}}{j^2}'},
+  {ab:'LDE',jp:'大距離強調',en:'Large distance emphasis',
+   desc:'ゾーンが中心部（距離 \\(j\\) が大きい）にあるほど大きくなる。',
+   up:'大きな塊が中心にある',down:'ゾーンが辺縁に偏る',
+   tex:'\\mathrm{LDE}=\\dfrac{1}{N_s}\\sum_i\\sum_j d_{ij}\\,j^2'},
+  {ab:'LGLZE',jp:'低輝度ゾーン強調',en:'Low grey level zone emphasis',
+   desc:'低い輝度 \\(i\\) のゾーンを強調する。',
+   up:'暗いゾーンが多い',down:'明るいゾーンが主体',
+   tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{d_{ij}}{i^2}'},
+  {ab:'HGLZE',jp:'高輝度ゾーン強調',en:'High grey level zone emphasis',
+   desc:'高い輝度 \\(i\\) のゾーンを強調する。',
+   up:'明るいゾーンが多い',down:'暗いゾーンが主体',
+   tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j d_{ij}\\,i^2'},
+  {ab:'SDLGLE',jp:'小距離・低輝度',en:'Small distance low grey level emphasis',
+   desc:'境界近く × 低輝度のゾーンを同時に強調する。',
+   up:'辺縁に暗いゾーンが集まる',down:'該当するゾーンが少ない',
+   tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{d_{ij}}{i^2 j^2}'},
+  {ab:'SDHGLE',jp:'小距離・高輝度',en:'Small distance high grey level emphasis',
+   desc:'境界近く × 高輝度のゾーンを強調する。',
+   up:'辺縁に明るいゾーンが集まる',down:'該当するゾーンが少ない',
+   tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{d_{ij}\\,i^2}{j^2}'},
+  {ab:'LDLGLE',jp:'大距離・低輝度',en:'Large distance low grey level emphasis',
+   desc:'中心部 × 低輝度のゾーンを強調する。',
+   up:'中心部に暗い塊がある',down:'該当するゾーンが少ない',
+   tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{d_{ij}\\,j^2}{i^2}'},
+  {ab:'LDHGLE',jp:'大距離・高輝度',en:'Large distance high grey level emphasis',
+   desc:'中心部 × 高輝度のゾーンを強調する。',
+   up:'中心部に明るい塊がある',down:'該当するゾーンが少ない',
+   tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j d_{ij}\\,i^2 j^2'},
+  {ab:'GLNU',jp:'輝度の不均一性',en:'Grey level non-uniformity',
+   desc:'特定の輝度にゾーンが偏るほど大きい（総ゾーン数にも依存）。',
+   up:'少数の輝度にゾーンが集中（不均一）',down:'各輝度に均等に分散',
+   tex:'\\mathrm{GLNU}=\\dfrac{1}{N_s}\\sum_i\\Big(\\sum_j d_{ij}\\Big)^2'},
+  {ab:'GLNU(norm)',jp:'輝度不均一性・正規化',en:'Normalised grey level non-uniformity',
+   desc:'GLNU を総ゾーン数で正規化（0〜1）。',
+   up:'特定の輝度に集中',down:'輝度が多様',
+   tex:'\\mathrm{GLNU_{norm}}=\\dfrac{1}{N_s^2}\\sum_i\\Big(\\sum_j d_{ij}\\Big)^2'},
+  {ab:'ZDNU',jp:'距離の不均一性',en:'Zone distance non-uniformity',
+   desc:'特定の距離にゾーンが集中するほど大きい。',
+   up:'同じ距離にゾーンが集中',down:'距離が多様',
+   tex:'\\mathrm{ZDNU}=\\dfrac{1}{N_s}\\sum_j\\Big(\\sum_i d_{ij}\\Big)^2'},
+  {ab:'ZDNU(norm)',jp:'距離不均一性・正規化',en:'Normalised zone distance non-uniformity',
+   desc:'ZDNU を正規化（0〜1）。',
+   up:'特定の距離に集中',down:'距離が多様',
+   tex:'\\mathrm{ZDNU_{norm}}=\\dfrac{1}{N_s^2}\\sum_j\\Big(\\sum_i d_{ij}\\Big)^2'},
+  {ab:'ZP',jp:'ゾーン割合',en:'Zone percentage',
+   desc:'総ボクセル数 \\(N_v\\) に対する総ゾーン数 \\(N_s\\) の比。',
+   up:'小さなゾーンが多い（細かい）',down:'大きなゾーンが少数（粗い・均一）',
+   tex:'\\mathrm{ZP}=\\dfrac{N_s}{N_v}'},
+  {ab:'GLV',jp:'輝度分散',en:'Grey level variance',
+   desc:'ゾーンの輝度のばらつき（分散）。',
+   up:'明暗のゾーンが混在する',down:'輝度が揃っている',
+   tex:'\\mathrm{GLV}=\\sum_{i,j}(i-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} i\\,p_{ij}'},
+  {ab:'ZDV',jp:'距離分散',en:'Zone distance variance',
+   desc:'ゾーンの距離のばらつき（分散）。',
+   up:'境界付近と中心のゾーンが混在する',down:'距離が揃っている',
+   tex:'\\mathrm{ZDV}=\\sum_{i,j}(j-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} j\\,p_{ij}'},
+  {ab:'ZDE',jp:'距離エントロピー',en:'Zone distance entropy',
+   desc:'輝度 × 距離の分布の複雑さ（エントロピー）。',
+   up:'多様な輝度・距離に分散',down:'特定の組に集中',
+   tex:'\\mathrm{ZDE}=-\\sum_{i,j} p_{ij}\\,\\log_2 p_{ij}'}
+];
+function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+const VARDEF=[
+  {keys:['d_{ij}'],tex:'d_{ij}',desc:'輝度 i・距離 j のゾーン数'},
+  {keys:['p_{ij}'],tex:'p_{ij}',desc:'正規化した頻度'},
+  {keys:['N_s'],tex:'N_s',desc:'総ゾーン数'},
+  {keys:['N_v'],tex:'N_v',desc:'総ボクセル数'},
+  {keys:['(i,j)','_{ij}','i,j','i^2','\\sum_i','(i-'],tex:'i',desc:'輝度レベル'},
+  {keys:['(i,j)','_{ij}','i,j','j^2','\\sum_j','(j-'],tex:'j',desc:'ROI境界からの距離'},
+  {keys:['\\mu'],tex:'\\mu',desc:'重み付き平均（式に定義）'}
+];
+let RANGES={};
+function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
+function drawImage(slice){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=Math.round((slice.g[i]-1)/(NG-1)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function zoneDistanceMap(slice){const {w,h,g}=slice;const dm=IBSI.distanceMap2D(slice);const zd=new Float64Array(w*h);const seen=new Uint8Array(w*h);let maxd=1;
+  for(let y0=0;y0<h;y0++)for(let x0=0;x0<w;x0++){const k0=y0*w+x0;const gl=g[k0];if(gl===0||seen[k0])continue;
+    let mind=dm[k0];const comp=[k0];const stack=[k0];seen[k0]=1;
+    while(stack.length){const k=stack.pop();if(dm[k]<mind)mind=dm[k];const cy=(k/w)|0,cx=k%w;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dy&&!dx)continue;const yy=cy+dy,xx=cx+dx;if(yy>=0&&yy<h&&xx>=0&&xx<w){const kk=yy*w+xx;if(!seen[kk]&&g[kk]===gl){seen[kk]=1;stack.push(kk);comp.push(kk);}}}}
+    const d=Math.round(mind);if(d>maxd)maxd=d;for(const kk of comp)zd[kk]=d;}
+  return {zd,maxd};}
+function drawDist(slice){const c=document.getElementById('distCanvas'),ctx=c.getContext('2d');const {zd,maxd}=zoneDistanceMap(slice);const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const t=maxd>1?(zd[i]-1)/(maxd-1):0;img.data[i*4]=Math.round(25+t*70);img.data[i*4+1]=Math.round(55+t*160);img.data[i*4+2]=Math.round(85+t*130);img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+let currentPat='uniform';
+function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.gldzm2D([slice],NG);drawImage(slice);drawDist(slice);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+const CMP=[['均一','uniform'],['細ノイズ','fine-noise'],['同心リング','rings'],['中心スポット','center'],['入れ子リング','nested'],['斑点','spots']];
+function buildCmpTable(){const data=CMP.map(([l,p])=>IBSI.gldzm2D([sliceOf(generatePixels(p))],NG));RANGES=computeRanges(data);let h='<thead><tr><th>特徴量</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});}
+function toggleFormula(btn){const b=btn.nextElementSibling;b.classList.toggle('open');btn.textContent=b.classList.contains('open')?'数式を閉じる':'数式を見る';}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+</script>
+</body></html>

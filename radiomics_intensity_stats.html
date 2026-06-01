@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>強度統計（Intensity-based statistics）・局所強度とは？ 図解 | Radiomics大全</title>
+  <meta name="description" content="Radiomicsの強度統計（Intensity-based statistics, 18種）と局所強度（Local intensity, 2種）を、合成画像でリアルタイムに計算しながら学べます。平均・分散・歪度・尖度・エネルギー・パーセンタイルや局所ピークの定義式をIBSI準拠で解説。駒澤大学 馬込研究室。">
+  <meta name="keywords" content="Radiomics,強度統計,intensity-based statistics,first-order,局所強度,local intensity,平均,分散,歪度,尖度,エネルギー,IBSI,医用画像,馬込研究室">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Radiomics大全">
+  <meta property="og:title" content="強度統計（Intensity-based statistics）・局所強度とは？ 図解 | Radiomics大全">
+  <meta property="og:description" content="平均・分散・歪度・尖度・エネルギーなどの強度統計と局所強度を、合成画像でリアルタイムに体験。IBSI準拠。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","name":"強度統計（Intensity-based statistics）・局所強度 特徴量",
+   "inLanguage":"ja","educationalLevel":"beginner to advanced","about":"Radiomics intensity-based statistics and local intensity (IBSI)",
+   "isPartOf":{"@type":"WebSite","name":"Radiomics大全"},
+   "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
+  </script>
+  <link rel="stylesheet" href="assets.css?v=9">
+  <style>
+    :root{--fam:#1a5fa8;--fam-dark:#0d3d6e;--hero1:#0d3d6e;--hero2:#1a5fa8;--hero3:#00bcd4;--hero-span:#7ee8fa;
+      --hl1:#e8f4fd;--hl2:#d1eaf7;--hl-border:#1a5fa8;--hl-text:#0d3d6e;--cmp-even:#f8fafc;--footer-bg:#0d3d6e;}
+    #imgCanvas{width:200px;height:200px;border:2px solid var(--border)}
+    #histCanvas{width:100%;height:130px;border:1px solid var(--border);border-radius:8px;background:#fff}
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">強度解析 · Radiomics · IBSI準拠</div>
+    <h1 style="word-break:keep-all">強度統計<br><span>強度統計＋局所強度特徴量</span></h1>
+    <p>ROI内の輝度値分布から算出される <strong>IBSI 強度統計18特徴量</strong>と <strong>局所強度2特徴量</strong>を、合成画像でリアルタイムに体験しながら学べます。</p>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" data-active="firstorder"></nav>
+
+<main>
+  <section style="margin-top:32px">
+    <div class="section-label">概要</div>
+    <h2>強度統計（Intensity-based statistics）とは？</h2>
+    <div class="card">
+      <p><strong>強度統計</strong>は、ROI（Region of Interest、関心領域）内の全ボクセルの<strong>輝度値そのものの分布</strong>から算出する統計量です（平均・ばらつき・分布の偏りなど）。ボクセルの<strong>空間的な位置関係は使いません</strong>。IBSI では <strong>Intensity-based statistics</strong> グループとして<strong>18特徴量</strong>が定義されています。</p>
+      <div class="highlight">この腫瘍は<strong>明るい？暗い？ムラがある？</strong>——画像の“明るさの第一印象”を数字にする、<strong>最もシンプルで基本の特徴量</strong>。それが強度統計です（どこに何があるか＝位置や並びは見ません）。</div>
+      <p>「エントロピー」「一様性（Uniformity）」のように<strong>明るさの分布の複雑さ・偏り</strong>を捉える指標は、別ページの<a href="radiomics_ih.html">強度ヒストグラム</a>で扱います。</p>
+      <p style="margin-bottom:0">あわせて本ページでは<strong>局所強度（Local intensity）</strong>も扱います（下部の専用セクションで解説）。</p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">インタラクティブ実験台</div>
+    <h2>画像パターンを変えて18特徴量を観察</h2>
+    <div class="card">
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div>
+            <label>画像パターンを選択</label>
+            <div class="pattern-btns">
+              <button class="pat-btn active" data-pat="uniform">均一</button>
+              <button class="pat-btn" data-pat="low-noise">低ノイズ</button>
+              <button class="pat-btn" data-pat="high-noise">高ノイズ</button>
+              <button class="pat-btn" data-pat="gradient">グラデーション</button>
+              <button class="pat-btn" data-pat="bimodal">2峰性</button>
+              <button class="pat-btn" data-pat="rskew">右歪み（裾が右）</button>
+              <button class="pat-btn" data-pat="checker">チェッカー</button>
+            </div>
+          </div>
+          <div>
+            <label>追加ノイズ強度: <span id="noiseLabel">0</span></label>
+            <div class="noise-row" style="margin-top:4px">
+              <span style="font-size:.75rem">0</span>
+              <input type="range" id="noiseSlider" min="0" max="80" value="0" style="flex:1">
+              <span style="font-size:.75rem">80</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
+            <div style="flex:1"><label style="display:block;margin-bottom:4px">輝度ヒストグラム</label><canvas id="histCanvas" width="400" height="130"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">横軸: 輝度値 (0–255)・縦軸: 頻度 (ボクセル数)</div></div>
+          </div>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px">IBSI Intensity-based statistics（18）</label>
+          <div class="feat-panel" id="featPanel"></div>
+          <label style="display:block;margin:14px 0 6px">局所強度（Local intensity・2）</label>
+          <div class="feat-panel" id="localPanel" style="grid-template-columns:1fr 1fr"></div>
+          <div class="note" style="margin-top:12px">※ 64×64（4096ボクセル）の合成グレースケール画像（輝度0–255）で計算</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">特徴量解説</div>
+    <h2>18特徴量の意味</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
+    <div class="feat-cards" id="explainCards"></div>
+  </section>
+
+  <section id="local">
+    <div class="section-label">補足</div>
+    <h2>局所強度（Local intensity）</h2>
+    <div class="feat-cards"><div class="feat-card" style="grid-column:1/-1;max-width:680px">
+      <div class="fc-header"><span class="fc-name">局所/大域 強度ピーク</span><span class="fc-en">Local / Global intensity peak</span></div>
+      <div class="fc-body">
+        <p><strong>局所強度</strong>は、ROI内で<strong>最も明るい部分の強さ</strong>を表す特徴です。1ボクセルだけだとノイズの影響を受けやすいため、<strong>そのボクセルの周囲（近傍）の平均</strong>をとって求めます。<strong>局所ピーク</strong>＝最も明るいボクセルの近傍平均、<strong>大域ピーク</strong>＝近傍平均が画像全体で最大となる値。</p>
+        <div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るいホットスポットがある（近傍平均が高い）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>全体に暗い／際立った高信号がない</span></div></div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px">2特徴量（局所ピーク・大域ピーク）の値は、上の<strong>実験台</strong>に表示されます。</div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>補足:</strong> 局所強度も IBSI 公式の特徴量グループで、トップページの網羅表（172）に算入しています。ただし <strong>pyradiomics では標準では計算されません</strong>。実務で使われる機会は少なく、参考として紹介しています。</div>
+        <button class="formula-toggle" onclick="toggleFormula(this)" style="margin-top:10px">数式を見る</button>
+        <div class="formula-box">\[ \text{局所ピーク}=\overline{X}_{\text{球}}(\arg\max_k X_k),\quad \text{大域ピーク}=\max_k \overline{X}_{\text{球}}(k) \]<div class="fdesc">\(\overline{X}_{\text{球}}(k)\)＝ボクセル \(k\) を中心とする球近傍の平均強度、\(X_k\)＝ボクセル輝度、\(\arg\max_k X_k\)＝最大強度のボクセル位置</div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">まとめ</div>
+    <h2>画像パターン × 全18特徴量 比較表</h2>
+    <div class="card">
+      <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>その場で全18特徴量を算出</strong>し、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバーで表示）。確率的パターンは複数回平均。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="ibsi_engine.js"></script>
+<script src="site.js?v=9"></script>
+<script>
+const SIZE=64;
+let currentPattern='uniform';
+function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pattern,noise){
+  const n=SIZE*SIZE;const px=new Uint8Array(n);
+  for(let i=0;i<n;i++){const row=Math.floor(i/SIZE),col=i%SIZE;let base;
+    switch(pattern){
+      case 'uniform':base=128;break;
+      case 'low-noise':base=128;noise=Math.max(noise,10);break;
+      case 'high-noise':base=128;noise=Math.max(noise,55);break;
+      case 'gradient':base=Math.round((col/(SIZE-1))*255);break;
+      case 'bimodal':base=Math.random()<0.5?70:185;break;
+      case 'rskew':base=clamp(Math.round(-60*Math.log(Math.random())*0.5));break;
+      case 'checker':{const sz=8;base=((Math.floor(row/sz)+Math.floor(col/sz))%2===0)?230:25;break;}
+      default:base=128;}
+    px[i]=clamp(base+(noise>0?gauss(0,noise):0));}
+  return px;
+}
+// flat feature list (label, engine key) — also used for the all-feature comparison table
+/* IBSI Intensity-based statistics 18特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
+const EXPLAIN=[
+  {ab:'Mean',jp:'平均',en:'Mean',desc:'全ボクセル輝度の平均（画像の明るさ）。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\mu=\\dfrac{1}{N_v}\\sum_{i} X_k'},
+  {ab:'Variance',jp:'分散',en:'Variance',desc:'平均まわりのばらつき（2次モーメント）。',up:'輝度のばらつきが大きい',down:'均一（0に近い）',tex:'\\dfrac{1}{N_v}\\sum_{i}(X_k-\\mu)^2'},
+  {ab:'Skewness',jp:'歪度',en:'Skewness',desc:'分布の左右非対称性（0で対称）。',up:'右に裾が長い（明るい外れ値）',down:'左に裾が長い（暗い外れ値）',tex:'\\dfrac{\\mu_3}{\\mu_2^{3/2}}'},
+  {ab:'Kurtosis',jp:'過剰尖度',en:'Kurtosis',desc:'分布の裾の重さ（正規分布＝0の過剰尖度）。',up:'鋭いピーク＋重い裾',down:'平坦（一様＝−1.2, 2値≈−2）',tex:'\\dfrac{\\mu_4}{\\mu_2^{2}}-3'},
+  {ab:'Median',jp:'中央値',en:'Median',desc:'輝度の中央値（外れ値に頑健）。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\mathrm{median}(X)'},
+  {ab:'Min',jp:'最小値',en:'Minimum',desc:'ROI内の最小輝度。',up:'最も暗いボクセルも明るい',down:'非常に暗いボクセルがある',tex:'\\min(X)'},
+  {ab:'P10',jp:'10パーセンタイル',en:'10th percentile',desc:'下位10%の輝度（暗い側の代表値）。',up:'暗い側も明るめ',down:'暗いボクセルが多い',tex:'P_{10}'},
+  {ab:'P90',jp:'90パーセンタイル',en:'90th percentile',desc:'上位10%の輝度（明るい側の代表値）。',up:'明るいボクセルが多い',down:'明るい側も暗め',tex:'P_{90}'},
+  {ab:'Max',jp:'最大値',en:'Maximum',desc:'ROI内の最大輝度。',up:'非常に明るいボクセルがある',down:'最も明るいボクセルも暗め',tex:'\\max(X)'},
+  {ab:'IQR',jp:'四分位範囲',en:'Interquartile range',desc:'中央50%の広がり（\\(P_{75}-P_{25}\\)）。頑健なばらつき。',up:'中央部の輝度が広く散らばる',down:'中央部が揃う',tex:'P_{75}-P_{25}'},
+  {ab:'Range',jp:'範囲',en:'Range',desc:'最大−最小（輝度の全幅）。',up:'明暗の幅が広い',down:'輝度が狭い範囲',tex:'\\max(X)-\\min(X)'},
+  {ab:'MAD',jp:'平均絶対偏差',en:'Mean absolute deviation',desc:'平均からの絶対偏差の平均。',up:'ばらつきが大きい',down:'均一',tex:'\\dfrac{1}{N_v}\\sum_k |X_k-\\mu|'},
+  {ab:'Robust MAD',jp:'頑健平均絶対偏差',en:'Robust mean absolute deviation',desc:'\\(P_{10}\\)〜\\(P_{90}\\) 内での平均絶対偏差（外れ値に頑健）。',up:'中央部のばらつきが大きい',down:'中央部が均一',tex:'\\dfrac{1}{N_{10\\text{-}90}}\\!\\!\\sum_{P_{10}\\le X_k\\le P_{90}}\\!\\!|X_k-\\bar X_{10\\text{-}90}|'},
+  {ab:'Median AD',jp:'中央絶対偏差',en:'Median absolute deviation',desc:'中央値からの絶対偏差の平均。',up:'ばらつきが大きい',down:'均一',tex:'\\dfrac{1}{N_v}\\sum_k |X_k-\\mathrm{median}|'},
+  {ab:'CoV',jp:'変動係数',en:'Coefficient of variation',desc:'標準偏差÷平均（スケール非依存のばらつき）。',up:'平均に対して相対的にばらつく',down:'平均に対して安定',tex:'\\dfrac{\\sigma}{\\mu}'},
+  {ab:'QCoD',jp:'四分位分散係数',en:'Quartile coefficient of dispersion',desc:'\\((P_{75}-P_{25})/(P_{75}+P_{25})\\)（頑健な相対ばらつき）。',up:'相対的に散らばる',down:'揃う',tex:'\\dfrac{P_{75}-P_{25}}{P_{75}+P_{25}}'},
+  {ab:'Energy',jp:'エネルギー',en:'Energy',desc:'輝度の二乗和。輝度・ボクセル数が多いほど大きい。Uniformity（\\(\\sum p^2\\)）とは別物。',up:'明るいボクセルが多い／ROIが大きい',down:'暗い／小さいROI',tex:'\\sum_{i} X_k^{2}'},
+  {ab:'RMS',jp:'二乗平均平方根',en:'Root mean square',desc:'二乗平均の平方根（ボクセル数で正規化）。',up:'全体的に明るい',down:'全体的に暗い',tex:'\\sqrt{\\dfrac{1}{N_v}\\sum_{i} X_k^{2}}'}
+];
+function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=10000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(2);return v.toFixed(3);}
+const VARDEF=[
+  {keys:['X_k','X_','(X','\\bar X'],tex:'X_k',desc:'ボクセル輝度'},
+  {keys:['N_v','N_{10'],tex:'N_v',desc:'総ボクセル数'},
+  {keys:['\\mu'],tex:'\\mu',desc:'平均'},
+  {keys:['\\sigma'],tex:'\\sigma',desc:'標準偏差'},
+  {keys:['\\mu_2','\\mu_3','\\mu_4'],tex:'\\mu_k',desc:'k次中心モーメント（μ_2=分散）'},
+  {keys:['P_{10}','P_{25}','P_{75}','P_{90}'],tex:'P_k',desc:'k パーセンタイル'},
+  {keys:['\\mathrm{median}'],tex:'\\mathrm{median}',desc:'中央値'}
+];
+let RANGES={};
+function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
+function drawImage(px){const ctx=document.getElementById('imgCanvas').getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function drawHist(px){const c=document.getElementById('histCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);const hist=new Array(256).fill(0);for(let i=0;i<px.length;i++)hist[px[i]]++;const max=Math.max(...hist),barW=W/256;ctx.fillStyle='#1a5fa8';for(let i=0;i<256;i++){const bH=(hist[i]/max)*(H-8);ctx.fillRect(i*barW,H-bH,barW,bH);}ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();}
+function updateDisplay(){const noise=parseInt(document.getElementById('noiseSlider').value);document.getElementById('noiseLabel').textContent=noise;const px=generatePixels(currentPattern,noise);const f=IBSI.firstOrderStatistics(px);const mask=new Uint8Array(SIZE*SIZE).fill(1);const loc=IBSI.localIntensity2D(px,SIZE,SIZE,mask,3);drawImage(px);drawHist(px);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);document.querySelectorAll('#localPanel .lo').forEach(el=>el.textContent=fmt(loc[el.dataset.k]));}
+const CMP_PATTERNS=[['均一','uniform'],['低ノイズ','low-noise'],['高ノイズ','high-noise'],['グラデーション','gradient'],['2峰性','bimodal'],['右歪み（裾が右）','rskew'],['チェッカー','checker']];
+function buildCmpTable(){
+  // compute per-pattern feature sets (avg over realizations for stochastic)
+  const data=CMP_PATTERNS.map(([label,pat])=>{const acc={};const R=4;for(let r=0;r<R;r++){const f=IBSI.firstOrderStatistics(generatePixels(pat,0));for(const e of EXPLAIN)acc[e.en]=(acc[e.en]||0)+f[e.en]/R;}return acc;});
+  RANGES=computeRanges(data);
+  let h='<thead><tr><th>特徴量</th>'+CMP_PATTERNS.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const e of EXPLAIN){h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';}
+  h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
+}
+function toggleFormula(btn){const box=btn.nextElementSibling;box.classList.toggle('open');btn.textContent=box.classList.contains('open')?'数式を閉じる':'数式を見る';}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPattern=btn.dataset.pat;updateDisplay();});});
+document.getElementById('noiseSlider').addEventListener('input',updateDisplay);
+const LOCALFEAT=[['局所ピーク','Local intensity peak'],['大域ピーク','Global intensity peak']];
+document.getElementById('localPanel').innerHTML=LOCALFEAT.map(([l,k])=>`<div class="feat-val"><span class="fname">${l}</span><span class="fval lo" data-k="${k}">—</span></div>`).join('');
+buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+</script>
+</body>
+</html>

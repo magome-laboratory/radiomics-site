@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLRLM（ランレングス行列）特徴量とは？ 16特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="RadiomicsのGLRLM（グレーレベルランレングス行列）テクスチャ特徴量16種を、合成画像でリアルタイムに学べます。短ラン/長ラン強調・不均一性・GL×ラン結合特徴をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <meta name="keywords" content="GLRLM,ランレングス,run length matrix,Radiomics,テクスチャ解析,SRE,LRE,GLNU,RLNU,run percentage,IBSI,医用画像,馬込研究室">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Radiomics大全">
+  <meta property="og:title" content="GLRLM（ランレングス行列）特徴量とは？ 16特徴量を図解 | Radiomics大全">
+  <meta property="og:description" content="短ラン/長ラン強調・不均一性などGLRLMテクスチャ特徴量16種を合成画像で体験。IBSI準拠。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","name":"GLRLM（グレーレベルランレングス行列）特徴量",
+   "inLanguage":"ja","about":"Radiomics GLRLM texture features (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全"},
+   "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
+  </script>
+  <link rel="stylesheet" href="assets.css?v=9">
+  <style>
+    :root{--fam:#2e7d32;--fam-dark:#1b5e20;--hero1:#1b5e20;--hero2:#2e7d32;--hero3:#00897b;--hero-span:#a5d6a7;
+      --hl1:#e8f5e9;--hl2:#e0f2f1;--hl-border:#2e7d32;--hl-text:#1b5e20;--cmp-even:#f1f8e9;--footer-bg:#1b5e20;}
+    #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    #rlCanvas{width:100%;height:100px;border:1px solid var(--border);border-radius:8px;background:#fff}
+    .feat-val .fval{color:#1b5e20}
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">テクスチャ解析 · Radiomics · IBSI準拠</div>
+    <h1>GLRLM<br><span>ランレングス特徴量</span></h1>
+    <p>Gray Level Run Length Matrix から算出される <strong>IBSI 16特徴量</strong>を、合成画像でリアルタイムに体験できます。</p>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" data-active="glrlm"></nav>
+
+<main>
+  <section style="margin-top:32px">
+    <div class="section-label">概要</div>
+    <h2>GLRLM（グレーレベルランレングス行列）とは？</h2>
+    <div class="card">
+      <p><strong>GLRLM</strong>は、特定方向に同じ離散化輝度が連続する「ラン」を数えた行列です。要素 \(r_{ij}\) は「輝度レベル \(i\)・ラン長 \(j\) のラン数」。IBSI <strong>GLRLM</strong> グループは<strong>16特徴量</strong>。</p>
+      <div class="highlight">短いランが多い→細かいテクスチャ（高ノイズ）。長いランが多い→粗いテクスチャ（均一・縞）。ラン長の分布が GLRLM 特徴量の核心です。</div>
+      <p style="margin-bottom:0">本ページは IBSI「<strong>2D, averaged</strong>」（0°/45°/90°/135° の4方向で行列→特徴量を算出して平均）、離散化 FBN（既定 \(N_g=32\)）。4方向平均では水平縞と垂直縞は同一値になります（方向依存性を除去するため）。</p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">インタラクティブ実験台</div>
+    <h2>画像パターンを変えて16特徴量を観察</h2>
+    <div class="card">
+      <div class="lab-grid">
+        <div>
+          <label>画像パターンを選択</label>
+          <div class="pattern-btns">
+            <button class="pat-btn active" data-pat="uniform">均一</button>
+            <button class="pat-btn" data-pat="high-noise">高ノイズ</button>
+            <button class="pat-btn" data-pat="low-noise">低ノイズ</button>
+            <button class="pat-btn" data-pat="h-stripes">水平縞</button>
+            <button class="pat-btn" data-pat="v-stripes">垂直縞</button>
+            <button class="pat-btn" data-pat="coarse">粗いブロック</button>
+            <button class="pat-btn" data-pat="gradient">グラデーション</button>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:12px;align-items:flex-start">
+            <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
+            <div style="flex:1"><label style="display:block;margin-bottom:4px">ラン長分布（4方向集計）</label><canvas id="rlCanvas" width="400" height="100"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">X軸: ラン長, Y軸: 頻度</div></div>
+          </div>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px">IBSI GLRLM特徴量（16・2D averaged）</label>
+          <div class="feat-panel" id="featPanel"></div>
+          <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・4方向平均で計算</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">仕組み</div>
+    <h2>GLRLM行列 \(r_{ij}\) の作り方</h2>
+    <div class="card">
+      <p>GLRLM は、ある方向に<strong>同じ輝度が連続する「ラン」</strong>を数えた行列です。要素 \(r_{ij}\) は「<strong>輝度 \(i\)・ラン長 \(j\)</strong>」のランの個数。</p>
+      <ol class="mat-steps">
+        <li>方向（例: → 水平）を決める。</li>
+        <li>同じ輝度が連続する長さ（ラン長 \(j\)）を測る。</li>
+        <li>「輝度 \(i\)・ラン長 \(j\)」ごとにランの個数を数える → 行列 \(r_{ij}\)。</li>
+        <li>0°/45°/90°/135° の4方向で作り、各方向の特徴量を<strong>平均</strong>（IBSI「2D, averaged」）。</li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">下は <strong>4×4・3階調・→方向</strong>の例。長い連続（行0の「1 1 1 1」）はラン長4の列へ、バラバラな行（行2）はラン長1の列へ集まります。</p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell hl">1</td><td class="gcell hl">1</td><td class="gcell hl">1</td><td class="gcell hl">1</td></tr>
+            <tr><td class="gcell" style="background:#bbf7d0">2</td><td class="gcell" style="background:#bbf7d0">2</td><td class="gcell" style="background:#4ade80">3</td><td class="gcell" style="background:#4ade80">3</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell" style="background:#bbf7d0">2</td><td class="gcell">1</td><td class="gcell" style="background:#bbf7d0">2</td></tr>
+            <tr><td class="gcell" style="background:#4ade80">3</td><td class="gcell" style="background:#4ade80">3</td><td class="gcell" style="background:#4ade80">3</td><td class="gcell" style="background:#4ade80">3</td></tr>
+          </table>
+          <figcaption>① 合成画像（輝度 \(i\)）<br>強調＝長さ4のラン</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th></th><th>j=1</th><th>j=2</th><th>j=3</th><th>j=4</th></tr>
+            <tr><th>i=1</th><td class="mcell pos">2</td><td class="mcell">0</td><td class="mcell">0</td><td class="mcell hl">1</td></tr>
+            <tr><th>i=2</th><td class="mcell pos">2</td><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell">0</td></tr>
+            <tr><th>i=3</th><td class="mcell">0</td><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell pos">1</td></tr>
+          </table>
+          <figcaption>② ランレングス行列<br>列＝ラン長 \(j\)</figcaption>
+        </figure>
+      </div>
+      <div class="legend-dots">
+        <span><i style="background:#fff"></i>輝度1</span><span><i style="background:#bbf7d0"></i>輝度2</span><span><i style="background:#4ade80"></i>輝度3</span>
+        <span><i style="background:var(--hl1);border-color:var(--fam)"></i>着目ラン/セル</span>
+      </div>
+      <div class="note" style="margin-top:10px"><strong>短ラン</strong>が多い→細かい（ノイズ）、<strong>長ラン</strong>が多い→粗い（縞・均一）。実際は4方向で平均し、上の実験台のラン長分布はこの集計に対応します。</div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">特徴量解説</div>
+    <h2>16特徴量の意味</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>以下の16特徴量は、すべて上で作ったラン長行列 \(r_{ij}\) から計算します</strong>（画像から直接ではなく、行列を1つの数値に要約したものです）。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
+    <div class="feat-cards" id="explainCards"></div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">まとめ</div>
+    <h2>画像パターン × 全16特徴量 比較表</h2>
+    <div class="card">
+      <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全16特徴量をライブ算出</strong>し（2D averaged, \(N_g=32\)）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。水平縞と垂直縞は4方向平均のため同値になります。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="ibsi_engine.js"></script>
+<script src="site.js?v=9"></script>
+<script>
+const SIZE=64,NG=32;
+function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n);
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
+    switch(pat){case 'uniform':v=128;break;case 'high-noise':v=clamp(gauss(128,60));break;case 'low-noise':v=clamp(gauss(128,15));break;
+      case 'h-stripes':v=(Math.floor(row/6)%4)*70+10;break;case 'v-stripes':v=(Math.floor(col/6)%4)*70+10;break;
+      case 'coarse':v=((Math.floor(row/16)*4+Math.floor(col/16))%5)*50+15;break;case 'gradient':v=Math.round((col/(n-1))*255);break;default:v=128;}
+    px[i]=clamp(v);}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+/* IBSI GLRLM 16特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
+const EXPLAIN=[
+  {ab:'SRE',jp:'短ラン強調',en:'Short runs emphasis',desc:'短いラン（\\(1/j^2\\)重み）を強調する。',up:'短ランが多い（細かい・ノイズ）',down:'長ランが多い（粗い・縞）',tex:'\\mathrm{SRE}=\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{r_{ij}}{j^2}'},
+  {ab:'LRE',jp:'長ラン強調',en:'Long runs emphasis',desc:'長いラン（\\(j^2\\)重み）を強調する。',up:'長ランが多い（均一・縞）',down:'短ランが多い（細かい）',tex:'\\mathrm{LRE}=\\dfrac{1}{N_s}\\sum_i\\sum_j r_{ij}\\,j^2'},
+  {ab:'LGLRE',jp:'低輝度ラン強調',en:'Low grey level run emphasis',desc:'低輝度のランを強調する。',up:'暗い領域のランが多い',down:'明るい領域が主体',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{r_{ij}}{i^2}'},
+  {ab:'HGLRE',jp:'高輝度ラン強調',en:'High grey level run emphasis',desc:'高輝度のランを強調する。',up:'明るい領域のランが多い',down:'暗い領域が主体',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j r_{ij}\\,i^2'},
+  {ab:'SRLGLE',jp:'短ラン・低輝度',en:'Short run low grey level emphasis',desc:'短ラン × 低輝度を同時に強調する。',up:'暗くて細かい領域',down:'該当するランが少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{r_{ij}}{i^2 j^2}'},
+  {ab:'SRHGLE',jp:'短ラン・高輝度',en:'Short run high grey level emphasis',desc:'短ラン × 高輝度を強調する。',up:'明るくて細かい領域',down:'該当するランが少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{r_{ij}\\,i^2}{j^2}'},
+  {ab:'LRLGLE',jp:'長ラン・低輝度',en:'Long run low grey level emphasis',desc:'長ラン × 低輝度を強調する。',up:'暗く大きな連続領域（例: 壊死）',down:'該当するランが少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{r_{ij}\\,j^2}{i^2}'},
+  {ab:'LRHGLE',jp:'長ラン・高輝度',en:'Long run high grey level emphasis',desc:'長ラン × 高輝度を強調する。',up:'明るく大きな連続領域',down:'該当するランが少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j r_{ij}\\,i^2 j^2'},
+  {ab:'GLNU',jp:'輝度の不均一性',en:'Grey level non-uniformity',desc:'輝度レベルごとのラン数の偏り（総ラン数にも依存）。',up:'少数の輝度にランが集中',down:'各輝度に均等',tex:'\\mathrm{GLNU}=\\dfrac{1}{N_s}\\sum_i\\Big(\\sum_j r_{ij}\\Big)^2'},
+  {ab:'GLNU(norm)',jp:'輝度不均一性・正規化',en:'Normalised grey level non-uniformity',desc:'GLNU を正規化（0〜1）。',up:'特定の輝度に集中',down:'輝度が多様',tex:'\\dfrac{1}{N_s^2}\\sum_i\\Big(\\sum_j r_{ij}\\Big)^2'},
+  {ab:'RLNU',jp:'ラン長の不均一性',en:'Run length non-uniformity',desc:'ラン長ごとのラン数の偏り。',up:'特定のラン長に集中（例: 全長1のノイズ）',down:'ラン長が多様',tex:'\\mathrm{RLNU}=\\dfrac{1}{N_s}\\sum_j\\Big(\\sum_i r_{ij}\\Big)^2'},
+  {ab:'RLNU(norm)',jp:'ラン長不均一性・正規化',en:'Normalised run length non-uniformity',desc:'RLNU を正規化（0〜1）。',up:'特定のラン長に集中',down:'ラン長が多様',tex:'\\dfrac{1}{N_s^2}\\sum_j\\Big(\\sum_i r_{ij}\\Big)^2'},
+  {ab:'RP',jp:'ラン割合',en:'Run percentage',desc:'総ボクセル数に対する総ラン数の比。',up:'短ランが多い（細かい、1に近づく）',down:'長ランが少数（粗い・均一）',tex:'\\mathrm{RP}=\\dfrac{N_s}{N_v}'},
+  {ab:'GLV',jp:'輝度分散',en:'Grey level variance',desc:'ランの輝度のばらつき。',up:'明暗のランが混在',down:'輝度が揃う',tex:'\\mathrm{GLV}=\\sum_{i,j}(i-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} i\\,p_{ij}'},
+  {ab:'RLV',jp:'ラン長分散',en:'Run length variance',desc:'ラン長のばらつき。',up:'短長のランが混在',down:'ラン長が揃う',tex:'\\mathrm{RLV}=\\sum_{i,j}(j-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} j\\,p_{ij}'},
+  {ab:'RE',jp:'ランエントロピー',en:'Run entropy',desc:'輝度 × ラン長分布の複雑さ。',up:'多様な輝度・ラン長に分散',down:'特定の組に集中',tex:'-\\sum_{i,j} p_{ij}\\,\\log_2 p_{ij}'}
+];
+function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+const VARDEF=[
+  {keys:['r_{ij}'],tex:'r_{ij}',desc:'輝度 i・ラン長 j のラン数'},
+  {keys:['p_{ij}'],tex:'p_{ij}',desc:'正規化した頻度'},
+  {keys:['N_s'],tex:'N_s',desc:'総ラン数'},
+  {keys:['N_v'],tex:'N_v',desc:'総ボクセル数'},
+  {keys:['(i,j)','_{ij}','i,j','i^2','\\sum_i','(i-'],tex:'i',desc:'輝度レベル'},
+  {keys:['(i,j)','_{ij}','i,j','j^2','\\sum_j','(j-'],tex:'j',desc:'ラン長'},
+  {keys:['\\mu'],tex:'\\mu',desc:'重み付き平均（式に定義）'}
+];
+let RANGES={};
+function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
+function drawImage(px){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function drawRLDist(slice){const c=document.getElementById('rlCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);const rl=new Map();for(const[dy,dx]of IBSI.DIRS2D){const {P,maxrun}=IBSI.rlmMatrix(slice,dy,dx,NG);for(let i=0;i<NG;i++)for(let j=1;j<=maxrun;j++){if(P[i][j])rl.set(j,(rl.get(j)||0)+P[i][j]);}}if(!rl.size)return;const maxRL=Math.max(...rl.keys()),maxC=Math.max(...rl.values()),bw=W/maxRL;ctx.fillStyle='#2e7d32';for(const[j,c2]of rl){const bH=(c2/maxC)*(H-6);ctx.fillRect((j-1)*bw,H-bH,Math.max(1,bw-1),bH);}ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();}
+let currentPat='uniform';
+function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.glrlm2Daveraged([slice],NG);drawImage(px);drawRLDist(slice);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+const CMP_PATTERNS=[['均一','uniform'],['低ノイズ','low-noise'],['高ノイズ','high-noise'],['水平縞','h-stripes'],['垂直縞','v-stripes'],['粗ブロック','coarse'],['グラデーション','gradient']];
+function buildCmpTable(){
+  const data=CMP_PATTERNS.map(([label,pat])=>{const acc={};const R=(pat.includes('noise'))?4:1;for(let r=0;r<R;r++){const f=IBSI.glrlm2Daveraged([sliceOf(generatePixels(pat))],NG);for(const e of EXPLAIN)acc[e.en]=(acc[e.en]||0)+f[e.en]/R;}return acc;});
+  RANGES=computeRanges(data);
+  let h='<thead><tr><th>特徴量</th>'+CMP_PATTERNS.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
+  h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
+}
+function toggleFormula(btn){const box=btn.nextElementSibling;box.classList.toggle('open');btn.textContent=box.classList.contains('open')?'数式を閉じる':'数式を見る';}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+</script>
+</body>
+</html>

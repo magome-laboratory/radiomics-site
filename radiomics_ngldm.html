@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGLDM（近傍グレーレベル依存行列）特徴量とは？ 17特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="RadiomicsのNGLDM（近傍グレーレベル依存行列）テクスチャ特徴量17種を、合成画像でリアルタイムに学べます。依存度に基づく低/高依存強調・不均一性などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <meta name="keywords" content="NGLDM,近傍グレーレベル依存,grey level dependence,Radiomics,テクスチャ解析,dependence emphasis,Sun,IBSI,馬込研究室">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics大全">
+  <meta property="og:title" content="NGLDM（近傍グレーレベル依存行列）特徴量とは？ | Radiomics大全">
+  <meta property="og:description" content="依存度に基づくNGLDM特徴量17種を合成画像で体験。IBSI準拠。">
+  <meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"NGLDM（近傍グレーレベル依存行列）特徴量","inLanguage":"ja","about":"Radiomics NGLDM (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全"},"author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}</script>
+  <link rel="stylesheet" href="assets.css?v=9">
+  <style>
+    :root{--fam:#6d28d9;--fam-dark:#4c1d95;--hero1:#4c1d95;--hero2:#6d28d9;--hero3:#0891b2;--hero-span:#c4b5fd;
+      --hl1:#ede9fe;--hl2:#cffafe;--hl-border:#6d28d9;--hl-text:#4c1d95;--cmp-even:#f5f3ff;--footer-bg:#4c1d95;}
+    #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    #depCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    .feat-val .fval{color:#4c1d95}
+  </style>
+</head>
+<body>
+<div class="hero"><div class="hero-content">
+  <div class="hero-badge">テクスチャ解析 · Radiomics · IBSI準拠</div>
+  <h1>NGLDM<br><span>近傍グレーレベル依存特徴量</span></h1>
+  <p>Neighbouring Grey Level Dependence Matrix から算出される <strong>IBSI 17特徴量</strong>を、合成画像と依存度マップでリアルタイムに体験できます。</p>
+</div></div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/></svg>
+
+<nav class="sticky-nav" data-active="ngldm"></nav>
+
+<main>
+  <section style="margin-top:32px">
+    <div class="section-label">概要</div>
+    <h2>NGLDM（近傍グレーレベル依存行列）とは？</h2>
+    <div class="card">
+      <p><strong>NGLDM</strong>は、各ボクセルについて<strong>近傍（Chebyshev距離 \(\delta=1\)）に輝度が「依存」するボクセルがいくつあるか</strong>を数えます。中心と近傍の輝度差が粗さ閾値 \(\alpha\)（既定0）以下なら「依存」。依存数 \(j\)（中心含め最小1）と中心輝度 \(i\) から行列 \(s_{ij}\) を作ります。IBSI <strong>NGLDM</strong> グループは<strong>17特徴量</strong>。</p>
+      <div class="highlight">「自分と似た輝度の隣人が何人いるか」——均一領域では依存数が大きく（高依存）、ノイズでは依存数が小さく（低依存）なります。</div>
+      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均、面内8近傍）、\(\alpha=0\)、離散化 FBN（既定 \(N_g=32\)）。右の依存度マップは各ボクセルの依存数を表示します。</p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">インタラクティブ実験台</div>
+    <h2>画像パターンを変えて17特徴量を観察</h2>
+    <div class="card"><div class="lab-grid">
+      <div>
+        <label>画像パターンを選択</label>
+        <div class="pattern-btns">
+          <button class="pat-btn active" data-pat="uniform">均一</button>
+          <button class="pat-btn" data-pat="low-noise">低ノイズ</button>
+          <button class="pat-btn" data-pat="high-noise">高ノイズ</button>
+          <button class="pat-btn" data-pat="coarse">粗いブロック</button>
+          <button class="pat-btn" data-pat="fine-checker">細チェッカー</button>
+          <button class="pat-btn" data-pat="gradient">グラデーション</button>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+          <div><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
+          <div><label style="display:block;margin-bottom:4px">依存度マップ（依存数 j）</label><canvas id="depCanvas" width="64" height="64"></canvas><div style="display:flex;align-items:center;gap:5px;font-size:.62rem;color:var(--muted);margin-top:4px;width:160px"><span>低 (j=1)</span><span style="flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)"></span><span>高 (j=9)</span></div></div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:8px">IBSI NGLDM特徴量（17・2D）</label>
+        <div class="feat-panel" id="featPanel"></div>
+        <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・面内8近傍・\(\alpha=0\)</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">仕組み</div>
+    <h2>NGLDM行列 \(s_{ij}\) の作り方</h2>
+    <div class="card">
+      <p>NGLDM は、各ボクセルについて「<strong>自分と似た輝度の隣人が何人いるか（依存数 \(j\)）</strong>」を数えた行列です。要素 \(s_{ij}\) は「輝度 \(i\)・依存数 \(j\) のボクセル数」。</p>
+      <ol class="mat-steps">
+        <li>中心ボクセルの周囲8近傍を見る。</li>
+        <li>中心との輝度差が閾値 \(\alpha\)（既定0＝同じ輝度）以下の近傍を「依存」とみなして数える。</li>
+        <li><strong>依存数 \(j\) ＝ 1 ＋ 依存する近傍の個数</strong>（中心自身を1と数える）。</li>
+        <li>「輝度 \(i\)・依存数 \(j\)」ごとにボクセル数を数える → 行列 \(s_{ij}\)（スライス毎に算出して平均, IBSI「2D」）。</li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">下は中心ボクセル（輝度2）の例。同じ輝度の近傍が5個なので、依存数 \(j = 1+5 = 6\)。</p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell" style="background:#ddd6fe">2</td><td class="gcell" style="background:#ddd6fe">2</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell hl" style="background:#c4b5fd">2</td><td class="gcell" style="background:#ddd6fe">2</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell" style="background:#ddd6fe">2</td><td class="gcell" style="background:#ddd6fe">2</td></tr>
+          </table>
+          <figcaption>① 中心（輝度 \(i=2\)）と8近傍<br>紫＝同じ輝度の隣人</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <div class="note" style="margin:0;min-width:150px">同じ輝度の近傍 ＝ <strong>5個</strong><br><br>依存数 \(j = 1 + 5 = 6\)</div>
+          <figcaption>② 依存数を数える</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th></th><th>…</th><th>j=6</th><th>…</th></tr>
+            <tr><th>i=1</th><td class="mcell">…</td><td class="mcell">·</td><td class="mcell">…</td></tr>
+            <tr><th>i=2</th><td class="mcell">…</td><td class="mcell pos hl">+1</td><td class="mcell">…</td></tr>
+            <tr><th>i=3</th><td class="mcell">…</td><td class="mcell">·</td><td class="mcell">…</td></tr>
+          </table>
+          <figcaption>③ 行列 \(s_{ij}\)<br>この例は \(s_{2,6}\) に +1</figcaption>
+        </figure>
+      </div>
+      <div class="legend-dots">
+        <span><i style="background:#fff"></i>輝度1</span><span><i style="background:#ddd6fe"></i>輝度2（依存）</span><span><i style="background:#c4b5fd;border-color:var(--fam)"></i>中心</span>
+      </div>
+      <div class="note" style="margin-top:10px">均一領域では依存数 \(j\) が大きく（<strong>高依存=HDE</strong>）、ノイズでは小さく（<strong>低依存=LDE</strong>）。右の実験台の依存度マップは各ボクセルの \(j\) を表示します。</div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">特徴量解説</div>
+    <h2>17特徴量の意味</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>以下の17特徴量は、すべて上で作った依存度行列 \(s_{ij}\) から計算します</strong>（画像から直接ではなく、行列を1つの数値に要約したものです）。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
+    <div class="feat-cards" id="explainCards"></div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">まとめ</div>
+    <h2>画像パターン × 全17特徴量 比較表</h2>
+    <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全17特徴量をライブ算出</strong>し（2D, \(N_g=32\), \(\alpha=0\)）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。均一画像で HDE が大きく、ノイズで LDE が大きくなります。</p></div>
+  </section>
+</main>
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="ibsi_engine.js"></script>
+<script src="site.js?v=9"></script>
+<script>
+const SIZE=64,NG=32;
+function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n);
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
+    switch(pat){case 'uniform':v=128;break;case 'low-noise':v=clamp(gauss(128,12));break;case 'high-noise':v=clamp(gauss(128,60));break;
+      case 'coarse':v=((Math.floor(row/16)*4+Math.floor(col/16))%5)*50+15;break;
+      case 'fine-checker':v=((row+col)%2===0)?230:25;break;case 'gradient':v=Math.round((col/(n-1))*255);break;default:v=128;}
+    px[i]=clamp(v);}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+/* IBSI NGLDM 17特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
+const EXPLAIN=[
+  {ab:'LDE',jp:'低依存強調',en:'Low dependence emphasis',desc:'低依存（似た隣人が少ない＝ノイズ的）を強調する。',up:'似た隣人が少ない（ノイズ・細かい）',down:'均一（依存数が大きい）',tex:'\\mathrm{LDE}=\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}}{j^2}'},
+  {ab:'HDE',jp:'高依存強調',en:'High dependence emphasis',desc:'高依存（似た隣人が多い＝均一的）を強調する。',up:'似た隣人が多い（均一・粗い）',down:'ノイズが多い',tex:'\\mathrm{HDE}=\\dfrac{1}{N_s}\\sum_i\\sum_j s_{ij}\\,j^2'},
+  {ab:'LGCE',jp:'低輝度強調',en:'Low grey level count emphasis',desc:'低輝度のボクセルを強調する。',up:'暗いボクセルが多い',down:'明るいボクセルが主体',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}}{i^2}'},
+  {ab:'HGCE',jp:'高輝度強調',en:'High grey level count emphasis',desc:'高輝度のボクセルを強調する。',up:'明るいボクセルが多い',down:'暗いボクセルが主体',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j s_{ij}\\,i^2'},
+  {ab:'LDLGE',jp:'低依存・低輝度',en:'Low dependence low grey level emphasis',desc:'低依存 × 低輝度を同時に強調する。',up:'暗くてノイジー',down:'該当が少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}}{i^2 j^2}'},
+  {ab:'LDHGE',jp:'低依存・高輝度',en:'Low dependence high grey level emphasis',desc:'低依存 × 高輝度を強調する。',up:'明るくてノイジー',down:'該当が少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}\\,i^2}{j^2}'},
+  {ab:'HDLGE',jp:'高依存・低輝度',en:'High dependence low grey level emphasis',desc:'高依存 × 低輝度を強調する。',up:'暗く均一な大領域',down:'該当が少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}\\,j^2}{i^2}'},
+  {ab:'HDHGE',jp:'高依存・高輝度',en:'High dependence high grey level emphasis',desc:'高依存 × 高輝度を強調する。',up:'明るく均一な大領域',down:'該当が少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j s_{ij}\\,i^2 j^2'},
+  {ab:'GLNU',jp:'輝度の不均一性',en:'Grey level non-uniformity',desc:'輝度レベルごとの分布の偏り。',up:'少数の輝度に集中',down:'各輝度に均等',tex:'\\mathrm{GLNU}=\\dfrac{1}{N_s}\\sum_i\\Big(\\sum_j s_{ij}\\Big)^2'},
+  {ab:'GLNU(norm)',jp:'輝度不均一性・正規化',en:'Normalised grey level non-uniformity',desc:'GLNU を正規化（0〜1）。',up:'特定の輝度に集中',down:'輝度が多様',tex:'\\dfrac{1}{N_s^2}\\sum_i\\Big(\\sum_j s_{ij}\\Big)^2'},
+  {ab:'DCNU',jp:'依存数の不均一性',en:'Dependence count non-uniformity',desc:'依存数ごとの分布の偏り。',up:'特定の依存数に集中（均一/ノイズが一様）',down:'依存数が多様',tex:'\\mathrm{DCNU}=\\dfrac{1}{N_s}\\sum_j\\Big(\\sum_i s_{ij}\\Big)^2'},
+  {ab:'DCNU(norm)',jp:'依存数不均一性・正規化',en:'Normalised dependence count non-uniformity',desc:'DCNU を正規化（0〜1）。',up:'特定の依存数に集中',down:'依存数が多様',tex:'\\dfrac{1}{N_s^2}\\sum_j\\Big(\\sum_i s_{ij}\\Big)^2'},
+  {ab:'DCP',jp:'依存数割合',en:'Dependence count percentage',desc:'依存を持つボクセルの割合（通常1.0）。',up:'ほぼ全ボクセルが有効な近傍を持つ',down:'孤立ボクセルが多い',tex:'\\mathrm{DCP}=\\dfrac{N_s}{N_v}'},
+  {ab:'GLV',jp:'輝度分散',en:'Grey level variance',desc:'輝度のばらつき。',up:'明暗が混在',down:'輝度が揃う',tex:'\\mathrm{GLV}=\\sum_{i,j}(i-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} i\\,p_{ij}'},
+  {ab:'DCV',jp:'依存数分散',en:'Dependence count variance',desc:'依存数のばらつき。',up:'依存数がばらつく（均一とノイズが混在）',down:'依存数が揃う',tex:'\\mathrm{DCV}=\\sum_{i,j}(j-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} j\\,p_{ij}'},
+  {ab:'DCE',jp:'依存数エントロピー',en:'Dependence count entropy',desc:'輝度 × 依存数分布の複雑さ。',up:'多様な組に分散',down:'特定の組に集中',tex:'-\\sum_{i,j} p_{ij}\\,\\log_2 p_{ij}'},
+  {ab:'DCEnergy',jp:'依存数エネルギー',en:'Dependence count energy',desc:'行列の二乗和（集中度）。',up:'特定の組に集中（均一・単純）',down:'多様に分散（複雑）',tex:'\\sum_{i,j} p_{ij}^2'}
+];
+function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+const VARDEF=[
+  {keys:['s_{ij}'],tex:'s_{ij}',desc:'輝度 i・依存数 j のボクセル数'},
+  {keys:['p_{ij}'],tex:'p_{ij}',desc:'正規化した頻度'},
+  {keys:['N_s'],tex:'N_s',desc:'総ボクセル数（有効）'},
+  {keys:['N_v'],tex:'N_v',desc:'総数'},
+  {keys:['(i,j)','_{ij}','i,j','i^2','\\sum_i','(i-'],tex:'i',desc:'輝度レベル'},
+  {keys:['(i,j)','_{ij}','i,j','j^2','\\sum_j','(j-'],tex:'j',desc:'依存数（=1+類似近傍数）'},
+  {keys:['\\mu'],tex:'\\mu',desc:'重み付き平均（式に定義）'}
+];
+let RANGES={};
+function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
+function drawImage(slice){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=Math.round((slice.g[i]-1)/(NG-1)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function vir(t){t=t<0?0:t>1?1:t;const s=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];const f=t*4,i=Math.min(3,Math.floor(f)),u=f-i,a=s[i],b=s[i+1];return [Math.round(a[0]+(b[0]-a[0])*u),Math.round(a[1]+(b[1]-a[1])*u),Math.round(a[2]+(b[2]-a[2])*u)];}
+function drawDep(slice){const c=document.getElementById('depCanvas'),ctx=c.getContext('2d');const {w,h,g}=slice;const img=ctx.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const gi=g[y*w+x];let j=1;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dy&&!dx)continue;const yy=y+dy,xx=x+dx;if(yy>=0&&yy<h&&xx>=0&&xx<w&&g[yy*w+xx]===gi)j++;}const rgb=vir((j-1)/8);const k=(y*w+x)*4;img.data[k]=rgb[0];img.data[k+1]=rgb[1];img.data[k+2]=rgb[2];img.data[k+3]=255;}ctx.putImageData(img,0,0);}
+let currentPat='uniform';
+function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.ngldm2D([slice],NG,0);drawImage(slice);drawDep(slice);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+const CMP=[['均一','uniform'],['低ノイズ','low-noise'],['高ノイズ','high-noise'],['粗ブロック','coarse'],['細チェッカー','fine-checker'],['グラデーション','gradient']];
+function buildCmpTable(){const data=CMP.map(([l,p])=>{const acc={};const R=(p.includes('noise'))?4:1;for(let r=0;r<R;r++){const f=IBSI.ngldm2D([sliceOf(generatePixels(p))],NG,0);for(const e of EXPLAIN)acc[e.en]=(acc[e.en]||0)+f[e.en]/R;}return acc;});RANGES=computeRanges(data);let h='<thead><tr><th>特徴量</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});}
+function toggleFormula(btn){const b=btn.nextElementSibling;b.classList.toggle('open');btn.textContent=b.classList.contains('open')?'数式を閉じる':'数式を見る';}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+</script>
+</body></html>

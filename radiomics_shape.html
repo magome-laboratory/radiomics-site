@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shape（形状・Morphology）特徴量とは？ 3Dで29特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="RadiomicsのShape（形状・Morphology）特徴量29種を、回転する3DボクセルROIでリアルタイムに学べます。体積・表面積・球形度・伸長度・扁平度・各種density・Moran's I などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <meta name="keywords" content="Shape,形状特徴量,Morphology,Radiomics,球形度,sphericity,elongation,flatness,volume,surface area,compactness,IBSI,3D,医用画像,馬込研究室">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Radiomics大全">
+  <meta property="og:title" content="Shape（形状・Morphology）特徴量とは？ 3Dで29特徴量を図解 | Radiomics大全">
+  <meta property="og:description" content="体積・表面積・球形度・伸長度などShape特徴量29種を回転3Dで体験。IBSI準拠。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","name":"Shape（形状・Morphology）特徴量",
+   "inLanguage":"ja","about":"Radiomics morphology features (IBSI, 3D)","isPartOf":{"@type":"WebSite","name":"Radiomics大全"},
+   "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
+  </script>
+  <link rel="stylesheet" href="assets.css?v=9">
+  <style>
+    :root{--fam:#c62828;--fam-dark:#880e4f;--hero1:#880e4f;--hero2:#c62828;--hero3:#e64a19;--hero-span:#ffccbc;
+      --hl1:#fce4ec;--hl2:#fbe9e7;--hl-border:#c62828;--hl-text:#880e4f;--cmp-even:#fce4ec;--footer-bg:#880e4f;}
+    #shapeCanvas{width:260px;height:260px;border:2px solid var(--border);background:#0d1117;border-radius:10px}
+    .feat-val .fval{color:#880e4f}
+    .ctl-row{display:flex;align-items:center;gap:10px;font-size:.8rem;margin-top:10px}
+    .ctl-row input[type=range]{flex:1}
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">形状解析 · Radiomics · IBSI準拠</div>
+    <h1>Shape<br><span>形状（Morphology）特徴量</span></h1>
+    <p>腫瘍ROIの3D形状から算出される <strong>IBSI Morphology 29特徴量</strong>を、回転する3DボクセルROIでリアルタイムに体験できます。</p>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" data-active="shape"></nav>
+
+<main>
+  <section style="margin-top:32px">
+    <div class="section-label">概要</div>
+    <h2>Shape（形状・Morphology）特徴量とは？</h2>
+    <div class="card">
+      <p><strong>Shape（Morphology）特徴量</strong>は、ROI（Region of Interest、関心領域）の輝度値ではなく<strong>形の幾何学的性質だけ</strong>から算出されます。腫瘍の大きさ・丸み・細長さ・表面の凸凹などを定量化します。IBSI <strong>Morphology</strong> グループは<strong>29特徴量</strong>で、本質的に<strong>3D</strong>で定義されます。</p>
+      <div class="highlight">丸い腫瘍（高球形度）vs 不整形な腫瘍（低球形度）、球状 vs 細長い（低Flatness/Elongation）——これらの形態差を数値化するのがShape特徴量です。</div>
+      <p style="margin-bottom:0">本ページは3DボクセルROIを <strong>marching cubes</strong> でメッシュ化し（ゼロパディング・iso=0.5）、体積・表面積・主成分分析・凸包などから29特徴量を算出します。</p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">インタラクティブ実験台</div>
+    <h2>形状を変えて29特徴量を観察</h2>
+    <div class="card">
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div>
+            <label>形状を選択</label>
+            <div class="pattern-btns">
+              <button class="pat-btn active" data-shape="sphere">球</button>
+              <button class="pat-btn" data-shape="ellipsoid">楕円体 2:1</button>
+              <button class="pat-btn" data-shape="disk">扁平円盤</button>
+              <button class="pat-btn" data-shape="cube">立方体</button>
+              <button class="pat-btn" data-shape="spiculated">スピキュラ</button>
+              <button class="pat-btn" data-shape="irregular">不整形</button>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;margin-bottom:4px">合成3D ROI（marching cubes メッシュ）</label>
+            <canvas id="shapeCanvas" width="440" height="440"></canvas>
+            <div class="ctl-row"><span>回転</span><input type="range" id="yaw" min="0" max="360" value="30"><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="spin" checked>自動回転</label></div>
+          </div>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px">IBSI Morphology特徴量（29・3D）</label>
+          <div class="feat-panel" id="featPanel"></div>
+          <div class="note" style="margin-top:12px">※ 20×20×20ボクセル・1mm間隔の合成ROIで計算。強度は片側を明るくした勾配を付与（Moran/Geary・重心シフト用）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">特徴量解説</div>
+    <h2>29特徴量の意味</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">各特徴が<strong>どんな形状で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
+    <div class="feat-cards" id="explainCards"></div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">まとめ</div>
+    <h2>形状 × 全29特徴量 比較表</h2>
+    <div class="card">
+      <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各形状で<strong>全29特徴量をライブ算出</strong>し、各行＝特徴量ごとに形状間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。球は球形度・Elongation・Flatnessが大、扁平円盤はFlatnessが小、スピキュラ・不整形は凸包密度が小になります。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="ibsi_morph3d.js"></script>
+<script src="site.js?v=9"></script>
+<script>
+const N=20, SP=[1,1,1];
+function genShape(type){
+  const nx=N,ny=N,nz=N; const mask=new Uint8Array(nx*ny*nz); const img=new Float64Array(nx*ny*nz);
+  const c=(N-1)/2;
+  const idx=(x,y,z)=>z*ny*nx+y*nx+x;
+  for(let z=0;z<nz;z++)for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
+    const dx=x-c,dy=y-c,dz=z-c; let inside=false;
+    const r=Math.sqrt(dx*dx+dy*dy+dz*dz);
+    switch(type){
+      case 'sphere': inside=r<=7.5; break;
+      case 'ellipsoid': inside=(dx*dx)/(9*9)+(dy*dy)/(4.5*4.5)+(dz*dz)/(4.5*4.5)<=1; break;
+      case 'disk': inside=(dx*dx)/(8.5*8.5)+(dy*dy)/(8.5*8.5)+(dz*dz)/(3*3)<=1; break;
+      case 'cube': inside=Math.abs(dx)<=6.5&&Math.abs(dy)<=6.5&&Math.abs(dz)<=6.5; break;
+      case 'spiculated':{const th=Math.atan2(dy,dx),ph=Math.atan2(dz,Math.sqrt(dx*dx+dy*dy));const spk=1+0.4*Math.abs(Math.sin(3*th))*Math.abs(Math.cos(2*ph));inside=r<=6.0*spk;break;}
+      case 'irregular':{const th=Math.atan2(dy,dx),ph=Math.atan2(dz,Math.sqrt(dx*dx+dy*dy));const def=1+0.28*Math.sin(3*th+1)+0.22*Math.cos(2*ph)+0.15*Math.sin(5*th+ph);inside=r<=6.6*def;break;}
+    }
+    if(inside){mask[idx(x,y,z)]=1; img[idx(x,y,z)]=40+120*(x/(N-1));}
+  }
+  return {nx,ny,nz,sp:SP,mask,img};
+}
+
+/* IBSI Morphology 29特徴量（IBSI順）。en は ibsi_morph3d.js の戻り値キー。 */
+const EXPLAIN=[
+  {ab:'V(mesh)',jp:'体積（メッシュ）',en:'Volume (mesh)',desc:'marching cubes メッシュから発散定理で求めた体積（他の形状特徴の基準）。',up:'大きいROI',down:'小さいROI',tex:'V=\\Big|\\sum_{k=1}^{N_{fc}} V_k\\Big|,\\ V_k=\\tfrac{1}{6}\\,\\mathbf{a}_k\\cdot(\\mathbf{b}_k\\times\\mathbf{c}_k)'},
+  {ab:'V(voxel)',jp:'体積（ボクセル）',en:'Volume (voxel counting)',desc:'ボクセル数×1ボクセル体積。小領域ではメッシュ体積より大きめ。',up:'大きいROI',down:'小さいROI',tex:'V=\\sum_{k=1}^{N_v} V_k = N_v\\,V_{\\mathrm{vox}}'},
+  {ab:'Surface',jp:'表面積',en:'Surface area (mesh)',desc:'メッシュ三角形の面積の総和。',up:'大きい・複雑な表面',down:'小さい・滑らか',tex:'A=\\sum_{k=1}^{N_{fc}} A_k,\\ A_k=\\tfrac{1}{2}\\,\\|\\mathbf{ab}_k\\times\\mathbf{ac}_k\\|'},
+  {ab:'S/V',jp:'表面体積比',en:'Surface to volume ratio',desc:'表面積÷体積。',up:'小さく複雑（凹凸・スピキュラ）',down:'大きく滑らか（球）',tex:'\\dfrac{A}{V}'},
+  {ab:'Compact1',jp:'コンパクトネス1',en:'Compactness 1',desc:'体積と表面積の無次元比。',up:'球に近い',down:'複雑な形',tex:'C_1=\\dfrac{V}{\\sqrt{\\pi}\\,A^{3/2}}'},
+  {ab:'Compact2',jp:'コンパクトネス2',en:'Compactness 2',desc:'体積と表面積の無次元比（球で1）。',up:'球に近い（1に近づく）',down:'複雑な形',tex:'C_2=\\dfrac{36\\pi V^2}{A^3}'},
+  {ab:'SphDispr',jp:'球形不均衡',en:'Spherical disproportion',desc:'球形度の逆数（球で1, 以降1超）。',up:'球から遠い（複雑）',down:'球に近い（1）',tex:'\\dfrac{A}{(36\\pi V^2)^{1/3}}'},
+  {ab:'Sphericity',jp:'球形度',en:'Sphericity',desc:'形状が球にどれほど近いか（球で1.0）。',up:'丸い・滑らか（球）',down:'不整形・複雑',tex:'\\dfrac{(36\\pi V^2)^{1/3}}{A}'},
+  {ab:'Asphericity',jp:'非球形度',en:'Asphericity',desc:'球からのズレ（球で0）。',up:'不整形・複雑',down:'球に近い（0）',tex:'\\Big(\\dfrac{A^3}{36\\pi V^2}\\Big)^{1/3}-1'},
+  {ab:'CoM shift',jp:'重心シフト',en:'Centre of mass shift',desc:'幾何中心と強度重心の距離。',up:'強度が片寄っている',down:'強度が均等（中心が一致）',tex:'\\|\\,\\overline{\\mathbf{p}}-\\mathbf{p}_{\\mathrm{com}}\\|'},
+  {ab:'Max 3D',jp:'最大3D径',en:'Maximum 3D diameter',desc:'表面メッシュ頂点間の最大距離。',up:'大きく細長い',down:'小さくコンパクト',tex:'\\max_{a,b}\\|\\mathbf{v}_a-\\mathbf{v}_b\\|'},
+  {ab:'Major',jp:'主軸長（最大）',en:'Major axis length',desc:'最大主軸の長さ \\(4\\sqrt{\\lambda_1}\\)。',up:'長い軸を持つ（細長い／大）',down:'小さい',tex:'4\\sqrt{\\lambda_1}'},
+  {ab:'Minor',jp:'主軸長（中）',en:'Minor axis length',desc:'第2主軸の長さ。',up:'幅が大きい',down:'幅が小さい',tex:'4\\sqrt{\\lambda_2}'},
+  {ab:'Least',jp:'主軸長（最小）',en:'Least axis length',desc:'最小主軸（厚み）。',up:'厚みがある',down:'扁平（薄い）',tex:'4\\sqrt{\\lambda_3}'},
+  {ab:'Elongation',jp:'伸長度',en:'Elongation',desc:'\\(\\sqrt{\\lambda_2/\\lambda_1}\\)、(0,1]、球で1。',up:'丸い（1に近い）',down:'細長い（0に近い）',tex:'\\sqrt{\\lambda_2/\\lambda_1}'},
+  {ab:'Flatness',jp:'扁平度',en:'Flatness',desc:'\\(\\sqrt{\\lambda_3/\\lambda_1}\\)、(0,1]、球で1。',up:'丸い（1に近い）',down:'扁平（0に近い、円盤）',tex:'\\sqrt{\\lambda_3/\\lambda_1}'},
+  {ab:'Vol/AABB',jp:'体積密度（AABB）',en:'Volume density (AABB)',desc:'AABB（Axis-Aligned Bounding Box＝軸平行境界箱）に対する体積比。',up:'箱を充填（直方体的）',down:'隙間が多い（細長い／斜め）',tex:'\\dfrac{V}{V_{\\mathrm{AABB}}}'},
+  {ab:'Area/AABB',jp:'面積密度（AABB）',en:'Area density (AABB)',desc:'AABB（Axis-Aligned Bounding Box＝軸平行境界箱）に対する表面積比。',up:'箱に密着',down:'箱から離れる',tex:'\\dfrac{A}{A_{\\mathrm{AABB}}}'},
+  {ab:'Vol/OMBB',jp:'体積密度（OMBB）',en:'Volume density (OMBB)',desc:'OMBB（Oriented Minimum Bounding Box＝有向最小境界箱）に対する体積比（近似）。',up:'箱を充填',down:'隙間が多い',tex:'\\dfrac{V}{V_{\\mathrm{OMBB}}}'},
+  {ab:'Area/OMBB',jp:'面積密度（OMBB）',en:'Area density (OMBB)',desc:'OMBB（Oriented Minimum Bounding Box＝有向最小境界箱）に対する面積比（近似）。',up:'箱に密着',down:'離れる',tex:'\\dfrac{A}{A_{\\mathrm{OMBB}}}'},
+  {ab:'Vol/AEE',jp:'体積密度（AEE）',en:'Volume density (AEE)',desc:'AEE（Approximate Enclosing Ellipsoid＝近似外接楕円体）に対する体積比。',up:'楕円体的に充填',down:'隙間が多い',tex:'\\dfrac{V}{V_{\\mathrm{AEE}}}'},
+  {ab:'Area/AEE',jp:'面積密度（AEE）',en:'Area density (AEE)',desc:'AEE（Approximate Enclosing Ellipsoid＝近似外接楕円体）に対する面積比。',up:'楕円体に密着',down:'離れる',tex:'\\dfrac{A}{A_{\\mathrm{AEE}}}'},
+  {ab:'Vol/MVEE',jp:'体積密度（MVEE）',en:'Volume density (MVEE)',desc:'MVEE（Minimum Volume Enclosing Ellipsoid＝最小体積外接楕円体）に対する体積比（近似）。',up:'楕円体的に充填',down:'隙間が多い',tex:'\\dfrac{V}{V_{\\mathrm{MVEE}}}'},
+  {ab:'Area/MVEE',jp:'面積密度（MVEE）',en:'Area density (MVEE)',desc:'MVEE（Minimum Volume Enclosing Ellipsoid＝最小体積外接楕円体）に対する面積比（近似）。',up:'楕円体に密着',down:'離れる',tex:'\\dfrac{A}{A_{\\mathrm{MVEE}}}'},
+  {ab:'Vol/hull',jp:'体積密度（凸包）',en:'Volume density (convex hull)',desc:'凸包に対する体積比（凸性の指標）。',up:'凸な形（充填）',down:'スピキュラ・凹み（低下）',tex:'\\dfrac{V}{V_{\\mathrm{hull}}}'},
+  {ab:'Area/hull',jp:'面積密度（凸包）',en:'Area density (convex hull)',desc:'凸包に対する面積比。',up:'滑らかで凸',down:'凹凸が多い（表面が増える）',tex:'\\dfrac{A}{A_{\\mathrm{hull}}}'},
+  {ab:'Int.intensity',jp:'積分強度',en:'Integrated intensity',desc:'体積×平均強度（総信号量の目安）。',up:'大きく明るいROI',down:'小さく暗いROI',tex:'V\\cdot \\overline{X}'},
+  {ab:"Moran's I",jp:'モランのI',en:"Moran's I",desc:'強度の空間自己相関（1:正相関, 0:無相関）。',up:'近接ボクセルの強度が似る（滑らかな勾配）',down:'空間的にランダム',tex:'I=\\dfrac{N_v}{\\sum_{k\\neq l}w_{kl}}\\cdot\\dfrac{\\sum_{k\\neq l}w_{kl}(X_k-\\bar X)(X_l-\\bar X)}{\\sum_k (X_k-\\bar X)^2}'},
+  {ab:"Geary's C",jp:'ギアリーのC',en:"Geary's C",desc:'強度の局所差（0:類似, 1:無相関, 1超:負相関）。',up:'近接で強度が大きく異なる（ノイズ的）',down:'近接で強度が似る（滑らか）',tex:'C=\\dfrac{N_v-1}{2\\sum_{k\\neq l}w_{kl}}\\cdot\\dfrac{\\sum_{k\\neq l}w_{kl}(X_k-X_l)^2}{\\sum_k (X_k-\\bar X)^2}'}
+];
+function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+const VARDEF=[
+  {keys:['V=','V_k','V_{','{V}','\\pi V','V\\cdot'],tex:'V',desc:'体積（\\(V_k\\)＝面/ボクセル \\(k\\) の寄与）'},
+  {keys:['A=','A_k','}{A}','\\dfrac{A}','A^3','A^{','A_{\\mathrm'],tex:'A',desc:'表面積（\\(A_k\\)＝面 \\(k\\) の三角形面積）'},
+  {keys:['N_{fc}'],tex:'N_{fc}',desc:'メッシュの面（三角形）の数'},
+  {keys:['N_v'],tex:'N_v',desc:'ボクセル数'},
+  {keys:['\\mathbf{a}_k','\\mathbf{b}_k','\\mathbf{c}_k','\\mathbf{ab}','\\mathbf{ac}'],tex:'\\mathbf{a}_k,\\mathbf{b}_k,\\mathbf{c}_k',desc:'面 k の頂点・辺ベクトル'},
+  {keys:['\\mathbf{v}_a','\\mathbf{v}_b'],tex:'\\mathbf{v}',desc:'メッシュ頂点'},
+  {keys:['V_{\\mathrm{vox}}'],tex:'V_{\\mathrm{vox}}',desc:'1ボクセルの体積'},
+  {keys:['\\lambda_1'],tex:'\\lambda_1',desc:'最大主成分の固有値'},
+  {keys:['\\lambda_2'],tex:'\\lambda_2',desc:'第2主成分の固有値'},
+  {keys:['\\lambda_3'],tex:'\\lambda_3',desc:'最小主成分の固有値'},
+  {keys:['\\overline{X}'],tex:'\\overline{X}',desc:'平均強度'},
+  {keys:['X_k','\\bar X'],tex:'X_k',desc:'ボクセル k の強度'},
+  {keys:['w_{kl}'],tex:'w_{kl}',desc:'ボクセル k, l 間の重み（距離の逆数）'},
+  {keys:['\\sum_k','w_{kl}','V_k','A_k'],tex:'k',desc:'番号（面・ボクセル・頂点）'},
+  {keys:['X_l','\\neq l'],tex:'l',desc:'もう一方のボクセル'},
+  {keys:['\\mathbf{p}'],tex:'\\mathbf{p}',desc:'位置ベクトル'}
+];
+let RANGES={};
+function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
+
+// 3D renderer (rotate MC mesh, painter's algorithm, Lambert shading)
+let curMesh=null, curCentroid=[0,0,0], curScale=1;
+function prepMesh(mesh){
+  const V=mesh.verts; let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  for(const v of V){for(let a=0;a<3;a++){if(v[a]<mn[a])mn[a]=v[a];if(v[a]>mx[a])mx[a]=v[a];}}
+  curCentroid=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2];
+  const span=Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])||1; curScale=200/span;
+  curMesh=V;
+}
+let pitch=-0.5;
+function render(yawDeg){
+  const c=document.getElementById('shapeCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;
+  ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+  if(!curMesh)return;
+  const yaw=yawDeg*Math.PI/180, cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp2=Math.sin(pitch);
+  const tris=[];
+  for(let t=0;t<curMesh.length;t+=3){
+    const P=[];let zc=0;
+    for(let k=0;k<3;k++){
+      let x=curMesh[t+k][0]-curCentroid[0],y=curMesh[t+k][1]-curCentroid[1],z=curMesh[t+k][2]-curCentroid[2];
+      let x1=cy*x+sy*z, z1=-sy*x+cy*z;          // yaw (Y)
+      let y2=cp*y-sp2*z1, z2=sp2*y+cp*z1;        // pitch (X)
+      P.push([x1*curScale, y2*curScale, z2]); zc+=z2;
+    }
+    // normal for shading
+    const ux=P[1][0]-P[0][0],uy=P[1][1]-P[0][1],uz=P[1][2]-P[0][2];
+    const vx=P[2][0]-P[0][0],vy=P[2][1]-P[0][1],vz=P[2][2]-P[0][2];
+    let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
+    if(nz<0){nx=-nx;ny=-ny;nz=-nz;}                 // 視点向きへ法線を揃える（メッシュの巻き向き差を吸収）
+    let d=nx*(-0.4)+ny*0.5+nz*0.78;if(d<0)d=0;       // 斜め上からの指向性ライト
+    const sh=0.2+0.8*d;                              // 環境光0.2 + 拡散0.8
+    tris.push({P,zc:zc/3,sh});
+  }
+  tris.sort((a,b)=>a.zc-b.zc);
+  const cx=W/2,cyy=H/2;
+  for(const tr of tris){
+    const s=tr.sh,r=Math.round(45+205*s),g=Math.round(20+95*s),b=Math.round(30+100*s);
+    ctx.beginPath();ctx.moveTo(cx+tr.P[0][0],cyy-tr.P[0][1]);ctx.lineTo(cx+tr.P[1][0],cyy-tr.P[1][1]);ctx.lineTo(cx+tr.P[2][0],cyy-tr.P[2][1]);ctx.closePath();
+    ctx.fillStyle=`rgb(${r},${g},${b})`;ctx.fill();
+  }
+}
+function sh255(s){return Math.round(s*135);}
+
+let currentShape='sphere';
+function updateShape(){
+  const roi=genShape(currentShape);
+  const f=IBSI_MORPH.morphology(roi);
+  prepMesh(f._mesh);
+  document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));
+  applyBars('featPanel',f,RANGES);
+  render(parseFloat(document.getElementById('yaw').value));
+}
+const CMP_SHAPES=[['球','sphere'],['楕円体2:1','ellipsoid'],['扁平円盤','disk'],['立方体','cube'],['スピキュラ','spiculated'],['不整形','irregular']];
+function buildCmpTable(){
+  const data=CMP_SHAPES.map(([label,sh])=>IBSI_MORPH.morphology(genShape(sh)));
+  RANGES=computeRanges(data);
+  let h='<thead><tr><th>特徴量</th>'+CMP_SHAPES.map(s=>`<th>${s[0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
+  h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
+}
+function toggleFormula(btn){const box=btn.nextElementSibling;box.classList.toggle('open');btn.textContent=box.classList.contains('open')?'数式を閉じる':'数式を見る';}
+
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentShape=btn.dataset.shape;updateShape();});});
+document.getElementById('yaw').addEventListener('input',e=>render(parseFloat(e.target.value)));
+let spinning=true, ya=30, lastT=0;
+document.getElementById('spin').addEventListener('change',e=>{spinning=e.target.checked;});
+function tick(ts){ var iv=(curMesh&&curMesh.length>10000)?70:33; if(spinning && ts-lastT>=iv){lastT=ts;ya=(ya+1.2*(iv/33))%360;document.getElementById('yaw').value=ya;render(ya);} requestAnimationFrame(tick);}
+buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateShape();requestAnimationFrame(tick);
+</script>
+</body>
+</html>

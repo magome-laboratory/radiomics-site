@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGTDM特徴量とは？ 粗さ・複雑さなど5特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="RadiomicsのNGTDM（近傍グレートーン差分行列）テクスチャ特徴量5種（Coarseness・Contrast・Busyness・Complexity・Strength）を、合成画像でリアルタイムに学べます。IBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <meta name="keywords" content="NGTDM,近傍グレートーン差分,Coarseness,Busyness,Complexity,Strength,Radiomics,テクスチャ解析,Amadasun,IBSI,馬込研究室">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics大全">
+  <meta property="og:title" content="NGTDM特徴量とは？ 粗さ・複雑さなど5特徴量 | Radiomics大全">
+  <meta property="og:description" content="Coarseness・Busyness・Complexity・Strength などNGTDM特徴量を合成画像で体験。IBSI準拠。">
+  <meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"NGTDM（近傍グレートーン差分行列）特徴量","inLanguage":"ja","about":"Radiomics NGTDM (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全"},"author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}</script>
+  <link rel="stylesheet" href="assets.css?v=9">
+  <style>
+    :root{--fam:#9d174d;--fam-dark:#831843;--hero1:#831843;--hero2:#9d174d;--hero3:#db2777;--hero-span:#fbcfe8;
+      --hl1:#fce7f3;--hl2:#fbcfe8;--hl-border:#9d174d;--hl-text:#831843;--cmp-even:#fdf2f8;--footer-bg:#831843;}
+    #imgCanvas{width:200px;height:200px;border:2px solid var(--border)}
+    .feat-val .fval{color:#831843}
+  </style>
+</head>
+<body>
+<div class="hero"><div class="hero-content">
+  <div class="hero-badge">テクスチャ解析 · Radiomics · IBSI準拠</div>
+  <h1>NGTDM<br><span>近傍グレートーン差分特徴量</span></h1>
+  <p>Neighbourhood Grey Tone Difference Matrix から算出される <strong>IBSI 5特徴量</strong>（粗さ・複雑さなど）を、合成画像でリアルタイムに体験できます。</p>
+</div></div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/></svg>
+
+<nav class="sticky-nav" data-active="ngtdm"></nav>
+
+<main>
+  <section style="margin-top:32px">
+    <div class="section-label">概要</div>
+    <h2>NGTDM（近傍グレートーン差分行列）とは？</h2>
+    <div class="card">
+      <p><strong>NGTDM</strong>は、各ボクセルの輝度と<strong>その近傍（Chebyshev距離 \(\delta=1\)、2Dで8近傍）の平均輝度との差</strong>を、輝度レベルごとに集計したものです。輝度レベル \(i\) について、差の総和 \(s_i\)、該当ボクセル数 \(n_i\)、出現確率 \(p_i=n_i/N_{v,c}\) を用いて5特徴量を定義します。IBSI <strong>NGTDM</strong> グループは<strong>5特徴量</strong>。</p>
+      <div class="highlight">「自分の輝度」と「周りの平均輝度」のズレ——これが NGTDM の核心。粗いテクスチャは差が小さく、細かく入り組んだテクスチャは差が大きくなります。</div>
+      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均、近傍は面内8近傍）、離散化 FBN（既定 \(N_g=32\)）。</p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">インタラクティブ実験台</div>
+    <h2>画像パターンを変えて5特徴量を観察</h2>
+    <div class="card"><div class="lab-grid">
+      <div class="lab-left">
+        <div><label>画像パターンを選択</label>
+          <div class="pattern-btns">
+            <button class="pat-btn active" data-pat="uniform">均一</button>
+            <button class="pat-btn" data-pat="low-noise">低ノイズ</button>
+            <button class="pat-btn" data-pat="high-noise">高ノイズ</button>
+            <button class="pat-btn" data-pat="coarse">粗いブロック</button>
+            <button class="pat-btn" data-pat="fine-checker">細チェッカー</button>
+            <button class="pat-btn" data-pat="gradient">グラデーション</button>
+          </div>
+        </div>
+        <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:8px">IBSI NGTDM特徴量（5・2D）</label>
+        <div class="feat-panel" id="featPanel" style="grid-template-columns:1fr"></div>
+        <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・面内8近傍（Chebyshev \(\delta=1\)）</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">仕組み</div>
+    <h2>NGTDM（近傍との差）の作り方</h2>
+    <div class="card">
+      <p>NGTDM は行×列の行列ではなく、<strong>各輝度レベル \(i\) ごとの「近傍との差の合計 \(s_i\)」</strong>を集めた表です。</p>
+      <ol class="mat-steps">
+        <li>各ボクセルについて、<strong>周囲8近傍の平均輝度 \(\bar A\)</strong> を求める。</li>
+        <li>中心の輝度 \(i\) と近傍平均の差の絶対値 \(|i-\bar A|\) を計算する。</li>
+        <li>同じ輝度 \(i\) を持つ全ボクセルでこの差を合計 → \(s_i\)（個数 \(n_i\)、確率 \(p_i=n_i/N_{v,c}\)）。</li>
+        <li>\(s_i, p_i\) から5特徴量を計算（スライス毎に算出して平均, IBSI「2D」）。</li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">下は中心ボクセル（輝度2）の例。8近傍の平均は 1.75、差は \(|2-1.75|=0.25\)。これを全ボクセルで集計します。</p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell">3</td><td class="gcell">2</td><td class="gcell">2</td></tr>
+            <tr><td class="gcell">2</td><td class="gcell hl" style="background:#fbcfe8">2</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">2</td></tr>
+          </table>
+          <figcaption>① 中心（輝度 \(i=2\)）と8近傍</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <div class="note" style="margin:0;min-width:170px">\(\bar A=\dfrac{3{+}2{+}2{+}2{+}1{+}1{+}1{+}2}{8}=1.75\)<br><br>\(|i-\bar A| = |2-1.75| = 0.25\)</div>
+          <figcaption>② 近傍平均との差</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th>i</th><th>n<sub>i</sub></th><th>s<sub>i</sub></th></tr>
+            <tr><th>1</th><td class="mcell">n₁</td><td class="mcell">s₁</td></tr>
+            <tr><th>2</th><td class="mcell pos">n₂</td><td class="mcell pos">s₂</td></tr>
+            <tr><th>3</th><td class="mcell">n₃</td><td class="mcell">s₃</td></tr>
+          </table>
+          <figcaption>③ 輝度ごとに差を集計<br>（この例は \(s_2\) に 0.25 を加算）</figcaption>
+        </figure>
+      </div>
+      <div class="note" style="margin-top:10px">粗いテクスチャは差 \(s_i\) が小さく <strong>Coarseness</strong> が大、細かいテクスチャは差が大きく <strong>Busyness・Complexity</strong> が大きくなります。</div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">特徴量解説</div>
+    <h2>5特徴量の意味</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>以下の5特徴量は、すべて上で作った近傍差テーブル（各輝度の \(s_i, n_i, p_i\)）から計算します</strong>（画像から直接ではなく、テーブルを1つの数値に要約したものです）。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
+    <div class="feat-cards" id="explainCards"></div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">まとめ</div>
+    <h2>画像パターン × 全5特徴量 比較表</h2>
+    <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全5特徴量をライブ算出</strong>し（2D, \(N_g=32\)）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。均一画像で Coarseness が最大、細かいテクスチャで Busyness が大きくなります。</p></div>
+  </section>
+</main>
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="ibsi_engine.js"></script>
+<script src="site.js?v=9"></script>
+<script>
+const SIZE=64,NG=32;
+function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n);
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
+    switch(pat){case 'uniform':v=128;break;case 'low-noise':v=clamp(gauss(128,12));break;case 'high-noise':v=clamp(gauss(128,60));break;
+      case 'coarse':v=((Math.floor(row/16)*4+Math.floor(col/16))%5)*50+15;break;
+      case 'fine-checker':v=((row+col)%2===0)?230:25;break;case 'gradient':v=Math.round((col/(n-1))*255);break;default:v=128;}
+    px[i]=clamp(v);}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+/* IBSI NGTDM 5特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
+const EXPLAIN=[
+  {ab:'Coarseness',jp:'粗さ',en:'Coarseness',desc:'テクスチャの粗さ。近傍との差 \\(s_i\\) が小さい（広い均一領域）ほど大きい。',up:'広い均一領域（粗い）',down:'細かく変化する（ノイズ・チェッカー）',tex:'\\dfrac{1}{\\sum_{i=1}^{N_g} p_i\\,s_i}'},
+  {ab:'Contrast',jp:'コントラスト',en:'Contrast',desc:'輝度のダイナミックレンジ × 局所変化の大きさ。',up:'輝度差が大きく変化が激しい',down:'均一（差が小さい）',tex:'\\Big(\\dfrac{1}{N_{g,p}(N_{g,p}-1)}\\sum_{i_1}\\sum_{i_2} p_{i_1}p_{i_2}(i_1-i_2)^2\\Big)\\Big(\\dfrac{1}{N_{v,c}}\\sum_i s_i\\Big)'},
+  {ab:'Busyness',jp:'多忙性',en:'Busyness',desc:'近接ボクセル間で輝度が頻繁に変化する度合い。',up:'細かく入り組む（高ノイズ・チェッカー）',down:'滑らか・均一',tex:'\\dfrac{\\sum_i p_i s_i}{\\sum_{i_1}\\sum_{i_2}\\left|i_1 p_{i_1}-i_2 p_{i_2}\\right|}'},
+  {ab:'Complexity',jp:'複雑さ',en:'Complexity',desc:'多数の異なる輝度プリミティブを含むほど大きい。',up:'多様な輝度が混在し変化が多い',down:'少数の輝度・均一',tex:'\\dfrac{1}{N_{v,c}}\\sum_{i_1}\\sum_{i_2}|i_1-i_2|\\dfrac{p_{i_1}s_{i_1}+p_{i_2}s_{i_2}}{p_{i_1}+p_{i_2}}'},
+  {ab:'Strength',jp:'強度',en:'Strength',desc:'テクスチャプリミティブの明瞭さ・強さ。',up:'はっきりした塊が大きい（粗くコントラスト高）',down:'差が大きく塊が不明瞭',tex:'\\dfrac{\\sum_{i_1}\\sum_{i_2}(p_{i_1}+p_{i_2})(i_1-i_2)^2}{\\sum_i s_i}'}
+];
+function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+const VARDEF=[
+  {keys:['s_i','s_{i'],tex:'s_i',desc:'輝度 i の近傍差の合計'},
+  {keys:['p_i','p_{i'],tex:'p_i',desc:'輝度 i の出現確率'},
+  {keys:['N_{g,p}'],tex:'N_{g,p}',desc:'出現する輝度数'},
+  {keys:['N_{v,c}'],tex:'N_{v,c}',desc:'有効ボクセル数'},
+  {keys:['N_g}'],tex:'N_g',desc:'離散化レベル数'},
+  {keys:['p_i','s_i','i_1','i_2','p_{i','s_{i'],tex:'i',desc:'輝度レベル（\\(i_1\\), \\(i_2\\) は2つの輝度）'}
+];
+let RANGES={};
+function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
+function drawImage(px){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+let currentPat='uniform';
+function updateDisplay(){const px=generatePixels(currentPat);const f=IBSI.ngtdm2D([sliceOf(px)],NG);drawImage(px);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+const CMP=[['均一','uniform'],['低ノイズ','low-noise'],['高ノイズ','high-noise'],['粗ブロック','coarse'],['細チェッカー','fine-checker'],['グラデーション','gradient']];
+function buildCmpTable(){const data=CMP.map(([l,p])=>{const acc={};const R=(p.includes('noise'))?4:1;for(let r=0;r<R;r++){const f=IBSI.ngtdm2D([sliceOf(generatePixels(p))],NG);for(const e of EXPLAIN)acc[e.en]=(acc[e.en]||0)+f[e.en]/R;}return acc;});RANGES=computeRanges(data);let h='<thead><tr><th>特徴量</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});}
+function toggleFormula(btn){const b=btn.nextElementSibling;b.classList.toggle('open');btn.textContent=b.classList.contains('open')?'数式を閉じる':'数式を見る';}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+</script>
+</body></html>
