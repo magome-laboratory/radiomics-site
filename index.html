@@ -56,7 +56,9 @@
     .cta:hover{transform:translateY(-2px)}
     .cta-ghost{display:inline-block;margin:26px 0 0 12px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);font-weight:700;padding:10px 24px;border-radius:30px;text-decoration:none;transition:background .15s}
     .cta-ghost:hover{background:rgba(255,255,255,.15)}
-    a.stat{text-decoration:none}
+    /* 統計カードをリンク化した際、a の既定色が .l に効いて読めなくなるため白を明示 */
+    a.stat{text-decoration:none;color:#fff}
+    a.stat:hover{background:rgba(255,255,255,.22)}
     .route-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.88rem}
     .route-strip b{color:var(--fam-dark)}
     .route-strip a{font-weight:700;white-space:nowrap}
