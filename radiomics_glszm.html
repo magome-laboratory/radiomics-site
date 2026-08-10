@@ -3,23 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLSZM（サイズゾーン行列）特徴量とは？ 16特徴量を図解 | Radiomics大全</title>
-  <meta name="description" content="RadiomicsのGLSZM（グレーレベルサイズゾーン行列）テクスチャ特徴量16種を、ゾーンマップと共にリアルタイムに学べます。小ゾーン/大ゾーン強調・不均一性・GL×サイズ結合をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <title>GLSZM（サイズゾーン行列）とは？レディオミクスの16特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のGLSZM（グレーレベルサイズゾーン行列）テクスチャ特徴量16種を、ゾーンマップと共にリアルタイムに学べます。小ゾーン/大ゾーン強調・不均一性・GL×サイズ結合をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="GLSZM,サイズゾーン,size zone matrix,Radiomics,テクスチャ解析,SZE,LZE,zone percentage,Thibault,IBSI,医用画像,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Radiomics大全">
   <meta property="og:title" content="GLSZM（サイズゾーン行列）特徴量とは？ 16特徴量を図解 | Radiomics大全">
   <meta property="og:description" content="小ゾーン/大ゾーン強調・不均一性などGLSZM特徴量16種をゾーンマップで体験。IBSI準拠。">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:locale" content="ja_JP">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LearningResource","name":"GLSZM（グレーレベルサイズゾーン行列）特徴量",
    "inLanguage":"ja","about":"Radiomics GLSZM texture features (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全"},
    "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
   </script>
-  <link rel="stylesheet" href="assets.css?v=9">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
+   {"@type":"ListItem","position":2,"name":"GLSZM（サイズゾーン行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html"}]}
+  </script>
+  <link rel="stylesheet" href="assets.css?v=10">
   <style>
     :root{--fam:#d97706;--fam-dark:#78350f;--hero1:#b45309;--hero2:#d97706;--hero3:#f59e0b;--hero-span:#fde68a;
       --hl1:#fef3c7;--hl2:#fde68a;--hl-border:#d97706;--hl-text:#78350f;--cmp-even:#fffbeb;--footer-bg:#78350f;}
@@ -42,9 +53,11 @@
   <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
 </svg>
 
-<nav class="sticky-nav" data-active="glszm"></nav>
+<nav class="sticky-nav" data-active="glszm"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
+  <div class="note" style="margin:24px 0 -10px">🔰 <strong>はじめての方へ：</strong>Radiomics（レディオミクス／ラジオミクス）とは何か・なぜ重要かは<a href="radiomics_basics.html">レディオミクス入門</a>で解説しています。「離散化」「ROI」などの前提用語もそちらでどうぞ。</div>
+
   <section style="margin-top:32px">
     <div class="section-label">概要</div>
     <h2>GLSZM（グレーレベルサイズゾーン行列）とは？</h2>
@@ -142,12 +155,13 @@
       <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全16特徴量をライブ算出</strong>し（2D, \(N_g=32\), 8連結）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。均一画像では非正規化 GLNU=ZSNU=1（最小）になります。</p>
     </div>
   </section>
+  <nav aria-label="前後のページ" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 0"><a href="radiomics_glrlm.html" style="font-weight:700">← GLRLM（ランレングス行列）特徴量</a><a href="radiomics_gldzm.html" style="font-weight:700">GLDZM（距離ゾーン行列）特徴量 →</a></nav>
 </main>
 
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=9"></script>
+<script src="site.js?v=10"></script>
 <script>
 const SIZE=64,NG=32;
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}

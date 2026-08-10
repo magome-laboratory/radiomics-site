@@ -3,23 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLRLM（ランレングス行列）特徴量とは？ 16特徴量を図解 | Radiomics大全</title>
-  <meta name="description" content="RadiomicsのGLRLM（グレーレベルランレングス行列）テクスチャ特徴量16種を、合成画像でリアルタイムに学べます。短ラン/長ラン強調・不均一性・GL×ラン結合特徴をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <title>GLRLM（ランレングス行列）とは？レディオミクスの16特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のGLRLM（グレーレベルランレングス行列）テクスチャ特徴量16種を、合成画像でリアルタイムに学べます。短ラン/長ラン強調・不均一性・GL×ラン結合特徴をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="GLRLM,ランレングス,run length matrix,Radiomics,テクスチャ解析,SRE,LRE,GLNU,RLNU,run percentage,IBSI,医用画像,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_glrlm.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_glrlm.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Radiomics大全">
   <meta property="og:title" content="GLRLM（ランレングス行列）特徴量とは？ 16特徴量を図解 | Radiomics大全">
   <meta property="og:description" content="短ラン/長ラン強調・不均一性などGLRLMテクスチャ特徴量16種を合成画像で体験。IBSI準拠。">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:locale" content="ja_JP">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LearningResource","name":"GLRLM（グレーレベルランレングス行列）特徴量",
    "inLanguage":"ja","about":"Radiomics GLRLM texture features (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全"},
    "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
   </script>
-  <link rel="stylesheet" href="assets.css?v=9">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
+   {"@type":"ListItem","position":2,"name":"GLRLM（ランレングス行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_glrlm.html"}]}
+  </script>
+  <link rel="stylesheet" href="assets.css?v=10">
   <style>
     :root{--fam:#2e7d32;--fam-dark:#1b5e20;--hero1:#1b5e20;--hero2:#2e7d32;--hero3:#00897b;--hero-span:#a5d6a7;
       --hl1:#e8f5e9;--hl2:#e0f2f1;--hl-border:#2e7d32;--hl-text:#1b5e20;--cmp-even:#f1f8e9;--footer-bg:#1b5e20;}
@@ -41,9 +52,11 @@
   <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
 </svg>
 
-<nav class="sticky-nav" data-active="glrlm"></nav>
+<nav class="sticky-nav" data-active="glrlm"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
+  <div class="note" style="margin:24px 0 -10px">🔰 <strong>はじめての方へ：</strong>Radiomics（レディオミクス／ラジオミクス）とは何か・なぜ重要かは<a href="radiomics_basics.html">レディオミクス入門</a>で解説しています。「離散化」「ROI」などの前提用語もそちらでどうぞ。</div>
+
   <section style="margin-top:32px">
     <div class="section-label">概要</div>
     <h2>GLRLM（グレーレベルランレングス行列）とは？</h2>
@@ -140,12 +153,13 @@
       <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全16特徴量をライブ算出</strong>し（2D averaged, \(N_g=32\)）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。水平縞と垂直縞は4方向平均のため同値になります。</p>
     </div>
   </section>
+  <nav aria-label="前後のページ" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 0"><a href="radiomics_glcm.html" style="font-weight:700">← GLCM（共起行列）特徴量</a><a href="radiomics_glszm.html" style="font-weight:700">GLSZM（サイズゾーン行列）特徴量 →</a></nav>
 </main>
 
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=9"></script>
+<script src="site.js?v=10"></script>
 <script>
 const SIZE=64,NG=32;
 function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}

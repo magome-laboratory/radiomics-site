@@ -79,6 +79,7 @@ function initFormulaCopy() {
 /* ---- サイト構成（特徴量グループ — IBSI ドキュメント記載順） ---- */
 var SITE_PAGES = [
   { href: 'index.html',          label: 'ホーム',       key: 'home' },
+  { href: 'radiomics_basics.html',label: '入門',        key: 'basics' },
   { href: 'radiomics_shape.html',label: '形状',         key: 'shape' },
   { href: 'radiomics_intensity_stats.html',      label: '強度統計',     key: 'firstorder' },
   { href: 'radiomics_ih.html',   label: 'ヒストグラム', key: 'ih' },
@@ -90,12 +91,22 @@ var SITE_PAGES = [
   { href: 'radiomics_ngldm.html',label: 'NGLDM',        key: 'ngldm' }
 ];
 /* 公開済みのグループのみナビに表示 */
-var SITE_LIVE = { home:1, shape:1, firstorder:1, ih:1, glcm:1, glrlm:1, glszm:1, gldzm:1, ngtdm:1, ngldm:1 };
+var SITE_LIVE = { home:1, basics:1, shape:1, firstorder:1, ih:1, glcm:1, glrlm:1, glszm:1, gldzm:1, ngtdm:1, ngldm:1 };
 
 function buildNav() {
   var nav = document.querySelector('nav.sticky-nav');
   if (!nav) return;
   var active = nav.getAttribute('data-active') || '';
+  /* 静的リンクが既に書かれているページでは active 付与のみ行う
+   * （リンクを静的HTMLに持たせて検索エンジンにクロールさせるため。SEO対応） */
+  if (nav.querySelector('a')) {
+    var map = {};
+    SITE_PAGES.forEach(function (p) { map[p.href] = p.key; });
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+      if (map[a.getAttribute('href')] === active) a.classList.add('active');
+    });
+    return;
+  }
   var html = '';
   SITE_PAGES.forEach(function (p) {
     if (!SITE_LIVE[p.key]) return;

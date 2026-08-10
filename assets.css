@@ -3,6 +3,7 @@
  * 家族別のアクセント色は各ページの :root で --fam 系変数を上書きする。
  * ========================================================================== */
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:64px}
 :root{
   --primary:#1a5fa8;--primary-dark:#0d3d6e;--accent:#00bcd4;
   --bg:#f0f4f8;--card:#fff;--text:#2d3748;--muted:#718096;--border:#e2e8f0;
