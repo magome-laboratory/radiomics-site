@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>強度ヒストグラム（IH）・IVHとは？レディオミクス特徴量を図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）の強度ヒストグラム（Intensity histogram, 23種）と強度体積ヒストグラム（IVH）を、合成画像でリアルタイムに学べます。エントロピー・一様性・ヒストグラム勾配などをIBSI準拠の定義式で解説。離散化ビン数も変更可能。駒澤大学 馬込研究室。">
+  <title>強度ヒストグラム（IH）・IVHとは？レディオミクス特徴量 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）の強度ヒストグラム23種とIVHを、合成画像と離散化ビン数の変更でリアルタイムに学べます。エントロピー・一様性などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="強度ヒストグラム,intensity histogram,IVH,エントロピー,uniformity,一様性,離散化,Radiomics,IBSI,医用画像,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <meta name="robots" content="index,follow">
@@ -25,9 +25,10 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"強度ヒストグラム（IH）・IVH 特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_ih.html"}]}
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{--fam:#0e7490;--fam-dark:#155e75;--hero1:#0c4a5e;--hero2:#155e75;--hero3:#0e7490;--hero-span:#a5f3fc;
       --hl1:#cffafe;--hl2:#e0f2fe;--hl-border:#0e7490;--hl-text:#155e75;--cmp-even:#ecfeff;--footer-bg:#155e75;}
@@ -66,7 +67,7 @@
     <div class="section-label">インタラクティブ実験台</div>
     <h2>画像と離散化ビン数を変えて観察</h2>
     <div class="card">
-      <div class="ngsel" style="margin-bottom:12px"><label>離散化ビン数 Ng:</label>
+      <div class="ngsel" style="margin-bottom:12px"><label for="ngSel">離散化ビン数 Ng（この方式を FBN: Fixed Bin Number と呼びます）:</label>
         <select id="ngSel"><option>8</option><option selected>16</option><option>32</option><option>64</option></select>
         <span style="color:var(--muted);font-size:.8rem">（IH/IVHはビン数に依存します）</span></div>
       <div class="lab-grid">
@@ -82,15 +83,15 @@
             </div>
           </div>
           <div style="display:flex;gap:12px;align-items:flex-start">
-            <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
-            <div style="flex:1"><label style="display:block;margin-bottom:4px">強度ヒストグラム（IH）</label><canvas id="histCanvas" width="400" height="130"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">横軸: 離散化レベル (1〜Ng)・縦軸: 頻度 (ボクセル数)</div></div>
+            <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div style="flex:1"><label style="display:block;margin-bottom:4px">強度ヒストグラム（IH）</label><canvas role="img" aria-label="輝度ヒストグラム" id="histCanvas" width="400" height="130"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">横軸: 離散化レベル (1〜Ng)・縦軸: 頻度 (ボクセル数)</div></div>
           </div>
-          <div><label style="display:block;margin-bottom:4px">強度体積ヒストグラム (IVH)</label><canvas id="ivhCanvas" width="400" height="120"></canvas><div style="font-size:.7rem;color:var(--muted)">X軸: 強度割合, Y軸: その強度以上の体積割合 ν</div></div>
+          <div><label style="display:block;margin-bottom:4px">強度体積ヒストグラム (IVH)</label><canvas role="img" aria-label="強度体積ヒストグラム（IVH）曲線" id="ivhCanvas" width="400" height="120"></canvas><div style="font-size:.7rem;color:var(--muted)">X軸: 強度割合, Y軸: その強度以上の体積割合 ν</div></div>
         </div>
         <div>
           <label style="display:block;margin-bottom:8px">IBSI 強度ヒストグラム（IH・23）</label>
           <div class="feat-panel" id="featPanel"></div>
-          <label style="display:block;margin:14px 0 6px">強度体積ヒストグラム（IVH・6）</label>
+          <label style="display:block;margin:14px 0 6px">強度体積ヒストグラム（IVH・5）</label>
           <div class="feat-panel" id="ivhPanel" style="grid-template-columns:1fr 1fr"></div>
         </div>
       </div>
@@ -112,10 +113,10 @@
       <div class="fc-body">
         <p>強度閾値 \(g\) 以上を占める体積割合 \(\nu(g)\) の曲線（放射線治療の線量体積ヒストグラムに着想）。<strong>強度割合 x に対応する体積 \(V_x\)</strong>、<strong>体積割合 x に対応する強度 \(I_x\)</strong> と、その差分を特徴量とします。</p>
         <div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>差（\(V_{10}{-}V_{90}\), \(I_{10}{-}I_{90}\)）が大 ＝ 強度が広く分布し不均一</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>差が小さい ＝ 強度が均一（IVH曲線が急峻）</span></div></div>
-        <div class="note" style="margin:8px 0 0;padding:6px 10px">6特徴量（V10・V90・I10・I90・V10−V90・I10−I90）の値は、上の<strong>実験台</strong>に他の特徴量と並べて表示されます。</div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px">本サイトの数え方ではIVHは5特徴量です。実験台には V10・V90・I10・I90（\(V_x\)・\(I_x\) を x=10%, 90% の2点で表示）と差分 V10−V90・I10−I90 の<strong>6つの値</strong>が並びます。</div>
         <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>補足:</strong> IVH は IBSI 公式の特徴量グループで、トップページの網羅表（172）にも算入しています。ただし、最も普及している radiomics ライブラリ <strong>pyradiomics では標準では計算されません</strong>。そのため実際の研究で使われる機会は比較的少なく、本ページでは IH の<strong>補足</strong>として（独立ページではなく）紹介しています。</div>
         <button class="formula-toggle" onclick="toggleFormula(this)" style="margin-top:10px">数式を見る</button>
-        <div class="formula-box">\[ \nu(g)=\frac{1}{N_v}\#\{X_k\ge g\},\quad V_x=\nu\!\big(g_{\min}+x(g_{\max}-g_{\min})\big) \]\[ I_x=\max\{g:\nu(g)\ge x\},\quad V_{10}{-}V_{90},\ I_{10}{-}I_{90} \]<div class="fdesc">\(\nu(g)\)＝強度 \(g\) 以上が占める体積割合、\(N_v\)＝総ボクセル数、\(X_k\)＝ボクセル輝度、\(x\)＝割合（例: 10%・90%）、\(V_x\)＝強度割合 \(x\) に対応する体積、\(I_x\)＝体積割合 \(x\) に対応する強度、\(g_{\min},g_{\max}\)＝強度の最小・最大</div></div>
+        <div class="formula-box">\[ \nu(g)=\frac{1}{N_v}\#\{X_k\ge g\},\quad V_x=\nu\!\big(g_{\min}+x(g_{\max}-g_{\min})\big) \]\[ I_x=\min\{g:\nu(g)\le x\},\quad V_{10}{-}V_{90},\ I_{10}{-}I_{90} \]<div class="fdesc">\(\nu(g)\)＝強度 \(g\) 以上が占める体積割合、\(N_v\)＝総ボクセル数、\(X_k\)＝ボクセル輝度、\(x\)＝割合（例: 10%・90%）、\(V_x\)＝強度割合 \(x\) に対応する体積、\(I_x\)＝体積割合が \(x\) 以下となる最小の強度、\(g_{\min},g_{\max}\)＝強度の最小・最大</div></div>
       </div>
     </div></div>
   </section>
@@ -131,7 +132,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 const SIZE=64;let NG=16;
 function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}

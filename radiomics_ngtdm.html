@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NGTDMとは？粗さ・複雑さなどレディオミクスの5特徴量を図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）のNGTDM（近傍グレートーン差分行列）テクスチャ特徴量5種（Coarseness・Contrast・Busyness・Complexity・Strength）を、合成画像でリアルタイムに学べます。IBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <title>NGTDMとは？粗さ・複雑さなどテクスチャ解析の5特徴量 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のNGTDM（近傍グレートーン差分行列）テクスチャ特徴量5種（粗さ・コントラスト・複雑さなど）を合成画像で学べます。IBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="NGTDM,近傍グレートーン差分,Coarseness,Busyness,Complexity,Strength,Radiomics,テクスチャ解析,Amadasun,IBSI,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <meta name="robots" content="index,follow">
@@ -25,9 +25,10 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"NGTDM（近傍トーン差分行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html"}]}
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{--fam:#9d174d;--fam-dark:#831843;--hero1:#831843;--hero2:#9d174d;--hero3:#db2777;--hero-span:#fbcfe8;
       --hl1:#fce7f3;--hl2:#fbcfe8;--hl-border:#9d174d;--hl-text:#831843;--cmp-even:#fdf2f8;--footer-bg:#831843;}
@@ -73,12 +74,12 @@
             <button class="pat-btn" data-pat="gradient">グラデーション</button>
           </div>
         </div>
-        <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
+        <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
       </div>
       <div>
         <label style="display:block;margin-bottom:8px">IBSI NGTDM特徴量（5・2D）</label>
         <div class="feat-panel" id="featPanel" style="grid-template-columns:1fr"></div>
-        <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・面内8近傍（Chebyshev \(\delta=1\)）</div>
+        <div class="note" style="margin-top:12px">※ 64×64ボクセル・FBN \(N_g=32\)・面内8近傍（Chebyshev \(\delta=1\)）</div>
       </div>
     </div></div>
   </section>
@@ -142,7 +143,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 const SIZE=64,NG=32;
 function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}

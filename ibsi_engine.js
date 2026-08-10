@@ -30,7 +30,8 @@ function discretizeFBN(values, Ng, opt) {
   let mn = (opt.min !== undefined) ? opt.min : Math.min.apply(null, values);
   let mx = (opt.max !== undefined) ? opt.max : Math.max.apply(null, values);
   const out = new Int16Array(values.length);
-  const range = (mx - mn) || 1;
+  if (mx === mn) { out.fill(1); return out; }   /* 完全に均一な画像はレベル1（Ngに張り付かせない） */
+  const range = mx - mn;
   for (let i = 0; i < values.length; i++) {
     let k = Math.floor(Ng * (values[i] - mn) / range) + 1;
     if (values[i] >= mx) k = Ng;
@@ -114,7 +115,16 @@ function intensityHistogram(levels, Ng) {
   let rs = 0, rc = 0; for (let i = 0; i < N; i++) if (levels[i] >= p10 && levels[i] <= p90) { rs += levels[i]; rc++; }
   const rmean = rs / rc; let rmad = 0; for (let i = 0; i < N; i++) if (levels[i] >= p10 && levels[i] <= p90) rmad += Math.abs(levels[i] - rmean); rmad /= rc;
   let ent = 0, uni = 0; for (let g = 0; g < Ng; g++) { if (p[g] > 0) ent -= p[g] * log2(p[g]); uni += p[g] * p[g]; }
-  let mode = 0, hm = -1; for (let g = 0; g < Ng; g++) if (H[g] > hm) { hm = H[g]; mode = g + 1; }
+  /* Mode (IBSI AMMC): 最大度数のビンが複数ある場合は平均に最も近いレベルを選び、
+   * 等距離なら平均より小さい側を採る */
+  let mode = 0, hm = -1;
+  for (let g = 0; g < Ng; g++) {
+    if (H[g] > hm) { hm = H[g]; mode = g + 1; }
+    else if (H[g] === hm) {
+      const cand = g + 1, dc = Math.abs(cand - mu), dm = Math.abs(mode - mu);
+      if (dc < dm || (dc === dm && cand < mode)) mode = cand;
+    }
+  }
   // histogram gradient
   const grad = new Float64Array(Ng);
   for (let g = 0; g < Ng; g++) {
@@ -385,7 +395,9 @@ function ivhFeatures(levels, Ng) {
   const Nv = levels.length, Gmin = 1, Gmax = Ng;
   function nu(g) { let c = 0; for (let i = 0; i < Nv; i++) if (levels[i] >= g) c++; return c / Nv; }
   function Vx(x) { return nu(Gmin + x * (Gmax - Gmin)); }
-  function Ix(x) { let best = Gmin; for (let g = Gmin; g <= Gmax; g++) if (nu(g) >= x) best = g; return best; }
+  /* IBSI (GBPN): 体積割合が x 以下となる最小の離散化強度。Gmin から昇順に走査し
+   * 最初に ν(g)≤x を満たす g を返す（IBSIファントムで I10=5, I90=2 を確認済み）。 */
+  function Ix(x) { for (let g = Gmin; g <= Gmax; g++) if (nu(g) <= x) return g; return Gmax; }
   const V10 = Vx(0.10), V90 = Vx(0.90), I10 = Ix(0.10), I90 = Ix(0.90);
   return {
     'Volume at intensity fraction (V10)': V10,

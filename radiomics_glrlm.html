@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLRLM（ランレングス行列）とは？レディオミクスの16特徴量を図解 | Radiomics大全</title>
+  <title>GLRLM（ランレングス行列）とは？テクスチャ解析を図解 | Radiomics大全</title>
   <meta name="description" content="レディオミクス（ラジオミクス）のGLRLM（グレーレベルランレングス行列）テクスチャ特徴量16種を、合成画像でリアルタイムに学べます。短ラン/長ラン強調・不均一性・GL×ラン結合特徴をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="GLRLM,ランレングス,run length matrix,Radiomics,テクスチャ解析,SRE,LRE,GLNU,RLNU,run percentage,IBSI,医用画像,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
@@ -30,9 +30,10 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"GLRLM（ランレングス行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_glrlm.html"}]}
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{--fam:#2e7d32;--fam-dark:#1b5e20;--hero1:#1b5e20;--hero2:#2e7d32;--hero3:#00897b;--hero-span:#a5d6a7;
       --hl1:#e8f5e9;--hl2:#e0f2f1;--hl-border:#2e7d32;--hl-text:#1b5e20;--cmp-even:#f1f8e9;--footer-bg:#1b5e20;}
@@ -86,14 +87,14 @@
             <button class="pat-btn" data-pat="gradient">グラデーション</button>
           </div>
           <div style="margin-top:14px;display:flex;gap:12px;align-items:flex-start">
-            <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
-            <div style="flex:1"><label style="display:block;margin-bottom:4px">ラン長分布（4方向集計）</label><canvas id="rlCanvas" width="400" height="100"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">X軸: ラン長, Y軸: 頻度</div></div>
+            <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div style="flex:1"><label style="display:block;margin-bottom:4px">ラン長分布（4方向集計）</label><canvas role="img" aria-label="ランレングス行列のヒートマップ" id="rlCanvas" width="400" height="100"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">X軸: ラン長, Y軸: 頻度</div></div>
           </div>
         </div>
         <div>
           <label style="display:block;margin-bottom:8px">IBSI GLRLM特徴量（16・2D averaged）</label>
           <div class="feat-panel" id="featPanel"></div>
-          <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・4方向平均で計算</div>
+          <div class="note" style="margin-top:12px">※ 64×64ボクセル・FBN \(N_g=32\)・4方向平均で計算</div>
         </div>
       </div>
     </div>
@@ -161,7 +162,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 const SIZE=64,NG=32;
 function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}

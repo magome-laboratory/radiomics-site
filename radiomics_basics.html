@@ -59,9 +59,10 @@
   ]}
   </script>
 
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{
       --fam:#0f766e;--fam-dark:#115e59;
@@ -90,7 +91,7 @@
     .karte{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;margin:16px 0}
     .karte-arrow{font-size:1.8rem;color:var(--fam);font-weight:800}
     .karte-card{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px 18px;min-width:250px}
-    .karte-card h4{margin:0 0 8px;font-size:.85rem;color:var(--fam-dark);border-bottom:2px solid var(--fam);padding-bottom:5px}
+    .karte-card h3{margin:0 0 8px;font-size:.85rem;color:var(--fam-dark);border-bottom:2px solid var(--fam);padding-bottom:5px}
     .karte-card table{border-collapse:collapse;font-size:.82rem;width:100%}
     .karte-card td{padding:4px 8px;border-bottom:1px dashed var(--border)}
     .karte-card td:last-child{text-align:right;font-weight:800;color:var(--fam-dark);font-variant-numeric:tabular-nums}
@@ -124,7 +125,7 @@
     /* 応用カード */
     .app-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
     .app-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--fam);border-radius:12px;padding:16px 18px}
-    .app-card h4{margin:0 0 8px;font-size:.92rem;color:var(--fam-dark)}
+    .app-card h3{margin:0 0 8px;font-size:.92rem;color:var(--fam-dark)}
     .app-card p{font-size:.83rem;margin:0}
     .app-card .ref{display:block;font-size:.72rem;color:var(--muted);margin-top:8px}
     /* ツール */
@@ -134,7 +135,7 @@
     .route a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 16px 14px;position:relative;transition:transform .15s,box-shadow .15s}
     .route a:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.1)}
     .route a::before{counter-increment:rstep;content:'Step ' counter(rstep);position:absolute;top:-11px;left:14px;background:var(--fam);color:#fff;font-weight:800;font-size:.7rem;border-radius:12px;padding:2px 10px}
-    .route h4{margin:4px 0 6px;font-size:.95rem;color:var(--fam-dark)}
+    .route h3{margin:4px 0 6px;font-size:.95rem;color:var(--fam-dark)}
     .route p{font-size:.8rem;color:var(--muted);margin:0}
     .lv{font-size:.72rem;font-weight:800;color:#b45309;letter-spacing:.08em}
     /* FAQ */
@@ -224,7 +225,7 @@
         <div class="canvas-box"><label>Bさんの腫瘍</label><canvas id="karteTumor" width="64" height="64" aria-label="腫瘍の合成CT画像" style="width:104px;height:104px;border:1px solid var(--border)"></canvas></div>
         <div class="karte-arrow">→</div>
         <div class="karte-card">
-          <h4>🩺 腫瘍のプロフィール表（例）</h4>
+          <h3>🩺 腫瘍のプロフィール表（例）</h3>
           <table>
             <tr><td>丸さ <span class="en">Sphericity</span></td><td>0.82</td></tr>
             <tr><td>明るさの平均 <span class="en">Mean</span></td><td>−45 HU</td></tr>
@@ -352,22 +353,22 @@
       <p>レディオミクスの応用は「診断の補助」から「治療方針の個別化」まで広がっています。代表的な研究を4つ紹介します（いずれも研究段階の成果であり、確立した日常診療ではありません）。</p>
       <div class="app-cards" style="margin-top:14px">
         <div class="app-card">
-          <h4>🔍 術前のリンパ節転移予測</h4>
+          <h3>🔍 術前のリンパ節転移予測</h3>
           <p>大腸がんのCT画像の特徴量と臨床情報を組み合わせ、手術前にリンパ節転移の有無を個別予測するモデルを構築。</p>
           <span class="ref">Huang YQ et al. <i>J Clin Oncol</i> 2016<sup><a href="#ref8">[8]</a></sup></span>
         </div>
         <div class="app-card">
-          <h4>📈 予後（生存期間）の予測</h4>
+          <h3>📈 予後（生存期間）の予測</h3>
           <p>治療前CTの特徴量シグネチャだけで、肺がん・頭頸部がんの患者を生存期間の長い群・短い群に層別化。</p>
           <span class="ref">Aerts HJWL et al. <i>Nat Commun</i> 2014<sup><a href="#ref5">[5]</a></sup></span>
         </div>
         <div class="app-card">
-          <h4>💊 免疫療法の効果予測</h4>
+          <h3>💊 免疫療法の効果予測</h3>
           <p>CT画像から腫瘍に浸潤する免疫細胞（CD8陽性T細胞）の多さを推定し、免疫チェックポイント阻害薬の効果との関連を実証。</p>
           <span class="ref">Sun R et al. <i>Lancet Oncol</i> 2018<sup><a href="#ref9">[9]</a></sup></span>
         </div>
         <div class="app-card">
-          <h4>☢️ 放射線治療のリスク層別化</h4>
+          <h3>☢️ 放射線治療のリスク層別化</h3>
           <p>肺腺がんの治療前CTの特徴量から遠隔転移のリスクを予測し、治療強度の個別化につなげる研究。</p>
           <span class="ref">Coroller TP et al. <i>Radiother Oncol</i> 2015<sup><a href="#ref10">[10]</a></sup></span>
         </div>
@@ -418,10 +419,10 @@
     <div class="card">
       <p>172個の特徴量を順番に暗記する必要はありません。<strong>4つのステップ</strong>で代表グループを体験すれば、残りは同じ考え方の応用です。</p>
       <div class="route" style="margin-top:22px">
-        <a href="radiomics_intensity_stats.html"><span class="lv">★ 入門</span><h4>強度統計</h4><p>平均・分散・歪度——統計の初歩だけで読める最適な入り口。まずはここから。</p></a>
-        <a href="radiomics_ih.html"><span class="lv">★★ 初中級</span><h4>強度ヒストグラム</h4><p>「離散化」の意味がわかると、テクスチャ特徴量への扉が開く。</p></a>
-        <a href="radiomics_shape.html"><span class="lv">★★ 中級</span><h4>形状（Morphology）</h4><p>体積・球形度など直感的な特徴量を、回転する3Dモデルで。</p></a>
-        <a href="radiomics_glcm.html"><span class="lv">★★★ 中上級</span><h4>GLCM 共起行列</h4><p>テクスチャ行列の代表格。ここを越えれば残りのグループは応用編。</p></a>
+        <a href="radiomics_intensity_stats.html"><span class="lv">★ 入門</span><h3>強度統計</h3><p>平均・分散・歪度——統計の初歩だけで読める最適な入り口。まずはここから。</p></a>
+        <a href="radiomics_ih.html"><span class="lv">★★ 初中級</span><h3>強度ヒストグラム</h3><p>「離散化」の意味がわかると、テクスチャ特徴量への扉が開く。</p></a>
+        <a href="radiomics_shape.html"><span class="lv">★★ 中級</span><h3>形状（Morphology）</h3><p>体積・球形度など直感的な特徴量を、回転する3Dモデルで。</p></a>
+        <a href="radiomics_glcm.html"><span class="lv">★★★ 中上級</span><h3>GLCM 共起行列</h3><p>テクスチャ行列の代表格。ここを越えれば残りのグループは応用編。</p></a>
       </div>
       <p style="margin-top:18px;font-size:.86rem;color:var(--muted)">Step 4 まで進んだら、<a href="index.html#families">特徴量カタログ（全11グループ）</a>から残りのグループ（GLRLM・GLSZM・GLDZM・NGTDM・NGLDM など）へどうぞ。どれも「行列を作って1つの数値に要約する」という同じ発想です。</p>
     </div>
@@ -494,7 +495,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual / 本文中の番号付き参考文献"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 (function(){
   'use strict';

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLSZM（サイズゾーン行列）とは？レディオミクスの16特徴量を図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）のGLSZM（グレーレベルサイズゾーン行列）テクスチャ特徴量16種を、ゾーンマップと共にリアルタイムに学べます。小ゾーン/大ゾーン強調・不均一性・GL×サイズ結合をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <title>GLSZM（サイズゾーン行列）とは？テクスチャ解析を図解 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のGLSZM（サイズゾーン行列）テクスチャ特徴量16種を、ゾーンマップと共に学べます。小/大ゾーン強調や不均一性をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="GLSZM,サイズゾーン,size zone matrix,Radiomics,テクスチャ解析,SZE,LZE,zone percentage,Thibault,IBSI,医用画像,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <meta name="robots" content="index,follow">
@@ -30,9 +30,10 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"GLSZM（サイズゾーン行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html"}]}
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{--fam:#92400e;--fam-dark:#78350f;--hero1:#5c2708;--hero2:#92400e;--hero3:#c2620a;--hero-span:#fef3c7;
       --hl1:#fef3c7;--hl2:#fde68a;--hl-border:#92400e;--hl-text:#78350f;--cmp-even:#fffbeb;--footer-bg:#78350f;}
@@ -66,7 +67,7 @@
     <div class="card">
       <p><strong>GLSZM</strong>は、同じ離散化輝度の<strong>連結領域（ゾーン）</strong>を数えた行列です。要素 \(s_{ij}\) は「輝度 \(i\)・サイズ \(j\) のゾーン数」。2Dでは<strong>8連結（Moore近傍）</strong>、3Dでは26連結を用います。IBSI <strong>GLSZM</strong> グループは<strong>16特徴量</strong>。</p>
       <div class="highlight">GLRLMが「直線上の連続」を見るのに対し、GLSZMは「2D平面上の連結領域」を見ます。大きな塊=粗いテクスチャ、小さな塊=細かいテクスチャ。</div>
-      <p style="margin-bottom:0">本ページは IBSI「<strong>2D</strong>」（スライス毎にゾーン検出し平均）、離散化 FBN（既定 \(N_g=32\)）。右の<strong>ゾーンマップ</strong>は連結領域ごとに色分けしています（同一輝度でも非連結なら別色）。</p>
+      <p style="margin-bottom:0">本ページは IBSI「<strong>2D</strong>」（スライス毎にゾーン検出し平均）、離散化 FBN（既定 \(N_g=32\)）。下の実験台の<strong>ゾーンマップ</strong>は連結領域ごとに色分けしています（同一輝度でも非連結なら別色）。</p>
     </div>
   </section>
 
@@ -86,15 +87,15 @@
             <button class="pat-btn" data-pat="gradient">グラデーション</button>
           </div>
           <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
-            <div><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
-            <div><label style="display:block;margin-bottom:4px">ゾーンマップ（連結領域ごと）</label><canvas id="zoneCanvas" width="64" height="64"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">色 = 個々の連結ゾーン（8連結）</div></div>
+            <div><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div><label style="display:block;margin-bottom:4px">ゾーンマップ（連結領域ごと）</label><canvas role="img" aria-label="ゾーンマップ。連結領域ごとに色分けした画像" id="zoneCanvas" width="64" height="64"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">色 = 個々の連結ゾーン（8連結）</div></div>
           </div>
           <div id="zone-stats"></div>
         </div>
         <div>
           <label style="display:block;margin-bottom:8px">IBSI GLSZM特徴量（16・2D）</label>
           <div class="feat-panel" id="featPanel"></div>
-          <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・8連結でゾーン検出</div>
+          <div class="note" style="margin-top:12px">※ 64×64ボクセル・FBN \(N_g=32\)・8連結でゾーン検出</div>
         </div>
       </div>
     </div>
@@ -138,7 +139,7 @@
         <span><i style="background:#fff"></i>輝度1</span><span><i style="background:#fde68a"></i>輝度2</span><span><i style="background:#fbbf24"></i>輝度3</span><span><i style="background:#f59e0b"></i>輝度4</span>
         <span><i style="background:var(--hl1);border-color:var(--fam)"></i>着目ゾーン/セル</span>
       </div>
-      <div class="note" style="margin-top:10px"><strong>大きなゾーン</strong>が多い→粗い・均一、<strong>小さなゾーン</strong>が多い→細かい。右の実験台のゾーンマップは、連結ゾーンを色分けして可視化したものです。</div>
+      <div class="note" style="margin-top:10px"><strong>大きなゾーン</strong>が多い→粗い・均一、<strong>小さなゾーン</strong>が多い→細かい。上の実験台のゾーンマップは、連結ゾーンを色分けして可視化したものです。</div>
     </div>
   </section>
 
@@ -163,7 +164,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 const SIZE=64,NG=32;
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
@@ -219,7 +220,7 @@ function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-c
 function drawImage(slice){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=Math.round((slice.g[i]-1)/(NG-1)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
 function drawZones(slice,lab){const c=document.getElementById('zoneCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const z=lab[i];const[r,g2,b]=hslRGB((z*47)%360,0.65,0.55);img.data[i*4]=r;img.data[i*4+1]=g2;img.data[i*4+2]=b;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
 let currentPat='uniform';
-function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.glszm2D([slice],NG);const {lab,nZones,sizes}=labelZones(slice);drawImage(slice);drawZones(slice,lab);const maxSz=Math.max(...sizes),avgSz=sizes.reduce((a,b)=>a+b,0)/sizes.length;document.getElementById('zone-stats').textContent=`ゾーン数: ${nZones} | 最大サイズ: ${maxSz}px | 平均サイズ: ${avgSz.toFixed(1)}px`;document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.glszm2D([slice],NG);const {lab,nZones,sizes}=labelZones(slice);drawImage(slice);drawZones(slice,lab);const maxSz=Math.max(...sizes),avgSz=sizes.reduce((a,b)=>a+b,0)/sizes.length;document.getElementById('zone-stats').textContent=`ゾーン数: ${nZones} | 最大サイズ: ${maxSz}ボクセル | 平均サイズ: ${avgSz.toFixed(1)}ボクセル`;document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
 const CMP_PATTERNS=[['均一','uniform'],['細ノイズ','fine-noise'],['粗ブロック8px','blocks8'],['粗ブロック16px','blocks16'],['混合','mixed'],['グラデーション','gradient']];
 function buildCmpTable(){
   const data=CMP_PATTERNS.map(([label,pat])=>IBSI.glszm2D([sliceOf(generatePixels(pat))],NG));

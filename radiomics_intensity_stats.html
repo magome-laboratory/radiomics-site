@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>強度統計・局所強度とは？レディオミクスのFirst-order特徴量を図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）の強度統計（Intensity-based statistics, 18種）と局所強度（Local intensity, 2種）を、合成画像でリアルタイムに計算しながら学べます。平均・分散・歪度・尖度・エネルギー・パーセンタイルや局所ピークの定義式をIBSI準拠で解説。駒澤大学 馬込研究室。">
+  <title>強度統計・局所強度とは？レディオミクス特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のFirst-order特徴量（強度統計18種・局所強度2種）を、合成画像でリアルタイムに計算しながら学べます。平均・分散・歪度・尖度などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="Radiomics,強度統計,intensity-based statistics,first-order,局所強度,local intensity,平均,分散,歪度,尖度,エネルギー,IBSI,医用画像,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <meta name="robots" content="index,follow">
@@ -31,9 +31,10 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"強度統計・局所強度 特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_intensity_stats.html"}]}
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{--fam:#1a5fa8;--fam-dark:#0d3d6e;--hero1:#0d3d6e;--hero2:#1a5fa8;--hero3:#00bcd4;--hero-span:#7ee8fa;
       --hl1:#e8f4fd;--hl2:#d1eaf7;--hl-border:#1a5fa8;--hl-text:#0d3d6e;--cmp-even:#f8fafc;--footer-bg:#0d3d6e;}
@@ -46,7 +47,7 @@
 <div class="hero">
   <div class="hero-content">
     <div class="hero-badge">強度解析 · Radiomics · IBSI準拠</div>
-    <h1 style="word-break:keep-all">強度統計<br><span>強度統計＋局所強度特徴量</span></h1>
+    <h1 style="word-break:keep-all">強度統計<br><span>First-order＋局所強度特徴量</span></h1>
     <p>ROI内の輝度値分布から算出される <strong>IBSI 強度統計18特徴量</strong>と <strong>局所強度2特徴量</strong>を、合成画像でリアルタイムに体験しながら学べます。</p>
   </div>
 </div>
@@ -63,7 +64,7 @@
     <div class="section-label">概要</div>
     <h2>強度統計（Intensity-based statistics）とは？</h2>
     <div class="card">
-      <p><strong>強度統計</strong>は、ROI（Region of Interest、関心領域）内の全ボクセルの<strong>輝度値そのものの分布</strong>から算出する統計量です（平均・ばらつき・分布の偏りなど）。ボクセルの<strong>空間的な位置関係は使いません</strong>。IBSI では <strong>Intensity-based statistics</strong> グループとして<strong>18特徴量</strong>が定義されています。</p>
+      <p><strong>強度統計</strong>は、ROI（Region of Interest、関心領域）内の全ボクセルの<strong>輝度値そのものの分布</strong>から算出する統計量です（平均・ばらつき・分布の偏りなど）。ボクセルの<strong>空間的な位置関係は使いません</strong>。IBSI では <strong>Intensity-based statistics</strong> グループとして<strong>18特徴量</strong>が定義されています。論文やソフトウェア（PyRadiomics等）では <strong>First-order（一次統計量）</strong>とも呼ばれます。</p>
       <div class="highlight">この腫瘍は<strong>明るい？暗い？ムラがある？</strong>——画像の“明るさの第一印象”を数字にする、<strong>最もシンプルで基本の特徴量</strong>。それが強度統計です（どこに何があるか＝位置や並びは見ません）。</div>
       <p>「エントロピー」「一様性（Uniformity）」のように<strong>明るさの分布の複雑さ・偏り</strong>を捉える指標は、別ページの<a href="radiomics_ih.html">強度ヒストグラム</a>で扱います。</p>
       <p style="margin-bottom:0">あわせて本ページでは<strong>局所強度（Local intensity）</strong>も扱います（下部の専用セクションで解説）。</p>
@@ -89,7 +90,7 @@
             </div>
           </div>
           <div>
-            <label>追加ノイズ強度: <span id="noiseLabel">0</span></label>
+            <label for="noiseSlider">追加ノイズ強度: <span id="noiseLabel">0</span></label>
             <div class="noise-row" style="margin-top:4px">
               <span style="font-size:.75rem">0</span>
               <input type="range" id="noiseSlider" min="0" max="80" value="0" style="flex:1">
@@ -97,8 +98,8 @@
             </div>
           </div>
           <div style="display:flex;gap:12px;align-items:flex-start">
-            <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
-            <div style="flex:1"><label style="display:block;margin-bottom:4px">輝度ヒストグラム</label><canvas id="histCanvas" width="400" height="130"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">横軸: 輝度値 (0–255)・縦軸: 頻度 (ボクセル数)</div></div>
+            <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div style="flex:1"><label style="display:block;margin-bottom:4px">輝度ヒストグラム</label><canvas role="img" aria-label="輝度ヒストグラム" id="histCanvas" width="400" height="130"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">横軸: 輝度値 (0–255)・縦軸: 頻度 (ボクセル数)</div></div>
           </div>
         </div>
         <div>
@@ -125,7 +126,7 @@
     <div class="feat-cards"><div class="feat-card" style="grid-column:1/-1;max-width:680px">
       <div class="fc-header"><span class="fc-name">局所/大域 強度ピーク</span><span class="fc-en">Local / Global intensity peak</span></div>
       <div class="fc-body">
-        <p><strong>局所強度</strong>は、ROI内で<strong>最も明るい部分の強さ</strong>を表す特徴です。1ボクセルだけだとノイズの影響を受けやすいため、<strong>そのボクセルの周囲（近傍）の平均</strong>をとって求めます。<strong>局所ピーク</strong>＝最も明るいボクセルの近傍平均、<strong>大域ピーク</strong>＝近傍平均が画像全体で最大となる値。</p>
+        <p><strong>局所強度</strong>は、ROI内で<strong>最も明るい部分の強さ</strong>を表す特徴です。1ボクセルだけだとノイズの影響を受けやすいため、<strong>そのボクセルの周囲（近傍）の平均</strong>をとって求めます。<strong>局所ピーク</strong>＝最も明るいボクセルの近傍平均、<strong>大域ピーク</strong>＝近傍平均が画像全体で最大となる値。IBSIの定義では近傍は<strong>体積1cm³の球</strong>（半径約6.2mm）です。本ページのデモは半径3ピクセルの2D円板による近似です（トップページの網羅表の「2D近似」はこの意味）。</p>
         <div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るいホットスポットがある（近傍平均が高い）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>全体に暗い／際立った高信号がない</span></div></div>
         <div class="note" style="margin:8px 0 0;padding:6px 10px">2特徴量（局所ピーク・大域ピーク）の値は、上の<strong>実験台</strong>に表示されます。</div>
         <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>補足:</strong> 局所強度も IBSI 公式の特徴量グループで、トップページの網羅表（172）に算入しています。ただし <strong>pyradiomics では標準では計算されません</strong>。実務で使われる機会は少なく、参考として紹介しています。</div>
@@ -149,7 +150,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 const SIZE=64;
 let currentPattern='uniform';
@@ -173,8 +174,8 @@ function generatePixels(pattern,noise){
 // flat feature list (label, engine key) — also used for the all-feature comparison table
 /* IBSI Intensity-based statistics 18特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
 const EXPLAIN=[
-  {ab:'Mean',jp:'平均',en:'Mean',desc:'全ボクセル輝度の平均（画像の明るさ）。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\mu=\\dfrac{1}{N_v}\\sum_{i} X_k'},
-  {ab:'Variance',jp:'分散',en:'Variance',desc:'平均まわりのばらつき（2次モーメント）。',up:'輝度のばらつきが大きい',down:'均一（0に近い）',tex:'\\dfrac{1}{N_v}\\sum_{i}(X_k-\\mu)^2'},
+  {ab:'Mean',jp:'平均',en:'Mean',desc:'全ボクセル輝度の平均（画像の明るさ）。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\mu=\\dfrac{1}{N_v}\\sum_{k} X_k'},
+  {ab:'Variance',jp:'分散',en:'Variance',desc:'平均まわりのばらつき（2次モーメント）。',up:'輝度のばらつきが大きい',down:'均一（0に近い）',tex:'\\dfrac{1}{N_v}\\sum_{k}(X_k-\\mu)^2'},
   {ab:'Skewness',jp:'歪度',en:'Skewness',desc:'分布の左右非対称性（0で対称）。',up:'右に裾が長い（明るい外れ値）',down:'左に裾が長い（暗い外れ値）',tex:'\\dfrac{\\mu_3}{\\mu_2^{3/2}}'},
   {ab:'Kurtosis',jp:'過剰尖度',en:'Kurtosis',desc:'分布の裾の重さ（正規分布＝0の過剰尖度）。',up:'鋭いピーク＋重い裾',down:'平坦（一様＝−1.2, 2値≈−2）',tex:'\\dfrac{\\mu_4}{\\mu_2^{2}}-3'},
   {ab:'Median',jp:'中央値',en:'Median',desc:'輝度の中央値（外れ値に頑健）。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\mathrm{median}(X)'},
@@ -189,13 +190,14 @@ const EXPLAIN=[
   {ab:'Median AD',jp:'中央絶対偏差',en:'Median absolute deviation',desc:'中央値からの絶対偏差の平均。',up:'ばらつきが大きい',down:'均一',tex:'\\dfrac{1}{N_v}\\sum_k |X_k-\\mathrm{median}|'},
   {ab:'CoV',jp:'変動係数',en:'Coefficient of variation',desc:'標準偏差÷平均（スケール非依存のばらつき）。',up:'平均に対して相対的にばらつく',down:'平均に対して安定',tex:'\\dfrac{\\sigma}{\\mu}'},
   {ab:'QCoD',jp:'四分位分散係数',en:'Quartile coefficient of dispersion',desc:'\\((P_{75}-P_{25})/(P_{75}+P_{25})\\)（頑健な相対ばらつき）。',up:'相対的に散らばる',down:'揃う',tex:'\\dfrac{P_{75}-P_{25}}{P_{75}+P_{25}}'},
-  {ab:'Energy',jp:'エネルギー',en:'Energy',desc:'輝度の二乗和。輝度・ボクセル数が多いほど大きい。Uniformity（\\(\\sum p^2\\)）とは別物。',up:'明るいボクセルが多い／ROIが大きい',down:'暗い／小さいROI',tex:'\\sum_{i} X_k^{2}'},
-  {ab:'RMS',jp:'二乗平均平方根',en:'Root mean square',desc:'二乗平均の平方根（ボクセル数で正規化）。',up:'全体的に明るい',down:'全体的に暗い',tex:'\\sqrt{\\dfrac{1}{N_v}\\sum_{i} X_k^{2}}'}
+  {ab:'Energy',jp:'エネルギー',en:'Energy',desc:'輝度の二乗和。輝度・ボクセル数が多いほど大きい。Uniformity（\\(\\sum p^2\\)）とは別物。',up:'明るいボクセルが多い／ROIが大きい',down:'暗い／小さいROI',tex:'\\sum_{k} X_k^{2}'},
+  {ab:'RMS',jp:'二乗平均平方根',en:'Root mean square',desc:'二乗平均の平方根（ボクセル数で正規化）。',up:'全体的に明るい',down:'全体的に暗い',tex:'\\sqrt{\\dfrac{1}{N_v}\\sum_{k} X_k^{2}}'}
 ];
 function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=10000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(2);return v.toFixed(3);}
 const VARDEF=[
   {keys:['X_k','X_','(X','\\bar X'],tex:'X_k',desc:'ボクセル輝度'},
-  {keys:['N_v','N_{10'],tex:'N_v',desc:'総ボクセル数'},
+  {keys:['N_v'],tex:'N_v',desc:'総ボクセル数'},
+  {keys:['N_{10'],tex:'N_{10\\text{-}90}',desc:'\\(P_{10}\\)〜\\(P_{90}\\) 内のボクセル数'},
   {keys:['\\mu'],tex:'\\mu',desc:'平均'},
   {keys:['\\sigma'],tex:'\\sigma',desc:'標準偏差'},
   {keys:['\\mu_2','\\mu_3','\\mu_4'],tex:'\\mu_k',desc:'k次中心モーメント（μ_2=分散）'},

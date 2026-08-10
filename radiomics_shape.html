@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shape（形状・Morphology）とは？レディオミクスの29特徴量を3D図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）のShape（形状・Morphology）特徴量29種を、回転する3DボクセルROIでリアルタイムに学べます。体積・表面積・球形度・伸長度・扁平度・各種density・Moran's I などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <title>Shape（形状）とは？レディオミクスの29特徴量を3D図解 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のShape（形状・Morphology）特徴量29種を、回転する3DボクセルROIで学べます。体積・表面積・球形度・伸長度などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="Shape,形状特徴量,Morphology,Radiomics,球形度,sphericity,elongation,flatness,volume,surface area,compactness,IBSI,3D,医用画像,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <meta name="robots" content="index,follow">
@@ -30,9 +30,10 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"Shape（形状・Morphology）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_shape.html"}]}
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{--fam:#c62828;--fam-dark:#880e4f;--hero1:#880e4f;--hero2:#c62828;--hero3:#e64a19;--hero-span:#ffccbc;
       --hl1:#fce4ec;--hl2:#fbe9e7;--hl-border:#c62828;--hl-text:#880e4f;--cmp-even:#fce4ec;--footer-bg:#880e4f;}
@@ -89,8 +90,8 @@
           </div>
           <div>
             <label style="display:block;margin-bottom:4px">合成3D ROI（marching cubes メッシュ）</label>
-            <canvas id="shapeCanvas" width="440" height="440"></canvas>
-            <div class="ctl-row"><span>回転</span><input type="range" id="yaw" min="0" max="360" value="30"><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="spin" checked>自動回転</label></div>
+            <canvas role="img" aria-label="回転する3DボクセルROIの表示" id="shapeCanvas" width="440" height="440"></canvas>
+            <div class="ctl-row"><span>回転</span><input type="range" id="yaw" min="0" max="360" value="30" aria-label="回転角度"><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="spin" checked>自動回転</label></div>
           </div>
         </div>
         <div>
@@ -123,7 +124,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_morph3d.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 const N=20, SP=[1,1,1];
 function genShape(type){
@@ -169,11 +170,11 @@ const EXPLAIN=[
   {ab:'Vol/OMBB',jp:'体積密度（OMBB）',en:'Volume density (OMBB)',desc:'OMBB（Oriented Minimum Bounding Box＝有向最小境界箱）に対する体積比（近似）。',up:'箱を充填',down:'隙間が多い',tex:'\\dfrac{V}{V_{\\mathrm{OMBB}}}'},
   {ab:'Area/OMBB',jp:'面積密度（OMBB）',en:'Area density (OMBB)',desc:'OMBB（Oriented Minimum Bounding Box＝有向最小境界箱）に対する面積比（近似）。',up:'箱に密着',down:'離れる',tex:'\\dfrac{A}{A_{\\mathrm{OMBB}}}'},
   {ab:'Vol/AEE',jp:'体積密度（AEE）',en:'Volume density (AEE)',desc:'AEE（Approximate Enclosing Ellipsoid＝近似外接楕円体）に対する体積比。',up:'楕円体的に充填',down:'隙間が多い',tex:'\\dfrac{V}{V_{\\mathrm{AEE}}}'},
-  {ab:'Area/AEE',jp:'面積密度（AEE）',en:'Area density (AEE)',desc:'AEE（Approximate Enclosing Ellipsoid＝近似外接楕円体）に対する面積比。',up:'楕円体に密着',down:'離れる',tex:'\\dfrac{A}{A_{\\mathrm{AEE}}}'},
+  {ab:'Area/AEE',jp:'面積密度（AEE）',en:'Area density (AEE)',desc:'AEE（Approximate Enclosing Ellipsoid＝近似外接楕円体）に対する面積比。滑らかな楕円体でも下限は約1.25。',up:'表面が複雑（凹凸・スピキュラで表面積が増える）',down:'滑らかな楕円体・球に近い',tex:'\\dfrac{A}{A_{\\mathrm{AEE}}}'},
   {ab:'Vol/MVEE',jp:'体積密度（MVEE）',en:'Volume density (MVEE)',desc:'MVEE（Minimum Volume Enclosing Ellipsoid＝最小体積外接楕円体）に対する体積比（近似）。',up:'楕円体的に充填',down:'隙間が多い',tex:'\\dfrac{V}{V_{\\mathrm{MVEE}}}'},
   {ab:'Area/MVEE',jp:'面積密度（MVEE）',en:'Area density (MVEE)',desc:'MVEE（Minimum Volume Enclosing Ellipsoid＝最小体積外接楕円体）に対する面積比（近似）。',up:'楕円体に密着',down:'離れる',tex:'\\dfrac{A}{A_{\\mathrm{MVEE}}}'},
   {ab:'Vol/hull',jp:'体積密度（凸包）',en:'Volume density (convex hull)',desc:'凸包に対する体積比（凸性の指標）。',up:'凸な形（充填）',down:'スピキュラ・凹み（低下）',tex:'\\dfrac{V}{V_{\\mathrm{hull}}}'},
-  {ab:'Area/hull',jp:'面積密度（凸包）',en:'Area density (convex hull)',desc:'凸包に対する面積比。',up:'滑らかで凸',down:'凹凸が多い（表面が増える）',tex:'\\dfrac{A}{A_{\\mathrm{hull}}}'},
+  {ab:'Area/hull',jp:'面積密度（凸包）',en:'Area density (convex hull)',desc:'凸包に対する面積比。凸包の表面積は常にメッシュ以下なので比は約1以上。',up:'凹凸・スピキュラが多い（表面積が凸包より増える）',down:'滑らかで凸（凸包に一致し1に近づく）',tex:'\\dfrac{A}{A_{\\mathrm{hull}}}'},
   {ab:'Int.intensity',jp:'積分強度',en:'Integrated intensity',desc:'体積×平均強度（総信号量の目安）。',up:'大きく明るいROI',down:'小さく暗いROI',tex:'V\\cdot \\overline{X}'},
   {ab:"Moran's I",jp:'モランのI',en:"Moran's I",desc:'強度の空間自己相関（1:正相関, 0:無相関）。',up:'近接ボクセルの強度が似る（滑らかな勾配）',down:'空間的にランダム',tex:'I=\\dfrac{N_v}{\\sum_{k\\neq l}w_{kl}}\\cdot\\dfrac{\\sum_{k\\neq l}w_{kl}(X_k-\\bar X)(X_l-\\bar X)}{\\sum_k (X_k-\\bar X)^2}'},
   {ab:"Geary's C",jp:'ギアリーのC',en:"Geary's C",desc:'強度の局所差（0:類似, 1:無相関, 1超:負相関）。',up:'近接で強度が大きく異なる（ノイズ的）',down:'近接で強度が似る（滑らか）',tex:'C=\\dfrac{N_v-1}{2\\sum_{k\\neq l}w_{kl}}\\cdot\\dfrac{\\sum_{k\\neq l}w_{kl}(X_k-X_l)^2}{\\sum_k (X_k-\\bar X)^2}'}
@@ -264,10 +265,13 @@ function toggleFormula(btn){const box=btn.nextElementSibling;box.classList.toggl
 
 document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentShape=btn.dataset.shape;updateShape();});});
 document.getElementById('yaw').addEventListener('input',e=>render(parseFloat(e.target.value)));
-let spinning=true, ya=30, lastT=0;
+let spinning=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches), ya=30, lastT=0;
+document.getElementById('spin').checked=spinning;
 document.getElementById('spin').addEventListener('change',e=>{spinning=e.target.checked;});
 function tick(ts){ var iv=(curMesh&&curMesh.length>10000)?70:33; if(spinning && ts-lastT>=iv){lastT=ts;ya=(ya+1.2*(iv/33))%360;document.getElementById('yaw').value=ya;render(ya);} requestAnimationFrame(tick);}
-buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateShape();requestAnimationFrame(tick);
+buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);updateShape();requestAnimationFrame(tick);
+/* 6形状の3D計算（数百ms）は初回描画後に遅延実行してメインスレッドのブロックを避ける */
+(window.requestIdleCallback||function(cb){setTimeout(cb,120);})(function(){buildCmpTable();updateShape();});
 </script>
 </body>
 </html>

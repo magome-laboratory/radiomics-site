@@ -13,12 +13,12 @@ window.MathJax = {
   loader: { load: ['ui/menu'] },               /* 右クリックメニュー（コピー機能）を有効化 */
   options: {
     skipHtmlTags: ['script', 'noscript', 'style', 'textarea'],
-    menuOptions: { settings: { inTabOrder: false } }
+    menuOptions: { settings: { inTabOrder: true } }
   }
 };
 (function () {
   var s = document.createElement('script');
-  s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+  s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';
   s.async = true; s.id = 'MathJax-script';
   document.head.appendChild(s);
 })();
@@ -57,22 +57,32 @@ function fallbackCopy(txt) {
 var _toastTimer = null;
 function showToast(msg) {
   var t = document.getElementById('mj-toast');
-  if (!t) { t = document.createElement('div'); t.id = 'mj-toast'; t.className = 'mj-toast'; document.body.appendChild(t); }
+  if (!t) { t = document.createElement('div'); t.id = 'mj-toast'; t.className = 'mj-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(_toastTimer);
   _toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1600);
 }
+function copyFromContainer(c) {
+  var tex = texForContainer(c);
+  if (!tex) return;
+  copyText(tex.trim()).then(function (ok) {
+    showToast(ok ? '数式（LaTeX）をコピーしました' : 'コピーできませんでした');
+  });
+}
 function initFormulaCopy() {
   document.addEventListener('click', function (e) {
     var c = e.target.closest ? e.target.closest('mjx-container') : null;
-    if (!c) return;
-    var tex = texForContainer(c);
-    if (!tex) return;
-    tex = tex.trim();
-    copyText(tex).then(function (ok) {
-      showToast(ok ? '数式（LaTeX）をコピーしました' : 'コピーできませんでした');
-    });
+    if (c) copyFromContainer(c);
+  });
+  /* キーボード操作: フォーカス中の数式で Enter / Space */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var a = document.activeElement;
+    if (a && a.tagName && a.tagName.toLowerCase() === 'mjx-container') {
+      e.preventDefault();
+      copyFromContainer(a);
+    }
   });
 }
 
@@ -188,11 +198,11 @@ function qualifyTable(table, opt) {
     cells.forEach(function (c, i) {
       var v = nums[i];
       if (!isFinite(v)) return;
-      if (flat) { c.innerHTML = '<span class="qchip q-na" title="' + fmtNum(v) + '">同程度</span>'; return; }
+      if (flat) { c.innerHTML = '<span class="qchip q-na" title="' + fmtNum(v) + '">同程度<span class="sr-only">（値 ' + fmtNum(v) + '）</span></span>'; return; }
       var t = (v - mn) / span;                  // 0(最小)..1(最大)
       var col = 'rgb(' + Math.round(70 + 165 * t) + ',' + Math.round(140 - 45 * t) + ',' + Math.round(215 - 160 * t) + ')';
       var lab = (i === maxIdx) ? '<span class="qbar-lab mx">最大</span>' : (i === minIdx) ? '<span class="qbar-lab mn">最小</span>' : '';
-      c.innerHTML = '<span class="qbar" title="' + fmtNum(v) + '"><span class="qbar-fill" style="width:' + Math.max(4, t * 100).toFixed(0) + '%;background:' + col + '"></span>' + lab + '</span>';
+      c.innerHTML = '<span class="qbar" title="' + fmtNum(v) + '"><span class="qbar-fill" style="width:' + Math.max(4, t * 100).toFixed(0) + '%;background:' + col + '"></span>' + lab + '<span class="sr-only">値 ' + fmtNum(v) + '</span></span>';
     });
   });
   if (opt.legend !== false && table.parentNode && !table.parentNode.querySelector('.q-legend')) {
@@ -254,7 +264,7 @@ function renderExplainCards(hostId, EXPLAIN, gloss) {
       '<div class="bigsmall">' +
         '<div class="bs-row"><span class="bs-tag bs-up">大</span><span>' + e.up + '</span></div>' +
         '<div class="bs-row"><span class="bs-tag bs-down">小</span><span>' + e.down + '</span></div></div>' +
-      '<button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button>' +
+      '<button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button>' +
       '<div class="formula-box">\\[ ' + e.tex + ' \\]' + def + '</div></div></div>';
   }).join('');
 }
@@ -262,7 +272,9 @@ function renderExplainCards(hostId, EXPLAIN, gloss) {
 function toggleFormula(btn) {
   var b = btn.nextElementSibling;
   b.classList.toggle('open');
-  btn.textContent = b.classList.contains('open') ? '数式を閉じる' : '数式を見る';
+  var open = b.classList.contains('open');
+  btn.textContent = open ? '数式を閉じる' : '数式を見る';
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
 /* パターン別の特徴量オブジェクト配列から、各特徴量の最小・最大を求める */

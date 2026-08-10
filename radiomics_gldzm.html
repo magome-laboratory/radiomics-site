@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLDZM（距離ゾーン行列）とは？レディオミクスの16特徴量を図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）のGLDZM（グレーレベル距離ゾーン行列）テクスチャ特徴量16種を、合成画像でリアルタイムに学べます。ゾーンのROI境界からの距離に基づく小距離/大距離強調などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
+  <title>GLDZM（距離ゾーン行列）とは？テクスチャ解析の16特徴量 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のGLDZM（距離ゾーン行列）テクスチャ特徴量16種を合成画像で学べます。ROI境界からの距離に基づく小/大距離強調をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="GLDZM,距離ゾーン,distance zone matrix,Radiomics,テクスチャ解析,small distance emphasis,IBSI,医用画像,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <meta name="robots" content="index,follow">
@@ -25,9 +25,10 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"GLDZM（距離ゾーン行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_gldzm.html"}]}
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{--fam:#b45309;--fam-dark:#7c2d12;--hero1:#7c2d12;--hero2:#b45309;--hero3:#0e7490;--hero-span:#fde68a;
       --hl1:#fef3c7;--hl2:#cffafe;--hl-border:#b45309;--hl-text:#7c2d12;--cmp-even:#fffbeb;--footer-bg:#7c2d12;}
@@ -55,7 +56,7 @@
     <div class="card">
       <p><strong>GLDZM</strong>は、GLSZM と同じ<strong>連結ゾーン</strong>（同一輝度・8連結）を、その<strong>ROI（Region of Interest、関心領域）境界からの距離</strong>で分類した行列です。要素 \(d_{ij}\) は「輝度 \(i\)・距離 \(j\) のゾーン数」。距離は4連結の反復エロージョンで定義され、境界のボクセルが距離1です。IBSI <strong>GLDZM</strong> グループは<strong>16特徴量</strong>。</p>
       <div class="highlight">GLSZMが「ゾーンの大きさ」を見るのに対し、GLDZMは「ゾーンがROIの中心寄りか辺縁寄りか」を捉えます。腫瘍内の位置と輝度の関係を表現します。</div>
-      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均）、離散化 FBN（既定 \(N_g=32\)）。右の<strong>ゾーン距離マップ</strong>は、各連結ゾーンに割り当てられる距離 \(j\)（ゾーン内ボクセルの境界距離の最小値）で塗り分けたものです。<strong>パターンを変えるとゾーンが変わるため、マップも変化します。</strong></p>
+      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均）、離散化 FBN（既定 \(N_g=32\)）。下の実験台の<strong>ゾーン距離マップ</strong>は、各連結ゾーンに割り当てられる距離 \(j\)（ゾーン内ボクセルの境界距離の最小値）で塗り分けたものです。<strong>パターンを変えるとゾーンが変わるため、マップも変化します。</strong></p>
     </div>
   </section>
 
@@ -74,14 +75,14 @@
           <button class="pat-btn" data-pat="spots">斑点</button>
         </div>
         <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
-          <div><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
-          <div><label style="display:block;margin-bottom:4px">ゾーン距離マップ（境界接=暗, 中心の塊=明）</label><canvas id="distCanvas" width="64" height="64"></canvas></div>
+          <div><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
+          <div><label style="display:block;margin-bottom:4px">ゾーン距離マップ（境界接=暗, 中心の塊=明）</label><canvas role="img" aria-label="ゾーン距離マップ。境界からの距離で塗り分けた画像" id="distCanvas" width="64" height="64"></canvas></div>
         </div>
       </div>
       <div>
         <label style="display:block;margin-bottom:8px">IBSI GLDZM特徴量（16・2D）</label>
         <div class="feat-panel" id="featPanel"></div>
-        <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・ゾーン8連結・距離4連結</div>
+        <div class="note" style="margin-top:12px">※ 64×64ボクセル・FBN \(N_g=32\)・ゾーン8連結・距離4連結</div>
       </div>
     </div></div>
   </section>
@@ -156,7 +157,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 const SIZE=64,NG=32;
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}

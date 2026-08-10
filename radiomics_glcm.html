@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLCM（グレーレベル共起行列）とは？レディオミクスの25特徴量を図解 | Radiomics大全</title>
+  <title>GLCM（共起行列）とは？レディオミクスの25特徴量を図解 | Radiomics大全</title>
   <meta name="description" content="レディオミクス（ラジオミクス）のGLCM（共起行列）テクスチャ特徴量25種を、合成画像と行列ヒートマップでリアルタイムに学べます。コントラスト・相関・エネルギー・エントロピー・均一性などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="GLCM,共起行列,co-occurrence matrix,Radiomics,テクスチャ解析,contrast,correlation,homogeneity,entropy,Haralick,IBSI,医用画像,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
@@ -30,9 +30,10 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"GLCM（共起行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_glcm.html"}]}
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{--fam:#7b1fa2;--fam-dark:#4a148c;--hero1:#0d3d6e;--hero2:#1a5fa8;--hero3:#7b1fa2;--hero-span:#ce93d8;
       --hl1:#f3e5f5;--hl2:#e8eaf6;--hl-border:#7b1fa2;--hl-text:#4a148c;--cmp-even:#faf5ff;--footer-bg:#0d3d6e;}
@@ -86,14 +87,14 @@
             <button class="pat-btn" data-pat="stripes">横縞</button>
           </div>
           <div class="canvases-row" style="margin-top:14px">
-            <div class="canvas-box"><label>合成画像</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
-            <div class="canvas-box"><label>GLCMヒートマップ（4方向平均）</label><canvas id="glcmCanvas" width="32" height="32"></canvas><span style="font-size:.7rem;color:var(--muted)">縦軸＝輝度 i・横軸＝輝度 j／明るい=高確率（対角=均一）</span></div>
+            <div class="canvas-box"><label>合成画像</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div class="canvas-box"><label>GLCMヒートマップ（4方向平均）</label><canvas role="img" aria-label="GLCM行列のヒートマップ。縦軸は輝度i、横軸は輝度j、明るいセルほど高確率" id="glcmCanvas" width="32" height="32"></canvas><span style="font-size:.7rem;color:var(--muted)">縦軸＝輝度 i・横軸＝輝度 j／明るい=高確率（対角=均一）</span></div>
           </div>
         </div>
         <div>
           <label style="display:block;margin-bottom:8px">IBSI GLCM特徴量（25・2D averaged）</label>
           <div class="feat-panel" id="featPanel"></div>
-          <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・4方向平均で計算</div>
+          <div class="note" style="margin-top:12px">※ 64×64ボクセル・FBN \(N_g=32\)・4方向平均で計算</div>
         </div>
       </div>
     </div>
@@ -101,7 +102,7 @@
 
   <section id="matrix">
     <div class="section-label">仕組み</div>
-    <h2>GLCM行列 \(p_{ij}\) の作り方</h2>
+    <h2>GLCM行列（共起確率）の作り方</h2>
     <div class="card">
       <p>GLCM は、決めた方向・距離で<strong>隣り合うボクセルの輝度ペア \((i,j)\) を数えた</strong>行列です。「輝度 \(i\) の隣に輝度 \(j\)」が何回現れたかを表に積み上げます。</p>
       <ol class="mat-steps">
@@ -161,7 +162,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 const SIZE=64,NG=32;
 function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
@@ -187,20 +188,20 @@ const EXPLAIN=[
   {ab:'Sum avg',jp:'和平均',en:'Sum average',desc:'隣接ペアの輝度和 \\(i+j\\) の平均。',up:'明るいペアが多い',down:'暗いペアが多い',tex:'\\mathrm{SA}=\\sum_{k} k\\,p_{i+j}(k)'},
   {ab:'Sum var',jp:'和分散',en:'Sum variance',desc:'輝度和のばらつき（＝Cluster tendency と同値）。',up:'明暗の差が大きい構造',down:'一様',tex:'\\sum_{k}(k-\\mathrm{SA})^2 p_{i+j}(k)'},
   {ab:'Sum ent',jp:'和エントロピー',en:'Sum entropy',desc:'和分布の不確実性。',up:'輝度和が多様',down:'特定の和に集中',tex:'-\\sum_{k} p_{i+j}(k)\\log_2 p_{i+j}(k)'},
-  {ab:'ASM',jp:'二次角モーメント',en:'Angular second moment',desc:'確率の二乗和（行列の集中度）。First-order の Energy とは別物。',up:'均一・周期的テクスチャ',down:'ランダム（分散）',tex:'\\sum_i\\sum_j p_{ij}^2'},
+  {ab:'ASM',jp:'二次角モーメント',en:'Angular second moment',desc:'確率の二乗和（行列の集中度）。強度統計の Energy とは別物。',up:'均一・周期的テクスチャ',down:'ランダム（分散）',tex:'\\sum_i\\sum_j p_{ij}^2'},
   {ab:'Contrast',jp:'コントラスト',en:'Contrast',desc:'隣接輝度差の二乗で重み付けした和。',up:'隣接差が大きい（細かい凹凸・高コントラスト）',down:'均一画像（＝0）',tex:'\\sum_i\\sum_j (i-j)^2 p_{ij}'},
   {ab:'Dissim.',jp:'非類似度',en:'Dissimilarity',desc:'隣接輝度差の絶対値の和（Contrast より緩やか）。',up:'隣接差が大きい',down:'滑らか',tex:'\\sum_i\\sum_j |i-j|\\,p_{ij}'},
   {ab:'ID',jp:'逆差分',en:'Inverse difference',desc:'対角への集中度（分母 \\(1+|i-j|\\)）。局所均一性。',up:'隣接が似た輝度（滑らか）',down:'隣接差が大きい',tex:'\\sum_i\\sum_j \\dfrac{p_{ij}}{1+|i-j|}'},
   {ab:'ID norm',jp:'逆差分・正規化',en:'Normalised inverse difference',desc:'ID を \\(N_g\\) で正規化（0〜1）。',up:'滑らか',down:'コントラストが高い',tex:'\\sum_i\\sum_j \\dfrac{p_{ij}}{1+|i-j|/N_g}'},
   {ab:'IDM',jp:'逆差分モーメント',en:'Inverse difference moment',desc:'対角集中度（分母 \\(1+(i-j)^2\\)）。大きな差をより強く抑える。',up:'局所的に均一',down:'隣接差が大きい',tex:'\\sum_i\\sum_j \\dfrac{p_{ij}}{1+(i-j)^2}'},
   {ab:'IDM norm',jp:'逆差分モーメント・正規化',en:'Normalised inverse difference moment',desc:'IDM の正規化版（0〜1）。',up:'局所均一',down:'高コントラスト',tex:'\\sum_i\\sum_j \\dfrac{p_{ij}}{1+(i-j)^2/N_g^2}'},
-  {ab:'Inv var',jp:'逆分散',en:'Inverse variance',desc:'非対角成分を \\((i-j)^2\\) で割った和。',up:'中程度の差が多い',down:'対角集中 or 極端な差ばかり',tex:'\\sum_{i\\neq j} \\dfrac{p_{ij}}{(i-j)^2}'},
+  {ab:'Inv var',jp:'逆分散',en:'Inverse variance',desc:'非対角成分を \\((i-j)^2\\) で割った和。',up:'わずかな差（|i−j|=1〜2）の隣接が多い（グラデーション等の滑らかな変化）',down:'完全に均一（差0のみ）または差が極端なペアばかり（チェッカー）',tex:'\\sum_{i\\neq j} \\dfrac{p_{ij}}{(i-j)^2}'},
   {ab:'Correl.',jp:'相関',en:'Correlation',desc:'隣接輝度の線形相関 \\([-1,1]\\)。',up:'輝度が滑らかに連続（グラデーション・粗いテクスチャ）',down:'ランダム（≈0）／反相関で負',tex:'\\dfrac{1}{\\sigma^2}\\Big(\\sum_i\\sum_j i\\,j\\,p_{ij}-\\mu^2\\Big),\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij},\\ \\sigma^2=\\sum_i\\sum_j (i-\\mu)^2 p_{ij}'},
   {ab:'Autocorr',jp:'自己相関',en:'Autocorrelation',desc:'\\(i\\,j\\) の重み付き和（明るさと連続性の指標）。',up:'明るく連続した構造',down:'暗い／不連続',tex:'\\sum_i\\sum_j i\\,j\\,p_{ij}'},
   {ab:'Cluster T',jp:'クラスター傾向',en:'Cluster tendency',desc:'\\((i+j-2\\mu)^2\\) モーメント（＝Sum variance）。',up:'明暗のクラスタが目立つ',down:'一様',tex:'\\sum_i\\sum_j (i+j-2\\mu)^2 p_{ij},\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij}'},
-  {ab:'Cluster S',jp:'クラスター陰影',en:'Cluster shade',desc:'\\((i+j-2\\mu)^3\\) モーメント（分布の非対称性）。',up:'明側 or 暗側に大きく偏る',down:'対称（≈0）',tex:'\\sum_i\\sum_j (i+j-2\\mu)^3 p_{ij},\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij}'},
+  {ab:'Cluster S',jp:'クラスター陰影',en:'Cluster shade',desc:'\\((i+j-2\\mu)^3\\) モーメント（分布の非対称性）。対称なら≈0。',up:'分布が明るい側に裾を引く（暗い背景に明るいクラスタ）',down:'暗い側に裾を引く（負に大きい。明るい背景に暗いクラスタ）',tex:'\\sum_i\\sum_j (i+j-2\\mu)^3 p_{ij},\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij}'},
   {ab:'Cluster P',jp:'クラスター突出',en:'Cluster prominence',desc:'\\((i+j-2\\mu)^4\\) モーメント（裾の重さ）。',up:'極端な明暗クラスタがある',down:'平均近くに集中',tex:'\\sum_i\\sum_j (i+j-2\\mu)^4 p_{ij},\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij}'},
-  {ab:'IMC1',jp:'情報量相関1',en:'Information correlation 1',desc:'相互情報量に基づく相関（負〜0）。',up:'隣接輝度に強い依存構造（絶対値が大）',down:'独立に近い（≈0）',tex:'\\dfrac{\\mathrm{HXY}-\\mathrm{HXY1}}{\\max(\\mathrm{HX},\\mathrm{HY})}'},
+  {ab:'IMC1',jp:'情報量相関1',en:'Information correlation 1',desc:'相互情報量に基づく相関（負〜0の符号付き）。',up:'独立・ランダムに近い（0に近い）',down:'隣接輝度に強い依存構造（−1側に負に大きい。チェッカー・グラデーション）',tex:'\\dfrac{\\mathrm{HXY}-\\mathrm{HXY1}}{\\max(\\mathrm{HX},\\mathrm{HY})}'},
   {ab:'IMC2',jp:'情報量相関2',en:'Information correlation 2',desc:'相互情報量に基づく相関 \\([0,1)\\)。',up:'強い構造・依存（1に近い）',down:'ランダム（≈0）',tex:'\\sqrt{1-e^{-2(\\mathrm{HXY2}-\\mathrm{HXY})}}'}
 ];
 function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NGLDM（近傍グレーレベル依存行列）とは？レディオミクスの17特徴量を図解 | Radiomics大全</title>
+  <title>NGLDM（近傍依存行列）とは？テクスチャ解析の17特徴量 | Radiomics大全</title>
   <meta name="description" content="レディオミクス（ラジオミクス）のNGLDM（近傍グレーレベル依存行列）テクスチャ特徴量17種を、合成画像でリアルタイムに学べます。依存度に基づく低/高依存強調・不均一性などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
   <meta name="keywords" content="NGLDM,近傍グレーレベル依存,grey level dependence,Radiomics,テクスチャ解析,dependence emphasis,Sun,IBSI,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
@@ -25,9 +25,10 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"NGLDM（近傍依存行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_ngldm.html"}]}
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=11">
+  <link rel="stylesheet" href="assets.css?v=12">
   <style>
     :root{--fam:#6d28d9;--fam-dark:#4c1d95;--hero1:#4c1d95;--hero2:#6d28d9;--hero3:#0891b2;--hero-span:#c4b5fd;
       --hl1:#ede9fe;--hl2:#cffafe;--hl-border:#6d28d9;--hl-text:#4c1d95;--cmp-even:#f5f3ff;--footer-bg:#4c1d95;}
@@ -55,7 +56,7 @@
     <div class="card">
       <p><strong>NGLDM</strong>は、各ボクセルについて<strong>近傍（Chebyshev距離 \(\delta=1\)）に輝度が「依存」するボクセルがいくつあるか</strong>を数えます。中心と近傍の輝度差が粗さ閾値 \(\alpha\)（既定0）以下なら「依存」。依存数 \(j\)（中心含め最小1）と中心輝度 \(i\) から行列 \(s_{ij}\) を作ります。IBSI <strong>NGLDM</strong> グループは<strong>17特徴量</strong>。</p>
       <div class="highlight">「自分と似た輝度の隣人が何人いるか」——均一領域では依存数が大きく（高依存）、ノイズでは依存数が小さく（低依存）なります。</div>
-      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均、面内8近傍）、\(\alpha=0\)、離散化 FBN（既定 \(N_g=32\)）。右の依存度マップは各ボクセルの依存数を表示します。</p>
+      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均、面内8近傍）、\(\alpha=0\)、離散化 FBN（既定 \(N_g=32\)）。下の実験台の依存度マップは各ボクセルの依存数を表示します。</p>
     </div>
   </section>
 
@@ -74,14 +75,14 @@
           <button class="pat-btn" data-pat="gradient">グラデーション</button>
         </div>
         <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
-          <div><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas id="imgCanvas" width="64" height="64"></canvas></div>
-          <div><label style="display:block;margin-bottom:4px">依存度マップ（依存数 j）</label><canvas id="depCanvas" width="64" height="64"></canvas><div style="display:flex;align-items:center;gap:5px;font-size:.62rem;color:var(--muted);margin-top:4px;width:160px"><span>低 (j=1)</span><span style="flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)"></span><span>高 (j=9)</span></div></div>
+          <div><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
+          <div><label style="display:block;margin-bottom:4px">依存度マップ（依存数 j）</label><canvas role="img" aria-label="依存度マップ。各ボクセルの依存数を表示した画像" id="depCanvas" width="64" height="64"></canvas><div style="display:flex;align-items:center;gap:5px;font-size:.62rem;color:var(--muted);margin-top:4px;width:160px"><span>低 (j=1)</span><span style="flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)"></span><span>高 (j=9)</span></div></div>
         </div>
       </div>
       <div>
         <label style="display:block;margin-bottom:8px">IBSI NGLDM特徴量（17・2D）</label>
         <div class="feat-panel" id="featPanel"></div>
-        <div class="note" style="margin-top:12px">※ 64×64px・FBN \(N_g=32\)・面内8近傍・\(\alpha=0\)</div>
+        <div class="note" style="margin-top:12px">※ 64×64ボクセル・FBN \(N_g=32\)・面内8近傍・\(\alpha=0\)</div>
       </div>
     </div></div>
   </section>
@@ -126,7 +127,7 @@
       <div class="legend-dots">
         <span><i style="background:#fff"></i>輝度1</span><span><i style="background:#ddd6fe"></i>輝度2（依存）</span><span><i style="background:#c4b5fd;border-color:var(--fam)"></i>中心</span>
       </div>
-      <div class="note" style="margin-top:10px">均一領域では依存数 \(j\) が大きく（<strong>高依存=HDE</strong>）、ノイズでは小さく（<strong>低依存=LDE</strong>）。右の実験台の依存度マップは各ボクセルの \(j\) を表示します。</div>
+      <div class="note" style="margin-top:10px">均一領域では依存数 \(j\) が大きく（<strong>高依存=HDE</strong>）、ノイズでは小さく（<strong>低依存=LDE</strong>）。上の実験台の依存度マップは各ボクセルの \(j\) を表示します。</div>
     </div>
   </section>
 
@@ -148,7 +149,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 const SIZE=64,NG=32;
 function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}

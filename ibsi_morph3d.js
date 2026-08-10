@@ -73,54 +73,100 @@ function eig3(A) {
 }
 function eig3sym(A) { return eig3(A).val; }
 
-/* 3D convex hull (incremental, with tiny jitter to avoid voxel coplanarity).
+/* 3D convex hull (quickhull; farthest-point-first).
+   ボクセル由来メッシュは同一平面上の格子点を大量に含むため、任意順の逐次挿入では
+   面の向き判定が壊れて誤った凸包を返すことがある（例: 立方体で体積が2倍超）。
+   最遠点優先 + スケール比例の許容誤差で共面点を安全に無視する。
    returns {volume, area} */
 function convexHull3D(rawPoints) {
   // dedupe (mesh vertices are shared across triangles → many duplicates)
-  const seen = new Set(); const points = [];
-  for (const p of rawPoints) { const k = p[0].toFixed(4) + ',' + p[1].toFixed(4) + ',' + p[2].toFixed(4); if (!seen.has(k)) { seen.add(k); points.push(p); } }
-  const n = points.length;
+  const seen = new Set(); const P = [];
+  for (const p of rawPoints) { const k = p[0].toFixed(4) + ',' + p[1].toFixed(4) + ',' + p[2].toFixed(4); if (!seen.has(k)) { seen.add(k); P.push(p); } }
+  const n = P.length;
   if (n < 4) return { volume: 0, area: 0 };
-  // jitter
-  let seed = 12345; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed / 4294967296 - 0.5) * 1e-6; };
-  const P = points.map(p => [p[0] + rnd(), p[1] + rnd(), p[2] + rnd()]);
-  // initial tetra: find 4 non-coplanar
-  let i0 = 0, i1 = 1;
-  let i2 = -1;
-  for (let i = 2; i < n; i++) { const c = cross(sub(P[i1], P[i0]), sub(P[i], P[i0])); if (norm(c) > 1e-9) { i2 = i; break; } }
-  if (i2 < 0) return { volume: 0, area: 0 };
-  let nrm = cross(sub(P[i1], P[i0]), sub(P[i2], P[i0])); let i3 = -1;
-  for (let i = 2; i < n; i++) { if (i === i2) continue; if (Math.abs(dot(sub(P[i], P[i0]), nrm)) > 1e-9) { i3 = i; break; } }
-  if (i3 < 0) return { volume: 0, area: 0 };
-  // faces: each {a,b,c} indices with outward normal
-  let faces = [];
-  function addFace(a, b, c, interior) {
-    let no = cross(sub(P[b], P[a]), sub(P[c], P[a]));
-    if (dot(sub(interior, P[a]), no) > 0) { const t = b; b = c; c = t; no = cross(sub(P[b], P[a]), sub(P[c], P[a])); }
-    const ln = norm(no) || 1; faces.push({ a, b, c, n: [no[0]/ln, no[1]/ln, no[2]/ln] }); // normalized -> visibility dot is true distance
+  // scale-aware tolerance
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const p of P) for (let a = 0; a < 3; a++) { if (p[a] < lo[a]) lo[a] = p[a]; if (p[a] > hi[a]) hi[a] = p[a]; }
+  const diag = Math.sqrt((hi[0]-lo[0])**2 + (hi[1]-lo[1])**2 + (hi[2]-lo[2])**2);
+  const EPS = Math.max(1e-9, diag * 1e-7);
+  // 初期4頂点: 軸端点の最遠ペア → 直線から最遠 → 平面から最遠
+  const ext = [];
+  for (let a = 0; a < 3; a++) {
+    let imin = 0, imax = 0;
+    for (let i = 1; i < n; i++) { if (P[i][a] < P[imin][a]) imin = i; if (P[i][a] > P[imax][a]) imax = i; }
+    ext.push(imin, imax);
   }
-  const VEPS = 1e-4; // mm: points within this of a face are coplanar (ignore jitter)
-  const cen = [(P[i0][0]+P[i1][0]+P[i2][0]+P[i3][0])/4,(P[i0][1]+P[i1][1]+P[i2][1]+P[i3][1])/4,(P[i0][2]+P[i1][2]+P[i2][2]+P[i3][2])/4];
-  addFace(i0,i1,i2,cen); addFace(i0,i1,i3,cen); addFace(i0,i2,i3,cen); addFace(i1,i2,i3,cen);
-  const used = new Set([i0,i1,i2,i3]);
+  let i0 = ext[0], i1 = ext[1], best = -1;
+  for (let u = 0; u < ext.length; u++) for (let v = u + 1; v < ext.length; v++) {
+    const d = norm(sub(P[ext[u]], P[ext[v]]));
+    if (d > best) { best = d; i0 = ext[u]; i1 = ext[v]; }
+  }
+  if (best < EPS) return { volume: 0, area: 0 };
+  const d01 = sub(P[i1], P[i0]), l01 = norm(d01) || 1;
+  let i2 = -1; best = EPS;
   for (let i = 0; i < n; i++) {
-    if (used.has(i)) continue;
-    const p = P[i];
-    const vis = faces.filter(f => dot(sub(p, P[f.a]), f.n) > VEPS);
-    if (vis.length === 0) continue;
-    // horizon edges (edges bordering exactly one visible face)
+    if (i === i0 || i === i1) continue;
+    const d = norm(cross(d01, sub(P[i], P[i0]))) / l01;
+    if (d > best) { best = d; i2 = i; }
+  }
+  if (i2 < 0) return { volume: 0, area: 0 };
+  let n0 = cross(sub(P[i1], P[i0]), sub(P[i2], P[i0])); const ln0 = norm(n0) || 1;
+  n0 = [n0[0]/ln0, n0[1]/ln0, n0[2]/ln0];
+  let i3 = -1; best = EPS;
+  for (let i = 0; i < n; i++) {
+    if (i === i0 || i === i1 || i === i2) continue;
+    const d = Math.abs(dot(sub(P[i], P[i0]), n0));
+    if (d > best) { best = d; i3 = i; }
+  }
+  if (i3 < 0) return { volume: 0, area: 0 };
+  // 内部参照点 = 全点重心（常に凸包内部にある）
+  const C = [0, 0, 0];
+  for (const p of P) { C[0] += p[0]; C[1] += p[1]; C[2] += p[2]; }
+  C[0] /= n; C[1] /= n; C[2] /= n;
+  function mkFace(a, b, c) {
+    let no = cross(sub(P[b], P[a]), sub(P[c], P[a]));
+    if (dot(sub(C, P[a]), no) > 0) { const t = b; b = c; c = t; no = cross(sub(P[b], P[a]), sub(P[c], P[a])); }
+    const ln = norm(no) || 1;
+    return { a, b, c, n: [no[0]/ln, no[1]/ln, no[2]/ln], out: [], far: -1, fd: 0, dead: false };
+  }
+  let faces = [mkFace(i0, i1, i2), mkFace(i0, i1, i3), mkFace(i0, i2, i3), mkFace(i1, i2, i3)];
+  const onHull = new Set([i0, i1, i2, i3]);
+  // 各点を「最も外側にある面」の outside 集合へ（EPS 以内は凸包上とみなし捨てる）
+  function assign(indices, targets) {
+    for (const i of indices) {
+      if (onHull.has(i)) continue;
+      let bf = null, bd = EPS;
+      for (const f of targets) {
+        if (f.dead) continue;
+        const d = dot(sub(P[i], P[f.a]), f.n);
+        if (d > bd) { bd = d; bf = f; }
+      }
+      if (bf) { bf.out.push(i); if (bd > bf.fd) { bf.fd = bd; bf.far = i; } }
+    }
+  }
+  const all = []; for (let i = 0; i < n; i++) all.push(i);
+  assign(all, faces);
+  for (let guard = 0; guard < 4 * n; guard++) {
+    let fw = null;
+    for (const f of faces) if (!f.dead && f.out.length) { fw = f; break; }
+    if (!fw) break;
+    const pi = fw.far, p = P[pi];
+    const vis = [];
+    for (const f of faces) if (!f.dead && dot(sub(p, P[f.a]), f.n) > EPS) vis.push(f);
     const edgeCount = new Map();
     const key = (u, v) => u < v ? u + '_' + v : v + '_' + u;
-    for (const f of vis) { for (const [u, v] of [[f.a,f.b],[f.b,f.c],[f.c,f.a]]) { const k = key(u, v); edgeCount.set(k, (edgeCount.get(k) || 0) + 1); } }
-    const visSet = new Set(vis);
-    faces = faces.filter(f => !visSet.has(f));
-    // interior reference point = centroid of remaining + p (approx); use overall centroid
-    for (const f of vis) {
-      for (const [u, v] of [[f.a,f.b],[f.b,f.c],[f.c,f.a]]) {
-        if (edgeCount.get(key(u, v)) === 1) addFace(u, v, i, cen);
-      }
+    for (const f of vis) for (const [u, v] of [[f.a, f.b], [f.b, f.c], [f.c, f.a]]) {
+      const k = key(u, v); edgeCount.set(k, (edgeCount.get(k) || 0) + 1);
     }
-    used.add(i);
+    const orphans = [];
+    for (const f of vis) { f.dead = true; for (const q of f.out) if (q !== pi) orphans.push(q); f.out = []; }
+    onHull.add(pi);
+    const fresh = [];
+    for (const f of vis) for (const [u, v] of [[f.a, f.b], [f.b, f.c], [f.c, f.a]])
+      if (edgeCount.get(key(u, v)) === 1) fresh.push(mkFace(u, v, pi));
+    faces = faces.filter(f => !f.dead);
+    faces.push(...fresh);
+    assign(orphans, faces);
   }
   let vol = 0, area = 0;
   for (const f of faces) {
