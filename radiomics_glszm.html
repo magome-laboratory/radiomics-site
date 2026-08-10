@@ -21,8 +21,8 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"LearningResource","name":"GLSZM（グレーレベルサイズゾーン行列）特徴量",
-   "inLanguage":"ja","about":"Radiomics GLSZM texture features (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全"},
+  {"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html","@id":"https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html","isAccessibleForFree":true,"learningResourceType":"interactive simulation","name":"GLSZM（グレーレベルサイズゾーン行列）特徴量",
+   "inLanguage":"ja","about":"Radiomics GLSZM texture features (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全","url":"https://magome-laboratory.github.io/radiomics-site/"},
    "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
   </script>
   <script type="application/ld+json">
@@ -30,10 +30,12 @@
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
    {"@type":"ListItem","position":2,"name":"GLSZM（サイズゾーン行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html"}]}
   </script>
-  <link rel="stylesheet" href="assets.css?v=10">
+  <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="assets.css?v=11">
   <style>
-    :root{--fam:#d97706;--fam-dark:#78350f;--hero1:#b45309;--hero2:#d97706;--hero3:#f59e0b;--hero-span:#fde68a;
-      --hl1:#fef3c7;--hl2:#fde68a;--hl-border:#d97706;--hl-text:#78350f;--cmp-even:#fffbeb;--footer-bg:#78350f;}
+    :root{--fam:#92400e;--fam-dark:#78350f;--hero1:#5c2708;--hero2:#92400e;--hero3:#c2620a;--hero-span:#fef3c7;
+      --hl1:#fef3c7;--hl2:#fde68a;--hl-border:#92400e;--hl-text:#78350f;--cmp-even:#fffbeb;--footer-bg:#78350f;}
     #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
     #zoneCanvas{width:160px;height:160px;border:2px solid var(--border)}
     .feat-val .fval{color:#78350f}
@@ -53,7 +55,7 @@
   <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
 </svg>
 
-<nav class="sticky-nav" data-active="glszm"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
+<nav class="sticky-nav" aria-label="特徴量グループ" data-active="glszm"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
   <div class="note" style="margin:24px 0 -10px">🔰 <strong>はじめての方へ：</strong>Radiomics（レディオミクス／ラジオミクス）とは何か・なぜ重要かは<a href="radiomics_basics.html">レディオミクス入門</a>で解説しています。「離散化」「ROI」などの前提用語もそちらでどうぞ。</div>
@@ -161,7 +163,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 <script>
 const SIZE=64,NG=32;
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ===== SEO ===== -->
-  <title>レディオミクス（ラジオミクス・Radiomics）とは？仕組み・歴史・応用をゼロから図解 | Radiomics大全</title>
+  <title>レディオミクス（ラジオミクス）とは？仕組みと歴史を図解 | Radiomics大全</title>
   <meta name="description" content="レディオミクス（ラジオミクス、Radiomics）とは、CT・MRI・PET画像から腫瘍の特徴量を大量に抽出し、予後や治療効果を予測する解析手法。2つの腫瘍の物語から、歴史・IBSI標準化・臨床応用・限界・PyRadiomics等の無料ツールまで、参考文献付きでゼロから解説します。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <meta name="robots" content="index,follow">
@@ -59,12 +59,14 @@
   ]}
   </script>
 
-  <link rel="stylesheet" href="assets.css?v=10">
+  <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="assets.css?v=11">
   <style>
     :root{
-      --fam:#0d9488;--fam-dark:#115e59;
-      --hero1:#134e4a;--hero2:#0d9488;--hero3:#0891b2;--hero-span:#99f6e4;
-      --hl1:#f0fdfa;--hl2:#ccfbf1;--hl-border:#0d9488;--hl-text:#134e4a;
+      --fam:#0f766e;--fam-dark:#115e59;
+      --hero1:#0f3d3a;--hero2:#0f766e;--hero3:#0e7490;--hero-span:#ccfbf1;
+      --hl1:#f0fdfa;--hl2:#ccfbf1;--hl-border:#0f766e;--hl-text:#134e4a;
       --cmp-even:#f0fdfa;--footer-bg:#134e4a;
     }
     .hero .lead{font-size:clamp(1rem,2.2vw,1.25rem);margin-top:8px;line-height:1.9}
@@ -82,7 +84,7 @@
     .story-canvases .canvas-box{align-items:center}
     .story-canvases canvas{width:110px;height:110px;border:2px solid var(--border);transition:width .3s,height .3s}
     .story-canvases.zoomed canvas{width:230px;height:230px}
-    .story-zoom{display:block;margin:10px auto 0;background:var(--fam);color:#fff;border:none;border-radius:22px;padding:9px 22px;font-size:.88rem;font-weight:700;cursor:pointer}
+    .story-zoom{display:block;margin:10px auto 0;background:var(--fam-dark);color:#fff;border:none;border-radius:22px;padding:9px 22px;font-size:.88rem;font-weight:700;cursor:pointer}
     .story-zoom:hover{background:var(--fam-dark)}
     /* 健康診断表 */
     .karte{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;margin:16px 0}
@@ -141,6 +143,9 @@
     .faq summary::after{content:'＋';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--fam);font-weight:800}
     .faq details[open] summary::after{content:'−'}
     .faq details p{padding:0 18px 14px;font-size:.87rem;margin:0}
+    sup a{color:var(--fam);text-decoration:none;font-weight:700}
+    sup a:hover{text-decoration:underline}
+    .refs li:target{background:var(--hl1);border-radius:6px;padding:4px 8px;margin-left:-8px}
     /* 参考文献 */
     .refs{font-size:.82rem;color:var(--text);padding-left:26px}
     .refs li{margin-bottom:9px;line-height:1.65}
@@ -161,10 +166,10 @@
   <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
 </svg>
 
-<nav class="sticky-nav" data-active="basics"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
+<nav class="sticky-nav" aria-label="特徴量グループ" data-active="basics"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <div class="toc-chips">
-  <a href="#tldr">30秒まとめ</a><a href="#story">2つの腫瘍</a><a href="#what">定義</a><a href="#why">なぜ生まれた？</a><a href="#history">歴史</a><a href="#demo">触ってみる</a><a href="#flow">ワークフロー</a><a href="#apps">何ができる？</a><a href="#limits">限界と課題</a><a href="#tools">始め方</a><a href="#route">学習ルート</a><a href="#faq">FAQ</a>
+  <a href="#tldr">30秒まとめ</a><a href="#story">2つの腫瘍</a><a href="#what">定義</a><a href="#why">なぜ生まれた？</a><a href="#history">歴史</a><a href="#demo">触ってみる</a><a href="#flow">ワークフロー</a><a href="#apps">何ができる？</a><a href="#limits">限界と課題</a><a href="#tools">始め方</a><a href="#route">学習ルート</a><a href="#faq">FAQ</a><a href="#refs">参考文献</a>
 </div>
 
 <main>
@@ -174,7 +179,7 @@
     <div class="section-label">30秒まとめ</div>
     <h2>まず結論：レディオミクス（Radiomics）とは？</h2>
     <div class="card">
-      <div class="highlight"><strong>レディオミクス（radiomics）</strong>とは、CT・MRI・PETなどの医用画像から、人の目では捉えきれない<strong>数百〜数千個の定量的な特徴量</strong>を自動で抽出し、腫瘍の性質・治療効果・予後の予測に役立てる解析手法です<sup>[1,2,3]</sup>。</div>
+      <div class="highlight"><strong>レディオミクス（radiomics）</strong>とは、CT・MRI・PETなどの医用画像から、人の目では捉えきれない<strong>数百〜数千個の定量的な特徴量</strong>を自動で抽出し、腫瘍の性質・治療効果・予後の予測に役立てる解析手法です<sup><a href="#ref1">[1]</a>, <a href="#ref2">[2]</a>, <a href="#ref3">[3]</a></sup>。</div>
       <ul style="font-size:.92rem;margin:14px 0 14px 22px">
         <li>画像を「<strong>見る写真</strong>」から「<strong>測るデータ</strong>」へ変える技術</li>
         <li><strong>非侵襲</strong>（体を傷つけない）で、<strong>腫瘍全体</strong>を、治療前後で<strong>何度でも</strong>調べられる</li>
@@ -213,7 +218,7 @@
     <div class="section-label">定義</div>
     <h2>「画像は写真ではなく、データである」</h2>
     <div class="card">
-      <p>レディオミクスの発想を一言で表したのが、代表的な総説<sup>[3]</sup>のタイトルにもなった次の標語です：<strong>「Images are more than pictures, they are data（画像は単なる写真ではなく、データである）」</strong>。</p>
+      <p>レディオミクスの発想を一言で表したのが、代表的な総説<sup><a href="#ref3">[3]</a></sup>のタイトルにもなった次の標語です：<strong>「Images are more than pictures, they are data（画像は単なる写真ではなく、データである）」</strong>。</p>
       <p>CT画像の1点1点（<strong>ボクセル</strong>＝3D版の画素。CTなら約1mm角のサイコロ1個）には数値が入っています。直径3cmの腫瘍なら、その中には<strong>数千〜数万個</strong>のボクセル＝数値が詰まっています。レディオミクスはこの数値の集まりから、腫瘍の「個性」を表すたくさんの特徴量を計算します。ちょうど、<strong>腫瘍のプロフィール表（カルテ）</strong>を作るようなイメージです。</p>
       <div class="karte">
         <div class="canvas-box"><label>Bさんの腫瘍</label><canvas id="karteTumor" width="64" height="64" aria-label="腫瘍の合成CT画像" style="width:104px;height:104px;border:1px solid var(--border)"></canvas></div>
@@ -241,7 +246,7 @@
     <h2>なぜ生まれたのか——生検の限界と、“まだら”な腫瘍</h2>
     <div class="card">
       <h3 style="margin-top:0">腫瘍は一枚岩ではない</h3>
-      <p>がんの組織は、1つの腫瘍の中でも場所によって細胞の顔つきや遺伝子の変化が異なることが知られています（<strong>腫瘍内不均一性</strong>）。低酸素の領域、増殖の速い領域、治療に抵抗する領域——マーブル模様（大理石模様）のように、中身は“まだら”なのです。この不均一性こそが治療抵抗性や予後に関わると考えられています<sup>[1]</sup>。</p>
+      <p>がんの組織は、1つの腫瘍の中でも場所によって細胞の顔つきや遺伝子の変化が異なることが知られています（<strong>腫瘍内不均一性</strong>）。低酸素の領域、増殖の速い領域、治療に抵抗する領域——マーブル模様（大理石模様）のように、中身は“まだら”なのです。この不均一性こそが治療抵抗性や予後に関わると考えられています<sup><a href="#ref1">[1]</a></sup>。</p>
       <h3>生検だけでは、腫瘍の「全体」はわからない</h3>
       <div class="vs-grid">
         <div class="vs-card vs-biopsy">
@@ -273,12 +278,12 @@
     <div class="card">
       <p>「画像の質感を数値にする」アイデア自体は半世紀前からありました。それが<strong>2012年に「radiomics」という名前を得て</strong>、大規模データと機械学習の時代に一気に花開きます。</p>
       <ol class="timeline">
-        <li><span class="yr">1973</span><div class="tl-t">テクスチャ解析の誕生</div><div class="tl-d">Haralick らが画像の質感（テクスチャ）を数値化する特徴量を提案<sup>[4]</sup>。隣り合う画素の明るさの組み合わせから質感を測る GLCM（共起行列。学習ルートの Step 4 で体験できます）など、現在のレディオミクスの土台となる。</div></li>
-        <li><span class="yr">2012</span><div class="tl-t">「radiomics」命名</div><div class="tl-d">Lambin らが、医用画像から多数の特徴量を大量抽出して解析する枠組みを「radiomics」と名付けて提唱<sup>[1]</sup>。同年 Kumar らがワークフローと課題を整理<sup>[2]</sup>。</div></li>
-        <li><span class="yr">2014</span><div class="tl-t">大規模実証</div><div class="tl-d">Aerts らが肺がん・頭頸部がん1,019例のCTから440特徴量を抽出し、画像特徴量だけで生存期間を層別化できることを独立データで実証<sup>[5]</sup>。レディオミクスの有用性を世界に示した記念碑的研究。</div></li>
-        <li><span class="yr">2016</span><div class="tl-t">「画像はデータである」</div><div class="tl-d">Gillies らの総説「Images are more than pictures, they are data」<sup>[3]</sup>が分野の理念を確立。分野で最も引用される総説の一つ。</div></li>
-        <li><span class="yr">2017</span><div class="tl-t">ツールの民主化</div><div class="tl-d">オープンソースのPython特徴量抽出ライブラリ <strong>PyRadiomics</strong> の論文が発表<sup>[6]</sup>。誰でも同じ計算を再現できる環境が広まる。</div></li>
-        <li><span class="yr">2020</span><div class="tl-t">国際標準化（IBSI）</div><div class="tl-d">研究ごとにバラバラだった特徴量の定義を、国際イニシアチブ <strong>IBSI</strong> が標準化し参照値を確立<sup>[7]</sup>。本サイトの計算もこの標準に準拠。</div></li>
+        <li><span class="yr">1973</span><div class="tl-t">テクスチャ解析の誕生</div><div class="tl-d">Haralick らが画像の質感（テクスチャ）を数値化する特徴量を提案<sup><a href="#ref4">[4]</a></sup>。隣り合う画素の明るさの組み合わせから質感を測る GLCM（共起行列。学習ルートの Step 4 で体験できます）など、現在のレディオミクスの土台となる。</div></li>
+        <li><span class="yr">2012</span><div class="tl-t">「radiomics」命名</div><div class="tl-d">Lambin らが、医用画像から多数の特徴量を大量抽出して解析する枠組みを「radiomics」と名付けて提唱<sup><a href="#ref1">[1]</a></sup>。同年 Kumar らがワークフローと課題を整理<sup><a href="#ref2">[2]</a></sup>。</div></li>
+        <li><span class="yr">2014</span><div class="tl-t">大規模実証</div><div class="tl-d">Aerts らが肺がん・頭頸部がん1,019例のCTから440特徴量を抽出し、画像特徴量だけで生存期間を層別化できることを独立データで実証<sup><a href="#ref5">[5]</a></sup>。レディオミクスの有用性を世界に示した記念碑的研究。</div></li>
+        <li><span class="yr">2016</span><div class="tl-t">「画像はデータである」</div><div class="tl-d">Gillies らの総説「Images are more than pictures, they are data」<sup><a href="#ref3">[3]</a></sup>が分野の理念を確立。分野で最も引用される総説の一つ。</div></li>
+        <li><span class="yr">2017</span><div class="tl-t">ツールの民主化</div><div class="tl-d">オープンソースのPython特徴量抽出ライブラリ <strong>PyRadiomics</strong> の論文が発表<sup><a href="#ref6">[6]</a></sup>。誰でも同じ計算を再現できる環境が広まる。</div></li>
+        <li><span class="yr">2020</span><div class="tl-t">国際標準化（IBSI）</div><div class="tl-d">研究ごとにバラバラだった特徴量の定義を、国際イニシアチブ <strong>IBSI</strong> が標準化し参照値を確立<sup><a href="#ref7">[7]</a></sup>。本サイトの計算もこの標準に準拠。</div></li>
       </ol>
     </div>
   </section>
@@ -315,7 +320,7 @@
             <circle id="survMarker" cx="260" cy="70" r="7" fill="#fff" stroke="#334155" stroke-width="3"/>
             <text x="42" y="228" font-size="10.5" fill="#94a3b8">※ 概念を示す模式図です（実測データではありません）</text>
           </svg>
-          <p style="font-size:.85rem;margin-top:8px">実際の研究では、こうした特徴量の組み合わせ（シグネチャ）で患者さんを<strong>予後の良い群・悪い群に層別化</strong>できることが、肺がん・頭頸部がんの独立データで示されています<sup>[5]</sup>。マーカー（●）は「いまの画像がどちらの群に近いか」のイメージです。</p>
+          <p style="font-size:.85rem;margin-top:8px">実際の研究では、こうした特徴量の組み合わせ（シグネチャ）で患者さんを<strong>予後の良い群・悪い群に層別化</strong>できることが、肺がん・頭頸部がんの独立データで示されています<sup><a href="#ref5">[5]</a></sup>。マーカー（●）は「いまの画像がどちらの群に近いか」のイメージです。</p>
         </div>
       </div>
       <div class="note">Entropy（エントロピー）＝画像の輝度がどれだけ「予測しにくい＝ばらばら」かを表す情報理論の指標。Contrast＝隣り合う画素の明暗差の大きさ。それぞれ<a href="radiomics_ih.html">強度ヒストグラム</a>・<a href="radiomics_glcm.html">GLCM</a>のページで数式から学べます。本ページの数値は64×64の合成画像から実際に計算した値ですが、腫瘍の良悪性を直接示すものではありません。</div>
@@ -327,7 +332,7 @@
     <div class="section-label">仕組み</div>
     <h2>画像が「数字」になるまで——5つのステップ</h2>
     <div class="card">
-      <p>Aさん・Bさんの画像が特徴量になるまでの流れは、世界共通でおおよそ次の5段階です<sup>[2]</sup>。</p>
+      <p>Aさん・Bさんの画像が特徴量になるまでの流れは、世界共通でおおよそ次の5段階です<sup><a href="#ref2">[2]</a></sup>。</p>
       <ol class="mat-steps" style="margin-top:14px">
         <li><strong>画像取得</strong>——CT・MRI・PETで撮像する。装置や撮像条件で画質が変わるため、条件の標準化が重要（→後述『限界と課題』の壁1・再現性につながります）。</li>
         <li><strong>領域抽出（セグメンテーション）</strong>——「どこからどこまでが腫瘍か」の輪郭を描き、解析対象の領域（<strong>ROI</strong>: Region of Interest）を決める。手動でも、AIによる自動でも。</li>
@@ -335,7 +340,7 @@
         <li><strong>特徴量抽出</strong>——形状・明るさ・質感（テクスチャ）など数百の特徴量を計算する。<strong>本サイトの主役はここ</strong>。本サイトでは11グループ・172特徴量（本サイトの数え方）をすべてのページで体験できます。</li>
         <li><strong>モデル構築</strong>——特徴量と診療情報（予後・治療効果など）を機械学習・統計で結びつけ、予測モデル＝画像バイオマーカーに仕立てる。</li>
       </ol>
-      <div class="note"><strong>IBSIとは「ものさし合わせ」。</strong>同じ「まだら度」でも、計算方法が研究ごとに少しずつ違うと結果を比較できません。体温計がメーカーごとに違う値を出したら診断に使えないのと同じです。そこで国際イニシアチブ <strong>IBSI</strong>（Image Biomarker Standardisation Initiative）が特徴量の標準定義と参照値を定めました<sup>[7]</sup>。本サイトの計算はIBSIのデジタルファントム参照値で検証しています。</div>
+      <div class="note"><strong>IBSIとは「ものさし合わせ」。</strong>同じ「まだら度」でも、計算方法が研究ごとに少しずつ違うと結果を比較できません。体温計がメーカーごとに違う値を出したら診断に使えないのと同じです。そこで国際イニシアチブ <strong>IBSI</strong>（Image Biomarker Standardisation Initiative）が特徴量の標準定義と参照値を定めました<sup><a href="#ref7">[7]</a></sup>。本サイトの計算はIBSIのデジタルファントム参照値で検証しています。</div>
     </div>
   </section>
 
@@ -349,22 +354,22 @@
         <div class="app-card">
           <h4>🔍 術前のリンパ節転移予測</h4>
           <p>大腸がんのCT画像の特徴量と臨床情報を組み合わせ、手術前にリンパ節転移の有無を個別予測するモデルを構築。</p>
-          <span class="ref">Huang YQ et al. <i>J Clin Oncol</i> 2016<sup>[8]</sup></span>
+          <span class="ref">Huang YQ et al. <i>J Clin Oncol</i> 2016<sup><a href="#ref8">[8]</a></sup></span>
         </div>
         <div class="app-card">
           <h4>📈 予後（生存期間）の予測</h4>
           <p>治療前CTの特徴量シグネチャだけで、肺がん・頭頸部がんの患者を生存期間の長い群・短い群に層別化。</p>
-          <span class="ref">Aerts HJWL et al. <i>Nat Commun</i> 2014<sup>[5]</sup></span>
+          <span class="ref">Aerts HJWL et al. <i>Nat Commun</i> 2014<sup><a href="#ref5">[5]</a></sup></span>
         </div>
         <div class="app-card">
           <h4>💊 免疫療法の効果予測</h4>
           <p>CT画像から腫瘍に浸潤する免疫細胞（CD8陽性T細胞）の多さを推定し、免疫チェックポイント阻害薬の効果との関連を実証。</p>
-          <span class="ref">Sun R et al. <i>Lancet Oncol</i> 2018<sup>[9]</sup></span>
+          <span class="ref">Sun R et al. <i>Lancet Oncol</i> 2018<sup><a href="#ref9">[9]</a></sup></span>
         </div>
         <div class="app-card">
           <h4>☢️ 放射線治療のリスク層別化</h4>
           <p>肺腺がんの治療前CTの特徴量から遠隔転移のリスクを予測し、治療強度の個別化につなげる研究。</p>
-          <span class="ref">Coroller TP et al. <i>Radiother Oncol</i> 2015<sup>[10]</sup></span>
+          <span class="ref">Coroller TP et al. <i>Radiother Oncol</i> 2015<sup><a href="#ref10">[10]</a></sup></span>
         </div>
       </div>
     </div>
@@ -376,13 +381,13 @@
     <h2>万能ではない——3つの壁と、標準化のいま</h2>
     <div class="card">
       <h3 style="margin-top:0">壁1：再現性——撮像条件で数値が変わる</h3>
-      <p>同じ腫瘍でも、CT装置・撮像条件・再構成条件・輪郭の描き方が変わると、特徴量の値が変わってしまうことがあります。系統的レビューでは、特徴量ごとに再現性に大きな差があることが示されています<sup>[11]</sup>。<strong>だからこそIBSIによる「ものさし合わせ」が必要</strong>なのです。</p>
+      <p>同じ腫瘍でも、CT装置・撮像条件・再構成条件・輪郭の描き方が変わると、特徴量の値が変わってしまうことがあります。系統的レビューでは、特徴量ごとに再現性に大きな差があることが示されています<sup><a href="#ref11">[11]</a></sup>。<strong>だからこそIBSIによる「ものさし合わせ」が必要</strong>なのです。</p>
       <h3>壁2：過学習——特徴量の数が症例数より多い</h3>
       <p>数百〜数千個の特徴量に対して、症例が数十〜数百例しかないことも珍しくありません。この状況では、偶然の相関を「発見」してしまう<strong>過学習</strong>の危険が高まります。クラスに50人いれば、誕生日が同じペアがたまたま見つかるのと同じ理屈です。</p>
       <h3>壁3：外部検証——他の施設でも通用するか</h3>
-      <p>1つの施設のデータで作ったモデルが、別の施設・別の装置のデータでも機能するかは、独立データでの<strong>外部検証</strong>で確かめる必要があります。研究の質を採点するチェックリスト <strong>RQS</strong>（Radiomics Quality Score）でも、外部検証は中核要件です<sup>[12]</sup>。</p>
+      <p>1つの施設のデータで作ったモデルが、別の施設・別の装置のデータでも機能するかは、独立データでの<strong>外部検証</strong>で確かめる必要があります。研究の質を採点するチェックリスト <strong>RQS</strong>（Radiomics Quality Score）でも、外部検証は中核要件です<sup><a href="#ref12">[12]</a></sup>。</p>
       <h3>ディープラーニングとの関係——対立ではなく補完</h3>
-      <p>人間が数式で設計した特徴量を使う従来型レディオミクスに対し、ディープラーニングは特徴の抽出自体をデータから自動学習します<sup>[13]</sup>。どちらが優れているという単純な話ではなく、解釈のしやすさ（従来型）と表現力（ディープラーニング）を組み合わせる研究が進んでいます。</p>
+      <p>人間が数式で設計した特徴量を使う従来型レディオミクスに対し、ディープラーニングは特徴の抽出自体をデータから自動学習します<sup><a href="#ref13">[13]</a></sup>。どちらが優れているという単純な話ではなく、解釈のしやすさ（従来型）と表現力（ディープラーニング）を組み合わせる研究が進んでいます。</p>
       <div class="highlight">まとめ：レディオミクスは「撮り済みの画像から新しい価値を取り出す」強力な発想。ただし<strong>標準化・検証と二人三脚</strong>で進めるべき、発展途上の分野でもあります。</div>
     </div>
   </section>
@@ -397,9 +402,9 @@
         <table class="cmp-table tool-table">
           <thead><tr><th>ツール</th><th>難易度</th><th>特徴</th></tr></thead>
           <tbody>
-            <tr><td><a href="https://www.lifexsoft.org/" target="_blank" rel="noopener">LIFEx</a></td><td>★ 入門</td><td style="text-align:left">プログラミング不要のGUIソフト<sup>[14]</sup>。PET・CT・MRIに対応し、クリック操作で特徴量を計算できる。最初の1本に最適。</td></tr>
+            <tr><td><a href="https://www.lifexsoft.org/" target="_blank" rel="noopener">LIFEx</a></td><td>★ 入門</td><td style="text-align:left">プログラミング不要のGUIソフト<sup><a href="#ref14">[14]</a></sup>。PET・CT・MRIに対応し、クリック操作で特徴量を計算できる。最初の1本に最適。</td></tr>
             <tr><td><a href="https://www.slicer.org/" target="_blank" rel="noopener">3D Slicer</a></td><td>★★ 中級</td><td style="text-align:left">無料の画像解析プラットフォーム。Radiomics拡張（SlicerRadiomics）を入れると、ROI描画から特徴量抽出までGUIで一貫して行える。</td></tr>
-            <tr><td><a href="https://pyradiomics.readthedocs.io/" target="_blank" rel="noopener">PyRadiomics</a></td><td>★★★ 上級</td><td style="text-align:left">オープンソースのPythonライブラリ<sup>[6]</sup>。研究論文で最も広く使われ、フィルタ画像を含め1画像あたり約1,500特徴量を抽出できる。</td></tr>
+            <tr><td><a href="https://pyradiomics.readthedocs.io/" target="_blank" rel="noopener">PyRadiomics</a></td><td>★★★ 上級</td><td style="text-align:left">オープンソースのPythonライブラリ<sup><a href="#ref6">[6]</a></sup>。研究論文で最も広く使われ、フィルタ画像を含め1画像あたり約1,500特徴量を抽出できる。</td></tr>
           </tbody>
         </table>
       </div>
@@ -464,21 +469,21 @@
     <h2>もっと学ぶための文献リスト</h2>
     <div class="card">
       <ol class="refs">
-        <li>Lambin P, et al. Radiomics: extracting more information from medical images using advanced feature analysis. <i>Eur J Cancer</i>. 2012;48(4):441-446. <a href="https://doi.org/10.1016/j.ejca.2011.11.036" target="_blank" rel="noopener">doi:10.1016/j.ejca.2011.11.036</a> <span class="jp">——「radiomics」を命名・提唱した論文</span></li>
-        <li>Kumar V, et al. Radiomics: the process and the challenges. <i>Magn Reson Imaging</i>. 2012;30(9):1234-1248. <span class="jp">——ワークフローと課題を整理した総説</span></li>
-        <li>Gillies RJ, Kinahan PE, Hricak H. Radiomics: Images Are More than Pictures, They Are Data. <i>Radiology</i>. 2016;278(2):563-577. <a href="https://doi.org/10.1148/radiol.2015151169" target="_blank" rel="noopener">doi:10.1148/radiol.2015151169</a></li>
-        <li>Haralick RM, Shanmugam K, Dinstein I. Textural Features for Image Classification. <i>IEEE Trans Syst Man Cybern</i>. 1973;SMC-3(6):610-621.</li>
-        <li>Aerts HJWL, et al. Decoding tumour phenotype by noninvasive imaging using a quantitative radiomics approach. <i>Nat Commun</i>. 2014;5:4006. <a href="https://doi.org/10.1038/ncomms5006" target="_blank" rel="noopener">doi:10.1038/ncomms5006</a></li>
-        <li>van Griethuysen JJM, et al. Computational Radiomics System to Decode the Radiographic Phenotype. <i>Cancer Res</i>. 2017;77(21):e104-e107. <a href="https://doi.org/10.1158/0008-5472.CAN-17-0339" target="_blank" rel="noopener">doi:10.1158/0008-5472.CAN-17-0339</a> <span class="jp">——PyRadiomics</span></li>
-        <li>Zwanenburg A, et al. The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping. <i>Radiology</i>. 2020;295(2):328-338. <a href="https://doi.org/10.1148/radiol.2020191145" target="_blank" rel="noopener">doi:10.1148/radiol.2020191145</a> <span class="jp">——IBSI</span></li>
-        <li>Huang YQ, et al. Development and Validation of a Radiomics Nomogram for Preoperative Prediction of Lymph Node Metastasis in Colorectal Cancer. <i>J Clin Oncol</i>. 2016;34(18):2157-2164.</li>
-        <li>Sun R, et al. A radiomics approach to assess tumour-infiltrating CD8 cells and response to anti-PD-1 or anti-PD-L1 immunotherapy. <i>Lancet Oncol</i>. 2018;19(9):1180-1191.</li>
-        <li>Coroller TP, et al. CT-based radiomic signature predicts distant metastasis in lung adenocarcinoma. <i>Radiother Oncol</i>. 2015;114(3):345-350.</li>
-        <li>Traverso A, Wee L, Dekker A, Gillies R. Repeatability and Reproducibility of Radiomic Features: A Systematic Review. <i>Int J Radiat Oncol Biol Phys</i>. 2018;102(4):1143-1158.</li>
-        <li>Lambin P, et al. Radiomics: the bridge between medical imaging and personalized medicine. <i>Nat Rev Clin Oncol</i>. 2017;14(12):749-762. <span class="jp">——RQS（Radiomics Quality Score）の提唱</span></li>
-        <li>Hosny A, et al. Artificial intelligence in radiology. <i>Nat Rev Cancer</i>. 2018;18(8):500-510.</li>
-        <li>Nioche C, et al. LIFEx: A Freeware for Radiomic Feature Calculation in Multimodality Imaging. <i>Cancer Res</i>. 2018;78(16):4786-4789.</li>
-        <li>有村秀孝・角谷倫之 編『レディオミクス入門』オーム社, 2021.</li>
+        <li id="ref1">Lambin P, et al. Radiomics: extracting more information from medical images using advanced feature analysis. <i>Eur J Cancer</i>. 2012;48(4):441-446. <a href="https://doi.org/10.1016/j.ejca.2011.11.036" target="_blank" rel="noopener">doi:10.1016/j.ejca.2011.11.036</a> <span class="jp">——「radiomics」を命名・提唱した論文</span></li>
+        <li id="ref2">Kumar V, et al. Radiomics: the process and the challenges. <i>Magn Reson Imaging</i>. 2012;30(9):1234-1248. <span class="jp">——ワークフローと課題を整理した総説</span></li>
+        <li id="ref3">Gillies RJ, Kinahan PE, Hricak H. Radiomics: Images Are More than Pictures, They Are Data. <i>Radiology</i>. 2016;278(2):563-577. <a href="https://doi.org/10.1148/radiol.2015151169" target="_blank" rel="noopener">doi:10.1148/radiol.2015151169</a></li>
+        <li id="ref4">Haralick RM, Shanmugam K, Dinstein I. Textural Features for Image Classification. <i>IEEE Trans Syst Man Cybern</i>. 1973;SMC-3(6):610-621.</li>
+        <li id="ref5">Aerts HJWL, et al. Decoding tumour phenotype by noninvasive imaging using a quantitative radiomics approach. <i>Nat Commun</i>. 2014;5:4006. <a href="https://doi.org/10.1038/ncomms5006" target="_blank" rel="noopener">doi:10.1038/ncomms5006</a></li>
+        <li id="ref6">van Griethuysen JJM, et al. Computational Radiomics System to Decode the Radiographic Phenotype. <i>Cancer Res</i>. 2017;77(21):e104-e107. <a href="https://doi.org/10.1158/0008-5472.CAN-17-0339" target="_blank" rel="noopener">doi:10.1158/0008-5472.CAN-17-0339</a> <span class="jp">——PyRadiomics</span></li>
+        <li id="ref7">Zwanenburg A, et al. The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping. <i>Radiology</i>. 2020;295(2):328-338. <a href="https://doi.org/10.1148/radiol.2020191145" target="_blank" rel="noopener">doi:10.1148/radiol.2020191145</a> <span class="jp">——IBSI</span></li>
+        <li id="ref8">Huang YQ, et al. Development and Validation of a Radiomics Nomogram for Preoperative Prediction of Lymph Node Metastasis in Colorectal Cancer. <i>J Clin Oncol</i>. 2016;34(18):2157-2164.</li>
+        <li id="ref9">Sun R, et al. A radiomics approach to assess tumour-infiltrating CD8 cells and response to anti-PD-1 or anti-PD-L1 immunotherapy. <i>Lancet Oncol</i>. 2018;19(9):1180-1191.</li>
+        <li id="ref10">Coroller TP, et al. CT-based radiomic signature predicts distant metastasis in lung adenocarcinoma. <i>Radiother Oncol</i>. 2015;114(3):345-350.</li>
+        <li id="ref11">Traverso A, Wee L, Dekker A, Gillies R. Repeatability and Reproducibility of Radiomic Features: A Systematic Review. <i>Int J Radiat Oncol Biol Phys</i>. 2018;102(4):1143-1158.</li>
+        <li id="ref12">Lambin P, et al. Radiomics: the bridge between medical imaging and personalized medicine. <i>Nat Rev Clin Oncol</i>. 2017;14(12):749-762. <span class="jp">——RQS（Radiomics Quality Score）の提唱</span></li>
+        <li id="ref13">Hosny A, et al. Artificial intelligence in radiology. <i>Nat Rev Cancer</i>. 2018;18(8):500-510.</li>
+        <li id="ref14">Nioche C, et al. LIFEx: A Freeware for Radiomic Feature Calculation in Multimodality Imaging. <i>Cancer Res</i>. 2018;78(16):4786-4789.</li>
+        <li id="ref15">有村秀孝・角谷倫之 編『レディオミクス入門』オーム社, 2021.</li>
       </ol>
     </div>
   </section>
@@ -489,7 +494,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual / 本文中の番号付き参考文献"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 <script>
 (function(){
   'use strict';

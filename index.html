@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ===== SEO ===== -->
-  <title>Radiomics大全 | レディオミクス（ラジオミクス）特徴量をインタラクティブに学ぶ【IBSI準拠】</title>
+  <title>Radiomics大全 | レディオミクス特徴量を体験して学ぶ（IBSI準拠）</title>
   <meta name="description" content="レディオミクス（ラジオミクス、Radiomics）の特徴量を、合成画像でリアルタイムに体験しながら学べる無料の教育サイト。「radiomicsとは？」の入門解説から、強度統計・GLCM・GLRLM・GLSZM・形状などIBSI準拠の全11グループ172特徴量まで、定義式と算出例つきで解説します。駒澤大学 馬込研究室。">
   <meta name="keywords" content="Radiomics,レディオミクス,ラジオミクス,放射線治療,医用画像,テクスチャ解析,IBSI,特徴量,GLCM,GLRLM,GLSZM,NGTDM,first-order,histogram,腫瘍,画像バイオマーカー,機械学習,駒澤大学,馬込研究室">
   <meta name="author" content="Magome Laboratory, Komazawa University">
@@ -38,7 +38,9 @@
   }
   </script>
 
-  <link rel="stylesheet" href="assets.css?v=10">
+  <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="assets.css?v=11">
   <style>
     :root{
       --fam:#4338ca;--fam-dark:#312e81;
@@ -51,7 +53,7 @@
     .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
     .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 22px;min-width:120px}
     .stat .n{font-size:1.8rem;font-weight:800;color:#fff}
-    .stat .l{font-size:.78rem;opacity:.85}
+    .stat .l{font-size:.78rem;color:rgba(255,255,255,.94)}
     .cta{display:inline-block;margin-top:26px;background:#fff;color:var(--fam-dark);font-weight:800;padding:12px 28px;border-radius:30px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .15s}
     .cta:hover{transform:translateY(-2px)}
     .cta-ghost{display:inline-block;margin:26px 0 0 12px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);font-weight:700;padding:10px 24px;border-radius:30px;text-decoration:none;transition:background .15s}
@@ -75,7 +77,7 @@
     .fam-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.1)}
     .fam-card .fc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
     .fam-card .fc-jp{font-weight:800;color:var(--fam-dark);font-size:1.02rem}
-    .fam-card .fc-cnt{font-size:.72rem;font-weight:700;color:#fff;background:var(--c);border-radius:20px;padding:2px 10px;white-space:nowrap}
+    .fam-card .fc-cnt{font-size:.72rem;font-weight:800;color:var(--fam-dark);background:rgba(0,0,0,.07);border:1px solid var(--border);border-radius:20px;padding:2px 10px;white-space:nowrap}
     .fam-card .fc-en{font-size:.74rem;color:var(--muted);margin-top:2px}
     .fam-card .fc-desc{font-size:.82rem;color:var(--text);margin-top:8px}
     .fam-card .fc-soon{font-size:.7rem;color:var(--muted);font-weight:700;margin-top:8px}
@@ -92,8 +94,8 @@
     <p class="lead">医用画像に隠れた“数えきれない数字”を、<strong>触って・動かして・直感で</strong>理解する。</p>
     <div class="stats">
       <a class="stat" href="radiomics_basics.html"><div class="n">10分</div><div class="l">物語で読める入門</div></a>
-      <div class="stat"><div class="n">172</div><div class="l">IBSI標準特徴量</div></div>
-      <div class="stat"><div class="n">∞</div><div class="l">リアルタイム計算</div></div>
+      <a class="stat" href="#families"><div class="n">172</div><div class="l">IBSI標準特徴量</div></a>
+      <a class="stat" href="radiomics_intensity_stats.html"><div class="n">∞</div><div class="l">リアルタイム計算</div></a>
     </div>
     <a class="cta" href="radiomics_basics.html">▶ 入門を読む — 2つの腫瘍の物語（約10分）</a><a class="cta-ghost" href="radiomics_intensity_stats.html">Step 1: 強度統計から体験する</a>
   </div>
@@ -102,7 +104,7 @@
   <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
 </svg>
 
-<nav class="sticky-nav" data-active="home"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
+<nav class="sticky-nav" aria-label="特徴量グループ" data-active="home"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
 
@@ -276,7 +278,7 @@
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
 <script src="ibsi_engine.js"></script>
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 <script>
 /* 前処理フィルタの例（LoG・ウェーブレット）を合成画像から生成 */
 (function(){

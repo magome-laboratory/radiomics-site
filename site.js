@@ -103,17 +103,35 @@ function buildNav() {
     var map = {};
     SITE_PAGES.forEach(function (p) { map[p.href] = p.key; });
     Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
-      if (map[a.getAttribute('href')] === active) a.classList.add('active');
+      if (map[a.getAttribute('href')] === active) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
     });
+    syncScrollPadding(nav);
     return;
   }
   var html = '';
   SITE_PAGES.forEach(function (p) {
     if (!SITE_LIVE[p.key]) return;
-    html += '<a href="' + p.href + '"' + (p.key === active ? ' class="active"' : '') + '>' + p.label + '</a>';
+    html += '<a href="' + p.href + '"' +
+      (p.key === active ? ' class="active" aria-current="page"' : '') + '>' + p.label + '</a>';
   });
   /* ページ内見出しへのアンカーは表示しない（特徴量グループ間の移動のみ） */
   nav.innerHTML = html;
+  syncScrollPadding(nav);
+}
+
+/* ナビは flex-wrap で幅により2〜4段に折り返す。CSS の固定 scroll-padding-top では
+ * 狭い画面でアンカー先の見出しが sticky ナビの裏に隠れるため、実高に追従させる。 */
+function syncScrollPadding(nav) {
+  if (!nav) return;
+  var apply = function () {
+    document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 8) + 'px';
+  };
+  apply();
+  if (window.ResizeObserver) new ResizeObserver(apply).observe(nav);
+  window.addEventListener('resize', apply);
 }
 
 function buildFooter() {
