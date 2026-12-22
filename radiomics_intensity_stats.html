@@ -3,17 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>強度統計・局所強度とは？レディオミクス特徴量を図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）のFirst-order特徴量（強度統計18種・局所強度2種）を、合成画像でリアルタイムに計算しながら学べます。平均・分散・歪度・尖度などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
-  <meta name="keywords" content="Radiomics,強度統計,intensity-based statistics,first-order,局所強度,local intensity,平均,分散,歪度,尖度,エネルギー,IBSI,医用画像,馬込研究室">
+  <title>強度統計（First-order）とは？平均・歪度・尖度など20特徴量 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のFirst-order特徴量（強度統計18種・局所強度2種）を、合成画像でリアルタイムに計算しながら学べます。平均・分散・歪度・尖度などをIBSIの定義式で解説。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
-  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_intensity_stats.html">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_intensity_stats.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Radiomics大全">
-  <meta property="og:title" content="強度統計（Intensity-based statistics）・局所強度とは？ 図解 | Radiomics大全">
-  <meta property="og:description" content="平均・分散・歪度・尖度・エネルギーなどの強度統計と局所強度を、合成画像でリアルタイムに体験。IBSI準拠。">
+  <meta property="og:title" content="強度統計（First-order）とは？ 平均・歪度・尖度など20特徴量を図解 | Radiomics大全">
+  <meta property="og:description" content="平均・分散・歪度・尖度・エネルギーなどの強度統計と局所強度を、合成画像でリアルタイムに体験。IBSIの定義にもとづく解説。">
   <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,9 +30,10 @@
    {"@type":"ListItem","position":2,"name":"強度統計・局所強度 特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_intensity_stats.html"}]}
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=12">
+  <link rel="stylesheet" href="assets.css?v=13">
   <style>
     :root{--fam:#1a5fa8;--fam-dark:#0d3d6e;--hero1:#0d3d6e;--hero2:#1a5fa8;--hero3:#00bcd4;--hero-span:#7ee8fa;
       --hl1:#e8f4fd;--hl2:#d1eaf7;--hl-border:#1a5fa8;--hl-text:#0d3d6e;--cmp-even:#f8fafc;--footer-bg:#0d3d6e;}
@@ -46,16 +45,17 @@
 
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-badge">強度解析 · Radiomics · IBSI準拠</div>
+    <div class="hero-badge">強度解析 · Radiomics · IBSIの定義</div>
     <h1 style="word-break:keep-all">強度統計<br><span>First-order＋局所強度特徴量</span></h1>
     <p>ROI内の輝度値分布から算出される <strong>IBSI 強度統計18特徴量</strong>と <strong>局所強度2特徴量</strong>を、合成画像でリアルタイムに体験しながら学べます。</p>
+    <a class="cta" href="#lab">▶ すぐに触ってみる</a>
   </div>
 </div>
 <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
   <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
 </svg>
 
-<nav class="sticky-nav" aria-label="特徴量グループ" data-active="firstorder"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
+<nav class="sticky-nav" aria-label="特徴量グループ" data-active="firstorder"><a href="./">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_features.html">一覧</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
   <div class="note" style="margin:24px 0 -10px">🔰 <strong>はじめての方へ：</strong>Radiomics（レディオミクス／ラジオミクス）とは何か・なぜ重要かは<a href="radiomics_basics.html">レディオミクス入門</a>で解説しています。「離散化」「ROI」などの前提用語もそちらでどうぞ。</div>
@@ -65,8 +65,8 @@
     <h2>強度統計（Intensity-based statistics）とは？</h2>
     <div class="card">
       <p><strong>強度統計</strong>は、ROI（Region of Interest、関心領域）内の全ボクセルの<strong>輝度値そのものの分布</strong>から算出する統計量です（平均・ばらつき・分布の偏りなど）。ボクセルの<strong>空間的な位置関係は使いません</strong>。IBSI では <strong>Intensity-based statistics</strong> グループとして<strong>18特徴量</strong>が定義されています。論文やソフトウェア（PyRadiomics等）では <strong>First-order（一次統計量）</strong>とも呼ばれます。</p>
-      <div class="highlight">この腫瘍は<strong>明るい？暗い？ムラがある？</strong>——画像の“明るさの第一印象”を数字にする、<strong>最もシンプルで基本の特徴量</strong>。それが強度統計です（どこに何があるか＝位置や並びは見ません）。</div>
-      <p>「エントロピー」「一様性（Uniformity）」のように<strong>明るさの分布の複雑さ・偏り</strong>を捉える指標は、別ページの<a href="radiomics_ih.html">強度ヒストグラム</a>で扱います。</p>
+      <div class="highlight">腫瘍が全体に明るいか暗いか、明るさにどれくらい幅があるかを数値にする、最も基本的な特徴量です。どこが明るいか（位置や並び）は見ません。</div>
+      <p>「エントロピー」「一様性（Uniformity）」は、離散化した後の輝度から計算するため、別ページの<a href="radiomics_ih.html">強度ヒストグラム</a>で扱います。PyRadiomicsでは、この2つも <code>firstorder</code> として出力されます。</p>
       <p style="margin-bottom:0">あわせて本ページでは<strong>局所強度（Local intensity）</strong>も扱います（下部の専用セクションで解説）。</p>
     </div>
   </section>
@@ -75,14 +75,15 @@
     <div class="section-label">インタラクティブ実験台</div>
     <h2>画像パターンを変えて18特徴量を観察</h2>
     <div class="card">
+      <p class="lab-guide">「高ノイズ」→「右歪み」→「均一」の順に押して、ヒストグラムの形と歪度・尖度の動きを見てください。</p>
       <div class="lab-grid">
         <div class="lab-left">
           <div>
             <label>画像パターンを選択</label>
             <div class="pattern-btns">
-              <button class="pat-btn active" data-pat="uniform">均一</button>
+              <button class="pat-btn" data-pat="uniform">均一</button>
               <button class="pat-btn" data-pat="low-noise">低ノイズ</button>
-              <button class="pat-btn" data-pat="high-noise">高ノイズ</button>
+              <button class="pat-btn active" data-pat="high-noise">高ノイズ</button>
               <button class="pat-btn" data-pat="gradient">グラデーション</button>
               <button class="pat-btn" data-pat="bimodal">2峰性</button>
               <button class="pat-btn" data-pat="rskew">右歪み（裾が右）</button>
@@ -117,7 +118,26 @@
     <div class="section-label">特徴量解説</div>
     <h2>18特徴量の意味</h2>
     <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
-    <div class="feat-cards" id="explainCards"></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="mean"><div class="fc-header"><h3 class="fc-name">平均</h3><span class="fc-en">Mean</span></div><div class="fc-body"><p>全ボクセル輝度の平均（画像の明るさ）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るい領域が多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗い領域が多い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Mean</code></span><span>IBSI: Q4LE</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mu=\dfrac{1}{N_v}\sum_{k} X_k \]<div class="fdesc">\(X_k\)＝ボクセル輝度、\(N_v\)＝総ボクセル数、\(\mu\)＝平均</div></div></div></article>
+<article class="feat-card" id="variance"><div class="fc-header"><h3 class="fc-name">分散</h3><span class="fc-en">Variance</span></div><div class="fc-body"><p>平均まわりのばらつき（2次モーメント）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>輝度のばらつきが大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一（0に近い）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Variance</code></span><span>IBSI: ECT3</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_{k}(X_k-\mu)^2 \]<div class="fdesc">\(X_k\)＝ボクセル輝度、\(N_v\)＝総ボクセル数、\(\mu\)＝平均</div></div></div></article>
+<article class="feat-card" id="skewness"><div class="fc-header"><h3 class="fc-name">歪度</h3><span class="fc-en">Skewness</span></div><div class="fc-body"><p>分布の左右非対称性（0で対称）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>右に裾が長い（明るい外れ値）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>左に裾が長い（暗い外れ値）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Skewness</code></span><span>IBSI: KE2A</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{\mu_3}{\mu_2^{3/2}} \]<div class="fdesc">\(\mu\)＝平均、\(\mu_k\)＝k次中心モーメント（\(\mu_2\)＝分散）</div></div></div></article>
+<article class="feat-card" id="kurtosis"><div class="fc-header"><h3 class="fc-name">過剰尖度</h3><span class="fc-en">Kurtosis</span></div><div class="fc-body"><p>分布の裾の重さ（正規分布で0になる過剰尖度）。PyRadiomics の Kurtosis は3を引かないため、この値より3大きくなります。完全に均一な画像は0とします。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>裾が重い（外れ値や、ごく少数の極端に明るい・暗いボクセルがある）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>裾が軽い（一様分布で−1.2、明暗が半々の2値で最小の−2）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Kurtosis</code></span><span>IBSI: IPH6</span><span class="fc-pynote">PyRadiomicsは3を引かない尖度（正規分布で3）。IBSIと本サイトの過剰尖度 ＝ PyRadiomicsの値 − 3。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{\mu_4}{\mu_2^{2}}-3 \]<div class="fdesc">\(\mu\)＝平均、\(\mu_k\)＝k次中心モーメント（\(\mu_2\)＝分散）</div></div></div></article>
+<article class="feat-card" id="median"><div class="fc-header"><h3 class="fc-name">中央値</h3><span class="fc-en">Median</span></div><div class="fc-body"><p>輝度の中央値（外れ値に頑健）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るい領域が多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗い領域が多い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Median</code></span><span>IBSI: Y12H</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{median}(X) \]<div class="fdesc">\(X_k\)＝ボクセル輝度、\(\mathrm{median}\)＝中央値</div></div></div></article>
+<article class="feat-card" id="minimum"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Min</b> 最小値</h3><span class="fc-en">Minimum</span></div><div class="fc-body"><p>ROI内の最小輝度。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>最も暗いボクセルも明るい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>非常に暗いボクセルがある</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Minimum</code></span><span>IBSI: 1GSF</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \min(X) \]<div class="fdesc">\(X_k\)＝ボクセル輝度</div></div></div></article>
+<article class="feat-card" id="10th-percentile"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">P10</b> 10パーセンタイル</h3><span class="fc-en">10th percentile</span></div><div class="fc-body"><p>下位10%の輝度（暗い側の代表値）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>暗い側も明るめ</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗いボクセルが多い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_10Percentile</code></span><span>IBSI: QG58</span><span class="fc-pynote">定義は同じだが、PyRadiomicsは線形補間、本サイトは最近順位法でパーセンタイルを求めるため、値がわずかに異なることがある。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ P_{10} \]<div class="fdesc">\(P_k\)＝k パーセンタイル</div></div></div></article>
+<article class="feat-card" id="90th-percentile"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">P90</b> 90パーセンタイル</h3><span class="fc-en">90th percentile</span></div><div class="fc-body"><p>上位10%の輝度（明るい側の代表値）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るいボクセルが多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>明るい側も暗め</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_90Percentile</code></span><span>IBSI: 8DWT</span><span class="fc-pynote">定義は同じだが、PyRadiomicsは線形補間、本サイトは最近順位法でパーセンタイルを求めるため、値がわずかに異なることがある。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ P_{90} \]<div class="fdesc">\(P_k\)＝k パーセンタイル</div></div></div></article>
+<article class="feat-card" id="maximum"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Max</b> 最大値</h3><span class="fc-en">Maximum</span></div><div class="fc-body"><p>ROI内の最大輝度。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>非常に明るいボクセルがある</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>最も明るいボクセルも暗め</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Maximum</code></span><span>IBSI: 84IY</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \max(X) \]<div class="fdesc">\(X_k\)＝ボクセル輝度</div></div></div></article>
+<article class="feat-card" id="interquartile-range"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">IQR</b> 四分位範囲</h3><span class="fc-en">Interquartile range</span></div><div class="fc-body"><p>中央50%の広がり（\(P_{75}-P_{25}\)）。頑健なばらつき。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>中央部の輝度が広く散らばる</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>中央部が揃う</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_InterquartileRange</code></span><span>IBSI: SALO</span><span class="fc-pynote">定義は同じだが、PyRadiomicsは線形補間、本サイトは最近順位法でパーセンタイルを求めるため、値がわずかに異なることがある。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ P_{75}-P_{25} \]<div class="fdesc">\(P_k\)＝k パーセンタイル</div></div></div></article>
+<article class="feat-card" id="range"><div class="fc-header"><h3 class="fc-name">範囲</h3><span class="fc-en">Range</span></div><div class="fc-body"><p>最大−最小（輝度の全幅）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明暗の幅が広い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>輝度が狭い範囲</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Range</code></span><span>IBSI: 2OJQ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \max(X)-\min(X) \]<div class="fdesc">\(X_k\)＝ボクセル輝度</div></div></div></article>
+<article class="feat-card" id="mean-absolute-deviation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">MAD</b> 平均絶対偏差</h3><span class="fc-en">Mean absolute deviation</span></div><div class="fc-body"><p>平均からの絶対偏差の平均。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>ばらつきが大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_MeanAbsoluteDeviation</code></span><span>IBSI: 4FUA</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k |X_k-\mu| \]<div class="fdesc">\(X_k\)＝ボクセル輝度、\(N_v\)＝総ボクセル数、\(\mu\)＝平均</div></div></div></article>
+<article class="feat-card" id="robust-mean-absolute-deviation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Robust MAD</b> 頑健平均絶対偏差</h3><span class="fc-en">Robust mean absolute deviation</span></div><div class="fc-body"><p>\(P_{10}\)〜\(P_{90}\) 内での平均絶対偏差（外れ値に頑健）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>中央部のばらつきが大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>中央部が均一</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_RobustMeanAbsoluteDeviation</code></span><span>IBSI: 1128</span><span class="fc-pynote">定義は同じだが、PyRadiomicsは線形補間、本サイトは最近順位法でパーセンタイルを求めるため、値がわずかに異なることがある。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_{10\text{-}90}}\!\!\sum_{P_{10}\le X_k\le P_{90}}\!\!|X_k-\bar X_{10\text{-}90}| \]<div class="fdesc">\(X_k\)＝ボクセル輝度、\(N_{10\text{-}90}\)＝\(P_{10}\)〜\(P_{90}\) 内のボクセル数、\(\bar X_{10\text{-}90}\)＝その範囲内の平均、\(P_k\)＝k パーセンタイル</div></div></div></article>
+<article class="feat-card" id="median-absolute-deviation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Median AD</b> 中央絶対偏差</h3><span class="fc-en">Median absolute deviation</span></div><div class="fc-body"><p>中央値からの絶対偏差の平均。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>ばらつきが大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: N72L</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。MeanAbsoluteDeviationは平均からの偏差で、中央値からの偏差ではない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k |X_k-\mathrm{median}| \]<div class="fdesc">\(X_k\)＝ボクセル輝度、\(N_v\)＝総ボクセル数、\(\mathrm{median}\)＝中央値</div></div></div></article>
+<article class="feat-card" id="coefficient-of-variation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">CoV</b> 変動係数</h3><span class="fc-en">Coefficient of variation</span></div><div class="fc-body"><p>標準偏差÷平均（正の値だけの画像で使う、単位によらないばらつき）。CT値（HU）のように平均が負や0付近になる画像では、符号が反転したり極端に大きくなったりするため解釈できません。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>平均に対して相対的にばらつく</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>平均に対して安定</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 7TET</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。√Variance ÷ Mean で計算できる。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{\sigma}{\mu} \]<div class="fdesc">\(\mu\)＝平均、\(\sigma\)＝標準偏差</div></div></div></article>
+<article class="feat-card" id="quartile-coefficient-of-dispersion"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">QCoD</b> 四分位分散係数</h3><span class="fc-en">Quartile coefficient of dispersion</span></div><div class="fc-body"><p>\((P_{75}-P_{25})/(P_{75}+P_{25})\)。外れ値に頑健な相対ばらつき。変動係数と同じく、負や0付近の値を含む画像では解釈できません。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>相対的に散らばる</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>揃う</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 9S40</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{P_{75}-P_{25}}{P_{75}+P_{25}} \]<div class="fdesc">\(P_k\)＝k パーセンタイル</div></div></div></article>
+<article class="feat-card" id="energy"><div class="fc-header"><h3 class="fc-name">エネルギー</h3><span class="fc-en">Energy</span></div><div class="fc-body"><p>輝度の二乗和。ボクセル数にも比例します。CT値では空気や肺（大きな負の値）でも大きくなるため、PyRadiomics には値を底上げする設定（voxelArrayShift）があります。Uniformity（\(\sum p^2\)）とは別物です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>輝度の絶対値が大きい／ROIが大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>輝度が0に近い／ROIが小さい</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Energy</code></span><span>IBSI: N8CA</span><span class="fc-pynote">voxelArrayShift=0（既定）のとき一致する。0以外では、輝度にその値を足してから二乗する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_{k} X_k^{2} \]<div class="fdesc">\(X_k\)＝ボクセル輝度</div></div></div></article>
+<article class="feat-card" id="root-mean-square"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">RMS</b> 二乗平均平方根</h3><span class="fc-en">Root mean square</span></div><div class="fc-body"><p>二乗平均の平方根（ボクセル数で正規化）。平均だけでなくばらつきも含みます。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>輝度の絶対値が大きい（正の値の画像なら明るい）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>輝度が0に近い（正の値の画像なら暗い）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_RootMeanSquared</code></span><span>IBSI: 5ZWQ</span><span class="fc-pynote">voxelArrayShift=0（既定）のとき一致する。0以外では、輝度にその値を足してから二乗する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sqrt{\dfrac{1}{N_v}\sum_{k} X_k^{2}} \]<div class="fdesc">\(X_k\)＝ボクセル輝度、\(N_v\)＝総ボクセル数</div></div></div></article>
+<!-- /cards --></div>
   </section>
 
   <section id="local">
@@ -126,14 +146,33 @@
     <div class="feat-cards"><div class="feat-card" style="grid-column:1/-1;max-width:680px">
       <div class="fc-header"><span class="fc-name">局所/大域 強度ピーク</span><span class="fc-en">Local / Global intensity peak</span></div>
       <div class="fc-body">
-        <p><strong>局所強度</strong>は、ROI内で<strong>最も明るい部分の強さ</strong>を表す特徴です。1ボクセルだけだとノイズの影響を受けやすいため、<strong>そのボクセルの周囲（近傍）の平均</strong>をとって求めます。<strong>局所ピーク</strong>＝最も明るいボクセルの近傍平均、<strong>大域ピーク</strong>＝近傍平均が画像全体で最大となる値。IBSIの定義では近傍は<strong>体積1cm³の球</strong>（半径約6.2mm）です。本ページのデモは半径3ピクセルの2D円板による近似です（トップページの網羅表の「2D近似」はこの意味）。</p>
-        <div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るいホットスポットがある（近傍平均が高い）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>全体に暗い／際立った高信号がない</span></div></div>
+        <p><strong>局所強度</strong>は、ROI内で<strong>最も明るい部分の強さ</strong>を表す特徴です。1ボクセルだけだとノイズの影響を受けやすいため、<strong>そのボクセルの周囲（近傍）の平均</strong>をとって求めます。<strong>局所ピーク</strong>＝最も明るいボクセルの近傍平均、<strong>大域ピーク</strong>＝ROI内の全ボクセルで近傍平均を求め、その中で最大の値です。ノイズで1ボクセルだけ明るい場合、局所ピークは低くなり、大域ピークは本来の明るい領域を捉えます。IBSIの定義では近傍は<strong>体積1cm³の球</strong>（半径約6.2mm）です。本ページのデモは半径3ピクセルの2D円板による近似です（トップページの「本サイトの計算方法」の表にある「2D近似」はこの意味）。</p>
+        <div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>近傍と同じくらい以上の広さを持つ明るい領域がある（全体が明るい場合も含む）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>全体に暗い、または明るい部分が近傍より小さい</span></div></div>
         <div class="note" style="margin:8px 0 0;padding:6px 10px">2特徴量（局所ピーク・大域ピーク）の値は、上の<strong>実験台</strong>に表示されます。</div>
-        <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>補足:</strong> 局所強度も IBSI 公式の特徴量グループで、トップページの網羅表（172）に算入しています。ただし <strong>pyradiomics では標準では計算されません</strong>。実務で使われる機会は少なく、参考として紹介しています。</div>
-        <button class="formula-toggle" onclick="toggleFormula(this)" style="margin-top:10px">数式を見る</button>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>補足:</strong> 局所強度も IBSI 公式の特徴量グループで、<a href="radiomics_features.html">特徴量一覧</a>の172種に含めています。ただし <strong>PyRadiomicsには実装されていない</strong>ため、レディオミクスの研究で使われる機会は多くありません。一方、PETでは同じ考え方の値が <strong>SUVpeak</strong>（約1cm³の球で平均したSUV）と呼ばれ、治療効果判定などに使われています。</div>
+        <button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)" style="margin-top:10px">数式を見る</button>
         <div class="formula-box">\[ \text{局所ピーク}=\overline{X}_{\text{球}}(\arg\max_k X_k),\quad \text{大域ピーク}=\max_k \overline{X}_{\text{球}}(k) \]<div class="fdesc">\(\overline{X}_{\text{球}}(k)\)＝ボクセル \(k\) を中心とする球近傍の平均強度、\(X_k\)＝ボクセル輝度、\(\arg\max_k X_k\)＝最大強度のボクセル位置</div></div>
       </div>
     </div></div>
+  </section>
+
+  <section id="example">
+    <div class="section-label">具体例</div>
+    <h2>CT値8個で計算してみる</h2>
+    <div class="card">
+      <p>ROIにボクセルが8個だけあり、CT値が <strong>20, 30, 30, 40, 40, 40, 50, 150 HU</strong> だったとします。最後の150 HUは、石灰化や金属アーチファクトのような外れ値のつもりです。</p>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th>特徴量</th><th>外れ値あり<br><small>（最後が150）</small></th><th>外れ値なし<br><small>（最後が60）</small></th></tr></thead>
+        <tbody>
+          <tr><th><a href="#mean">平均</a></th><td>50.0</td><td>38.8</td></tr>
+          <tr><th><a href="#median">中央値</a></th><td>40</td><td>40</td></tr>
+          <tr><th><a href="#variance">分散</a></th><td>1,500</td><td>136</td></tr>
+          <tr><th><a href="#skewness">歪度</a></th><td>2.05</td><td>0.24</td></tr>
+          <tr><th><a href="#kurtosis">過剰尖度</a></th><td>2.62</td><td>−0.60</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0">1個の外れ値で、平均・分散・歪度・尖度は大きく動きますが、中央値は変わりません。CTの強度統計を比べるときは、石灰化・空気・金属がROIに入っていないかを先に確かめてください。</p>
+    </div>
   </section>
 
   <section id="compare">
@@ -141,31 +180,34 @@
     <h2>画像パターン × 全18特徴量 比較表</h2>
     <div class="card">
       <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
-      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>その場で全18特徴量を算出</strong>し、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバーで表示）。確率的パターンは複数回平均。</p>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>その場で全18特徴量を算出</strong>し、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はセルをタップ、またはマウスを乗せると表示）。確率的パターンは複数回平均。</p>
     </div>
   </section>
-  <nav aria-label="前後のページ" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 0"><a href="radiomics_shape.html" style="font-weight:700">← Shape（形状・Morphology）特徴量</a><a href="radiomics_ih.html" style="font-weight:700">強度ヒストグラム（IH）・IVH 特徴量 →</a></nav>
+  <nav aria-label="前後のページ"><a href="radiomics_basics.html">← レディオミクス入門</a><a href="radiomics_ih.html">次は Step 2：強度ヒストグラム →</a></nav>
 </main>
 
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
-<script src="ibsi_engine.js"></script>
-<script src="site.js?v=12"></script>
+<script src="ibsi_engine.js?v=13"></script>
+<script src="site.js?v=13"></script>
 <script>
 const SIZE=64;
-let currentPattern='uniform';
-function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+let currentPattern='high-noise';
+/* 読み込むたびに値が変わらないよう、乱数の種を固定する */
+const rnd=(()=>{let s=20260810;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
 function generatePixels(pattern,noise){
   const n=SIZE*SIZE;const px=new Uint8Array(n);
+  noise=Math.hypot(noise,{'low-noise':10,'high-noise':55}[pattern]||0);   /* パターン自身のノイズに、スライダー分を足し合わせる */
   for(let i=0;i<n;i++){const row=Math.floor(i/SIZE),col=i%SIZE;let base;
     switch(pattern){
       case 'uniform':base=128;break;
-      case 'low-noise':base=128;noise=Math.max(noise,10);break;
-      case 'high-noise':base=128;noise=Math.max(noise,55);break;
+      case 'low-noise':base=128;break;
+      case 'high-noise':base=128;break;
       case 'gradient':base=Math.round((col/(SIZE-1))*255);break;
-      case 'bimodal':base=Math.random()<0.5?70:185;break;
-      case 'rskew':base=clamp(Math.round(-60*Math.log(Math.random())*0.5));break;
+      case 'bimodal':base=rnd()<0.5?70:185;break;
+      case 'rskew':base=clamp(Math.round(-60*Math.log(rnd())*0.5));break;
       case 'checker':{const sz=8;base=((Math.floor(row/sz)+Math.floor(col/sz))%2===0)?230:25;break;}
       default:base=128;}
     px[i]=clamp(base+(noise>0?gauss(0,noise):0));}
@@ -174,38 +216,27 @@ function generatePixels(pattern,noise){
 // flat feature list (label, engine key) — also used for the all-feature comparison table
 /* IBSI Intensity-based statistics 18特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
 const EXPLAIN=[
-  {ab:'Mean',jp:'平均',en:'Mean',desc:'全ボクセル輝度の平均（画像の明るさ）。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\mu=\\dfrac{1}{N_v}\\sum_{k} X_k'},
-  {ab:'Variance',jp:'分散',en:'Variance',desc:'平均まわりのばらつき（2次モーメント）。',up:'輝度のばらつきが大きい',down:'均一（0に近い）',tex:'\\dfrac{1}{N_v}\\sum_{k}(X_k-\\mu)^2'},
-  {ab:'Skewness',jp:'歪度',en:'Skewness',desc:'分布の左右非対称性（0で対称）。',up:'右に裾が長い（明るい外れ値）',down:'左に裾が長い（暗い外れ値）',tex:'\\dfrac{\\mu_3}{\\mu_2^{3/2}}'},
-  {ab:'Kurtosis',jp:'過剰尖度',en:'Kurtosis',desc:'分布の裾の重さ（正規分布＝0の過剰尖度）。',up:'鋭いピーク＋重い裾',down:'平坦（一様＝−1.2, 2値≈−2）',tex:'\\dfrac{\\mu_4}{\\mu_2^{2}}-3'},
-  {ab:'Median',jp:'中央値',en:'Median',desc:'輝度の中央値（外れ値に頑健）。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\mathrm{median}(X)'},
-  {ab:'Min',jp:'最小値',en:'Minimum',desc:'ROI内の最小輝度。',up:'最も暗いボクセルも明るい',down:'非常に暗いボクセルがある',tex:'\\min(X)'},
-  {ab:'P10',jp:'10パーセンタイル',en:'10th percentile',desc:'下位10%の輝度（暗い側の代表値）。',up:'暗い側も明るめ',down:'暗いボクセルが多い',tex:'P_{10}'},
-  {ab:'P90',jp:'90パーセンタイル',en:'90th percentile',desc:'上位10%の輝度（明るい側の代表値）。',up:'明るいボクセルが多い',down:'明るい側も暗め',tex:'P_{90}'},
-  {ab:'Max',jp:'最大値',en:'Maximum',desc:'ROI内の最大輝度。',up:'非常に明るいボクセルがある',down:'最も明るいボクセルも暗め',tex:'\\max(X)'},
-  {ab:'IQR',jp:'四分位範囲',en:'Interquartile range',desc:'中央50%の広がり（\\(P_{75}-P_{25}\\)）。頑健なばらつき。',up:'中央部の輝度が広く散らばる',down:'中央部が揃う',tex:'P_{75}-P_{25}'},
-  {ab:'Range',jp:'範囲',en:'Range',desc:'最大−最小（輝度の全幅）。',up:'明暗の幅が広い',down:'輝度が狭い範囲',tex:'\\max(X)-\\min(X)'},
-  {ab:'MAD',jp:'平均絶対偏差',en:'Mean absolute deviation',desc:'平均からの絶対偏差の平均。',up:'ばらつきが大きい',down:'均一',tex:'\\dfrac{1}{N_v}\\sum_k |X_k-\\mu|'},
-  {ab:'Robust MAD',jp:'頑健平均絶対偏差',en:'Robust mean absolute deviation',desc:'\\(P_{10}\\)〜\\(P_{90}\\) 内での平均絶対偏差（外れ値に頑健）。',up:'中央部のばらつきが大きい',down:'中央部が均一',tex:'\\dfrac{1}{N_{10\\text{-}90}}\\!\\!\\sum_{P_{10}\\le X_k\\le P_{90}}\\!\\!|X_k-\\bar X_{10\\text{-}90}|'},
-  {ab:'Median AD',jp:'中央絶対偏差',en:'Median absolute deviation',desc:'中央値からの絶対偏差の平均。',up:'ばらつきが大きい',down:'均一',tex:'\\dfrac{1}{N_v}\\sum_k |X_k-\\mathrm{median}|'},
-  {ab:'CoV',jp:'変動係数',en:'Coefficient of variation',desc:'標準偏差÷平均（スケール非依存のばらつき）。',up:'平均に対して相対的にばらつく',down:'平均に対して安定',tex:'\\dfrac{\\sigma}{\\mu}'},
-  {ab:'QCoD',jp:'四分位分散係数',en:'Quartile coefficient of dispersion',desc:'\\((P_{75}-P_{25})/(P_{75}+P_{25})\\)（頑健な相対ばらつき）。',up:'相対的に散らばる',down:'揃う',tex:'\\dfrac{P_{75}-P_{25}}{P_{75}+P_{25}}'},
-  {ab:'Energy',jp:'エネルギー',en:'Energy',desc:'輝度の二乗和。輝度・ボクセル数が多いほど大きい。Uniformity（\\(\\sum p^2\\)）とは別物。',up:'明るいボクセルが多い／ROIが大きい',down:'暗い／小さいROI',tex:'\\sum_{k} X_k^{2}'},
-  {ab:'RMS',jp:'二乗平均平方根',en:'Root mean square',desc:'二乗平均の平方根（ボクセル数で正規化）。',up:'全体的に明るい',down:'全体的に暗い',tex:'\\sqrt{\\dfrac{1}{N_v}\\sum_{k} X_k^{2}}'}
+  {"ab": "Mean", "jp": "平均", "en": "Mean"},
+  {"ab": "Variance", "jp": "分散", "en": "Variance"},
+  {"ab": "Skewness", "jp": "歪度", "en": "Skewness"},
+  {"ab": "Kurtosis", "jp": "過剰尖度", "en": "Kurtosis"},
+  {"ab": "Median", "jp": "中央値", "en": "Median"},
+  {"ab": "Min", "jp": "最小値", "en": "Minimum"},
+  {"ab": "P10", "jp": "10パーセンタイル", "en": "10th percentile"},
+  {"ab": "P90", "jp": "90パーセンタイル", "en": "90th percentile"},
+  {"ab": "Max", "jp": "最大値", "en": "Maximum"},
+  {"ab": "IQR", "jp": "四分位範囲", "en": "Interquartile range"},
+  {"ab": "Range", "jp": "範囲", "en": "Range"},
+  {"ab": "MAD", "jp": "平均絶対偏差", "en": "Mean absolute deviation"},
+  {"ab": "Robust MAD", "jp": "頑健平均絶対偏差", "en": "Robust mean absolute deviation"},
+  {"ab": "Median AD", "jp": "中央絶対偏差", "en": "Median absolute deviation"},
+  {"ab": "CoV", "jp": "変動係数", "en": "Coefficient of variation"},
+  {"ab": "QCoD", "jp": "四分位分散係数", "en": "Quartile coefficient of dispersion"},
+  {"ab": "Energy", "jp": "エネルギー", "en": "Energy"},
+  {"ab": "RMS", "jp": "二乗平均平方根", "en": "Root mean square"}
 ];
 function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=10000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(2);return v.toFixed(3);}
-const VARDEF=[
-  {keys:['X_k','X_','(X','\\bar X'],tex:'X_k',desc:'ボクセル輝度'},
-  {keys:['N_v'],tex:'N_v',desc:'総ボクセル数'},
-  {keys:['N_{10'],tex:'N_{10\\text{-}90}',desc:'\\(P_{10}\\)〜\\(P_{90}\\) 内のボクセル数'},
-  {keys:['\\mu'],tex:'\\mu',desc:'平均'},
-  {keys:['\\sigma'],tex:'\\sigma',desc:'標準偏差'},
-  {keys:['\\mu_2','\\mu_3','\\mu_4'],tex:'\\mu_k',desc:'k次中心モーメント（μ_2=分散）'},
-  {keys:['P_{10}','P_{25}','P_{75}','P_{90}'],tex:'P_k',desc:'k パーセンタイル'},
-  {keys:['\\mathrm{median}'],tex:'\\mathrm{median}',desc:'中央値'}
-];
 let RANGES={};
-function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
 function drawImage(px){const ctx=document.getElementById('imgCanvas').getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
 function drawHist(px){const c=document.getElementById('histCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);const hist=new Array(256).fill(0);for(let i=0;i<px.length;i++)hist[px[i]]++;const max=Math.max(...hist),barW=W/256;ctx.fillStyle='#1a5fa8';for(let i=0;i<256;i++){const bH=(hist[i]/max)*(H-8);ctx.fillRect(i*barW,H-bH,barW,bH);}ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();}
 function updateDisplay(){const noise=parseInt(document.getElementById('noiseSlider').value);document.getElementById('noiseLabel').textContent=noise;const px=generatePixels(currentPattern,noise);const f=IBSI.firstOrderStatistics(px);const mask=new Uint8Array(SIZE*SIZE).fill(1);const loc=IBSI.localIntensity2D(px,SIZE,SIZE,mask,3);drawImage(px);drawHist(px);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);document.querySelectorAll('#localPanel .lo').forEach(el=>el.textContent=fmt(loc[el.dataset.k]));}
@@ -218,12 +249,11 @@ function buildCmpTable(){
   for(const e of EXPLAIN){h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';}
   h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
 }
-function toggleFormula(btn){const box=btn.nextElementSibling;box.classList.toggle('open');btn.textContent=box.classList.contains('open')?'数式を閉じる':'数式を見る';}
 document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPattern=btn.dataset.pat;updateDisplay();});});
 document.getElementById('noiseSlider').addEventListener('input',updateDisplay);
 const LOCALFEAT=[['局所ピーク','Local intensity peak'],['大域ピーク','Global intensity peak']];
 document.getElementById('localPanel').innerHTML=LOCALFEAT.map(([l,k])=>`<div class="feat-val"><span class="fname">${l}</span><span class="fval lo" data-k="${k}">—</span></div>`).join('');
-buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
 </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* ============================================================================
  * ibsi_morph3d.js — IBSI Morphology (3D) feature engine
- *  29 morphology features. Validated against the IBSI digital phantom
- *  (Vmesh=556, Surf=388, Sphericity=0.843, ConvexHull density=0.961, ...).
+ *  29 morphology features. 参照値のある25特徴量は IBSI digital phantom と有効数字3桁で一致
+ *  （OMBB・MVEE の密度4つは IBSI に参照値がない）。照合は ibsi_verification.html / tests/run_checks.js
  *
  *  ROI 表現: { nx, ny, nz, sp:[sx,sy,sz], mask:Uint8Array, img:Float64Array }
  *    index = z*ny*nx + y*nx + x ;  mask[idx]∈{0,1} ;  img は強度（任意）
@@ -119,10 +119,9 @@ function convexHull3D(rawPoints) {
     if (d > best) { best = d; i3 = i; }
   }
   if (i3 < 0) return { volume: 0, area: 0 };
-  // 内部参照点 = 全点重心（常に凸包内部にある）
-  const C = [0, 0, 0];
-  for (const p of P) { C[0] += p[0]; C[1] += p[1]; C[2] += p[2]; }
-  C[0] /= n; C[1] /= n; C[2] /= n;
+  // 内部参照点 = 初期四面体の重心。
+  // （全点重心は、球のような対称形状では初期四面体の面上に乗り、面の向きが決まらず凸包が壊れる）
+  const C = [0, 1, 2].map(k => (P[i0][k] + P[i1][k] + P[i2][k] + P[i3][k]) / 4);
   function mkFace(a, b, c) {
     let no = cross(sub(P[b], P[a]), sub(P[c], P[a]));
     if (dot(sub(C, P[a]), no) > 0) { const t = b; b = c; c = t; no = cross(sub(P[b], P[a]), sub(P[c], P[a])); }
@@ -174,7 +173,72 @@ function convexHull3D(rawPoints) {
     area += 0.5 * norm(cross(sub(v1, v0), sub(v2, v0)));
     vol += dot(v0, cross(v1, v2)) / 6;
   }
-  return { volume: Math.abs(vol), area };
+  const hv = new Set(); for (const f of faces) { hv.add(f.a); hv.add(f.b); hv.add(f.c); }
+  return { volume: Math.abs(vol), area, pts: Array.from(hv, i => P[i]), normals: faces.map(f => f.n) };
+}
+
+/* AEE の表面積 — IBSI RDD2 の式どおり（ルジャンドル級数, ν=0..20, a>=b>=c） */
+function aeeArea(a, b, c) {
+  const a2 = 1 - (b * b) / (a * a), b2 = 1 - (c * c) / (a * a);   // α², β²
+  const s = (a2 + b2) / 2, q = Math.max(a2 * b2, 0);              // αβ·x = s, (αβ)² = q
+  // t_ν = (αβ)^ν P_ν(x) : (ν)t_ν = (2ν-1)·s·t_{ν-1} − (ν-1)·q·t_{ν-2}（α=0 や β=0 でも 0 除算しない）
+  let t0 = 1, t1 = s, sum = 1 - t1 / 3;
+  for (let v = 2; v <= 20; v++) {
+    const t = ((2 * v - 1) * s * t1 - (v - 1) * q * t0) / v;
+    sum += t / (1 - 4 * v * v); t0 = t1; t1 = t;
+  }
+  return 4 * Math.PI * a * b * sum;
+}
+
+/* 最小有向境界箱の3辺。箱の1面が凸包の面に接し、残り2軸は投影した2D凸包の辺に沿うとして、
+ * 凸包の全ての面・辺を試す（軸に平行な箱も候補に含むので AABB を超えない）。
+ * 近似であり、真の最小箱より大きいことがある（数ボクセルのROIで1〜2割、数百ボクセルの不規則な形で最大2%ほど）。実験台の6形状では差はない */
+function ombb(P, normals) {
+  const seen = new Set(), N = [[1,0,0],[0,1,0],[0,0,1]];
+  for (const n of normals) {
+    const s = (Math.abs(n[0]) > 1e-6 ? n[0] : Math.abs(n[1]) > 1e-6 ? n[1] : n[2]) < 0 ? -1 : 1;
+    const k = n.map(v => (v * s + 0).toFixed(5)).join(); if (!seen.has(k)) { seen.add(k); N.push(n); }
+  }
+  let best = null;
+  for (const w of N) {
+    const t = Math.abs(w[0]) < 0.9 ? [1,0,0] : [0,1,0];
+    let u = cross(w, t); const lu = norm(u); u = u.map(v => v / lu); const v = cross(w, u);
+    let lo = Infinity, hi = -Infinity;
+    const Q = P.map(p => { const h = dot(p, w); if (h < lo) lo = h; if (h > hi) hi = h; return [dot(p, u), dot(p, v)]; });
+    Q.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const half = pts => { const H = []; for (const q of pts) { while (H.length > 1 && (H[H.length-1][0]-H[H.length-2][0])*(q[1]-H[H.length-2][1]) - (H[H.length-1][1]-H[H.length-2][1])*(q[0]-H[H.length-2][0]) <= 1e-12) H.pop(); H.push(q); } H.pop(); return H; };
+    const H = half(Q).concat(half(Q.slice().reverse()));
+    for (let i = 0; i < H.length; i++) {
+      const a = H[i], b = H[(i + 1) % H.length], l = Math.hypot(b[0]-a[0], b[1]-a[1]); if (l < 1e-9) continue;
+      const c = (b[0]-a[0]) / l, s = (b[1]-a[1]) / l; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const q of H) { const x = c*q[0] + s*q[1], y = c*q[1] - s*q[0]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const vol = (x1-x0) * (y1-y0) * (hi-lo); if (!best || vol < best.vol) best = { vol, d: [x1-x0, y1-y0, hi-lo] };
+    }
+  }
+  return best ? best.d : [0, 0, 0];
+}
+
+/* 最小体積外接楕円体の半軸 [a>=b>=c]（Khachiyan の重心座標降下法） */
+function mvee(P, tol) {
+  tol = tol || 1e-3; const n = P.length, d = 3; let u = new Float64Array(n).fill(1 / n), c, S;
+  // 重み付き平均 c・共分散 S と、その逆行列によるマハラノビス距離²（4次元形式の M_i = 1 + m_i と等価）
+  const stat = () => {
+    c = [0,0,0]; S = [[0,0,0],[0,0,0],[0,0,0]];
+    for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) c[a] += u[i] * P[i][a];
+    for (let i = 0; i < n; i++) { const q = sub(P[i], c); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) S[a][b] += u[i] * q[a] * q[b]; }
+  };
+  const maha = () => {
+    const r0 = cross(S[1], S[2]), r1 = cross(S[2], S[0]), r2 = cross(S[0], S[1]), det = dot(S[0], r0);
+    return P.map(p => { const q = sub(p, c); return (q[0]*(q[0]*r0[0]+q[1]*r0[1]+q[2]*r0[2]) + q[1]*(q[0]*r1[0]+q[1]*r1[1]+q[2]*r1[2]) + q[2]*(q[0]*r2[0]+q[1]*r2[1]+q[2]*r2[2])) / det; });
+  };
+  for (let it = 0; it < 5000; it++) {
+    stat(); const m = maha(); let j = 0; for (let i = 1; i < n; i++) if (m[i] > m[j]) j = i;
+    const Mj = 1 + m[j], step = (Mj - d - 1) / ((d + 1) * (Mj - 1));
+    let e = 0; for (let i = 0; i < n; i++) { const v = (1 - step) * u[i] + (i === j ? step : 0); e += (v - u[i]) ** 2; u[i] = v; }
+    if (Math.sqrt(e) < tol) break;
+  }
+  stat(); const k = Math.max.apply(null, maha());     // k 倍して全頂点を確実に包む
+  return eig3(S).val.map(l => Math.sqrt(Math.max(l, 1e-12) * k));
 }
 
 /* main: roi = {nx,ny,nz,sp:[sx,sy,sz],mask:Uint8Array,img:Float64Array(optional)} */
@@ -200,7 +264,7 @@ function morphology(roi) {
   // covariance
   const C = [[0,0,0],[0,0,0],[0,0,0]];
   for (const p of pos) { const d = sub(p, mean); for (let a=0;a<3;a++) for (let b=0;b<3;b++) C[a][b] += d[a]*d[b]; }
-  for (let a=0;a<3;a++) for (let b=0;b<3;b++) C[a][b] /= Nv;
+  for (let a=0;a<3;a++) for (let b=0;b<3;b++) C[a][b] /= Math.max(Nv - 1, 1);   /* 不偏共分散 (n-1): IBSIファントム参照値 11.4 / 9.31 / 8.54 と一致 */
   const ed = eig3(C); const ev = ed.val; const evec = ed.vec;
   const l1 = Math.max(ev[0],1e-12), l2 = Math.max(ev[1],1e-12), l3 = Math.max(ev[2],1e-12);
   const major = 4*Math.sqrt(l1), minor = 4*Math.sqrt(l2), least = 4*Math.sqrt(l3);
@@ -209,7 +273,7 @@ function morphology(roi) {
   // convex hull
   const hull = convexHull3D(mv);
   // max 3D diameter: brute force over hull-relevant points (use mesh verts, subsample if huge)
-  let pts = mv; if (pts.length > 1200) { pts = []; for (let i = 0; i < mv.length; i += Math.ceil(mv.length / 1200)) pts.push(mv[i]); }
+  const pts = hull.pts && hull.pts.length ? hull.pts : mv;
   let maxd2 = 0; for (let i = 0; i < pts.length; i++) for (let j = i+1; j < pts.length; j++) { const dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1],dz=pts[i][2]-pts[j][2],d2=dx*dx+dy*dy+dz*dz; if (d2>maxd2) maxd2=d2; }
   const maxDiam = Math.sqrt(maxd2);
   // intensity-weighted COM
@@ -222,20 +286,13 @@ function morphology(roi) {
   // AEE (semi-axes 2√λ)
   const ea=2*Math.sqrt(l1),eb=2*Math.sqrt(l2),ec=2*Math.sqrt(l3);
   const Vaee=4/3*Math.PI*ea*eb*ec;
-  const pe=1.6075; const Aee=4*Math.PI*Math.pow((Math.pow(ea*eb,pe)+Math.pow(ea*ec,pe)+Math.pow(eb*ec,pe))/3,1/pe);
-  // OMBB (PCA-oriented bounding box, approximation) & MVEE (approx enclosing ellipsoid)
-  let pmin=[1e9,1e9,1e9],pmax=[-1e9,-1e9,-1e9];
-  for (const p of pos){ const d=sub(p,mean); for(let a=0;a<3;a++){ const pr=dot(d,evec[a]); if(pr<pmin[a])pmin[a]=pr; if(pr>pmax[a])pmax[a]=pr; } }
-  const od=[pmax[0]-pmin[0]+sp[0],pmax[1]-pmin[1]+sp[1],pmax[2]-pmin[2]+sp[2]];
-  let Vombb=od[0]*od[1]*od[2], Aombb=2*(od[0]*od[1]+od[1]*od[2]+od[0]*od[2]);
-  // 真の最小有向境界箱は ≤ AABB。PCA配向箱が AABB を超える場合は AABB を採用（近似）
-  if (Vombb > Vaabb) { Vombb = Vaabb; Aombb = Aaabb; }
-  // MVEE approx: PCA-aligned ellipsoid scaled to enclose all voxel centers
-  const ax=[Math.max(Math.abs(pmin[0]),Math.abs(pmax[0]))+sp[0]/2,Math.max(Math.abs(pmin[1]),Math.abs(pmax[1]))+sp[1]/2,Math.max(Math.abs(pmin[2]),Math.abs(pmax[2]))+sp[2]/2];
-  let scale=1; for (const p of pos){ const d=sub(p,mean); let s=0; for(let a=0;a<3;a++){ const pr=dot(d,evec[a])/ax[a]; s+=pr*pr; } if(s>scale)scale=s; }
-  scale=Math.sqrt(scale); const ma=ax[0]*scale,mb=ax[1]*scale,mc2=ax[2]*scale;
-  const Vmvee=4/3*Math.PI*ma*mb*mc2;
-  const Amvee=4*Math.PI*Math.pow((Math.pow(ma*mb,1.6075)+Math.pow(ma*mc2,1.6075)+Math.pow(mb*mc2,1.6075))/3,1/1.6075);
+  const Aee=aeeArea(ea,eb,ec);
+  // OMBB: 凸包の面・辺に沿う箱を総当たりして体積最小のものを採る
+  const od = ombb(pts, hull.normals || []);
+  const Vombb = od[0]*od[1]*od[2], Aombb = 2*(od[0]*od[1]+od[1]*od[2]+od[0]*od[2]);
+  // MVEE: Khachiyan 法で凸包頂点を包む最小体積楕円体（IBSI SWZ1, τ=0.001）
+  const me = mvee(pts);
+  const Vmvee = 4/3*Math.PI*me[0]*me[1]*me[2], Amvee = aeeArea(me[0], me[1], me[2]);
   // Moran's I & Geary's C
   let moran=0,geary=0;
   if (roi.img && Nv>1) {

@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NGLDM（近傍依存行列）とは？テクスチャ解析の17特徴量 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）のNGLDM（近傍グレーレベル依存行列）テクスチャ特徴量17種を、合成画像でリアルタイムに学べます。依存度に基づく低/高依存強調・不均一性などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
-  <meta name="keywords" content="NGLDM,近傍グレーレベル依存,grey level dependence,Radiomics,テクスチャ解析,dependence emphasis,Sun,IBSI,馬込研究室">
+  <title>NGLDM（GLDM・近傍依存行列）とは？17特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のNGLDM（近傍グレーレベル依存行列）テクスチャ特徴量17種を、合成画像でリアルタイムに学べます。依存度に基づく低/高依存強調・不均一性などをIBSIの定義式で解説。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
-  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_ngldm.html">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_ngldm.html">
   <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics大全">
   <meta property="og:title" content="NGLDM（近傍グレーレベル依存行列）特徴量とは？ | Radiomics大全">
-  <meta property="og:description" content="依存度に基づくNGLDM特徴量17種を合成画像で体験。IBSI準拠。">
+  <meta property="og:description" content="依存度に基づくNGLDM特徴量17種を合成画像で体験。IBSIの定義にもとづく解説。">
   <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,9 +24,10 @@
    {"@type":"ListItem","position":2,"name":"NGLDM（近傍依存行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_ngldm.html"}]}
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=12">
+  <link rel="stylesheet" href="assets.css?v=13">
   <style>
     :root{--fam:#6d28d9;--fam-dark:#4c1d95;--hero1:#4c1d95;--hero2:#6d28d9;--hero3:#0891b2;--hero-span:#c4b5fd;
       --hl1:#ede9fe;--hl2:#cffafe;--hl-border:#6d28d9;--hl-text:#4c1d95;--cmp-even:#f5f3ff;--footer-bg:#4c1d95;}
@@ -39,13 +38,14 @@
 </head>
 <body>
 <div class="hero"><div class="hero-content">
-  <div class="hero-badge">テクスチャ解析 · Radiomics · IBSI準拠</div>
-  <h1>NGLDM<br><span>近傍グレーレベル依存特徴量</span></h1>
+  <div class="hero-badge">テクスチャ解析 · Radiomics · IBSIの定義</div>
+  <h1>NGLDM<br><span>近傍グレーレベル依存<wbr>特徴量</span></h1>
   <p>Neighbouring Grey Level Dependence Matrix から算出される <strong>IBSI 17特徴量</strong>を、合成画像と依存度マップでリアルタイムに体験できます。</p>
-</div></div>
+    <a class="cta" href="#lab">▶ すぐに触ってみる</a>
+  </div></div>
 <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/></svg>
 
-<nav class="sticky-nav" aria-label="特徴量グループ" data-active="ngldm"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
+<nav class="sticky-nav" aria-label="特徴量グループ" data-active="ngldm"><a href="./">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_features.html">一覧</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
   <div class="note" style="margin:24px 0 -10px">🔰 <strong>はじめての方へ：</strong>Radiomics（レディオミクス／ラジオミクス）とは何か・なぜ重要かは<a href="radiomics_basics.html">レディオミクス入門</a>で解説しています。「離散化」「ROI」などの前提用語もそちらでどうぞ。</div>
@@ -54,22 +54,23 @@
     <div class="section-label">概要</div>
     <h2>NGLDM（近傍グレーレベル依存行列）とは？</h2>
     <div class="card">
-      <p><strong>NGLDM</strong>は、各ボクセルについて<strong>近傍（Chebyshev距離 \(\delta=1\)）に輝度が「依存」するボクセルがいくつあるか</strong>を数えます。中心と近傍の輝度差が粗さ閾値 \(\alpha\)（既定0）以下なら「依存」。依存数 \(j\)（中心含め最小1）と中心輝度 \(i\) から行列 \(s_{ij}\) を作ります。IBSI <strong>NGLDM</strong> グループは<strong>17特徴量</strong>。</p>
+      <p><strong>NGLDM</strong>は、各ボクセルについて<strong>近傍（縦・横・斜めに接するボクセル。Chebyshev距離 \(\delta=1\) といい、2Dでは8個）に、輝度が「依存」するボクセルがいくつあるか</strong>を数えます。中心と近傍の輝度差が粗さ閾値 \(\alpha\)（既定0）以下なら「依存」。依存数 \(j\)（中心含め最小1）と中心輝度 \(i\) から行列 \(s_{ij}\) を作ります。IBSI <strong>NGLDM</strong> グループは<strong>17特徴量</strong>。</p>
       <div class="highlight">「自分と似た輝度の隣人が何人いるか」——均一領域では依存数が大きく（高依存）、ノイズでは依存数が小さく（低依存）なります。</div>
-      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均、面内8近傍）、\(\alpha=0\)、離散化 FBN（既定 \(N_g=32\)）。下の実験台の依存度マップは各ボクセルの依存数を表示します。</p>
+      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均、面内8近傍）、\(\alpha=0\)、離散化は固定ビン数（FBN：ROI内の最小値〜最大値を \(N_g=32\) 段階に等分）で固定。下の実験台の依存度マップは各ボクセルの依存数を表示します。</p>
     </div>
   </section>
 
   <section id="lab">
     <div class="section-label">インタラクティブ実験台</div>
     <h2>画像パターンを変えて17特徴量を観察</h2>
-    <div class="card"><div class="lab-grid">
+    <div class="card">
+      <p class="lab-guide">「高ノイズ」→「粗いブロック」→「グラデーション」の順に押して、依存度マップの色と LDE・HDE の動きを見てください。</p><div class="lab-grid">
       <div>
         <label>画像パターンを選択</label>
         <div class="pattern-btns">
-          <button class="pat-btn active" data-pat="uniform">均一</button>
+          <button class="pat-btn" data-pat="uniform">均一</button>
           <button class="pat-btn" data-pat="low-noise">低ノイズ</button>
-          <button class="pat-btn" data-pat="high-noise">高ノイズ</button>
+          <button class="pat-btn active" data-pat="high-noise">高ノイズ</button>
           <button class="pat-btn" data-pat="coarse">粗いブロック</button>
           <button class="pat-btn" data-pat="fine-checker">細チェッカー</button>
           <button class="pat-btn" data-pat="gradient">グラデーション</button>
@@ -96,7 +97,7 @@
         <li>中心ボクセルの周囲8近傍を見る。</li>
         <li>中心との輝度差が閾値 \(\alpha\)（既定0＝同じ輝度）以下の近傍を「依存」とみなして数える。</li>
         <li><strong>依存数 \(j\) ＝ 1 ＋ 依存する近傍の個数</strong>（中心自身を1と数える）。</li>
-        <li>「輝度 \(i\)・依存数 \(j\)」ごとにボクセル数を数える → 行列 \(s_{ij}\)（スライス毎に算出して平均, IBSI「2D」）。</li>
+        <li>「輝度 \(i\)・依存数 \(j\)」ごとにボクセル数を数える → 行列 \(s_{ij}\)。スライスごとに行列から特徴量を計算し、その値を平均する（IBSI「2D」）。</li>
       </ol>
       <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">下は中心ボクセル（輝度2）の例。同じ輝度の近傍が5個なので、依存数 \(j = 1+5 = 6\)。</p>
       <div class="matfig">
@@ -128,6 +129,12 @@
         <span><i style="background:#fff"></i>輝度1</span><span><i style="background:#ddd6fe"></i>輝度2（依存）</span><span><i style="background:#c4b5fd;border-color:var(--fam)"></i>中心</span>
       </div>
       <div class="note" style="margin-top:10px">均一領域では依存数 \(j\) が大きく（<strong>高依存=HDE</strong>）、ノイズでは小さく（<strong>低依存=LDE</strong>）。上の実験台の依存度マップは各ボクセルの \(j\) を表示します。</div>
+      <h3>手で計算してみる</h3>
+      <p>①の3×3がROIのすべてだとすると、9ボクセルの依存数は左上から順に 3, 4, 1 ／ 2, 6, 5 ／ 2, 4, 4 です。</p>
+      <ul class="calc">
+        <li><a href="#low-dependence-emphasis">LDE（低依存強調）</a> ＝ 1/j² の平均 ＝ <strong>0.207</strong></li>
+        <li><a href="#high-dependence-emphasis">HDE（高依存強調）</a> ＝ j² の平均 ＝ (9＋16＋1＋4＋36＋25＋4＋16＋16) ÷ 9 ＝ <strong>14.1</strong></li>
+      </ul>
     </div>
   </section>
 
@@ -135,24 +142,62 @@
     <div class="section-label">特徴量解説</div>
     <h2>17特徴量の意味</h2>
     <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>以下の17特徴量は、すべて上で作った依存度行列 \(s_{ij}\) から計算します</strong>（画像から直接ではなく、行列を1つの数値に要約したものです）。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
-    <div class="feat-cards" id="explainCards"></div>
+    <div class="note" style="margin:0 0 14px">「大」「小」は、その特徴量が<strong>どんな画像で大きく／小さくなるか</strong>です。定義式が同じでも、設定が違えば値は変わります。本サイトは2D・ビン数32固定、PyRadiomicsの既定は3D・ビン幅25なので、比べるときは設定をそろえてください。<br>「明るい・暗い」は<strong>ROIの中での相対的な明るさ</strong>です。最小値〜最大値を 1〜\(N_g\) に割り当てるため、画像全体を一様に明るくしても値は変わりません。均一画像は全画素がレベル1になるので、比較表では最も暗い画像と同じ扱いになります。</div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="low-dependence-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">LDE</b> 低依存強調</h3><span class="fc-en">Low dependence emphasis</span></div><div class="fc-body"><p>似た隣人が少ない（ノイズ的な）ボクセルを強調します（\(1/j^2\) の重み）。PyRadiomics の文書で LDE と略されるのは Large Dependence Emphasis で、本ページの HDE に当たります。略号ではなく正式名で照合してください。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>似た隣人が少ない（ノイズ・細かい）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一（依存数が大きい）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_SmallDependenceEmphasis</code></span><span>IBSI: SODN</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{LDE}=\dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{j^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="high-dependence-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">HDE</b> 高依存強調</h3><span class="fc-en">High dependence emphasis</span></div><div class="fc-body"><p>似た隣人が多い（均一的な）ボクセルを強調します（\(j^2\) の重み）。PyRadiomics の LargeDependenceEmphasis に当たります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>似た隣人が多い（均一・粗い）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>ノイズが多い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_LargeDependenceEmphasis</code></span><span>IBSI: IMOQ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{HDE}=\dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,j^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="low-grey-level-count-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">LGCE</b> 低輝度強調</h3><span class="fc-en">Low grey level count emphasis</span></div><div class="fc-body"><p>低輝度のボクセルを強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>暗いボクセルが多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>最も暗いレベルのボクセルがほとんどない（中間の明るさだけの画像でも小さい）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_LowGrayLevelEmphasis</code></span><span>IBSI: TL9H</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{i^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="high-grey-level-count-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">HGCE</b> 高輝度強調</h3><span class="fc-en">High grey level count emphasis</span></div><div class="fc-body"><p>高輝度のボクセルを強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るいボクセルが多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗いボクセルが主体</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_HighGrayLevelEmphasis</code></span><span>IBSI: OAE7</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,i^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="low-dependence-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">LDLGE</b> 低依存・低輝度</h3><span class="fc-en">Low dependence low grey level emphasis</span></div><div class="fc-body"><p>似た隣人が少なく、暗いボクセルを強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>暗くてノイジー</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>明るいノイズ、または暗くても均一</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_SmallDependenceLowGrayLevelEmphasis</code></span><span>IBSI: EQ3F</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{i^2 j^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="low-dependence-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">LDHGE</b> 低依存・高輝度</h3><span class="fc-en">Low dependence high grey level emphasis</span></div><div class="fc-body"><p>低依存 × 高輝度を強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るくてノイジー</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗いノイズ、または明るくても均一</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_SmallDependenceHighGrayLevelEmphasis</code></span><span>IBSI: JA6D</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}\,i^2}{j^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="high-dependence-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">HDLGE</b> 高依存・低輝度</h3><span class="fc-en">High dependence low grey level emphasis</span></div><div class="fc-body"><p>高依存 × 低輝度を強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>暗く均一な大領域</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>明るい均一領域、または暗いノイズ</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_LargeDependenceLowGrayLevelEmphasis</code></span><span>IBSI: NBZI</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}\,j^2}{i^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="high-dependence-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">HDHGE</b> 高依存・高輝度</h3><span class="fc-en">High dependence high grey level emphasis</span></div><div class="fc-body"><p>高依存 × 高輝度を強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るく均一な大領域</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗い均一領域、または明るいノイズ</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_LargeDependenceHighGrayLevelEmphasis</code></span><span>IBSI: 9QMG</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,i^2 j^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">GLNU</b> 輝度の偏り（不均一性）</h3><span class="fc-en">Grey level non-uniformity</span></div><div class="fc-body"><p>輝度ごとのボクセル数の偏り × ボクセル数。ROIが大きいほど大きくなります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>少数の輝度に集中</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>各輝度に均等</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_GrayLevelNonUniformity</code></span><span>IBSI: FP8K</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{GLNU}=\dfrac{1}{N_s}\sum_i\Big(\sum_j s_{ij}\Big)^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="normalised-grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">GLNU(norm)</b> 輝度の偏り（不均一性）・正規化</h3><span class="fc-en">Normalised grey level non-uniformity</span></div><div class="fc-body"><p>GLNU をボクセル数で割ったもの（最大1）。ヒストグラムの Uniformity と同じ値になります。名前は「不均一性」ですが、腫瘍のまだら具合ではなく分布の偏りを表します。1つの輝度だけの均一画像で最大になります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>特定の輝度に集中</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>輝度が多様</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Uniformity</code></span><span>IBSI: 5SPA</span><span class="fc-pynote">gldm_GrayLevelNonUniformityNormalized は廃止済み。同じ離散化なら firstorder_Uniformity と同値。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_i\Big(\sum_j s_{ij}\Big)^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="dependence-count-non-uniformity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">DCNU</b> 依存数の偏り（不均一性）</h3><span class="fc-en">Dependence count non-uniformity</span></div><div class="fc-body"><p>依存数ごとのボクセル数の偏り × ボクセル数。ROIが大きいほど大きくなります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>ほとんどのボクセルの依存数が同じ（グラデーション・均一・チェッカー）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>依存数がまちまち（ノイズ）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_DependenceNonUniformity</code></span><span>IBSI: Z87G</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{DCNU}=\dfrac{1}{N_s}\sum_j\Big(\sum_i s_{ij}\Big)^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="normalised-dependence-count-non-uniformity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">DCNU(norm)</b> 依存数の偏り（不均一性）・正規化</h3><span class="fc-en">Normalised dependence count non-uniformity</span></div><div class="fc-body"><p>DCNU をボクセル数で割ったもの（最大1）。名前は「不均一性」ですが、腫瘍のまだら具合ではなく分布の偏りを表します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>ほとんどのボクセルの依存数が同じ（グラデーション・均一・チェッカー）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>依存数がまちまち（ノイズ）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_DependenceNonUniformityNormalized</code></span><span>IBSI: OKJI</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_j\Big(\sum_i s_{ij}\Big)^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・依存数 j のボクセル数、\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="dependence-count-percentage"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">DCP</b> 依存数割合</h3><span class="fc-en">Dependence count percentage</span></div><div class="fc-body"><p>ROIの総ボクセル数に対する、依存数を数えたボクセル数の割合。IBSIの定義では全ボクセルを数えるので、どんな画像でも必ず1になります（PyRadiomics では廃止されました）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>（変化しない）常に1</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>（変化しない）孤立したボクセルも依存数1として数えるので、1より小さくならない</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 6XV8</span><span class="fc-pynote">gldm_DependencePercentage は廃止済み。全ボクセルが数えられるため、常に 1 になる。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{DCP}=\dfrac{N_s}{N_v} \]<div class="fdesc">\(N_s\)＝行列の要素の合計（依存数を数えたボクセルの数）、\(N_v\)＝ROIの総ボクセル数（IBSIの定義では \(N_s\) と等しい）</div></div></div></article>
+<article class="feat-card" id="grey-level-variance"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">GLV</b> 輝度分散</h3><span class="fc-en">Grey level variance</span></div><div class="fc-body"><p>輝度のばらつき。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明暗が混在</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>輝度が揃う</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_GrayLevelVariance</code></span><span>IBSI: 1PFV</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{GLV}=\sum_{i,j}(i-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} i\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した頻度、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）、\(\mu\)＝重み付き平均（式に定義）</div></div></div></article>
+<article class="feat-card" id="dependence-count-variance"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">DCV</b> 依存数分散</h3><span class="fc-en">Dependence count variance</span></div><div class="fc-body"><p>依存数のばらつき。画像の端のボクセルは近傍が少なく依存数が小さくなるので、均一画像でも0にはなりません。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>均一な領域とノイズの領域が混在</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>どのボクセルも依存数がほぼ同じ（グラデーション・細チェッカー）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_DependenceVariance</code></span><span>IBSI: DNX2</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{DCV}=\sum_{i,j}(j-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} j\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した頻度、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）、\(\mu\)＝重み付き平均（式に定義）</div></div></div></article>
+<article class="feat-card" id="dependence-count-entropy"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">DCE</b> 依存数エントロピー</h3><span class="fc-en">Dependence count entropy</span></div><div class="fc-body"><p>輝度 × 依存数分布の複雑さ。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>多様な組に分散</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>特定の組に集中</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_DependenceEntropy</code></span><span>IBSI: FCBV</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ -\sum_{i,j} p_{ij}\,\log_2 p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した頻度、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<article class="feat-card" id="dependence-count-energy"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">DCEnergy</b> 依存数エネルギー</h3><span class="fc-en">Dependence count energy</span></div><div class="fc-body"><p>正規化した行列 \(p_{ij}\) の二乗和（集中度）。GLCM の角二次モーメントと同じ考え方です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>特定の組に集中（均一・単純）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>多様に分散（複雑）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: CAS9</span><span class="fc-pynote">PyRadiomics の GLDM には対応する特徴量がない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_{i,j} p_{ij}^2 \]<div class="fdesc">\(p_{ij}\)＝正規化した頻度、\(i\)＝輝度レベル、\(j\)＝依存数（=1+類似近傍数）</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="diff">
+    <div class="section-label">名前の違い</div>
+    <h2>NGLDM と PyRadiomics の GLDM は同じもの？</h2>
+    <div class="card">
+      <p>はい。PyRadiomicsの <strong>GLDM</strong>（Gray Level Dependence Matrix）は、このページのNGLDMと同じ考え方の行列で、対応する特徴量の式も同じです。ただし名前の付け方が違います。</p>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th>IBSI（本サイト）</th><th>略号</th><th>PyRadiomics</th><th>略号</th></tr></thead>
+        <tbody>
+          <tr><th><a href="#low-dependence-emphasis">Low dependence emphasis</a></th><td><strong>LDE</strong></td><td>gldm_SmallDependenceEmphasis</td><td>SDE</td></tr>
+          <tr><th><a href="#high-dependence-emphasis">High dependence emphasis</a></th><td>HDE</td><td>gldm_LargeDependenceEmphasis</td><td><strong>LDE</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>「LDE」という略号の<strong>意味が正反対</strong>になります。論文や結果の表では、略号ではなく正式名で確かめてください。</p>
+      <p style="margin-bottom:0"><strong>LIFExをお使いの方へ：</strong>LIFExでは版によって、Coarseness・Contrast・Busyness が「NGLDM」と表示されます。この3つは、IBSIの分類では<a href="radiomics_ngtdm.html">NGTDM</a>です。</p>
+    </div>
   </section>
 
   <section id="compare">
     <div class="section-label">まとめ</div>
     <h2>画像パターン × 全17特徴量 比較表</h2>
     <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
-      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全17特徴量をライブ算出</strong>し（2D, \(N_g=32\), \(\alpha=0\)）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。均一画像で HDE が大きく、ノイズで LDE が大きくなります。</p></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全17特徴量をライブ算出</strong>し（2D, \(N_g=32\), \(\alpha=0\)）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はセルをタップ、またはマウスを乗せると表示）。低ノイズ・高ノイズの列は、乱数で作った画像4枚の平均です。実験台ではボタンを押すたびに新しいノイズ画像を作るので、値は少し違います。均一画像で HDE が大きく、ノイズで LDE が大きくなります。</p></div>
   </section>
-  <nav aria-label="前後のページ" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 0"><a href="radiomics_ngtdm.html" style="font-weight:700">← NGTDM（近傍トーン差分行列）特徴量</a><a href="index.html#families" style="font-weight:700">特徴量カタログへ戻る →</a></nav>
+  <nav aria-label="前後のページ"><a href="radiomics_ngtdm.html">← NGTDM（近傍グレートーン差分行列）</a><a href="radiomics_features.html">次は 全172特徴量の一覧 →</a></nav>
 </main>
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
-<script src="ibsi_engine.js"></script>
-<script src="site.js?v=12"></script>
+<script src="ibsi_engine.js?v=13"></script>
+<script src="site.js?v=13"></script>
 <script>
 const SIZE=64,NG=32;
-function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+/* 読み込むたびに値が変わらないよう、乱数の種を固定する */
+const rnd=(()=>{let s=20260810;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
 function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n);
   for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
@@ -164,45 +209,34 @@ function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n);
 function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
 /* IBSI NGLDM 17特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
 const EXPLAIN=[
-  {ab:'LDE',jp:'低依存強調',en:'Low dependence emphasis',desc:'低依存（似た隣人が少ない＝ノイズ的）を強調する。',up:'似た隣人が少ない（ノイズ・細かい）',down:'均一（依存数が大きい）',tex:'\\mathrm{LDE}=\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}}{j^2}'},
-  {ab:'HDE',jp:'高依存強調',en:'High dependence emphasis',desc:'高依存（似た隣人が多い＝均一的）を強調する。',up:'似た隣人が多い（均一・粗い）',down:'ノイズが多い',tex:'\\mathrm{HDE}=\\dfrac{1}{N_s}\\sum_i\\sum_j s_{ij}\\,j^2'},
-  {ab:'LGCE',jp:'低輝度強調',en:'Low grey level count emphasis',desc:'低輝度のボクセルを強調する。',up:'暗いボクセルが多い',down:'明るいボクセルが主体',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}}{i^2}'},
-  {ab:'HGCE',jp:'高輝度強調',en:'High grey level count emphasis',desc:'高輝度のボクセルを強調する。',up:'明るいボクセルが多い',down:'暗いボクセルが主体',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j s_{ij}\\,i^2'},
-  {ab:'LDLGE',jp:'低依存・低輝度',en:'Low dependence low grey level emphasis',desc:'低依存 × 低輝度を同時に強調する。',up:'暗くてノイジー',down:'該当が少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}}{i^2 j^2}'},
-  {ab:'LDHGE',jp:'低依存・高輝度',en:'Low dependence high grey level emphasis',desc:'低依存 × 高輝度を強調する。',up:'明るくてノイジー',down:'該当が少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}\\,i^2}{j^2}'},
-  {ab:'HDLGE',jp:'高依存・低輝度',en:'High dependence low grey level emphasis',desc:'高依存 × 低輝度を強調する。',up:'暗く均一な大領域',down:'該当が少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}\\,j^2}{i^2}'},
-  {ab:'HDHGE',jp:'高依存・高輝度',en:'High dependence high grey level emphasis',desc:'高依存 × 高輝度を強調する。',up:'明るく均一な大領域',down:'該当が少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j s_{ij}\\,i^2 j^2'},
-  {ab:'GLNU',jp:'輝度の不均一性',en:'Grey level non-uniformity',desc:'輝度レベルごとの分布の偏り。',up:'少数の輝度に集中',down:'各輝度に均等',tex:'\\mathrm{GLNU}=\\dfrac{1}{N_s}\\sum_i\\Big(\\sum_j s_{ij}\\Big)^2'},
-  {ab:'GLNU(norm)',jp:'輝度不均一性・正規化',en:'Normalised grey level non-uniformity',desc:'GLNU を正規化（0〜1）。',up:'特定の輝度に集中',down:'輝度が多様',tex:'\\dfrac{1}{N_s^2}\\sum_i\\Big(\\sum_j s_{ij}\\Big)^2'},
-  {ab:'DCNU',jp:'依存数の不均一性',en:'Dependence count non-uniformity',desc:'依存数ごとの分布の偏り。',up:'特定の依存数に集中（均一/ノイズが一様）',down:'依存数が多様',tex:'\\mathrm{DCNU}=\\dfrac{1}{N_s}\\sum_j\\Big(\\sum_i s_{ij}\\Big)^2'},
-  {ab:'DCNU(norm)',jp:'依存数不均一性・正規化',en:'Normalised dependence count non-uniformity',desc:'DCNU を正規化（0〜1）。',up:'特定の依存数に集中',down:'依存数が多様',tex:'\\dfrac{1}{N_s^2}\\sum_j\\Big(\\sum_i s_{ij}\\Big)^2'},
-  {ab:'DCP',jp:'依存数割合',en:'Dependence count percentage',desc:'依存を持つボクセルの割合（通常1.0）。',up:'ほぼ全ボクセルが有効な近傍を持つ',down:'孤立ボクセルが多い',tex:'\\mathrm{DCP}=\\dfrac{N_s}{N_v}'},
-  {ab:'GLV',jp:'輝度分散',en:'Grey level variance',desc:'輝度のばらつき。',up:'明暗が混在',down:'輝度が揃う',tex:'\\mathrm{GLV}=\\sum_{i,j}(i-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} i\\,p_{ij}'},
-  {ab:'DCV',jp:'依存数分散',en:'Dependence count variance',desc:'依存数のばらつき。',up:'依存数がばらつく（均一とノイズが混在）',down:'依存数が揃う',tex:'\\mathrm{DCV}=\\sum_{i,j}(j-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} j\\,p_{ij}'},
-  {ab:'DCE',jp:'依存数エントロピー',en:'Dependence count entropy',desc:'輝度 × 依存数分布の複雑さ。',up:'多様な組に分散',down:'特定の組に集中',tex:'-\\sum_{i,j} p_{ij}\\,\\log_2 p_{ij}'},
-  {ab:'DCEnergy',jp:'依存数エネルギー',en:'Dependence count energy',desc:'行列の二乗和（集中度）。',up:'特定の組に集中（均一・単純）',down:'多様に分散（複雑）',tex:'\\sum_{i,j} p_{ij}^2'}
+  {"ab": "LDE", "jp": "低依存強調", "en": "Low dependence emphasis"},
+  {"ab": "HDE", "jp": "高依存強調", "en": "High dependence emphasis"},
+  {"ab": "LGCE", "jp": "低輝度強調", "en": "Low grey level count emphasis"},
+  {"ab": "HGCE", "jp": "高輝度強調", "en": "High grey level count emphasis"},
+  {"ab": "LDLGE", "jp": "低依存・低輝度", "en": "Low dependence low grey level emphasis"},
+  {"ab": "LDHGE", "jp": "低依存・高輝度", "en": "Low dependence high grey level emphasis"},
+  {"ab": "HDLGE", "jp": "高依存・低輝度", "en": "High dependence low grey level emphasis"},
+  {"ab": "HDHGE", "jp": "高依存・高輝度", "en": "High dependence high grey level emphasis"},
+  {"ab": "GLNU", "jp": "輝度の偏り（不均一性）", "en": "Grey level non-uniformity"},
+  {"ab": "GLNU(norm)", "jp": "輝度の偏り（不均一性）・正規化", "en": "Normalised grey level non-uniformity"},
+  {"ab": "DCNU", "jp": "依存数の偏り（不均一性）", "en": "Dependence count non-uniformity"},
+  {"ab": "DCNU(norm)", "jp": "依存数の偏り（不均一性）・正規化", "en": "Normalised dependence count non-uniformity"},
+  {"ab": "DCP", "jp": "依存数割合", "en": "Dependence count percentage"},
+  {"ab": "GLV", "jp": "輝度分散", "en": "Grey level variance"},
+  {"ab": "DCV", "jp": "依存数分散", "en": "Dependence count variance"},
+  {"ab": "DCE", "jp": "依存数エントロピー", "en": "Dependence count entropy"},
+  {"ab": "DCEnergy", "jp": "依存数エネルギー", "en": "Dependence count energy"}
 ];
 function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
-const VARDEF=[
-  {keys:['s_{ij}'],tex:'s_{ij}',desc:'輝度 i・依存数 j のボクセル数'},
-  {keys:['p_{ij}'],tex:'p_{ij}',desc:'正規化した頻度'},
-  {keys:['N_s'],tex:'N_s',desc:'総ボクセル数（有効）'},
-  {keys:['N_v'],tex:'N_v',desc:'総数'},
-  {keys:['(i,j)','_{ij}','i,j','i^2','\\sum_i','(i-'],tex:'i',desc:'輝度レベル'},
-  {keys:['(i,j)','_{ij}','i,j','j^2','\\sum_j','(j-'],tex:'j',desc:'依存数（=1+類似近傍数）'},
-  {keys:['\\mu'],tex:'\\mu',desc:'重み付き平均（式に定義）'}
-];
 let RANGES={};
-function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
 function drawImage(slice){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=Math.round((slice.g[i]-1)/(NG-1)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
 function vir(t){t=t<0?0:t>1?1:t;const s=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];const f=t*4,i=Math.min(3,Math.floor(f)),u=f-i,a=s[i],b=s[i+1];return [Math.round(a[0]+(b[0]-a[0])*u),Math.round(a[1]+(b[1]-a[1])*u),Math.round(a[2]+(b[2]-a[2])*u)];}
 function drawDep(slice){const c=document.getElementById('depCanvas'),ctx=c.getContext('2d');const {w,h,g}=slice;const img=ctx.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const gi=g[y*w+x];let j=1;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dy&&!dx)continue;const yy=y+dy,xx=x+dx;if(yy>=0&&yy<h&&xx>=0&&xx<w&&g[yy*w+xx]===gi)j++;}const rgb=vir((j-1)/8);const k=(y*w+x)*4;img.data[k]=rgb[0];img.data[k+1]=rgb[1];img.data[k+2]=rgb[2];img.data[k+3]=255;}ctx.putImageData(img,0,0);}
-let currentPat='uniform';
+let currentPat='high-noise';
 function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.ngldm2D([slice],NG,0);drawImage(slice);drawDep(slice);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
 const CMP=[['均一','uniform'],['低ノイズ','low-noise'],['高ノイズ','high-noise'],['粗ブロック','coarse'],['細チェッカー','fine-checker'],['グラデーション','gradient']];
 function buildCmpTable(){const data=CMP.map(([l,p])=>{const acc={};const R=(p.includes('noise'))?4:1;for(let r=0;r<R;r++){const f=IBSI.ngldm2D([sliceOf(generatePixels(p))],NG,0);for(const e of EXPLAIN)acc[e.en]=(acc[e.en]||0)+f[e.en]/R;}return acc;});RANGES=computeRanges(data);let h='<thead><tr><th>特徴量</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});}
-function toggleFormula(btn){const b=btn.nextElementSibling;b.classList.toggle('open');btn.textContent=b.classList.contains('open')?'数式を閉じる':'数式を見る';}
 document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
-buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
 </script>
 </body></html>

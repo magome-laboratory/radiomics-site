@@ -4,16 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GLSZM（サイズゾーン行列）とは？テクスチャ解析を図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）のGLSZM（サイズゾーン行列）テクスチャ特徴量16種を、ゾーンマップと共に学べます。小/大ゾーン強調や不均一性をIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
-  <meta name="keywords" content="GLSZM,サイズゾーン,size zone matrix,Radiomics,テクスチャ解析,SZE,LZE,zone percentage,Thibault,IBSI,医用画像,馬込研究室">
+  <meta name="description" content="レディオミクス（ラジオミクス）のGLSZM（サイズゾーン行列）テクスチャ特徴量16種を、ゾーンマップと共に学べます。小/大ゾーン強調や不均一性をIBSIの定義式で解説。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
-  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Radiomics大全">
   <meta property="og:title" content="GLSZM（サイズゾーン行列）特徴量とは？ 16特徴量を図解 | Radiomics大全">
-  <meta property="og:description" content="小ゾーン/大ゾーン強調・不均一性などGLSZM特徴量16種をゾーンマップで体験。IBSI準拠。">
+  <meta property="og:description" content="小ゾーン/大ゾーン強調・不均一性などGLSZM特徴量16種をゾーンマップで体験。IBSIの定義にもとづく解説。">
   <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,9 +29,10 @@
    {"@type":"ListItem","position":2,"name":"GLSZM（サイズゾーン行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html"}]}
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=12">
+  <link rel="stylesheet" href="assets.css?v=13">
   <style>
     :root{--fam:#92400e;--fam-dark:#78350f;--hero1:#5c2708;--hero2:#92400e;--hero3:#c2620a;--hero-span:#fef3c7;
       --hl1:#fef3c7;--hl2:#fde68a;--hl-border:#92400e;--hl-text:#78350f;--cmp-even:#fffbeb;--footer-bg:#78350f;}
@@ -47,16 +46,17 @@
 
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-badge">テクスチャ解析 · Radiomics · IBSI準拠</div>
+    <div class="hero-badge">テクスチャ解析 · Radiomics · IBSIの定義</div>
     <h1>GLSZM<br><span>サイズゾーン特徴量</span></h1>
     <p>Gray Level Size Zone Matrix から算出される <strong>IBSI 16特徴量</strong>を、ゾーンマップと共にリアルタイムに体験できます。</p>
+    <a class="cta" href="#lab">▶ すぐに触ってみる</a>
   </div>
 </div>
 <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
   <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
 </svg>
 
-<nav class="sticky-nav" aria-label="特徴量グループ" data-active="glszm"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
+<nav class="sticky-nav" aria-label="特徴量グループ" data-active="glszm"><a href="./">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_features.html">一覧</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
   <div class="note" style="margin:24px 0 -10px">🔰 <strong>はじめての方へ：</strong>Radiomics（レディオミクス／ラジオミクス）とは何か・なぜ重要かは<a href="radiomics_basics.html">レディオミクス入門</a>で解説しています。「離散化」「ROI」などの前提用語もそちらでどうぞ。</div>
@@ -65,9 +65,9 @@
     <div class="section-label">概要</div>
     <h2>GLSZM（グレーレベルサイズゾーン行列）とは？</h2>
     <div class="card">
-      <p><strong>GLSZM</strong>は、同じ離散化輝度の<strong>連結領域（ゾーン）</strong>を数えた行列です。要素 \(s_{ij}\) は「輝度 \(i\)・サイズ \(j\) のゾーン数」。2Dでは<strong>8連結（Moore近傍）</strong>、3Dでは26連結を用います。IBSI <strong>GLSZM</strong> グループは<strong>16特徴量</strong>。</p>
+      <p><strong>GLSZM</strong>は、同じ離散化輝度の<strong>連結領域（ゾーン）</strong>を数えた行列です。要素 \(s_{ij}\) は「輝度 \(i\)・サイズ \(j\) のゾーン数」。2Dでは上下左右と斜めの8方向の隣をつながっているとみなし（<strong>8連結</strong>）、3Dでは26方向の隣を使います（26連結）。IBSI <strong>GLSZM</strong> グループは<strong>16特徴量</strong>。</p>
       <div class="highlight">GLRLMが「直線上の連続」を見るのに対し、GLSZMは「2D平面上の連結領域」を見ます。大きな塊=粗いテクスチャ、小さな塊=細かいテクスチャ。</div>
-      <p style="margin-bottom:0">本ページは IBSI「<strong>2D</strong>」（スライス毎にゾーン検出し平均）、離散化 FBN（既定 \(N_g=32\)）。下の実験台の<strong>ゾーンマップ</strong>は連結領域ごとに色分けしています（同一輝度でも非連結なら別色）。</p>
+      <p style="margin-bottom:0">本ページは IBSI「<strong>2D</strong>」（スライス毎にゾーン検出し平均）、離散化は固定ビン数（FBN：ROI内の最小値〜最大値を \(N_g=32\) 段階に等分）で固定。下の実験台の<strong>ゾーンマップ</strong>は連結領域ごとに色分けしています（つながっていなければ、同じ輝度でも別のゾーンです。色の数には限りがあるため、離れたゾーンが同じような色になることもあります）。</p>
     </div>
   </section>
 
@@ -75,27 +75,28 @@
     <div class="section-label">インタラクティブ実験台</div>
     <h2>画像パターンを変えて16特徴量を観察</h2>
     <div class="card">
+      <p class="lab-guide">「混合」→「細ノイズ」→「均一」の順に押して、色分けされたゾーンの大きさと SZE・LZE の動きを見てください。</p>
       <div class="lab-grid">
         <div>
           <label>画像パターンを選択</label>
           <div class="pattern-btns">
-            <button class="pat-btn active" data-pat="uniform">均一（1ゾーン）</button>
+            <button class="pat-btn" data-pat="uniform">均一（1ゾーン）</button>
             <button class="pat-btn" data-pat="fine-noise">細ノイズ</button>
             <button class="pat-btn" data-pat="blocks8">粗ブロック8px</button>
             <button class="pat-btn" data-pat="blocks16">粗ブロック16px</button>
-            <button class="pat-btn" data-pat="mixed">混合</button>
+            <button class="pat-btn active" data-pat="mixed">混合</button>
             <button class="pat-btn" data-pat="gradient">グラデーション</button>
           </div>
-          <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
-            <div><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
-            <div><label style="display:block;margin-bottom:4px">ゾーンマップ（連結領域ごと）</label><canvas role="img" aria-label="ゾーンマップ。連結領域ごとに色分けした画像" id="zoneCanvas" width="64" height="64"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">色 = 個々の連結ゾーン（8連結）</div></div>
+          <div class="canvases-row" style="margin-top:14px">
+            <div class="canvas-box"><label style="display:block;margin-bottom:4px">合成画像（離散化後）</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div class="canvas-box"><label style="display:block;margin-bottom:4px">ゾーンマップ（領域ごと）</label><canvas role="img" aria-label="ゾーンマップ。連結領域ごとに色分けした画像" id="zoneCanvas" width="64" height="64"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">色 = 個々の連結ゾーン（8連結）</div></div>
           </div>
           <div id="zone-stats"></div>
         </div>
         <div>
           <label style="display:block;margin-bottom:8px">IBSI GLSZM特徴量（16・2D）</label>
           <div class="feat-panel" id="featPanel"></div>
-          <div class="note" style="margin-top:12px">※ 64×64ボクセル・FBN \(N_g=32\)・8連結でゾーン検出</div>
+          <div class="note" style="margin-top:12px">※ 64×64ボクセル・FBN \(N_g=32\)・8連結でゾーン検出。数値の「M」は100万（16.78M ＝ 約1678万）</div>
         </div>
       </div>
     </div>
@@ -110,7 +111,7 @@
         <li>同じ輝度で<strong>つながったゾーン</strong>を見つける（8連結）。</li>
         <li>各ゾーンの<strong>大きさ \(j\)</strong>（含まれるボクセル数）を数える。</li>
         <li>「輝度 \(i\)・サイズ \(j\)」の組み合わせごとに<strong>ゾーン数</strong>を数える → 行列 \(s_{ij}\)。</li>
-        <li>スライス毎に算出して平均（IBSI「2D」）。</li>
+        <li>スライスごとに行列から特徴量を計算し、その値を<strong>平均</strong>する（IBSI「2D」）。</li>
       </ol>
       <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">下は <strong>4×4・4階調</strong>の例。大きな均一領域（輝度1, サイズ6）は大サイズの列へ、小さな塊は小サイズの列へ入ります。</p>
       <div class="matfig">
@@ -140,6 +141,14 @@
         <span><i style="background:var(--hl1);border-color:var(--fam)"></i>着目ゾーン/セル</span>
       </div>
       <div class="note" style="margin-top:10px"><strong>大きなゾーン</strong>が多い→粗い・均一、<strong>小さなゾーン</strong>が多い→細かい。上の実験台のゾーンマップは、連結ゾーンを色分けして可視化したものです。</div>
+      <h3>手で計算してみる</h3>
+      <p>上の図のゾーンは4つで、大きさは 6・3・4・3 です。1つのゾーンを1回ずつ数えるので、計算は簡単です。</p>
+      <ul class="calc">
+        <li><a href="#small-zone-emphasis">SZE（小ゾーン強調）</a> ＝ (1/36 ＋ 1/9 ＋ 1/16 ＋ 1/9) ÷ 4 ＝ <strong>0.078</strong></li>
+        <li><a href="#large-zone-emphasis">LZE（大ゾーン強調）</a> ＝ (36 ＋ 9 ＋ 16 ＋ 9) ÷ 4 ＝ <strong>17.5</strong></li>
+        <li><a href="#zone-percentage">ZP（ゾーン割合）</a> ＝ 4ゾーン ÷ 16ボクセル ＝ <strong>0.25</strong></li>
+      </ul>
+      <p style="font-size:.86rem;color:var(--muted)">この4×4の画像に大きさ1のゾーンが1つもないため、SZEは小さく、LZEは大きくなります。</p>
     </div>
   </section>
 
@@ -147,7 +156,42 @@
     <div class="section-label">特徴量解説</div>
     <h2>16特徴量の意味</h2>
     <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>以下の16特徴量は、すべて上で作ったサイズゾーン行列 \(s_{ij}\) から計算します</strong>（画像から直接ではなく、行列を1つの数値に要約したものです）。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
-    <div class="feat-cards" id="explainCards"></div>
+    <div class="note" style="margin:0 0 14px">「大」「小」は、その特徴量が<strong>どんな画像で大きく／小さくなるか</strong>です。定義式が同じでも、設定が違えば値は変わります。本サイトは2D・ビン数32固定、PyRadiomicsの既定は3D・ビン幅25なので、比べるときは設定をそろえてください。<br>「明るい・暗い」は<strong>ROIの中での相対的な明るさ</strong>です。最小値〜最大値を 1〜\(N_g\) に割り当てるため、画像全体を一様に明るくしても値は変わりません。均一画像は全画素がレベル1になるので、比較表では最も暗い画像と同じ扱いになります。</div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="small-zone-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">SZE</b> 小ゾーン強調</h3><span class="fc-en">Small zone emphasis</span></div><div class="fc-body"><p>小さいゾーンを強調します（\(1/j^2\) の重み）。面積ではなくゾーンの個数で平均するため、一部にノイズがあるだけでも大きくなります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>小さなゾーンが多い（細かい）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>大きなゾーンばかり（粗い・均一）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SmallAreaEmphasis</code></span><span>IBSI: 5QRC</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{SZE}=\dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{j^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="large-zone-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">LZE</b> 大ゾーン強調</h3><span class="fc-en">Large zone emphasis</span></div><div class="fc-body"><p>大きいゾーンを強調します（\(j^2\) の重み）。小さなゾーンが多数混ざると下がります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>1つ1つのゾーンが大きい（均一画像で最大）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>小さなゾーンが多い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_LargeAreaEmphasis</code></span><span>IBSI: 48P8</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{LZE}=\dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,j^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="low-grey-level-zone-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">LGLZE</b> 低輝度ゾーン強調</h3><span class="fc-en">Low grey level zone emphasis</span></div><div class="fc-body"><p>低輝度のゾーンを強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>暗いゾーンが多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>最も暗いレベルのゾーンがほとんどない（中間の明るさだけの画像でも小さい）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_LowGrayLevelZoneEmphasis</code></span><span>IBSI: XMSY</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{i^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="high-grey-level-zone-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">HGLZE</b> 高輝度ゾーン強調</h3><span class="fc-en">High grey level zone emphasis</span></div><div class="fc-body"><p>高輝度のゾーンを強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るいゾーンが多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗いゾーンが主体</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_HighGrayLevelZoneEmphasis</code></span><span>IBSI: 5GN9</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,i^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="small-zone-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">SZLGLE</b> 小ゾーン・低輝度</h3><span class="fc-en">Small zone low grey level emphasis</span></div><div class="fc-body"><p>小さくて暗いゾーンを強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>暗くて細かい領域</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>明るいゾーン、または大きなゾーンが主体</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SmallAreaLowGrayLevelEmphasis</code></span><span>IBSI: 5RAI</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{i^2 j^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="small-zone-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">SZHGLE</b> 小ゾーン・高輝度</h3><span class="fc-en">Small zone high grey level emphasis</span></div><div class="fc-body"><p>小ゾーン × 高輝度を強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るくて細かい領域</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗いゾーン、または大きなゾーンが主体</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SmallAreaHighGrayLevelEmphasis</code></span><span>IBSI: HW1V</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}\,i^2}{j^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="large-zone-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">LZLGLE</b> 大ゾーン・低輝度</h3><span class="fc-en">Large zone low grey level emphasis</span></div><div class="fc-body"><p>大ゾーン × 低輝度を強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>暗く大きな均一領域</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>小さなゾーンばかり、または明るいゾーンが主体</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_LargeAreaLowGrayLevelEmphasis</code></span><span>IBSI: YH51</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}\,j^2}{i^2} \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="large-zone-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">LZHGLE</b> 大ゾーン・高輝度</h3><span class="fc-en">Large zone high grey level emphasis</span></div><div class="fc-body"><p>大ゾーン × 高輝度を強調します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るく大きな均一領域</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>小さなゾーンばかり（明るくても小さい。輝度よりサイズの影響が大きい）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_LargeAreaHighGrayLevelEmphasis</code></span><span>IBSI: J17V</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,i^2 j^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">GLNU</b> 輝度の偏り（不均一性）</h3><span class="fc-en">Grey level non-uniformity</span></div><div class="fc-body"><p>輝度ごとのゾーン数の偏り × ゾーン総数。値はゾーン総数にほぼ支配されるので、偏りだけを見たいときは正規化版を使います。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>ゾーンの総数が多い（細かいノイズ）。総数が同じなら、少数の輝度に偏るほど大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>ゾーンの総数が少ない（均一画像は1ゾーンで最小の1）。総数が同じなら、各輝度に均等なほど小さい</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_GrayLevelNonUniformity</code></span><span>IBSI: JNSA</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{GLNU}=\dfrac{1}{N_s}\sum_i\Big(\sum_j s_{ij}\Big)^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="normalised-grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">GLNU(norm)</b> 輝度の偏り（不均一性）・正規化</h3><span class="fc-en">Normalised grey level non-uniformity</span></div><div class="fc-body"><p>GLNU をゾーン総数で割ったもの（最大1）。名前は「不均一性」ですが、腫瘍のまだら具合ではなく分布の偏りを表します。1つの輝度だけの均一画像で最大になります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>特定の輝度に集中</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>輝度が多様</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_GrayLevelNonUniformityNormalized</code></span><span>IBSI: Y1RO</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_i\Big(\sum_j s_{ij}\Big)^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="zone-size-non-uniformity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">ZSNU</b> サイズの偏り（不均一性）</h3><span class="fc-en">Zone size non-uniformity</span></div><div class="fc-body"><p>サイズごとのゾーン数の偏り × ゾーン総数。値はゾーン総数にほぼ支配されます。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>ゾーンの総数が多い（細ノイズ：約9割のゾーンがサイズ1）。総数が同じなら、同じサイズに偏るほど大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>ゾーンの総数が少ない（均一画像は最小の1）。総数が同じなら、サイズが多様なほど小さい</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SizeZoneNonUniformity</code></span><span>IBSI: 4JP3</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{ZSNU}=\dfrac{1}{N_s}\sum_j\Big(\sum_i s_{ij}\Big)^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="normalised-zone-size-non-uniformity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">ZSNU(norm)</b> サイズの偏り（不均一性）・正規化</h3><span class="fc-en">Normalised zone size non-uniformity</span></div><div class="fc-body"><p>ZSNU をゾーン総数で割ったもの（最大1）。名前は「不均一性」ですが、腫瘍のまだら具合ではなく分布の偏りを表します。すべてのゾーンが同じサイズのとき最大になります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>特定のサイズに集中</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>サイズが多様</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SizeZoneNonUniformityNormalized</code></span><span>IBSI: VB3A</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_j\Big(\sum_i s_{ij}\Big)^2 \]<div class="fdesc">\(s_{ij}\)＝輝度 i・サイズ j のゾーン数、\(N_s\)＝総ゾーン数、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<article class="feat-card" id="zone-percentage"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">ZP</b> ゾーン割合</h3><span class="fc-en">Zone percentage</span></div><div class="fc-body"><p>総ボクセル数に対する総ゾーン数の比。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>細かい（1に近づく）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一（1ゾーン, 最小）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_ZonePercentage</code></span><span>IBSI: P30P</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{ZP}=\dfrac{N_s}{N_v} \]<div class="fdesc">\(N_s\)＝総ゾーン数、\(N_v\)＝総ボクセル数</div></div></div></article>
+<article class="feat-card" id="grey-level-variance"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">GLV</b> 輝度分散</h3><span class="fc-en">Grey level variance</span></div><div class="fc-body"><p>ゾーンの輝度のばらつき。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明暗のゾーンが混在</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>輝度が揃う</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_GrayLevelVariance</code></span><span>IBSI: BYLV</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{GLV}=\sum_{i,j}(i-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} i\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した頻度、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）、\(\mu\)＝重み付き平均（式に定義）</div></div></div></article>
+<article class="feat-card" id="zone-size-variance"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">ZSV</b> ゾーンサイズ分散</h3><span class="fc-en">Zone size variance</span></div><div class="fc-body"><p>ゾーンサイズのばらつき。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>大小のゾーンが混在</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>サイズが揃う</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_ZoneVariance</code></span><span>IBSI: 3NSA</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{ZSV}=\sum_{i,j}(j-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} j\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した頻度、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）、\(\mu\)＝重み付き平均（式に定義）</div></div></div></article>
+<article class="feat-card" id="zone-size-entropy"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">ZSE</b> ゾーンサイズエントロピー</h3><span class="fc-en">Zone size entropy</span></div><div class="fc-body"><p>輝度 × サイズ分布の複雑さ。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>多様な輝度・サイズに分散</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>特定の組に集中</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_ZoneEntropy</code></span><span>IBSI: GU8N</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ -\sum_{i,j} p_{ij}\,\log_2 p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した頻度、\(i\)＝輝度レベル、\(j\)＝ゾーンの大きさ（ボクセル数）</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="diff">
+    <div class="section-label">似た特徴量との違い</div>
+    <h2>GLSZM・GLRLM・GLDZM の使い分け</h2>
+    <div class="card">
+      <p>GLSZMが見ているのは、ゾーンの<strong>輝度と大きさ</strong>だけです。どこにあるか、どちらを向いているかは結果に影響しません。</p>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th>行列</th><th>何を数えるか</th><th>見ていないもの</th></tr></thead>
+        <tbody>
+          <tr><th>GLSZM</th><td>つながった領域の<strong>面積</strong></td><td>領域の位置と向き</td></tr>
+          <tr><th><a href="radiomics_glrlm.html">GLRLM</a></th><td>一直線に続く<strong>長さ</strong></td><td>縦横の広がり（4方向で平均すると向きも）</td></tr>
+          <tr><th><a href="radiomics_gldzm.html">GLDZM</a></th><td>つながった領域と<strong>ROIの縁との距離</strong></td><td>領域の大きさ</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0"><strong>PyRadiomicsをお使いの方へ：</strong>PyRadiomicsでは Zone の大きさを Area と呼びます。<code>glszm_SmallAreaEmphasis</code> は、このページの Small zone emphasis（SZE）と同じ式です。</p>
+    </div>
   </section>
 
   <section id="compare">
@@ -155,16 +199,16 @@
     <h2>画像パターン × 全16特徴量 比較表</h2>
     <div class="card">
       <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
-      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全16特徴量をライブ算出</strong>し（2D, \(N_g=32\), 8連結）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。均一画像では非正規化 GLNU=ZSNU=1（最小）になります。</p>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全16特徴量をライブ算出</strong>し（2D, \(N_g=32\), 8連結）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はセルをタップ、またはマウスを乗せると表示）。均一画像では非正規化 GLNU=ZSNU=1（最小）になります。</p>
     </div>
   </section>
-  <nav aria-label="前後のページ" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 0"><a href="radiomics_glrlm.html" style="font-weight:700">← GLRLM（ランレングス行列）特徴量</a><a href="radiomics_gldzm.html" style="font-weight:700">GLDZM（距離ゾーン行列）特徴量 →</a></nav>
+  <nav aria-label="前後のページ"><a href="radiomics_glrlm.html">← GLRLM（ランレングス行列）</a><a href="radiomics_gldzm.html">次は GLDZM（距離ゾーン行列） →</a></nav>
 </main>
 
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
-<script src="ibsi_engine.js"></script>
-<script src="site.js?v=12"></script>
+<script src="ibsi_engine.js?v=13"></script>
+<script src="site.js?v=13"></script>
 <script>
 const SIZE=64,NG=32;
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
@@ -188,38 +232,28 @@ function labelZones(slice){const {w,h,g}=slice;const lab=new Int32Array(w*h).fil
 function hslRGB(hh,s,l){const k=n=>(n+hh/30)%12;const a=s*Math.min(l,1-l);const f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[Math.round(f(0)*255),Math.round(f(8)*255),Math.round(f(4)*255)];}
 /* IBSI GLSZM 16特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
 const EXPLAIN=[
-  {ab:'SZE',jp:'小ゾーン強調',en:'Small zone emphasis',desc:'小さいゾーン（\\(1/j^2\\)重み）を強調する。',up:'小さなゾーンが多い（細かい）',down:'大きなゾーンが多い（粗い）',tex:'\\mathrm{SZE}=\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}}{j^2}'},
-  {ab:'LZE',jp:'大ゾーン強調',en:'Large zone emphasis',desc:'大きいゾーン（\\(j^2\\)重み）を強調する。',up:'大きな均一領域が多い',down:'小さなゾーンが多い',tex:'\\mathrm{LZE}=\\dfrac{1}{N_s}\\sum_i\\sum_j s_{ij}\\,j^2'},
-  {ab:'LGLZE',jp:'低輝度ゾーン強調',en:'Low grey level zone emphasis',desc:'低輝度のゾーンを強調する。',up:'暗いゾーンが多い',down:'明るいゾーンが主体',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}}{i^2}'},
-  {ab:'HGLZE',jp:'高輝度ゾーン強調',en:'High grey level zone emphasis',desc:'高輝度のゾーンを強調する。',up:'明るいゾーンが多い',down:'暗いゾーンが主体',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j s_{ij}\\,i^2'},
-  {ab:'SZLGLE',jp:'小ゾーン・低輝度',en:'Small zone low grey level emphasis',desc:'小ゾーン × 低輝度を同時に強調する。',up:'暗くて細かい領域',down:'該当するゾーンが少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}}{i^2 j^2}'},
-  {ab:'SZHGLE',jp:'小ゾーン・高輝度',en:'Small zone high grey level emphasis',desc:'小ゾーン × 高輝度を強調する。',up:'明るくて細かい領域',down:'該当するゾーンが少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}\\,i^2}{j^2}'},
-  {ab:'LZLGLE',jp:'大ゾーン・低輝度',en:'Large zone low grey level emphasis',desc:'大ゾーン × 低輝度を強調する。',up:'暗く大きな均一領域',down:'該当するゾーンが少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j \\dfrac{s_{ij}\\,j^2}{i^2}'},
-  {ab:'LZHGLE',jp:'大ゾーン・高輝度',en:'Large zone high grey level emphasis',desc:'大ゾーン × 高輝度を強調する。',up:'明るく大きな均一領域',down:'該当するゾーンが少ない',tex:'\\dfrac{1}{N_s}\\sum_i\\sum_j s_{ij}\\,i^2 j^2'},
-  {ab:'GLNU',jp:'輝度の不均一性',en:'Grey level non-uniformity',desc:'輝度ごとのゾーン数の偏り（総ゾーン数に支配される）。',up:'少数の輝度にゾーンが集中',down:'均一画像（＝1ゾーン, 最小）／各輝度に均等',tex:'\\mathrm{GLNU}=\\dfrac{1}{N_s}\\sum_i\\Big(\\sum_j s_{ij}\\Big)^2'},
-  {ab:'GLNU(norm)',jp:'輝度不均一性・正規化',en:'Normalised grey level non-uniformity',desc:'GLNU を正規化（0〜1）。',up:'特定の輝度に集中',down:'輝度が多様',tex:'\\dfrac{1}{N_s^2}\\sum_i\\Big(\\sum_j s_{ij}\\Big)^2'},
-  {ab:'ZSNU',jp:'サイズの不均一性',en:'Zone size non-uniformity',desc:'ゾーンサイズごとのゾーン数の偏り。',up:'細ノイズ（全ゾーンがサイズ1）で大',down:'サイズが多様',tex:'\\mathrm{ZSNU}=\\dfrac{1}{N_s}\\sum_j\\Big(\\sum_i s_{ij}\\Big)^2'},
-  {ab:'ZSNU(norm)',jp:'サイズ不均一性・正規化',en:'Normalised zone size non-uniformity',desc:'ZSNU を正規化（0〜1）。',up:'特定のサイズに集中',down:'サイズが多様',tex:'\\dfrac{1}{N_s^2}\\sum_j\\Big(\\sum_i s_{ij}\\Big)^2'},
-  {ab:'ZP',jp:'ゾーン割合',en:'Zone percentage',desc:'総ボクセル数に対する総ゾーン数の比。',up:'細かい（1に近づく）',down:'均一（1ゾーン, 最小）',tex:'\\mathrm{ZP}=\\dfrac{N_s}{N_v}'},
-  {ab:'GLV',jp:'輝度分散',en:'Grey level variance',desc:'ゾーンの輝度のばらつき。',up:'明暗のゾーンが混在',down:'輝度が揃う',tex:'\\mathrm{GLV}=\\sum_{i,j}(i-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} i\\,p_{ij}'},
-  {ab:'ZSV',jp:'ゾーンサイズ分散',en:'Zone size variance',desc:'ゾーンサイズのばらつき。',up:'大小のゾーンが混在',down:'サイズが揃う',tex:'\\mathrm{ZSV}=\\sum_{i,j}(j-\\mu)^2\\,p_{ij},\\ \\ \\mu=\\sum_{i,j} j\\,p_{ij}'},
-  {ab:'ZSE',jp:'ゾーンサイズエントロピー',en:'Zone size entropy',desc:'輝度 × サイズ分布の複雑さ。',up:'多様な輝度・サイズに分散',down:'特定の組に集中',tex:'-\\sum_{i,j} p_{ij}\\,\\log_2 p_{ij}'}
+  {"ab": "SZE", "jp": "小ゾーン強調", "en": "Small zone emphasis"},
+  {"ab": "LZE", "jp": "大ゾーン強調", "en": "Large zone emphasis"},
+  {"ab": "LGLZE", "jp": "低輝度ゾーン強調", "en": "Low grey level zone emphasis"},
+  {"ab": "HGLZE", "jp": "高輝度ゾーン強調", "en": "High grey level zone emphasis"},
+  {"ab": "SZLGLE", "jp": "小ゾーン・低輝度", "en": "Small zone low grey level emphasis"},
+  {"ab": "SZHGLE", "jp": "小ゾーン・高輝度", "en": "Small zone high grey level emphasis"},
+  {"ab": "LZLGLE", "jp": "大ゾーン・低輝度", "en": "Large zone low grey level emphasis"},
+  {"ab": "LZHGLE", "jp": "大ゾーン・高輝度", "en": "Large zone high grey level emphasis"},
+  {"ab": "GLNU", "jp": "輝度の偏り（不均一性）", "en": "Grey level non-uniformity"},
+  {"ab": "GLNU(norm)", "jp": "輝度の偏り（不均一性）・正規化", "en": "Normalised grey level non-uniformity"},
+  {"ab": "ZSNU", "jp": "サイズの偏り（不均一性）", "en": "Zone size non-uniformity"},
+  {"ab": "ZSNU(norm)", "jp": "サイズの偏り（不均一性）・正規化", "en": "Normalised zone size non-uniformity"},
+  {"ab": "ZP", "jp": "ゾーン割合", "en": "Zone percentage"},
+  {"ab": "GLV", "jp": "輝度分散", "en": "Grey level variance"},
+  {"ab": "ZSV", "jp": "ゾーンサイズ分散", "en": "Zone size variance"},
+  {"ab": "ZSE", "jp": "ゾーンサイズエントロピー", "en": "Zone size entropy"}
 ];
 function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
-const VARDEF=[
-  {keys:['s_{ij}'],tex:'s_{ij}',desc:'輝度 i・サイズ j のゾーン数'},
-  {keys:['p_{ij}'],tex:'p_{ij}',desc:'正規化した頻度'},
-  {keys:['N_s'],tex:'N_s',desc:'総ゾーン数'},
-  {keys:['N_v'],tex:'N_v',desc:'総ボクセル数'},
-  {keys:['(i,j)','_{ij}','i,j','i^2','\\sum_i','(i-'],tex:'i',desc:'輝度レベル'},
-  {keys:['(i,j)','_{ij}','i,j','j^2','\\sum_j','(j-'],tex:'j',desc:'ゾーンの大きさ（ボクセル数）'},
-  {keys:['\\mu'],tex:'\\mu',desc:'重み付き平均（式に定義）'}
-];
 let RANGES={};
-function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
 function drawImage(slice){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=Math.round((slice.g[i]-1)/(NG-1)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
 function drawZones(slice,lab){const c=document.getElementById('zoneCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const z=lab[i];const[r,g2,b]=hslRGB((z*47)%360,0.65,0.55);img.data[i*4]=r;img.data[i*4+1]=g2;img.data[i*4+2]=b;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
-let currentPat='uniform';
+let currentPat='mixed';
 function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.glszm2D([slice],NG);const {lab,nZones,sizes}=labelZones(slice);drawImage(slice);drawZones(slice,lab);const maxSz=Math.max(...sizes),avgSz=sizes.reduce((a,b)=>a+b,0)/sizes.length;document.getElementById('zone-stats').textContent=`ゾーン数: ${nZones} | 最大サイズ: ${maxSz}ボクセル | 平均サイズ: ${avgSz.toFixed(1)}ボクセル`;document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
 const CMP_PATTERNS=[['均一','uniform'],['細ノイズ','fine-noise'],['粗ブロック8px','blocks8'],['粗ブロック16px','blocks16'],['混合','mixed'],['グラデーション','gradient']];
 function buildCmpTable(){
@@ -229,9 +263,8 @@ function buildCmpTable(){
   for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
   h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
 }
-function toggleFormula(btn){const box=btn.nextElementSibling;box.classList.toggle('open');btn.textContent=box.classList.contains('open')?'数式を閉じる':'数式を見る';}
 document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
-buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
 </script>
 </body>
 </html>

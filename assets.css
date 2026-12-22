@@ -64,7 +64,6 @@ label{font-weight:600;font-size:.85rem;color:var(--muted)}
 
 /* Feature value panel */
 .feat-panel{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-@media(max-width:480px){.feat-panel{grid-template-columns:1fr}}
 .feat-val{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:7px 11px;display:flex;flex-direction:column}
 .feat-val .fname{font-size:.67rem;font-weight:700;color:var(--muted)}
 .feat-val .fval{font-size:1.1rem;font-weight:800;color:var(--fam-dark);font-variant-numeric:tabular-nums}
@@ -111,12 +110,12 @@ mjx-container:hover{background:rgba(26,95,168,.08);border-radius:5px}
 .mj-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ---- 比較表の定性チップ（小/中/大） ---- */
-.qchip{display:inline-block;min-width:2.6em;padding:2px 9px;border-radius:20px;font-weight:800;font-size:.78rem;line-height:1.5;text-align:center}
+.qchip{position:relative;display:inline-block;min-width:2.6em;padding:2px 9px;border-radius:20px;font-weight:800;font-size:.78rem;line-height:1.5;text-align:center}
 .q-low{background:#dbeafe;color:#1e40af}
 .q-mid{background:#f1f5f9;color:#475569}
 .q-high{background:#fee2e2;color:#b91c1c}
 .q-na{background:#f8fafc;color:#5c6b80;font-weight:700;border:1px solid var(--border)}
-.q-legend{font-size:.78rem;color:var(--muted);margin:4px 0 10px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.q-legend{font-size:.78rem;color:var(--muted);margin:4px 0 10px;line-height:1.7}
 .q-legend .qchip{min-width:auto}
 .q-legend .q-legnote{margin-left:4px}
 /* 比較表セルのデータバー（最大/最小を明示） */
@@ -174,4 +173,68 @@ nav[aria-label="前後のページ"] a:last-child{margin-left:auto}
 @media(max-width:520px){
   nav[aria-label="前後のページ"]{flex-direction:column}
   nav[aria-label="前後のページ"] a:last-child{margin-left:0;text-align:right}
+}
+
+/* ---- 特徴量カード（HTMLに直接書いた解説） ---- */
+.fc-header h3.fc-name{margin:0;font-size:1rem}
+.feat-card:target{outline:3px solid var(--fam)}
+.fc-py{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.75rem;color:var(--muted);margin:10px 0}
+.fc-py code{font-size:.75rem;color:var(--fam-dark);overflow-wrap:anywhere}
+.fc-pynote{flex-basis:100%}
+code{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
+
+/* ---- 実験台の案内・ヒーローのボタン ---- */
+.hero p,.hero h1{text-wrap:balance}
+.hero h1{word-break:keep-all;overflow-wrap:anywhere}
+.hero p{word-break:auto-phrase}
+.lab-guide{background:var(--hl1);border-radius:10px;padding:10px 14px;font-size:.9rem;margin-bottom:16px}
+.cta{display:inline-block;margin-top:22px;background:#fff;color:var(--fam-dark);font-weight:800;padding:11px 26px;border-radius:30px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+
+/* ---- 手計算・説明用の表 ---- */
+.calc{list-style:none;margin:8px 0 12px;padding:0}
+.calc li{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin-bottom:6px;font-size:.92rem}
+.plain{width:100%;border-collapse:collapse;font-size:.88rem;margin:6px 0 14px;background:#fff}
+.plain th,.plain td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top}
+.plain thead th{background:#f1f5f9;color:var(--fam-dark);font-size:.82rem}
+.plain tbody th{font-weight:700}
+.bincalc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.bincalc input{width:92px;font-size:1rem;padding:6px 8px;border:1px solid var(--border);border-radius:8px;margin-left:4px}
+.bincalc output{flex-basis:100%;font-size:.92rem;color:var(--text)}
+.bincalc strong{font-size:1.2rem;color:var(--fam-dark)}
+
+/* ---- 腫瘍デモ（トップ・入門） ---- */
+.demo-grid{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+#demoCanvas{width:190px;height:190px;border:2px solid var(--border)}
+.demo-vals{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.demo-vals .dv{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:7px 14px}
+.demo-vals .dv .l{font-size:.72rem;font-weight:700;color:var(--muted)}
+.demo-vals .dv .v{font-size:1.4rem;font-weight:800;color:var(--fam-dark);font-variant-numeric:tabular-nums}
+
+/* ---- 前後ページ・フッターの操作 ---- */
+nav[aria-label="前後のページ"] a{font-weight:700;padding:12px 0}
+footer.site-footer .ft-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:14px}
+footer.site-footer .ft-act button{font:inherit;font-size:.82rem;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:7px 16px;cursor:pointer}
+footer.site-footer .ft-act button:hover{background:rgba(255,255,255,.28)}
+
+/* ---- 比較表：見出し行を固定 ---- */
+@media(min-width:761px){#compare .cmp-wrap{overflow:visible}#compare .cmp-table thead th{top:var(--nav-h,56px)}}
+@media(max-width:760px){#compare .cmp-wrap{max-height:75vh;overflow:auto}}
+
+/* ---- スマートフォン ---- */
+@media(max-width:640px){
+  .sticky-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;padding:8px 12px}
+  .sticky-nav::-webkit-scrollbar{display:none}
+  .hero{padding:44px 20px 52px}
+  .card{padding:20px 16px}
+  .canvases-row{flex-wrap:nowrap}
+  .canvas-box{flex:1 1 0;min-width:0}
+  .lab-grid .canvas-box canvas{width:100%!important;height:auto!important;aspect-ratio:1}
+  .formula-box{font-size:.8rem}
+  .demo-grid{grid-template-columns:1fr;gap:14px}
+  #demoCanvas{width:150px;height:150px;margin:0 auto}
+  #compare .cmp-table{min-width:0;width:max-content}
+  #compare .cmp-table td:first-child,#compare .cmp-table th:first-child{width:108px;min-width:108px}
+  #compare .cmp-table th:not(:first-child),#compare .cmp-table td:not(:first-child){width:60px;min-width:60px}
+  #compare .cmp-table .cmp-en{display:none}
+  .plain{font-size:.82rem}.plain th,.plain td{padding:6px 8px}
 }

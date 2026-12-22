@@ -1,12 +1,13 @@
 /* ============================================================================
- * ibsi_engine.js — IBSI-compliant radiomics feature engine (shared module)
+ * ibsi_engine.js — IBSI の定義にもとづく特徴量計算モジュール（共有）
  *
  * すべての Radiomics大全 ページが読み込む共有計算モジュール。
- * IBSI (Image Biomarker Standardisation Initiative) 公式の特徴量定義に厳密準拠。
+ * IBSI (Image Biomarker Standardisation Initiative) リファレンスマニュアルの定義にもとづく。
  *
- * 検証: IBSI digital phantom の公式参照値 (ibsi-doc) と照合済み。
- *   First-order 18/18, Intensity histogram 19/19,
- *   GLCM 25/25, GLRLM 16/16, GLSZM 16/16  (2D averaged / 2D aggregation)
+ * 検証: IBSI digital phantom の公式参照値と有効数字3桁で一致（ibsi_verification.html / tests/run_checks.js）。
+ *   First-order 18/18, Intensity histogram 23/23, IVH 6/6, GLCM 25/25, GLRLM 16/16,
+ *   GLSZM 16/16, GLDZM 16/16, NGTDM 5/5, NGLDM 17/17  (2D averaged / 2D aggregation)
+ *   局所強度 (localIntensity2D) は2Dの近似のため照合の対象外。CTファントムでの照合は未実施。
  *
  * データモデル:
  *   slice = { w, h, g:Int16Array(w*h) }   g[k] = 離散化グレーレベル 1..Ng
@@ -41,7 +42,7 @@ function discretizeFBN(values, Ng, opt) {
   return out;
 }
 
-/* nearest-rank percentile (IBSI): value at ceil(p/100 * N)-th of sorted x (1-based) */
+/* nearest-rank percentile（IBSIは計算法を指定していない。PyRadiomicsは線形補間）: value at ceil(p/100 * N)-th of sorted x (1-based) */
 function percentile(sorted, p) {
   const N = sorted.length;
   let k = Math.ceil(p / 100 * N);

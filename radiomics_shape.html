@@ -4,16 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shape（形状）とは？レディオミクスの29特徴量を3D図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）のShape（形状・Morphology）特徴量29種を、回転する3DボクセルROIで学べます。体積・表面積・球形度・伸長度などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
-  <meta name="keywords" content="Shape,形状特徴量,Morphology,Radiomics,球形度,sphericity,elongation,flatness,volume,surface area,compactness,IBSI,3D,医用画像,馬込研究室">
+  <meta name="description" content="レディオミクス（ラジオミクス）のShape（形状・Morphology）特徴量29種を、回転する3DボクセルROIで学べます。体積・表面積・球形度・伸長度などをIBSIの定義式で解説。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
-  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_shape.html">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_shape.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Radiomics大全">
   <meta property="og:title" content="Shape（形状・Morphology）特徴量とは？ 3Dで29特徴量を図解 | Radiomics大全">
-  <meta property="og:description" content="体積・表面積・球形度・伸長度などShape特徴量29種を回転3Dで体験。IBSI準拠。">
+  <meta property="og:description" content="体積・表面積・球形度・伸長度などShape特徴量29種を回転3Dで体験。IBSIの定義にもとづく解説。">
   <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,9 +29,10 @@
    {"@type":"ListItem","position":2,"name":"Shape（形状・Morphology）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_shape.html"}]}
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=12">
+  <link rel="stylesheet" href="assets.css?v=13">
   <style>
     :root{--fam:#c62828;--fam-dark:#880e4f;--hero1:#880e4f;--hero2:#c62828;--hero3:#e64a19;--hero-span:#ffccbc;
       --hl1:#fce4ec;--hl2:#fbe9e7;--hl-border:#c62828;--hl-text:#880e4f;--cmp-even:#fce4ec;--footer-bg:#880e4f;}
@@ -47,16 +46,17 @@
 
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-badge">形状解析 · Radiomics · IBSI準拠</div>
-    <h1>Shape<br><span>形状（Morphology）特徴量</span></h1>
+    <div class="hero-badge">形状解析 · Radiomics · IBSIの定義</div>
+    <h1>Shape（形状）<br><span>特徴量とは？</span></h1>
     <p>腫瘍ROIの3D形状から算出される <strong>IBSI Morphology 29特徴量</strong>を、回転する3DボクセルROIでリアルタイムに体験できます。</p>
+    <a class="cta" href="#lab">▶ すぐに触ってみる</a>
   </div>
 </div>
 <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
   <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
 </svg>
 
-<nav class="sticky-nav" aria-label="特徴量グループ" data-active="shape"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
+<nav class="sticky-nav" aria-label="特徴量グループ" data-active="shape"><a href="./">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_features.html">一覧</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
   <div class="note" style="margin:24px 0 -10px">🔰 <strong>はじめての方へ：</strong>Radiomics（レディオミクス／ラジオミクス）とは何か・なぜ重要かは<a href="radiomics_basics.html">レディオミクス入門</a>で解説しています。「離散化」「ROI」などの前提用語もそちらでどうぞ。</div>
@@ -65,9 +65,9 @@
     <div class="section-label">概要</div>
     <h2>Shape（形状・Morphology）特徴量とは？</h2>
     <div class="card">
-      <p><strong>Shape（Morphology）特徴量</strong>は、ROI（Region of Interest、関心領域）の輝度値ではなく<strong>形の幾何学的性質だけ</strong>から算出されます。腫瘍の大きさ・丸み・細長さ・表面の凸凹などを定量化します。IBSI <strong>Morphology</strong> グループは<strong>29特徴量</strong>で、本質的に<strong>3D</strong>で定義されます。</p>
+      <p><strong>Shape（Morphology）特徴量</strong>は、主にROI（Region of Interest、関心領域）の<strong>形</strong>から算出されます。29種のうち重心シフト・積分強度・モランのI・ギアリーのCの4種は、輝度も使います。腫瘍の大きさ・丸み・細長さ・表面の凸凹などを定量化します。IBSI <strong>Morphology</strong> グループは<strong>29特徴量</strong>で、本質的に<strong>3D</strong>で定義されます。</p>
       <div class="highlight">丸い腫瘍（高球形度）vs 不整形な腫瘍（低球形度）、球状 vs 細長い（低Flatness/Elongation）——これらの形態差を数値化するのがShape特徴量です。</div>
-      <p style="margin-bottom:0">本ページは3DボクセルROIを <strong>marching cubes</strong> でメッシュ化し（ゼロパディング・iso=0.5）、体積・表面積・主成分分析・凸包などから29特徴量を算出します。</p>
+      <p style="margin-bottom:0">本ページは3DボクセルROIの表面を三角形の網目（メッシュ）に置き換え、体積・表面積・主成分分析・凸包などから29特徴量を算出します。メッシュは <strong>marching cubes</strong> という方法で作ります（ROIの外側に値0のボクセルを1層加え、ROIの内（1）と外（0）の中間 0.5 の位置を表面とします）。</p>
     </div>
   </section>
 
@@ -75,6 +75,7 @@
     <div class="section-label">インタラクティブ実験台</div>
     <h2>形状を変えて29特徴量を観察</h2>
     <div class="card">
+      <p class="lab-guide">「球」→「扁平円盤」→「スピキュラ」の順に押して、球形度と扁平度の動きを見てください。図は指やマウスで回せます。</p>
       <div class="lab-grid">
         <div class="lab-left">
           <div>
@@ -97,7 +98,7 @@
         <div>
           <label style="display:block;margin-bottom:8px">IBSI Morphology特徴量（29・3D）</label>
           <div class="feat-panel" id="featPanel"></div>
-          <div class="note" style="margin-top:12px">※ 20×20×20ボクセル・1mm間隔の合成ROIで計算。強度は片側を明るくした勾配を付与（Moran/Geary・重心シフト用）</div>
+          <div class="note" style="margin-top:12px">※ 20×20×20ボクセル・1mm間隔の合成ROIで計算。強度は片側を明るくした勾配を付与（Moran/Geary・重心シフト用）。<br><strong>「球」でも球形度は1ではなく約0.92</strong>になります。ボクセルで作った球は表面が階段状になり、表面積が約8%大きく計算されるためです。実際のCT・MRIのROIでも同じことが起こります</div>
         </div>
       </div>
     </div>
@@ -107,7 +108,52 @@
     <div class="section-label">特徴量解説</div>
     <h2>29特徴量の意味</h2>
     <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">各特徴が<strong>どんな形状で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
-    <div class="feat-cards" id="explainCards"></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="volume-mesh"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">V(mesh)</b> 体積（メッシュ）</h3><span class="fc-en">Volume (mesh)</span></div><div class="fc-body"><p>marching cubes メッシュから発散定理で求めた体積（他の形状特徴の基準）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>大きいROI</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>小さいROI</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_MeshVolume</code></span><span>IBSI: RNU0</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ V=\Big|\sum_{k=1}^{N_{fc}} V_k\Big|,\ V_k=\tfrac{1}{6}\,\mathbf{a}_k\cdot(\mathbf{b}_k\times\mathbf{c}_k) \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）、\(N_{fc}\)＝メッシュの面（三角形）の数、\(\mathbf{a}_k,\mathbf{b}_k,\mathbf{c}_k\)＝面 k の頂点・辺ベクトル、\(k\)＝番号（面・ボクセル・頂点）</div></div></div></article>
+<article class="feat-card" id="volume-voxel-counting"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">V(voxel)</b> 体積（ボクセル）</h3><span class="fc-en">Volume (voxel counting)</span></div><div class="fc-body"><p>ボクセル数×1ボクセル体積。小領域ではメッシュ体積より大きめ。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>大きいROI</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>小さいROI</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_VoxelVolume</code></span><span>IBSI: YEKZ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ V=\sum_{k=1}^{N_v} V_k = N_v\,V_{\mathrm{vox}} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）、\(N_v\)＝ボクセル数、\(V_{\mathrm{vox}}\)＝1ボクセルの体積、\(k\)＝番号（面・ボクセル・頂点）</div></div></div></article>
+<article class="feat-card" id="surface-area-mesh"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Surface</b> 表面積</h3><span class="fc-en">Surface area (mesh)</span></div><div class="fc-body"><p>メッシュ三角形の面積の総和。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>大きい・複雑な表面</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>小さい・滑らか</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_SurfaceArea</code></span><span>IBSI: C0JK</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ A=\sum_{k=1}^{N_{fc}} A_k,\ A_k=\tfrac{1}{2}\,\|\mathbf{ab}_k\times\mathbf{ac}_k\| \]<div class="fdesc">\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）、\(N_{fc}\)＝メッシュの面（三角形）の数、\(\mathbf{a}_k,\mathbf{b}_k,\mathbf{c}_k\)＝面 k の頂点・辺ベクトル、\(k\)＝番号（面・ボクセル・頂点）</div></div></div></article>
+<article class="feat-card" id="surface-to-volume-ratio"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">S/V</b> 表面体積比</h3><span class="fc-en">Surface to volume ratio</span></div><div class="fc-body"><p>表面積÷体積。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>小さい・薄い・凹凸が多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>大きく丸みのある形（同じ形なら大きいほど小さくなる）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_SurfaceVolumeRatio</code></span><span>IBSI: 2PR5</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{A}{V} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）、\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="compactness-1"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Compact1</b> コンパクトネス1</h3><span class="fc-en">Compactness 1</span></div><div class="fc-body"><p>体積と表面積の無次元比（理想的な球で最大の約0.053）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>球に近い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>凹凸・スピキュラがある、または扁平・細長い（滑らかでも下がる）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Compactness1</code></span><span>IBSI: SKGS</span><span class="fc-pynote">PyRadiomicsでは非推奨扱い。既定では出力されず、特徴量名を明示的に指定したときだけ計算される。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ C_1=\dfrac{V}{\sqrt{\pi}\,A^{3/2}} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）、\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="compactness-2"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Compact2</b> コンパクトネス2</h3><span class="fc-en">Compactness 2</span></div><div class="fc-body"><p>体積と表面積の無次元比（球で1）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>球に近い（1に近づく）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>凹凸・スピキュラがある、または扁平・細長い（滑らかでも下がる）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Compactness2</code></span><span>IBSI: BQWJ</span><span class="fc-pynote">PyRadiomicsでは非推奨扱い。既定では出力されず、特徴量名を明示的に指定したときだけ計算される。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ C_2=\dfrac{36\pi V^2}{A^3} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）、\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="spherical-disproportion"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">SphDispr</b> 球形不均衡</h3><span class="fc-en">Spherical disproportion</span></div><div class="fc-body"><p>球形度の逆数（球で1、それ以外は1より大きい）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>球から遠い（凹凸・スピキュラがある、または扁平・細長い）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>球に近い（1）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_SphericalDisproportion</code></span><span>IBSI: KRCK</span><span class="fc-pynote">PyRadiomicsでは非推奨扱い。既定では出力されず、特徴量名を明示的に指定したときだけ計算される。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{A}{(36\pi V^2)^{1/3}} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）、\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="sphericity"><div class="fc-header"><h3 class="fc-name">球形度</h3><span class="fc-en">Sphericity</span></div><div class="fc-body"><p>形状が球にどれほど近いか（球で1.0）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>丸い・滑らか（球）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>凹凸・スピキュラがある、または扁平・細長い（滑らかでも下がる）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Sphericity</code></span><span>IBSI: QCFX</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{(36\pi V^2)^{1/3}}{A} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）、\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="asphericity"><div class="fc-header"><h3 class="fc-name">非球形度</h3><span class="fc-en">Asphericity</span></div><div class="fc-body"><p>球からのズレ（球で0）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>凹凸・スピキュラがある、または扁平・細長い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>球に近い（0）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 25C7</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。Sphericityから 1/Sphericity − 1 で計算できる。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \Big(\dfrac{A^3}{36\pi V^2}\Big)^{1/3}-1 \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）、\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="centre-of-mass-shift"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">CoM shift</b> 重心シフト</h3><span class="fc-en">Centre of mass shift</span></div><div class="fc-body"><p>幾何中心と、強度で重み付けした重心との距離。CT値のように負の値を含む画像では、重心がROIの外へ大きく飛ぶことがあります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>強度が片寄っている</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>強度が中心に対して対称（均一、または中心対称なリング状など）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: KLMA</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。診断情報のCenterOfMassはマスクの幾何中心だけで、強度重心は出力されない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \|\,\overline{\mathbf{p}}-\mathbf{p}_{\mathrm{com}}\| \]<div class="fdesc">\(\overline{\mathbf{p}}\)＝幾何中心（全ボクセル位置の平均）、\(\mathbf{p}_{\mathrm{com}}\)＝強度で重み付けした重心</div></div></div></article>
+<article class="feat-card" id="maximum-3d-diameter"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Max 3D</b> 最大3D径</h3><span class="fc-en">Maximum 3D diameter</span></div><div class="fc-body"><p>表面メッシュ頂点間の最大距離。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>大きい、または一方向に長く伸びた形</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>小さくコンパクト</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Maximum3DDiameter</code></span><span>IBSI: L0JK</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \max_{a,b}\|\mathbf{v}_a-\mathbf{v}_b\| \]<div class="fdesc">\(\mathbf{v}\)＝メッシュ頂点</div></div></div></article>
+<article class="feat-card" id="major-axis-length"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Major</b> 主軸長（最大）</h3><span class="fc-en">Major axis length</span></div><div class="fc-body"><p>最大主軸の長さ \(4\sqrt{\lambda_1}\)。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>長い軸を持つ（細長い／大）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>小さい</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_MajorAxisLength</code></span><span>IBSI: TDIC</span><span class="fc-pynote">PyRadiomics は共分散をボクセル数 n で割り、本サイトは n−1 で割る（IBSIの参照値と一致する方）。そのため PyRadiomics の値はわずかに小さい（74ボクセルで約0.7%。1000ボクセル以上ではほぼ同じ）。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ 4\sqrt{\lambda_1} \]<div class="fdesc">\(\lambda_1\)＝最大主成分の固有値</div></div></div></article>
+<article class="feat-card" id="minor-axis-length"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Minor</b> 主軸長（中）</h3><span class="fc-en">Minor axis length</span></div><div class="fc-body"><p>第2主軸の長さ。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>幅が大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>幅が小さい</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_MinorAxisLength</code></span><span>IBSI: P9VJ</span><span class="fc-pynote">PyRadiomics は共分散をボクセル数 n で割り、本サイトは n−1 で割る（IBSIの参照値と一致する方）。そのため PyRadiomics の値はわずかに小さい（74ボクセルで約0.7%。1000ボクセル以上ではほぼ同じ）。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ 4\sqrt{\lambda_2} \]<div class="fdesc">\(\lambda_2\)＝第2主成分の固有値</div></div></div></article>
+<article class="feat-card" id="least-axis-length"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Least</b> 主軸長（最小）</h3><span class="fc-en">Least axis length</span></div><div class="fc-body"><p>最小主軸（厚み）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>厚みがある</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>扁平（薄い）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_LeastAxisLength</code></span><span>IBSI: 7J51</span><span class="fc-pynote">PyRadiomics は共分散をボクセル数 n で割り、本サイトは n−1 で割る（IBSIの参照値と一致する方）。そのため PyRadiomics の値はわずかに小さい（74ボクセルで約0.7%。1000ボクセル以上ではほぼ同じ）。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ 4\sqrt{\lambda_3} \]<div class="fdesc">\(\lambda_3\)＝最小主成分の固有値</div></div></div></article>
+<article class="feat-card" id="elongation"><div class="fc-header"><h3 class="fc-name">伸長度</h3><span class="fc-en">Elongation</span></div><div class="fc-body"><p>\(\sqrt{\lambda_2/\lambda_1}\)、0より大きく1以下。名前と逆で、値が大きいほど細長くありません。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>最長軸と第2軸がほぼ同じ長さ（球・立方体・円盤で1）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>細長い（0に近い）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Elongation</code></span><span>IBSI: Q3CK</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sqrt{\lambda_2/\lambda_1} \]<div class="fdesc">\(\lambda_1\)＝最大主成分の固有値、\(\lambda_2\)＝第2主成分の固有値</div></div></div></article>
+<article class="feat-card" id="flatness"><div class="fc-header"><h3 class="fc-name">扁平度</h3><span class="fc-en">Flatness</span></div><div class="fc-body"><p>\(\sqrt{\lambda_3/\lambda_1}\)、0より大きく1以下。名前と逆で、値が大きいほど扁平ではありません。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>3軸がほぼ同じ長さ（球・立方体で1）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>薄い円盤、または細い棒（どちらも0に近づく。区別は Elongation で行う）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Flatness</code></span><span>IBSI: N17B</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sqrt{\lambda_3/\lambda_1} \]<div class="fdesc">\(\lambda_1\)＝最大主成分の固有値、\(\lambda_3\)＝最小主成分の固有値</div></div></div></article>
+<article class="feat-card" id="volume-density-aabb"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Vol/AABB</b> 体積密度（AABB）</h3><span class="fc-en">Volume density (AABB)</span></div><div class="fc-body"><p>AABB（Axis-Aligned Bounding Box＝軸平行境界箱）に対する体積比。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>箱を充填（軸に沿った直方体で最大の約1）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隙間が多い（斜めに置かれた細長い形、スピキュラ・凹み）。軸に沿っていれば、細長いだけでは下がらない</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: PBX1</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{AABB}}} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）</div></div></div></article>
+<article class="feat-card" id="area-density-aabb"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Area/AABB</b> 面積密度（AABB）</h3><span class="fc-en">Area density (AABB)</span></div><div class="fc-body"><p>AABB（Axis-Aligned Bounding Box＝軸平行境界箱）に対する表面積比。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>箱に近い形、または凹凸・溝・空洞で表面積が多い（1を超えることもある）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>箱より表面積がずっと小さい（丸い形、斜めの細長い形）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: R59B</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{AABB}}} \]<div class="fdesc">\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="volume-density-ombb"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Vol/OMBB</b> 体積密度（OMBB）</h3><span class="fc-en">Volume density (OMBB)</span></div><div class="fc-body"><p>OMBB（Oriented Minimum Bounding Box＝向きを自由に変えた最小の箱）に対する体積比。IBSIには参照値がなく、マニュアルは使用を勧めていません（ここでは参考表示）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>箱を充填（向きによらず直方体で最大の約1）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隙間が多い（丸い形、スピキュラ・凹み）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: ZH1A</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。IBSIにも参照値がなく、マニュアルは使用を勧めていない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{OMBB}}} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）</div></div></div></article>
+<article class="feat-card" id="area-density-ombb"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Area/OMBB</b> 面積密度（OMBB）</h3><span class="fc-en">Area density (OMBB)</span></div><div class="fc-body"><p>OMBB（Oriented Minimum Bounding Box＝向きを自由に変えた最小の箱）に対する表面積比。IBSIには参照値がなく、マニュアルは使用を勧めていません（ここでは参考表示）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>箱に近い形、または凹凸・溝・空洞で表面積が多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>箱より表面積がずっと小さい（丸い形）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: IQYR</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。IBSIにも参照値がなく、マニュアルは使用を勧めていない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{OMBB}}} \]<div class="fdesc">\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="volume-density-aee"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Vol/AEE</b> 体積密度（AEE）</h3><span class="fc-en">Volume density (AEE)</span></div><div class="fc-body"><p>AEE（Approximate Enclosing Ellipsoid＝近似外接楕円体）に対する体積比。AEEは主軸長から作る楕円体で、名前と違ってROIを完全には囲まないため、値は1を超えるのが普通です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>楕円体に近い（理想的な楕円体で約1.40）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>角ばり・凹み・くびれがある</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 6BDE</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。6×MeshVolume ÷ (π×MajorAxisLength×MinorAxisLength×LeastAxisLength) で近似できる（PyRadiomicsの主軸長は n で割って求めるため、小さいROIでは本サイトの値より少し大きくなる）。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{AEE}}} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）</div></div></div></article>
+<article class="feat-card" id="area-density-aee"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Area/AEE</b> 面積密度（AEE）</h3><span class="fc-en">Area density (AEE)</span></div><div class="fc-body"><p>AEE（Approximate Enclosing Ellipsoid＝近似外接楕円体）に対する表面積比。IBSIの式（ルジャンドル級数）で計算します。滑らかな立体でも値は形によって変わり、理想的な球で1.25です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>細長い形、または凹凸・スピキュラで表面積が多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>扁平な形（実験台の扁平円盤で約1.0。薄い円盤ではさらに下がり、0.8を切る）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: RDD2</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{AEE}}} \]<div class="fdesc">\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="volume-density-mvee"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Vol/MVEE</b> 体積密度（MVEE）</h3><span class="fc-en">Volume density (MVEE)</span></div><div class="fc-body"><p>MVEE（Minimum Volume Enclosing Ellipsoid＝全体を包む最小の楕円体）に対する体積比（最大1）。IBSIには参照値がなく、マニュアルは使用を勧めていません（ここでは参考表示）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>楕円体に近い形</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>角ばり・凹み・スピキュラがある（理想的な立方体で約0.37、実験台の立方体で約0.42）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: SWZ1</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。IBSIにも参照値がなく、マニュアルは使用を勧めていない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{MVEE}}} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）</div></div></div></article>
+<article class="feat-card" id="area-density-mvee"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Area/MVEE</b> 面積密度（MVEE）</h3><span class="fc-en">Area density (MVEE)</span></div><div class="fc-body"><p>MVEE（Minimum Volume Enclosing Ellipsoid＝全体を包む最小の楕円体）に対する表面積比。IBSIには参照値がなく、マニュアルは使用を勧めていません（ここでは参考表示）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>細長い楕円体に近い形、または凹凸・空洞で表面積が多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>角ばった形・扁平な形</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: BRI8</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。IBSIにも参照値がなく、マニュアルは使用を勧めていない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{MVEE}}} \]<div class="fdesc">\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="volume-density-convex-hull"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Vol/hull</b> 体積密度（凸包）</h3><span class="fc-en">Volume density (convex hull)</span></div><div class="fc-body"><p>凸包（形全体をぴったり包む、へこみのない立体）に対する体積比。凸性の指標で、1を超えません。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>凸な形（へこみがなければ1。ボクセルで作った球は、表面の階段のため約0.96）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>スピキュラ・凹みがある</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: R3ER</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{hull}}} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）</div></div></div></article>
+<article class="feat-card" id="area-density-convex-hull"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Area/hull</b> 面積密度（凸包）</h3><span class="fc-en">Area density (convex hull)</span></div><div class="fc-body"><p>凸包に対する表面積比。浅い凹凸では1より大きくなりますが、長い突起や深いくびれがあると1を下回ることもあります。凸性を見るには体積密度（凸包）の方が素直です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>細かい凹凸が多い（表面積が凸包より増える）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>滑らかで凸（約1）。長いスピキュラ・深いくびれでは1未満になることもある</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 7T7F</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{hull}}} \]<div class="fdesc">\(A\)＝表面積（\(A_k\)＝面 \(k\) の三角形面積）</div></div></div></article>
+<article class="feat-card" id="integrated-intensity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Int.intensity</b> 積分強度</h3><span class="fc-en">Integrated intensity</span></div><div class="fc-body"><p>体積×平均強度（総信号量の目安）。平均強度が負になるCT値では、大小の意味が逆転します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>大きく明るいROI</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>小さく暗いROI</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 99N0</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。MeshVolume × firstorderのMean で計算できる。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ V\cdot \overline{X} \]<div class="fdesc">\(V\)＝体積（\(V_k\)＝面/ボクセル \(k\) の寄与）、\(\overline{X}\)＝平均強度</div></div></div></article>
+<article class="feat-card" id="morans-i"><div class="fc-header"><h3 class="fc-name">モランのI</h3><span class="fc-en">Moran's I</span></div><div class="fc-body"><p>強度の空間自己相関。大きいほど近くのボクセルどうしが似ており、0付近で無相関、負で反発を表します。IBSIの定義（全ボクセル対を距離の逆数で重み付け）では、完全に滑らかな勾配でも0.2〜0.3程度にしかなりません。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>近接ボクセルの強度が似る（滑らかな勾配）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>空間的にランダム（ほぼ0）。明暗が交互に並ぶとわずかに負</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: N365</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ I=\dfrac{N_v}{\sum_{k\neq l}w_{kl}}\cdot\dfrac{\sum_{k\neq l}w_{kl}(X_k-\bar X)(X_l-\bar X)}{\sum_k (X_k-\bar X)^2} \]<div class="fdesc">\(N_v\)＝ボクセル数、\(X_k\)＝ボクセル k の強度、\(w_{kl}\)＝ボクセル k, l 間の重み（距離の逆数）、\(k\)＝番号（面・ボクセル・頂点）、\(l\)＝もう一方のボクセル、\(\bar X\)＝平均強度</div></div></div></article>
+<article class="feat-card" id="gearys-c"><div class="fc-header"><h3 class="fc-name">ギアリーのC</h3><span class="fc-en">Geary's C</span></div><div class="fc-body"><p>強度の局所差。小さいほど近くが似ており、1で無相関、1超で負の相関です。IBSIの定義では、滑らかな勾配でも0.6〜0.7程度です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>近くのボクセルが似ていない（ランダムなノイズで約1、明暗が交互だとわずかに1を超える）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>近接で強度が似る（滑らか）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: NPT7</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ C=\dfrac{N_v-1}{2\sum_{k\neq l}w_{kl}}\cdot\dfrac{\sum_{k\neq l}w_{kl}(X_k-X_l)^2}{\sum_k (X_k-\bar X)^2} \]<div class="fdesc">\(N_v\)＝ボクセル数、\(X_k\)＝ボクセル k の強度、\(w_{kl}\)＝ボクセル k, l 間の重み（距離の逆数）、\(k\)＝番号（面・ボクセル・頂点）、\(l\)＝もう一方のボクセル、\(\bar X\)＝平均強度</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="pyr">
+    <div class="section-label">実際の解析で</div>
+    <h2>PyRadiomics の shape と何が違う？</h2>
+    <div class="card">
+      <p>PyRadiomicsの <code>shape</code> で既定で出力される14種のうち、11種は本ページの特徴量に対応します。残りの3種（Maximum2DDiameterSlice・Row・Column）は、断面ごとの最大径です。</p>
+      <ul style="font-size:.92rem;margin:0 0 12px 22px">
+        <li><strong>名前と逆の2つ</strong>：Elongation と Flatness は、値が<strong>大きいほど</strong>細長くない・扁平でないことを表します。PyRadiomicsでも同じ向きです。</li>
+        <li><strong>MeshVolume と VoxelVolume</strong>：小さな腫瘍ほど差が開きます。どちらを報告したかを論文に書いてください。</li>
+        <li><strong>球形度の上限</strong>：ボクセルの階段のため、縦・横・高さが同じボクセルでも、球の値は0.92前後にとどまります。スライスが厚い画像ではさらに下がり、0.8×0.8×3 mm のCTでは半径10 mmの球でも約0.84です（中心の位置により0.83〜0.86）。球形度を比べるときは、先にボクセルサイズをそろえてください。</li>
+        <li><strong>体積との相関</strong>：表面積・最大径・主軸長は、体積とほぼ連動します。体積とあわせてモデルに入れると、同じ情報を重ねることになりがちです。</li>
+      </ul>
+      <p style="margin-bottom:0">残りの18種のうち、非球形度・重心シフト・積分強度・密度系10種（AABB・OMBB・AEE・MVEE・凸包）・モランのI・ギアリーのCの15種は、PyRadiomicsにはありません。コンパクトネス1・2と球形不均衡の3種は非推奨扱いで、名前を指定したときだけ計算されます。</p>
+    </div>
   </section>
 
   <section id="compare">
@@ -115,16 +161,16 @@
     <h2>形状 × 全29特徴量 比較表</h2>
     <div class="card">
       <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
-      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各形状で<strong>全29特徴量をライブ算出</strong>し、各行＝特徴量ごとに形状間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。球は球形度・Elongation・Flatnessが大、扁平円盤はFlatnessが小、スピキュラ・不整形は凸包密度が小になります。</p>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各形状で<strong>全29特徴量をライブ算出</strong>し、各行＝特徴量ごとに形状間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はセルをタップ、またはマウスを乗せると表示）。球は球形度・Elongation・Flatnessが大きく、扁平円盤はFlatnessが小さく、スピキュラ・不整形は体積密度（凸包）が小さくなります。</p>
     </div>
   </section>
-  <nav aria-label="前後のページ" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 0"><a href="radiomics_basics.html" style="font-weight:700">← レディオミクス入門</a><a href="radiomics_intensity_stats.html" style="font-weight:700">強度統計・局所強度 特徴量 →</a></nav>
+  <nav aria-label="前後のページ"><a href="radiomics_ih.html">← Step 2：強度ヒストグラム</a><a href="radiomics_glcm.html">次は Step 4：GLCM（共起行列） →</a></nav>
 </main>
 
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
-<script src="ibsi_morph3d.js"></script>
-<script src="site.js?v=12"></script>
+<script src="ibsi_morph3d.js?v=13"></script>
+<script src="site.js?v=13"></script>
 <script>
 const N=20, SP=[1,1,1];
 function genShape(type){
@@ -149,57 +195,38 @@ function genShape(type){
 
 /* IBSI Morphology 29特徴量（IBSI順）。en は ibsi_morph3d.js の戻り値キー。 */
 const EXPLAIN=[
-  {ab:'V(mesh)',jp:'体積（メッシュ）',en:'Volume (mesh)',desc:'marching cubes メッシュから発散定理で求めた体積（他の形状特徴の基準）。',up:'大きいROI',down:'小さいROI',tex:'V=\\Big|\\sum_{k=1}^{N_{fc}} V_k\\Big|,\\ V_k=\\tfrac{1}{6}\\,\\mathbf{a}_k\\cdot(\\mathbf{b}_k\\times\\mathbf{c}_k)'},
-  {ab:'V(voxel)',jp:'体積（ボクセル）',en:'Volume (voxel counting)',desc:'ボクセル数×1ボクセル体積。小領域ではメッシュ体積より大きめ。',up:'大きいROI',down:'小さいROI',tex:'V=\\sum_{k=1}^{N_v} V_k = N_v\\,V_{\\mathrm{vox}}'},
-  {ab:'Surface',jp:'表面積',en:'Surface area (mesh)',desc:'メッシュ三角形の面積の総和。',up:'大きい・複雑な表面',down:'小さい・滑らか',tex:'A=\\sum_{k=1}^{N_{fc}} A_k,\\ A_k=\\tfrac{1}{2}\\,\\|\\mathbf{ab}_k\\times\\mathbf{ac}_k\\|'},
-  {ab:'S/V',jp:'表面体積比',en:'Surface to volume ratio',desc:'表面積÷体積。',up:'小さく複雑（凹凸・スピキュラ）',down:'大きく滑らか（球）',tex:'\\dfrac{A}{V}'},
-  {ab:'Compact1',jp:'コンパクトネス1',en:'Compactness 1',desc:'体積と表面積の無次元比。',up:'球に近い',down:'複雑な形',tex:'C_1=\\dfrac{V}{\\sqrt{\\pi}\\,A^{3/2}}'},
-  {ab:'Compact2',jp:'コンパクトネス2',en:'Compactness 2',desc:'体積と表面積の無次元比（球で1）。',up:'球に近い（1に近づく）',down:'複雑な形',tex:'C_2=\\dfrac{36\\pi V^2}{A^3}'},
-  {ab:'SphDispr',jp:'球形不均衡',en:'Spherical disproportion',desc:'球形度の逆数（球で1, 以降1超）。',up:'球から遠い（複雑）',down:'球に近い（1）',tex:'\\dfrac{A}{(36\\pi V^2)^{1/3}}'},
-  {ab:'Sphericity',jp:'球形度',en:'Sphericity',desc:'形状が球にどれほど近いか（球で1.0）。',up:'丸い・滑らか（球）',down:'不整形・複雑',tex:'\\dfrac{(36\\pi V^2)^{1/3}}{A}'},
-  {ab:'Asphericity',jp:'非球形度',en:'Asphericity',desc:'球からのズレ（球で0）。',up:'不整形・複雑',down:'球に近い（0）',tex:'\\Big(\\dfrac{A^3}{36\\pi V^2}\\Big)^{1/3}-1'},
-  {ab:'CoM shift',jp:'重心シフト',en:'Centre of mass shift',desc:'幾何中心と強度重心の距離。',up:'強度が片寄っている',down:'強度が均等（中心が一致）',tex:'\\|\\,\\overline{\\mathbf{p}}-\\mathbf{p}_{\\mathrm{com}}\\|'},
-  {ab:'Max 3D',jp:'最大3D径',en:'Maximum 3D diameter',desc:'表面メッシュ頂点間の最大距離。',up:'大きく細長い',down:'小さくコンパクト',tex:'\\max_{a,b}\\|\\mathbf{v}_a-\\mathbf{v}_b\\|'},
-  {ab:'Major',jp:'主軸長（最大）',en:'Major axis length',desc:'最大主軸の長さ \\(4\\sqrt{\\lambda_1}\\)。',up:'長い軸を持つ（細長い／大）',down:'小さい',tex:'4\\sqrt{\\lambda_1}'},
-  {ab:'Minor',jp:'主軸長（中）',en:'Minor axis length',desc:'第2主軸の長さ。',up:'幅が大きい',down:'幅が小さい',tex:'4\\sqrt{\\lambda_2}'},
-  {ab:'Least',jp:'主軸長（最小）',en:'Least axis length',desc:'最小主軸（厚み）。',up:'厚みがある',down:'扁平（薄い）',tex:'4\\sqrt{\\lambda_3}'},
-  {ab:'Elongation',jp:'伸長度',en:'Elongation',desc:'\\(\\sqrt{\\lambda_2/\\lambda_1}\\)、(0,1]、球で1。',up:'丸い（1に近い）',down:'細長い（0に近い）',tex:'\\sqrt{\\lambda_2/\\lambda_1}'},
-  {ab:'Flatness',jp:'扁平度',en:'Flatness',desc:'\\(\\sqrt{\\lambda_3/\\lambda_1}\\)、(0,1]、球で1。',up:'丸い（1に近い）',down:'扁平（0に近い、円盤）',tex:'\\sqrt{\\lambda_3/\\lambda_1}'},
-  {ab:'Vol/AABB',jp:'体積密度（AABB）',en:'Volume density (AABB)',desc:'AABB（Axis-Aligned Bounding Box＝軸平行境界箱）に対する体積比。',up:'箱を充填（直方体的）',down:'隙間が多い（細長い／斜め）',tex:'\\dfrac{V}{V_{\\mathrm{AABB}}}'},
-  {ab:'Area/AABB',jp:'面積密度（AABB）',en:'Area density (AABB)',desc:'AABB（Axis-Aligned Bounding Box＝軸平行境界箱）に対する表面積比。',up:'箱に密着',down:'箱から離れる',tex:'\\dfrac{A}{A_{\\mathrm{AABB}}}'},
-  {ab:'Vol/OMBB',jp:'体積密度（OMBB）',en:'Volume density (OMBB)',desc:'OMBB（Oriented Minimum Bounding Box＝有向最小境界箱）に対する体積比（近似）。',up:'箱を充填',down:'隙間が多い',tex:'\\dfrac{V}{V_{\\mathrm{OMBB}}}'},
-  {ab:'Area/OMBB',jp:'面積密度（OMBB）',en:'Area density (OMBB)',desc:'OMBB（Oriented Minimum Bounding Box＝有向最小境界箱）に対する面積比（近似）。',up:'箱に密着',down:'離れる',tex:'\\dfrac{A}{A_{\\mathrm{OMBB}}}'},
-  {ab:'Vol/AEE',jp:'体積密度（AEE）',en:'Volume density (AEE)',desc:'AEE（Approximate Enclosing Ellipsoid＝近似外接楕円体）に対する体積比。',up:'楕円体的に充填',down:'隙間が多い',tex:'\\dfrac{V}{V_{\\mathrm{AEE}}}'},
-  {ab:'Area/AEE',jp:'面積密度（AEE）',en:'Area density (AEE)',desc:'AEE（Approximate Enclosing Ellipsoid＝近似外接楕円体）に対する面積比。滑らかな楕円体でも下限は約1.25。',up:'表面が複雑（凹凸・スピキュラで表面積が増える）',down:'滑らかな楕円体・球に近い',tex:'\\dfrac{A}{A_{\\mathrm{AEE}}}'},
-  {ab:'Vol/MVEE',jp:'体積密度（MVEE）',en:'Volume density (MVEE)',desc:'MVEE（Minimum Volume Enclosing Ellipsoid＝最小体積外接楕円体）に対する体積比（近似）。',up:'楕円体的に充填',down:'隙間が多い',tex:'\\dfrac{V}{V_{\\mathrm{MVEE}}}'},
-  {ab:'Area/MVEE',jp:'面積密度（MVEE）',en:'Area density (MVEE)',desc:'MVEE（Minimum Volume Enclosing Ellipsoid＝最小体積外接楕円体）に対する面積比（近似）。',up:'楕円体に密着',down:'離れる',tex:'\\dfrac{A}{A_{\\mathrm{MVEE}}}'},
-  {ab:'Vol/hull',jp:'体積密度（凸包）',en:'Volume density (convex hull)',desc:'凸包に対する体積比（凸性の指標）。',up:'凸な形（充填）',down:'スピキュラ・凹み（低下）',tex:'\\dfrac{V}{V_{\\mathrm{hull}}}'},
-  {ab:'Area/hull',jp:'面積密度（凸包）',en:'Area density (convex hull)',desc:'凸包に対する面積比。凸包の表面積は常にメッシュ以下なので比は約1以上。',up:'凹凸・スピキュラが多い（表面積が凸包より増える）',down:'滑らかで凸（凸包に一致し1に近づく）',tex:'\\dfrac{A}{A_{\\mathrm{hull}}}'},
-  {ab:'Int.intensity',jp:'積分強度',en:'Integrated intensity',desc:'体積×平均強度（総信号量の目安）。',up:'大きく明るいROI',down:'小さく暗いROI',tex:'V\\cdot \\overline{X}'},
-  {ab:"Moran's I",jp:'モランのI',en:"Moran's I",desc:'強度の空間自己相関（1:正相関, 0:無相関）。',up:'近接ボクセルの強度が似る（滑らかな勾配）',down:'空間的にランダム',tex:'I=\\dfrac{N_v}{\\sum_{k\\neq l}w_{kl}}\\cdot\\dfrac{\\sum_{k\\neq l}w_{kl}(X_k-\\bar X)(X_l-\\bar X)}{\\sum_k (X_k-\\bar X)^2}'},
-  {ab:"Geary's C",jp:'ギアリーのC',en:"Geary's C",desc:'強度の局所差（0:類似, 1:無相関, 1超:負相関）。',up:'近接で強度が大きく異なる（ノイズ的）',down:'近接で強度が似る（滑らか）',tex:'C=\\dfrac{N_v-1}{2\\sum_{k\\neq l}w_{kl}}\\cdot\\dfrac{\\sum_{k\\neq l}w_{kl}(X_k-X_l)^2}{\\sum_k (X_k-\\bar X)^2}'}
+  {"ab": "V(mesh)", "jp": "体積（メッシュ）", "en": "Volume (mesh)"},
+  {"ab": "V(voxel)", "jp": "体積（ボクセル）", "en": "Volume (voxel counting)"},
+  {"ab": "Surface", "jp": "表面積", "en": "Surface area (mesh)"},
+  {"ab": "S/V", "jp": "表面体積比", "en": "Surface to volume ratio"},
+  {"ab": "Compact1", "jp": "コンパクトネス1", "en": "Compactness 1"},
+  {"ab": "Compact2", "jp": "コンパクトネス2", "en": "Compactness 2"},
+  {"ab": "SphDispr", "jp": "球形不均衡", "en": "Spherical disproportion"},
+  {"ab": "Sphericity", "jp": "球形度", "en": "Sphericity"},
+  {"ab": "Asphericity", "jp": "非球形度", "en": "Asphericity"},
+  {"ab": "CoM shift", "jp": "重心シフト", "en": "Centre of mass shift"},
+  {"ab": "Max 3D", "jp": "最大3D径", "en": "Maximum 3D diameter"},
+  {"ab": "Major", "jp": "主軸長（最大）", "en": "Major axis length"},
+  {"ab": "Minor", "jp": "主軸長（中）", "en": "Minor axis length"},
+  {"ab": "Least", "jp": "主軸長（最小）", "en": "Least axis length"},
+  {"ab": "Elongation", "jp": "伸長度", "en": "Elongation"},
+  {"ab": "Flatness", "jp": "扁平度", "en": "Flatness"},
+  {"ab": "Vol/AABB", "jp": "体積密度（AABB）", "en": "Volume density (AABB)"},
+  {"ab": "Area/AABB", "jp": "面積密度（AABB）", "en": "Area density (AABB)"},
+  {"ab": "Vol/OMBB", "jp": "体積密度（OMBB）", "en": "Volume density (OMBB)"},
+  {"ab": "Area/OMBB", "jp": "面積密度（OMBB）", "en": "Area density (OMBB)"},
+  {"ab": "Vol/AEE", "jp": "体積密度（AEE）", "en": "Volume density (AEE)"},
+  {"ab": "Area/AEE", "jp": "面積密度（AEE）", "en": "Area density (AEE)"},
+  {"ab": "Vol/MVEE", "jp": "体積密度（MVEE）", "en": "Volume density (MVEE)"},
+  {"ab": "Area/MVEE", "jp": "面積密度（MVEE）", "en": "Area density (MVEE)"},
+  {"ab": "Vol/hull", "jp": "体積密度（凸包）", "en": "Volume density (convex hull)"},
+  {"ab": "Area/hull", "jp": "面積密度（凸包）", "en": "Area density (convex hull)"},
+  {"ab": "Int.intensity", "jp": "積分強度", "en": "Integrated intensity"},
+  {"ab": "Moran's I", "jp": "モランのI", "en": "Moran's I"},
+  {"ab": "Geary's C", "jp": "ギアリーのC", "en": "Geary's C"}
 ];
 function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
-const VARDEF=[
-  {keys:['V=','V_k','V_{','{V}','\\pi V','V\\cdot'],tex:'V',desc:'体積（\\(V_k\\)＝面/ボクセル \\(k\\) の寄与）'},
-  {keys:['A=','A_k','}{A}','\\dfrac{A}','A^3','A^{','A_{\\mathrm'],tex:'A',desc:'表面積（\\(A_k\\)＝面 \\(k\\) の三角形面積）'},
-  {keys:['N_{fc}'],tex:'N_{fc}',desc:'メッシュの面（三角形）の数'},
-  {keys:['N_v'],tex:'N_v',desc:'ボクセル数'},
-  {keys:['\\mathbf{a}_k','\\mathbf{b}_k','\\mathbf{c}_k','\\mathbf{ab}','\\mathbf{ac}'],tex:'\\mathbf{a}_k,\\mathbf{b}_k,\\mathbf{c}_k',desc:'面 k の頂点・辺ベクトル'},
-  {keys:['\\mathbf{v}_a','\\mathbf{v}_b'],tex:'\\mathbf{v}',desc:'メッシュ頂点'},
-  {keys:['V_{\\mathrm{vox}}'],tex:'V_{\\mathrm{vox}}',desc:'1ボクセルの体積'},
-  {keys:['\\lambda_1'],tex:'\\lambda_1',desc:'最大主成分の固有値'},
-  {keys:['\\lambda_2'],tex:'\\lambda_2',desc:'第2主成分の固有値'},
-  {keys:['\\lambda_3'],tex:'\\lambda_3',desc:'最小主成分の固有値'},
-  {keys:['\\overline{X}'],tex:'\\overline{X}',desc:'平均強度'},
-  {keys:['X_k','\\bar X'],tex:'X_k',desc:'ボクセル k の強度'},
-  {keys:['w_{kl}'],tex:'w_{kl}',desc:'ボクセル k, l 間の重み（距離の逆数）'},
-  {keys:['\\sum_k','w_{kl}','V_k','A_k'],tex:'k',desc:'番号（面・ボクセル・頂点）'},
-  {keys:['X_l','\\neq l'],tex:'l',desc:'もう一方のボクセル'},
-  {keys:['\\mathbf{p}'],tex:'\\mathbf{p}',desc:'位置ベクトル'}
-];
 let RANGES={};
-function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
 
 // 3D renderer (rotate MC mesh, painter's algorithm, Lambert shading)
 let curMesh=null, curCentroid=[0,0,0], curScale=1;
@@ -244,10 +271,11 @@ function render(yawDeg){
 }
 function sh255(s){return Math.round(s*135);}
 
+const MORPH={};   /* 形状は固定なので、1つにつき1回だけ計算する */
+function morphOf(t){return MORPH[t]||(MORPH[t]=IBSI_MORPH.morphology(genShape(t)));}
 let currentShape='sphere';
 function updateShape(){
-  const roi=genShape(currentShape);
-  const f=IBSI_MORPH.morphology(roi);
+  const f=morphOf(currentShape);
   prepMesh(f._mesh);
   document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));
   applyBars('featPanel',f,RANGES);
@@ -255,21 +283,26 @@ function updateShape(){
 }
 const CMP_SHAPES=[['球','sphere'],['楕円体2:1','ellipsoid'],['扁平円盤','disk'],['立方体','cube'],['スピキュラ','spiculated'],['不整形','irregular']];
 function buildCmpTable(){
-  const data=CMP_SHAPES.map(([label,sh])=>IBSI_MORPH.morphology(genShape(sh)));
+  const data=CMP_SHAPES.map(([label,sh])=>morphOf(sh));
   RANGES=computeRanges(data);
   let h='<thead><tr><th>特徴量</th>'+CMP_SHAPES.map(s=>`<th>${s[0]}</th>`).join('')+'</tr></thead><tbody>';
   for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
   h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
 }
-function toggleFormula(btn){const box=btn.nextElementSibling;box.classList.toggle('open');btn.textContent=box.classList.contains('open')?'数式を閉じる':'数式を見る';}
 
 document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentShape=btn.dataset.shape;updateShape();});});
-document.getElementById('yaw').addEventListener('input',e=>render(parseFloat(e.target.value)));
+document.getElementById('yaw').addEventListener('input',e=>{stopSpin();ya=parseFloat(e.target.value);render(ya);});
 let spinning=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches), ya=30, lastT=0;
 document.getElementById('spin').checked=spinning;
+function stopSpin(){spinning=false;document.getElementById('spin').checked=false;}
+/* 図を指やマウスで左右にドラッグして回す（縦スクロールは妨げない） */
+(function(){const c=document.getElementById('shapeCanvas');let x=null;c.style.touchAction='pan-y';c.style.cursor='grab';
+  c.addEventListener('pointerdown',e=>{x=e.clientX;stopSpin();c.setPointerCapture(e.pointerId);});
+  c.addEventListener('pointermove',e=>{if(x===null)return;ya=(ya+(e.clientX-x)*0.8+360)%360;x=e.clientX;document.getElementById('yaw').value=ya;render(ya);});
+  ['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>{x=null;}));})();
 document.getElementById('spin').addEventListener('change',e=>{spinning=e.target.checked;});
 function tick(ts){ var iv=(curMesh&&curMesh.length>10000)?70:33; if(spinning && ts-lastT>=iv){lastT=ts;ya=(ya+1.2*(iv/33))%360;document.getElementById('yaw').value=ya;render(ya);} requestAnimationFrame(tick);}
-buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);updateShape();requestAnimationFrame(tick);
+buildFeatPanel('featPanel',EXPLAIN);updateShape();requestAnimationFrame(tick);
 /* 6形状の3D計算（数百ms）は初回描画後に遅延実行してメインスレッドのブロックを避ける */
 (window.requestIdleCallback||function(cb){setTimeout(cb,120);})(function(){buildCmpTable();updateShape();});
 </script>

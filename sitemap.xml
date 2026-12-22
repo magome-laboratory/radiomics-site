@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/</loc><lastmod>2026-08-10</lastmod><priority>1.0</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_basics.html</loc><lastmod>2026-08-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_shape.html</loc><lastmod>2026-08-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_intensity_stats.html</loc><lastmod>2026-08-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_ih.html</loc><lastmod>2026-08-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_glcm.html</loc><lastmod>2026-08-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_glrlm.html</loc><lastmod>2026-08-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html</loc><lastmod>2026-08-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_gldzm.html</loc><lastmod>2026-08-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html</loc><lastmod>2026-08-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_ngldm.html</loc><lastmod>2026-08-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_basics.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_features.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_intensity_stats.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_ih.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_shape.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_glcm.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_glrlm.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_gldzm.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/radiomics_ngldm.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://magome-laboratory.github.io/radiomics-site/ibsi_verification.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

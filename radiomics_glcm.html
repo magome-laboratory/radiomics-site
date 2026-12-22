@@ -3,17 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLCM（共起行列）とは？レディオミクスの25特徴量を図解 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）のGLCM（共起行列）テクスチャ特徴量25種を、合成画像と行列ヒートマップでリアルタイムに学べます。コントラスト・相関・エネルギー・エントロピー・均一性などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
-  <meta name="keywords" content="GLCM,共起行列,co-occurrence matrix,Radiomics,テクスチャ解析,contrast,correlation,homogeneity,entropy,Haralick,IBSI,医用画像,馬込研究室">
+  <title>GLCM（共起行列・同時生起行列）とは？テクスチャ解析の25特徴量 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）のGLCM（共起行列）テクスチャ特徴量25種を、合成画像と行列ヒートマップでリアルタイムに学べます。コントラスト・相関・エネルギー・エントロピー・均一性などをIBSIの定義式で解説。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
-  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_glcm.html">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_glcm.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Radiomics大全">
-  <meta property="og:title" content="GLCM（共起行列）特徴量とは？ 25特徴量を図解 | Radiomics大全">
-  <meta property="og:description" content="コントラスト・相関・均一性などGLCMテクスチャ特徴量25種を、合成画像と行列ヒートマップで体験。IBSI準拠。">
+  <meta property="og:title" content="GLCM（共起行列・同時生起行列）とは？ テクスチャ解析の25特徴量を図解 | Radiomics大全">
+  <meta property="og:description" content="コントラスト・相関・均一性などGLCMテクスチャ特徴量25種を、合成画像と行列ヒートマップで体験。IBSIの定義にもとづく解説。">
   <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,14 +29,15 @@
    {"@type":"ListItem","position":2,"name":"GLCM（共起行列）特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_glcm.html"}]}
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=12">
+  <link rel="stylesheet" href="assets.css?v=13">
   <style>
     :root{--fam:#7b1fa2;--fam-dark:#4a148c;--hero1:#0d3d6e;--hero2:#1a5fa8;--hero3:#7b1fa2;--hero-span:#ce93d8;
       --hl1:#f3e5f5;--hl2:#e8eaf6;--hl-border:#7b1fa2;--hl-text:#4a148c;--cmp-even:#faf5ff;--footer-bg:#0d3d6e;}
     #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
-    #glcmCanvas{width:160px;height:160px;border:2px solid var(--border);background:#000}
+    #glcmCanvas{width:160px;height:160px;border:2px solid var(--border);background:#000;border-radius:0}
     .feat-val .fval{color:#4a148c}
   </style>
 </head>
@@ -46,16 +45,17 @@
 
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-badge">テクスチャ解析 · Radiomics · IBSI準拠</div>
-    <h1>GLCM<br><span>共起行列テクスチャ特徴量</span></h1>
+    <div class="hero-badge">テクスチャ解析 · Radiomics · IBSIの定義</div>
+    <h1>GLCM<br><span>共起行列<wbr>テクスチャ特徴量</span></h1>
     <p>Gray Level Co-occurrence Matrix から算出される <strong>IBSI 25特徴量</strong>を、合成画像と行列ヒートマップでリアルタイムに体験できます。</p>
+    <a class="cta" href="#lab">▶ すぐに触ってみる</a>
   </div>
 </div>
 <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
   <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
 </svg>
 
-<nav class="sticky-nav" aria-label="特徴量グループ" data-active="glcm"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
+<nav class="sticky-nav" aria-label="特徴量グループ" data-active="glcm"><a href="./">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_features.html">一覧</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
   <div class="note" style="margin:24px 0 -10px">🔰 <strong>はじめての方へ：</strong>Radiomics（レディオミクス／ラジオミクス）とは何か・なぜ重要かは<a href="radiomics_basics.html">レディオミクス入門</a>で解説しています。「離散化」「ROI」などの前提用語もそちらでどうぞ。</div>
@@ -64,9 +64,9 @@
     <div class="section-label">概要</div>
     <h2>GLCM（グレーレベル共起行列）とは？</h2>
     <div class="card">
-      <p><strong>GLCM</strong>は、ある方向・距離で隣接するボクセルペアの離散化輝度値の組み合わせ頻度を行列にしたものです。要素 \(p_{ij}\) は「輝度 \(i\) の隣に輝度 \(j\) が出現する（正規化）確率」を表します。IBSI <strong>GLCM</strong> グループは<strong>25特徴量</strong>。</p>
-      <div class="highlight">均一な画像では「同じ輝度どうしが隣り合う」ため<strong>対角成分</strong>が大きく、明暗がはっきりした画像では「違う輝度が隣り合う」ため<strong>対角から離れた成分</strong>が大きくなります。テクスチャ特徴量とは、こうして出来た<strong>行列のどこに値が集まっているか</strong>を1つの数値にまとめたものです。</div>
-      <p style="margin-bottom:0">本ページは IBSI「<strong>2D, averaged</strong>」（0°/45°/90°/135° の4方向で行列を作り、各方向で特徴量を計算して平均）、離散化は Fixed Bin Number（既定 \(N_g=32\)）。GLCMは対称化し総和1に正規化します。</p>
+      <p><strong>GLCM</strong>（グレーレベル共起行列。同時生起行列、濃度共起行列とも呼ばれます）は、ある方向・距離で隣接するボクセルペアの離散化輝度値の組み合わせ頻度を行列にしたものです。要素 \(p_{ij}\) は「隣り合うペアを1組取り出したとき、その輝度の組が \((i,j)\) である確率」（すべての要素を足すと1）を表します。IBSI <strong>GLCM</strong> グループは<strong>25特徴量</strong>。</p>
+      <div class="highlight">均一な画像では「同じ輝度どうしが隣り合う」ため<strong>対角成分</strong>が大きく、明暗が細かく入れ替わる画像では「違う輝度が隣り合う」ため<strong>対角から離れた成分</strong>が大きくなります。テクスチャ特徴量とは、こうして出来た<strong>行列のどこに値が集まっているか</strong>を1つの数値にまとめたものです。</div>
+      <p style="margin-bottom:0">本ページは IBSI「<strong>2D, averaged</strong>」（0°/45°/90°/135° の4方向で行列を作り、各方向で特徴量を計算して平均）、離散化は固定ビン数（FBN：ROI内の最小値〜最大値を \(N_g=32\) 段階に等分）で固定。GLCMは対称化し総和1に正規化します。</p>
     </div>
   </section>
 
@@ -74,13 +74,14 @@
     <div class="section-label">インタラクティブ実験台</div>
     <h2>画像パターンを変えて25特徴量を観察</h2>
     <div class="card">
+      <p class="lab-guide">「高ノイズ」→「グラデーション」→「均一」の順に押して、ヒートマップの光る場所と数値がどう動くか見てください。</p>
       <div class="lab-grid">
         <div>
           <label>画像パターンを選択</label>
           <div class="pattern-btns">
-            <button class="pat-btn active" data-pat="uniform">均一</button>
+            <button class="pat-btn" data-pat="uniform">均一</button>
             <button class="pat-btn" data-pat="low-noise">低ノイズ</button>
-            <button class="pat-btn" data-pat="high-noise">高ノイズ</button>
+            <button class="pat-btn active" data-pat="high-noise">高ノイズ</button>
             <button class="pat-btn" data-pat="gradient">グラデーション</button>
             <button class="pat-btn" data-pat="fine-checker">細チェッカー</button>
             <button class="pat-btn" data-pat="coarse-checker">粗チェッカー</button>
@@ -88,7 +89,7 @@
           </div>
           <div class="canvases-row" style="margin-top:14px">
             <div class="canvas-box"><label>合成画像</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
-            <div class="canvas-box"><label>GLCMヒートマップ（4方向平均）</label><canvas role="img" aria-label="GLCM行列のヒートマップ。縦軸は輝度i、横軸は輝度j、明るいセルほど高確率" id="glcmCanvas" width="32" height="32"></canvas><span style="font-size:.7rem;color:var(--muted)">縦軸＝輝度 i・横軸＝輝度 j／明るい=高確率（対角=均一）</span></div>
+            <div class="canvas-box"><label>GLCMヒートマップ（4方向平均）</label><canvas role="img" aria-label="GLCM行列のヒートマップ。縦軸は輝度i、横軸は輝度j、明るいセルほど高確率" id="glcmCanvas" width="32" height="32"></canvas><span style="font-size:.7rem;color:var(--muted)">縦軸＝輝度 i・横軸＝輝度 j（左上が 1、右下が 32）。明るいほど高確率。均一では左上の1マスだけ、チェッカーや縞では2レベルしかないので四隅だけが光ります</span></div>
           </div>
         </div>
         <div>
@@ -137,7 +138,15 @@
         <span><i style="background:#fff"></i>輝度1</span><span><i style="background:#e9d5ff"></i>輝度2</span><span><i style="background:#c084fc"></i>輝度3</span>
         <span><i style="background:var(--hl1);border-color:var(--fam)"></i>着目ペア/セル</span>
       </div>
-      <div class="note" style="margin-top:10px">実際の \(p_{ij}\) は上を<strong>対称化</strong>し<strong>総和1に正規化</strong>して<strong>4方向で平均</strong>したもの。上の実験台のヒートマップはこの \(p_{ij}\) を表示しています。</div>
+      <div class="note" style="margin-top:10px">実際の \(p_{ij}\) は、上の表を<strong>対称化</strong>し<strong>総和1に正規化</strong>したもので、4方向それぞれに1つずつ作ります。特徴量は<strong>方向ごとに計算してから平均</strong>します。上の実験台のヒートマップは、見やすいように4方向の \(p_{ij}\) を平均して表示したものです。</div>
+      <h3>手で計算してみる</h3>
+      <p>上の行列を対称化すると、合計は24になります。同じ輝度のペア（対角）は 4＋8＋4＝16個、輝度が1だけ違うペアは8個です。これだけで、代表的な特徴量を計算できます。</p>
+      <ul class="calc">
+        <li><a href="#contrast">Contrast</a> ＝ 0²×16/24 ＋ 1²×8/24 ＝ <strong>0.333</strong></li>
+        <li><a href="#inverse-difference">ID（逆差分）</a> ＝ 1×16/24 ＋ (1/2)×8/24 ＝ <strong>0.833</strong></li>
+        <li><a href="#angular-second-moment">ASM（角二次モーメント）</a> ＝ (4²＋8²＋4²＋2²×4)/24² ＝ 112/576 ＝ <strong>0.194</strong></li>
+      </ul>
+      <p style="font-size:.86rem;color:var(--muted)">横方向だけの計算です。実際には4方向でそれぞれ計算し、平均します。</p>
     </div>
   </section>
 
@@ -145,7 +154,53 @@
     <div class="section-label">特徴量解説</div>
     <h2>25特徴量の意味</h2>
     <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>以下の25特徴量は、すべて上で作った共起行列 \(p_{ij}\) から計算します</strong>（画像から直接ではなく、行列を1つの数値に要約したものです）。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
-    <div class="feat-cards" id="explainCards"></div>
+    <div class="note" style="margin:0 0 14px">「大」「小」は、その特徴量が<strong>どんな画像で大きく／小さくなるか</strong>です。定義式が同じでも、設定が違えば値は変わります。本サイトは2D・ビン数32固定、PyRadiomicsの既定は3D・ビン幅25なので、比べるときは設定をそろえてください。<br>「明るい・暗い」は<strong>ROIの中での相対的な明るさ</strong>です。最小値〜最大値を 1〜\(N_g\) に割り当てるため、画像全体を一様に明るくしても値は変わりません。均一画像は全画素がレベル1になるので、比較表では最も暗い画像と同じ扱いになります。</div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="joint-maximum"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Joint max</b> 結合最大確率</h3><span class="fc-en">Joint maximum</span></div><div class="fc-body"><p>行列の中で最も大きい確率（いちばん多い隣接ペアの割合）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>特定の輝度ペアに集中（均一・周期的）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>多様なペアに分散（ランダム）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_MaximumProbability</code></span><span>IBSI: GYBY</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \max_{i,j}\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）</div></div></div></article>
+<article class="feat-card" id="joint-average"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Joint avg</b> 結合平均</h3><span class="fc-en">Joint average</span></div><div class="fc-body"><p>行列の重み付き平均輝度 \(\mu\)。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るい領域が多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗い領域が多い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_JointAverage</code></span><span>IBSI: 60VM</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(\mu\)＝周辺分布の平均（式に定義）</div></div></div></article>
+<article class="feat-card" id="joint-variance"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Joint var</b> 結合分散</h3><span class="fc-en">Joint variance</span></div><div class="fc-body"><p>平均 \(\mu\) まわりの分散。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>平均から離れた輝度の画素が多い（明と暗の両端に分かれる）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>ほとんどの画素が平均付近の輝度（均一は0）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_SumSquares</code></span><span>IBSI: UR99</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j (i-\mu)^2 p_{ij},\ \ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(\mu\)＝周辺分布の平均（式に定義）</div></div></div></article>
+<article class="feat-card" id="joint-entropy"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Joint ent</b> 結合エントロピー</h3><span class="fc-en">Joint entropy</span></div><div class="fc-body"><p>行列全体の不確実性（乱雑さ）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>多様な隣接ペアが均等に出る（複雑）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>少数のペアに集中（単純）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_JointEntropy</code></span><span>IBSI: TU9B</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ -\sum_i\sum_j p_{ij}\log_2 p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）</div></div></div></article>
+<article class="feat-card" id="difference-average"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Diff avg</b> 差分平均</h3><span class="fc-en">Difference average</span></div><div class="fc-body"><p>隣接輝度差 \(|i-j|\) の平均。Dissimilarity と必ず同じ値になります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>隣り合うボクセルの差が大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣接が似た輝度（滑らか）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_DifferenceAverage</code></span><span>IBSI: TF7R</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{DA}=\sum_{k} k\,p_{i-j}(k) \]<div class="fdesc">\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(p_{i-j}(k)\)＝隣接輝度差の分布、\(k\)＝和または差の値</div></div></div></article>
+<article class="feat-card" id="difference-variance"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Diff var</b> 差分分散</h3><span class="fc-en">Difference variance</span></div><div class="fc-body"><p>隣接輝度差のばらつき。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>差の大小が混在</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>差がほぼ一定</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_DifferenceVariance</code></span><span>IBSI: D3YU</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_{k}(k-\mathrm{DA})^2 p_{i-j}(k) \]<div class="fdesc">\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(p_{i-j}(k)\)＝隣接輝度差の分布、\(k\)＝和または差の値</div></div></div></article>
+<article class="feat-card" id="difference-entropy"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Diff ent</b> 差分エントロピー</h3><span class="fc-en">Difference entropy</span></div><div class="fc-body"><p>差分分布の不確実性。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>様々な大きさの差が出る</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>特定の差に集中</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_DifferenceEntropy</code></span><span>IBSI: NTRS</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ -\sum_{k} p_{i-j}(k)\log_2 p_{i-j}(k) \]<div class="fdesc">\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(p_{i-j}(k)\)＝隣接輝度差の分布、\(k\)＝和または差の値</div></div></div></article>
+<article class="feat-card" id="sum-average"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Sum avg</b> 和平均</h3><span class="fc-en">Sum average</span></div><div class="fc-body"><p>隣接ペアの輝度和 \(i+j\) の平均。Joint average のちょうど2倍です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るいペアが多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗いペアが多い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_SumAverage</code></span><span>IBSI: ZGXS</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{SA}=\sum_{k} k\,p_{i+j}(k) \]<div class="fdesc">\(p_{i+j}(k)\)＝隣接輝度和の分布、\(k\)＝和または差の値</div></div></div></article>
+<article class="feat-card" id="sum-variance"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Sum var</b> 和分散</h3><span class="fc-en">Sum variance</span></div><div class="fc-body"><p>輝度和のばらつき。Cluster tendency と必ず同じ値になります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るいペアと暗いペアに分かれる（大きな明暗のかたまり・縞）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一（0）、または平均付近の輝度ばかりの画像。明暗が1画素ごとに交互に並ぶ細チェッカーは、縦横の方向では0だが斜め方向で大きいため、4方向平均では小さくならない</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_ClusterTendency</code></span><span>IBSI: OEEB</span><span class="fc-pynote">glcm_SumVariance は廃止済みで値が出力されない。数学的に同値の ClusterTendency を使う。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_{k}(k-\mathrm{SA})^2 p_{i+j}(k) \]<div class="fdesc">\(p_{i+j}(k)\)＝隣接輝度和の分布、\(k\)＝和または差の値</div></div></div></article>
+<article class="feat-card" id="sum-entropy"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Sum ent</b> 和エントロピー</h3><span class="fc-en">Sum entropy</span></div><div class="fc-body"><p>和分布の不確実性。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>輝度和が多様</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>特定の和に集中</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_SumEntropy</code></span><span>IBSI: P6QZ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ -\sum_{k} p_{i+j}(k)\log_2 p_{i+j}(k) \]<div class="fdesc">\(p_{i+j}(k)\)＝隣接輝度和の分布、\(k\)＝和または差の値</div></div></div></article>
+<article class="feat-card" id="angular-second-moment"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">ASM</b> 角二次モーメント</h3><span class="fc-en">Angular second moment</span></div><div class="fc-body"><p>確率の二乗和（行列の集中度）。MATLAB では Energy、PyRadiomics では JointEnergy と呼ばれます。強度統計の Energy とは別物です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>少数の輝度ペアに集中（均一、2〜3段階の繰り返し模様）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>確率が多くのペアに散らばる（ランダム）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_JointEnergy</code></span><span>IBSI: 8ZQL</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j p_{ij}^2 \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）</div></div></div></article>
+<article class="feat-card" id="contrast"><div class="fc-header"><h3 class="fc-name">コントラスト</h3><span class="fc-en">Contrast</span></div><div class="fc-body"><p>隣接輝度差の二乗で重み付けした和。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>隣接差が大きい（細かい凹凸・高コントラスト）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一画像（＝0）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Contrast</code></span><span>IBSI: ACUI</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j (i-j)^2 p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）</div></div></div></article>
+<article class="feat-card" id="dissimilarity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Dissim.</b> 非類似度</h3><span class="fc-en">Dissimilarity</span></div><div class="fc-body"><p>隣接輝度差の絶対値の平均（Contrast より緩やか）。Difference average と必ず同じ値になります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>隣接差が大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>滑らか</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_DifferenceAverage</code></span><span>IBSI: 8S9J</span><span class="fc-pynote">glcm_Dissimilarity は廃止済みで値が出力されない。数学的に同値の DifferenceAverage を使う。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j |i-j|\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）</div></div></div></article>
+<article class="feat-card" id="inverse-difference"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">ID</b> 逆差分</h3><span class="fc-en">Inverse difference</span></div><div class="fc-body"><p>同じ輝度・近い輝度の隣接ペアの割合（分母 \(1+|i-j|\)）。局所的な均一さを表します。MATLAB の Homogeneity と同じ式です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>同じ輝度どうしの隣接が多い（均一・大きなブロック・縞）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣どうしの輝度がほとんど一致しない（ノイズ）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Id</code></span><span>IBSI: IB1Z</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j \dfrac{p_{ij}}{1+|i-j|} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）</div></div></div></article>
+<article class="feat-card" id="normalised-inverse-difference"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">ID norm</b> 逆差分・正規化</h3><span class="fc-en">Normalised inverse difference</span></div><div class="fc-body"><p>輝度差を \(N_g\) で割ってから求める ID。値は約0.5〜1の範囲に収まるため、画像間の差が小さく見えます。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>隣どうしの輝度差が小さい（均一・グラデーション）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣どうしの輝度差が大きい（細チェッカー）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Idn</code></span><span>IBSI: NDRX</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j \dfrac{p_{ij}}{1+|i-j|/N_g} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(N_g\)＝離散化レベル数</div></div></div></article>
+<article class="feat-card" id="inverse-difference-moment"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">IDM</b> 逆差分モーメント</h3><span class="fc-en">Inverse difference moment</span></div><div class="fc-body"><p>ID の分母を \(1+(i-j)^2\) にしたもの。大きな差をより強く抑えます。scikit-image の homogeneity と同じ式です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>同じ輝度どうしの隣接が多い（均一・大きなブロック・縞）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣どうしの輝度がほとんど一致しない（ノイズ）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Idm</code></span><span>IBSI: WF0Z</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j \dfrac{p_{ij}}{1+(i-j)^2} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）</div></div></div></article>
+<article class="feat-card" id="normalised-inverse-difference-moment"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">IDM norm</b> 逆差分モーメント・正規化</h3><span class="fc-en">Normalised inverse difference moment</span></div><div class="fc-body"><p>輝度差の2乗を \(N_g^2\) で割ってから求める IDM。値は約0.5〜1の範囲に収まります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>隣どうしの輝度差が小さい（均一・グラデーション）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣どうしの輝度差が大きい（細チェッカー）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Idmn</code></span><span>IBSI: 1QCO</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j \dfrac{p_{ij}}{1+(i-j)^2/N_g^2} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(N_g\)＝離散化レベル数</div></div></div></article>
+<article class="feat-card" id="inverse-variance"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Inv var</b> 逆分散</h3><span class="fc-en">Inverse variance</span></div><div class="fc-body"><p>非対角成分を \((i-j)^2\) で割った和。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>わずかな差（|i−j|=1〜2）の隣接が多い（グラデーション等の滑らかな変化）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>完全に均一（差0のみ）または差が極端なペアばかり（チェッカー）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_InverseVariance</code></span><span>IBSI: E8JP</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_{i\neq j} \dfrac{p_{ij}}{(i-j)^2} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）</div></div></div></article>
+<article class="feat-card" id="correlation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Correl.</b> 相関</h3><span class="fc-en">Correlation</span></div><div class="fc-body"><p>隣接輝度の線形相関（−1〜1）。均一画像は標準偏差が0で計算できないため、慣例で1とします（PyRadiomics も同じ）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>輝度がなめらかに連続（グラデーション・粗いテクスチャ）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>ランダム（約0）。明暗が交互に並ぶ方向では負になる（細チェッカーは4方向の平均で打ち消し合い、約0）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Correlation</code></span><span>IBSI: NI2N</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{\sigma^2}\Big(\sum_i\sum_j i\,j\,p_{ij}-\mu^2\Big),\ \ \mu=\sum_i\sum_j i\,p_{ij},\ \sigma^2=\sum_i\sum_j (i-\mu)^2 p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(\mu\)＝周辺分布の平均（式に定義）、\(\sigma\)＝周辺分布の標準偏差（式に定義）</div></div></div></article>
+<article class="feat-card" id="autocorrelation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Autocorr</b> 自己相関（輝度積の平均）</h3><span class="fc-en">Autocorrelation</span></div><div class="fc-body"><p>隣接ペアの輝度の積 \(i\times j\) の平均。主に明るさで決まり、信号処理でいう自己相関関数とは別の量です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るい画素が多い（同じ明るさなら、明るい画素どうしが隣り合うほど大きい）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗い画素が多い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Autocorrelation</code></span><span>IBSI: QWB0</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j i\,j\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）</div></div></div></article>
+<article class="feat-card" id="cluster-tendency"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Cluster T</b> クラスター傾向</h3><span class="fc-en">Cluster tendency</span></div><div class="fc-body"><p>\((i+j-2\mu)^2\) の平均。Sum variance と必ず同じ値になります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るいかたまりと暗いかたまりに分かれる</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一（0）、または平均付近の輝度ばかりの画像。細チェッカーは縦横の方向では0だが斜め方向で大きいため、4方向平均では小さくならない</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_ClusterTendency</code></span><span>IBSI: DG8W</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j (i+j-2\mu)^2 p_{ij},\ \ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(\mu\)＝周辺分布の平均（式に定義）</div></div></div></article>
+<article class="feat-card" id="cluster-shade"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Cluster S</b> クラスター陰影</h3><span class="fc-en">Cluster shade</span></div><div class="fc-body"><p>\((i+j-2\mu)^3\) の平均。分布の非対称さを表し、対称なら約0です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>分布が明るい側に裾を引く（暗い背景に明るいクラスタ）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗い側に裾を引く（負に大きい。明るい背景に暗いクラスタ）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_ClusterShade</code></span><span>IBSI: 7NFM</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j (i+j-2\mu)^3 p_{ij},\ \ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(\mu\)＝周辺分布の平均（式に定義）</div></div></div></article>
+<article class="feat-card" id="cluster-prominence"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Cluster P</b> クラスター突出</h3><span class="fc-en">Cluster prominence</span></div><div class="fc-body"><p>\((i+j-2\mu)^4\) の平均。平均から遠い明暗ペアほど強く効きます。分散で割っていないため、主に輝度の開きの大きさを表します。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明暗がはっきり分かれた大きなかたまりがある</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>平均付近の輝度に集中（均一は0）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_ClusterProminence</code></span><span>IBSI: AE86</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_i\sum_j (i+j-2\mu)^4 p_{ij},\ \ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc">\(p_{ij}\)＝正規化した共起確率、\(i\)＝輝度レベル（行）、\(j\)＝輝度レベル（列）、\(\mu\)＝周辺分布の平均（式に定義）</div></div></div></article>
+<article class="feat-card" id="information-correlation-1"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">IMC1</b> 情報量相関1</h3><span class="fc-en">Information correlation 1</span></div><div class="fc-body"><p>相互情報量に基づく相関（−1〜0の符号付き）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>独立・ランダムに近い（0に近い）。均一画像は慣例で0</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣接輝度に強い依存構造がある（細チェッカーで−1、グラデーションで約−0.8）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Imc1</code></span><span>IBSI: R8DG</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{\mathrm{HXY}-\mathrm{HXY1}}{\max(\mathrm{HX},\mathrm{HY})} \]<div class="fdesc">\(\mathrm{HXY}\)＝結合エントロピー \(-\sum p_{ij}\log_2 p_{ij}\)、\(\mathrm{HX},\mathrm{HY}\)＝周辺分布 \(p_i,p_j\) のエントロピー、\(\mathrm{HXY1}\)＝\(-\sum p_{ij}\log_2(p_i\,p_j)\)</div></div></div></article>
+<article class="feat-card" id="information-correlation-2"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">IMC2</b> 情報量相関2</h3><span class="fc-en">Information correlation 2</span></div><div class="fc-body"><p>相互情報量に基づく相関（0以上1未満）。画素数が少ないと、ランダムな画像でも偶然の偏りで大きくなります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>隣の輝度から自分の輝度が予測できる（グラデーションでほぼ1）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一（0）、または十分に大きなランダム画像（この実験台の64×64では0.3〜0.4程度残る）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Imc2</code></span><span>IBSI: JN9H</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sqrt{1-e^{-2(\mathrm{HXY2}-\mathrm{HXY})}} \]<div class="fdesc">\(\mathrm{HXY}\)＝結合エントロピー \(-\sum p_{ij}\log_2 p_{ij}\)、\(\mathrm{HXY2}\)＝\(-\sum p_i\,p_j\log_2(p_i\,p_j)\)（独立と仮定したときのエントロピー）</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="names">
+    <div class="section-label">名前の違い</div>
+    <h2>Homogeneity・Energy・Uniformity はソフトによって式が違う</h2>
+    <div class="card">
+      <p>同じ名前でも、ソフトウェアによって式が違います。論文の値を比べたり、自分の結果を書いたりするときは、名前だけでなく式を確かめてください。</p>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th>式</th><th>IBSI（本サイト）</th><th>PyRadiomics</th><th>MATLAB<br><small>graycoprops</small></th><th>scikit-image<br><small>graycoprops</small></th></tr></thead>
+        <tbody>
+          <tr><th>\(\sum p_{ij}^2\)</th><td><a href="#angular-second-moment">Angular second moment</a></td><td>JointEnergy</td><td><strong>Energy</strong></td><td>ASM</td></tr>
+          <tr><th>\(\sqrt{\sum p_{ij}^2}\)</th><td>なし</td><td>なし</td><td>なし</td><td><strong>energy</strong></td></tr>
+          <tr><th>\(\sum \dfrac{p_{ij}}{1+|i-j|}\)</th><td><a href="#inverse-difference">Inverse difference</a></td><td>Id<br><small>（旧 Homogeneity1）</small></td><td><strong>Homogeneity</strong></td><td>なし</td></tr>
+          <tr><th>\(\sum \dfrac{p_{ij}}{1+(i-j)^2}\)</th><td><a href="#inverse-difference-moment">Inverse difference moment</a></td><td>Idm<br><small>（旧 Homogeneity2）</small></td><td>なし</td><td><strong>homogeneity</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0"><strong>Uniformity との違い：</strong>MATLABの説明では、\(\sum p_{ij}^2\) を Uniformity とも呼びます。一方、PyRadiomics の <code>firstorder_Uniformity</code> は、共起行列ではなくヒストグラムの \(\sum p_g^2\) です（<a href="radiomics_ih.html#uniformity">強度ヒストグラムの Uniformity</a>）。Homogeneity は「隣どうしが似ているか」、Uniformity は「値の種類が偏っているか」を表すので、意味も違います。</p>
+      <div class="note" style="margin-bottom:0">PyRadiomics には、IBSIの25種にない <strong>MCC</strong>（Maximal Correlation Coefficient、<code>glcm_MCC</code>）もあります。</div>
+    </div>
   </section>
 
   <section id="compare">
@@ -153,19 +208,21 @@
     <h2>画像パターン × 全25特徴量 比較表</h2>
     <div class="card">
       <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
-      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で（2D averaged, \(N_g=32\)）<strong>全25特徴量をライブ算出</strong>し、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバーで表示）。</p>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で（2D averaged, \(N_g=32\)）<strong>全25特徴量をライブ算出</strong>し、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はセルをタップ、またはマウスを乗せると表示）。低ノイズ・高ノイズの列は、乱数で作った画像4枚の平均です。実験台ではボタンを押すたびに新しいノイズ画像を作るので、値は少し違います。</p>
     </div>
   </section>
-  <nav aria-label="前後のページ" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 0"><a href="radiomics_ih.html" style="font-weight:700">← 強度ヒストグラム（IH）・IVH 特徴量</a><a href="radiomics_glrlm.html" style="font-weight:700">GLRLM（ランレングス行列）特徴量 →</a></nav>
+  <nav aria-label="前後のページ"><a href="radiomics_shape.html">← Step 3：形状</a><a href="radiomics_glrlm.html">次は GLRLM（ランレングス行列） →</a></nav>
 </main>
 
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
-<script src="ibsi_engine.js"></script>
-<script src="site.js?v=12"></script>
+<script src="ibsi_engine.js?v=13"></script>
+<script src="site.js?v=13"></script>
 <script>
 const SIZE=64,NG=32;
-function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+/* 読み込むたびに値が変わらないよう、乱数の種を固定する */
+const rnd=(()=>{let s=20260810;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
 function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n);
   for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
@@ -178,50 +235,37 @@ function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.
 function avgGLCM(slice){const tot=new Float64Array(NG*NG);for(const[dy,dx]of IBSI.DIRS2D){const P=IBSI.glcmMatrix(slice,dy,dx,NG);let s=0;for(let k=0;k<P.length;k++)s+=P[k];if(s>0)for(let k=0;k<P.length;k++)tot[k]+=P[k]/s;}for(let k=0;k<tot.length;k++)tot[k]/=4;return tot;}
 /* IBSI GLCM 25特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。 */
 const EXPLAIN=[
-  {ab:'Joint max',jp:'結合最大',en:'Joint maximum',desc:'行列の中で最も大きい確率（最頻の隣接ペア）。',up:'特定の輝度ペアに集中（均一・周期的）',down:'多様なペアに分散（ランダム）',tex:'\\max_{i,j}\\,p_{ij}'},
-  {ab:'Joint avg',jp:'結合平均',en:'Joint average',desc:'行列の重み付き平均輝度 \\(\\mu\\)。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\mu=\\sum_i\\sum_j i\\,p_{ij}'},
-  {ab:'Joint var',jp:'結合分散',en:'Joint variance',desc:'平均 \\(\\mu\\) まわりの分散。',up:'輝度の幅が広い',down:'輝度が揃う',tex:'\\sum_i\\sum_j (i-\\mu)^2 p_{ij},\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij}'},
-  {ab:'Joint ent',jp:'結合エントロピー',en:'Joint entropy',desc:'行列全体の不確実性（乱雑さ）。',up:'多様な隣接ペアが均等に出る（複雑）',down:'少数のペアに集中（単純）',tex:'-\\sum_i\\sum_j p_{ij}\\log_2 p_{ij}'},
-  {ab:'Diff avg',jp:'差分平均',en:'Difference average',desc:'隣接輝度差 \\(|i-j|\\) の平均。',up:'隣り合うボクセルの差が大きい',down:'隣接が似た輝度（滑らか）',tex:'\\mathrm{DA}=\\sum_{k} k\\,p_{i-j}(k)'},
-  {ab:'Diff var',jp:'差分分散',en:'Difference variance',desc:'隣接輝度差のばらつき。',up:'差の大小が混在',down:'差がほぼ一定',tex:'\\sum_{k}(k-\\mathrm{DA})^2 p_{i-j}(k)'},
-  {ab:'Diff ent',jp:'差分エントロピー',en:'Difference entropy',desc:'差分分布の不確実性。',up:'様々な大きさの差が出る',down:'特定の差に集中',tex:'-\\sum_{k} p_{i-j}(k)\\log_2 p_{i-j}(k)'},
-  {ab:'Sum avg',jp:'和平均',en:'Sum average',desc:'隣接ペアの輝度和 \\(i+j\\) の平均。',up:'明るいペアが多い',down:'暗いペアが多い',tex:'\\mathrm{SA}=\\sum_{k} k\\,p_{i+j}(k)'},
-  {ab:'Sum var',jp:'和分散',en:'Sum variance',desc:'輝度和のばらつき（＝Cluster tendency と同値）。',up:'明暗の差が大きい構造',down:'一様',tex:'\\sum_{k}(k-\\mathrm{SA})^2 p_{i+j}(k)'},
-  {ab:'Sum ent',jp:'和エントロピー',en:'Sum entropy',desc:'和分布の不確実性。',up:'輝度和が多様',down:'特定の和に集中',tex:'-\\sum_{k} p_{i+j}(k)\\log_2 p_{i+j}(k)'},
-  {ab:'ASM',jp:'二次角モーメント',en:'Angular second moment',desc:'確率の二乗和（行列の集中度）。強度統計の Energy とは別物。',up:'均一・周期的テクスチャ',down:'ランダム（分散）',tex:'\\sum_i\\sum_j p_{ij}^2'},
-  {ab:'Contrast',jp:'コントラスト',en:'Contrast',desc:'隣接輝度差の二乗で重み付けした和。',up:'隣接差が大きい（細かい凹凸・高コントラスト）',down:'均一画像（＝0）',tex:'\\sum_i\\sum_j (i-j)^2 p_{ij}'},
-  {ab:'Dissim.',jp:'非類似度',en:'Dissimilarity',desc:'隣接輝度差の絶対値の和（Contrast より緩やか）。',up:'隣接差が大きい',down:'滑らか',tex:'\\sum_i\\sum_j |i-j|\\,p_{ij}'},
-  {ab:'ID',jp:'逆差分',en:'Inverse difference',desc:'対角への集中度（分母 \\(1+|i-j|\\)）。局所均一性。',up:'隣接が似た輝度（滑らか）',down:'隣接差が大きい',tex:'\\sum_i\\sum_j \\dfrac{p_{ij}}{1+|i-j|}'},
-  {ab:'ID norm',jp:'逆差分・正規化',en:'Normalised inverse difference',desc:'ID を \\(N_g\\) で正規化（0〜1）。',up:'滑らか',down:'コントラストが高い',tex:'\\sum_i\\sum_j \\dfrac{p_{ij}}{1+|i-j|/N_g}'},
-  {ab:'IDM',jp:'逆差分モーメント',en:'Inverse difference moment',desc:'対角集中度（分母 \\(1+(i-j)^2\\)）。大きな差をより強く抑える。',up:'局所的に均一',down:'隣接差が大きい',tex:'\\sum_i\\sum_j \\dfrac{p_{ij}}{1+(i-j)^2}'},
-  {ab:'IDM norm',jp:'逆差分モーメント・正規化',en:'Normalised inverse difference moment',desc:'IDM の正規化版（0〜1）。',up:'局所均一',down:'高コントラスト',tex:'\\sum_i\\sum_j \\dfrac{p_{ij}}{1+(i-j)^2/N_g^2}'},
-  {ab:'Inv var',jp:'逆分散',en:'Inverse variance',desc:'非対角成分を \\((i-j)^2\\) で割った和。',up:'わずかな差（|i−j|=1〜2）の隣接が多い（グラデーション等の滑らかな変化）',down:'完全に均一（差0のみ）または差が極端なペアばかり（チェッカー）',tex:'\\sum_{i\\neq j} \\dfrac{p_{ij}}{(i-j)^2}'},
-  {ab:'Correl.',jp:'相関',en:'Correlation',desc:'隣接輝度の線形相関 \\([-1,1]\\)。',up:'輝度が滑らかに連続（グラデーション・粗いテクスチャ）',down:'ランダム（≈0）／反相関で負',tex:'\\dfrac{1}{\\sigma^2}\\Big(\\sum_i\\sum_j i\\,j\\,p_{ij}-\\mu^2\\Big),\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij},\\ \\sigma^2=\\sum_i\\sum_j (i-\\mu)^2 p_{ij}'},
-  {ab:'Autocorr',jp:'自己相関',en:'Autocorrelation',desc:'\\(i\\,j\\) の重み付き和（明るさと連続性の指標）。',up:'明るく連続した構造',down:'暗い／不連続',tex:'\\sum_i\\sum_j i\\,j\\,p_{ij}'},
-  {ab:'Cluster T',jp:'クラスター傾向',en:'Cluster tendency',desc:'\\((i+j-2\\mu)^2\\) モーメント（＝Sum variance）。',up:'明暗のクラスタが目立つ',down:'一様',tex:'\\sum_i\\sum_j (i+j-2\\mu)^2 p_{ij},\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij}'},
-  {ab:'Cluster S',jp:'クラスター陰影',en:'Cluster shade',desc:'\\((i+j-2\\mu)^3\\) モーメント（分布の非対称性）。対称なら≈0。',up:'分布が明るい側に裾を引く（暗い背景に明るいクラスタ）',down:'暗い側に裾を引く（負に大きい。明るい背景に暗いクラスタ）',tex:'\\sum_i\\sum_j (i+j-2\\mu)^3 p_{ij},\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij}'},
-  {ab:'Cluster P',jp:'クラスター突出',en:'Cluster prominence',desc:'\\((i+j-2\\mu)^4\\) モーメント（裾の重さ）。',up:'極端な明暗クラスタがある',down:'平均近くに集中',tex:'\\sum_i\\sum_j (i+j-2\\mu)^4 p_{ij},\\ \\ \\mu=\\sum_i\\sum_j i\\,p_{ij}'},
-  {ab:'IMC1',jp:'情報量相関1',en:'Information correlation 1',desc:'相互情報量に基づく相関（負〜0の符号付き）。',up:'独立・ランダムに近い（0に近い）',down:'隣接輝度に強い依存構造（−1側に負に大きい。チェッカー・グラデーション）',tex:'\\dfrac{\\mathrm{HXY}-\\mathrm{HXY1}}{\\max(\\mathrm{HX},\\mathrm{HY})}'},
-  {ab:'IMC2',jp:'情報量相関2',en:'Information correlation 2',desc:'相互情報量に基づく相関 \\([0,1)\\)。',up:'強い構造・依存（1に近い）',down:'ランダム（≈0）',tex:'\\sqrt{1-e^{-2(\\mathrm{HXY2}-\\mathrm{HXY})}}'}
+  {"ab": "Joint max", "jp": "結合最大確率", "en": "Joint maximum"},
+  {"ab": "Joint avg", "jp": "結合平均", "en": "Joint average"},
+  {"ab": "Joint var", "jp": "結合分散", "en": "Joint variance"},
+  {"ab": "Joint ent", "jp": "結合エントロピー", "en": "Joint entropy"},
+  {"ab": "Diff avg", "jp": "差分平均", "en": "Difference average"},
+  {"ab": "Diff var", "jp": "差分分散", "en": "Difference variance"},
+  {"ab": "Diff ent", "jp": "差分エントロピー", "en": "Difference entropy"},
+  {"ab": "Sum avg", "jp": "和平均", "en": "Sum average"},
+  {"ab": "Sum var", "jp": "和分散", "en": "Sum variance"},
+  {"ab": "Sum ent", "jp": "和エントロピー", "en": "Sum entropy"},
+  {"ab": "ASM", "jp": "角二次モーメント", "en": "Angular second moment"},
+  {"ab": "Contrast", "jp": "コントラスト", "en": "Contrast"},
+  {"ab": "Dissim.", "jp": "非類似度", "en": "Dissimilarity"},
+  {"ab": "ID", "jp": "逆差分", "en": "Inverse difference"},
+  {"ab": "ID norm", "jp": "逆差分・正規化", "en": "Normalised inverse difference"},
+  {"ab": "IDM", "jp": "逆差分モーメント", "en": "Inverse difference moment"},
+  {"ab": "IDM norm", "jp": "逆差分モーメント・正規化", "en": "Normalised inverse difference moment"},
+  {"ab": "Inv var", "jp": "逆分散", "en": "Inverse variance"},
+  {"ab": "Correl.", "jp": "相関", "en": "Correlation"},
+  {"ab": "Autocorr", "jp": "自己相関（輝度積の平均）", "en": "Autocorrelation"},
+  {"ab": "Cluster T", "jp": "クラスター傾向", "en": "Cluster tendency"},
+  {"ab": "Cluster S", "jp": "クラスター陰影", "en": "Cluster shade"},
+  {"ab": "Cluster P", "jp": "クラスター突出", "en": "Cluster prominence"},
+  {"ab": "IMC1", "jp": "情報量相関1", "en": "Information correlation 1"},
+  {"ab": "IMC2", "jp": "情報量相関2", "en": "Information correlation 2"}
 ];
 function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
-const VARDEF=[
-  {keys:['p_{ij}'],tex:'p_{ij}',desc:'正規化した共起確率'},
-  {keys:['p_{ij}','i^2','(i+j','i-j','i\\,j','(i-\\mu','\\sum_i'],tex:'i',desc:'輝度レベル（行）'},
-  {keys:['p_{ij}','j^2','(i+j','i-j','i\\,j','\\sum_j'],tex:'j',desc:'輝度レベル（列）'},
-  {keys:['\\mu'],tex:'\\mu',desc:'周辺分布の平均（式に定義）'},
-  {keys:['\\sigma'],tex:'\\sigma',desc:'周辺分布の標準偏差（式に定義）'},
-  {keys:['N_g'],tex:'N_g',desc:'離散化レベル数'},
-  {keys:['p_{i-j}'],tex:'p_{i-j}(k)',desc:'隣接輝度差の分布'},
-  {keys:['p_{i+j}'],tex:'p_{i+j}(k)',desc:'隣接輝度和の分布'},
-  {keys:['_{k}','(k-','k\\,p'],tex:'k',desc:'和または差の値'},
-  {keys:['HXY'],tex:'\\mathrm{HXY}',desc:'結合エントロピー（HX, HY は周辺）'}
-];
 let RANGES={};
-function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
 function drawImage(px){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
 function drawGLCM(mat){const c=document.getElementById('glcmCanvas');c.width=NG;c.height=NG;const ctx=c.getContext('2d');let mx=0;for(let k=0;k<mat.length;k++)if(mat[k]>mx)mx=mat[k];const img=ctx.createImageData(NG,NG);for(let k=0;k<NG*NG;k++){const v=Math.round((mat[k]/Math.max(mx,1e-9))*255);img.data[k*4]=Math.round(v*0.8+50);img.data[k*4+1]=Math.round(v*0.3);img.data[k*4+2]=Math.round(v*0.9+30);img.data[k*4+3]=255;}ctx.putImageData(img,0,0);}
-let currentPat='uniform';
+let currentPat='high-noise';
 function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.glcm2Daveraged([slice],NG);drawImage(px);drawGLCM(avgGLCM(slice));document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
 const CMP_PATTERNS=[['均一','uniform'],['低ノイズ','low-noise'],['高ノイズ','high-noise'],['グラデーション','gradient'],['細チェッカー','fine-checker'],['粗チェッカー','coarse-checker'],['横縞','stripes']];
 function buildCmpTable(){
@@ -231,9 +275,8 @@ function buildCmpTable(){
   for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
   h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
 }
-function toggleFormula(btn){const box=btn.nextElementSibling;box.classList.toggle('open');btn.textContent=box.classList.contains('open')?'数式を閉じる':'数式を見る';}
 document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
-buildFeatPanel('featPanel',EXPLAIN);renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
 </script>
 </body>
 </html>

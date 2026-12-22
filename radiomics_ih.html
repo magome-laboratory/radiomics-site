@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>強度ヒストグラム（IH）・IVHとは？レディオミクス特徴量 | Radiomics大全</title>
-  <meta name="description" content="レディオミクス（ラジオミクス）の強度ヒストグラム23種とIVHを、合成画像と離散化ビン数の変更でリアルタイムに学べます。エントロピー・一様性などをIBSI準拠の定義式で解説。駒澤大学 馬込研究室。">
-  <meta name="keywords" content="強度ヒストグラム,intensity histogram,IVH,エントロピー,uniformity,一様性,離散化,Radiomics,IBSI,医用画像,馬込研究室">
+  <title>強度ヒストグラムとは？エントロピー・IVHなどの特徴量を図解 | Radiomics大全</title>
+  <meta name="description" content="レディオミクス（ラジオミクス）の強度ヒストグラム23種とIVHを、合成画像と離散化ビン数の変更でリアルタイムに学べます。エントロピー・一様性などをIBSIの定義式で解説。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
-  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_ih.html">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_ih.html">
   <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics大全">
-  <meta property="og:title" content="強度ヒストグラム（IH）・IVH 特徴量とは？ | Radiomics大全">
-  <meta property="og:description" content="エントロピー・一様性などのIHヒストグラム特徴量とIVHを合成画像で体験。IBSI準拠。離散化ビン数可変。">
+  <meta property="og:title" content="強度ヒストグラムとは？ エントロピー・IVHなどの特徴量を図解 | Radiomics大全">
+  <meta property="og:description" content="エントロピー・一様性などのIHヒストグラム特徴量とIVHを合成画像で体験。IBSIの定義にもとづく解説。離散化ビン数可変。">
   <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,9 +24,10 @@
    {"@type":"ListItem","position":2,"name":"強度ヒストグラム（IH）・IVH 特徴量","item":"https://magome-laboratory.github.io/radiomics-site/radiomics_ih.html"}]}
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=12">
+  <link rel="stylesheet" href="assets.css?v=13">
   <style>
     :root{--fam:#0e7490;--fam-dark:#155e75;--hero1:#0c4a5e;--hero2:#155e75;--hero3:#0e7490;--hero-span:#a5f3fc;
       --hl1:#cffafe;--hl2:#e0f2fe;--hl-border:#0e7490;--hl-text:#155e75;--cmp-even:#ecfeff;--footer-bg:#155e75;}
@@ -36,19 +35,21 @@
     #histCanvas{width:100%;height:130px;border:1px solid var(--border);border-radius:8px;background:#fff}
     #ivhCanvas{width:100%;height:120px;border:1px solid var(--border);border-radius:8px;background:#fff}
     .feat-val .fval{color:#155e75}
-    .ngsel{display:flex;align-items:center;gap:8px;font-size:.85rem}
+    .ngsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.85rem}
+    .ngsel label{white-space:nowrap}
     .ngsel select{padding:4px 8px;border-radius:6px;border:1px solid var(--border)}
   </style>
 </head>
 <body>
 <div class="hero"><div class="hero-content">
-  <div class="hero-badge">強度解析 · Radiomics · IBSI準拠</div>
+  <div class="hero-badge">強度解析 · Radiomics · IBSIの定義</div>
   <h1>強度ヒストグラム<br><span>IH・IVH 特徴量</span></h1>
   <p>離散化ヒストグラムから算出される <strong>IBSI 強度ヒストグラム(IH)23特徴量</strong>に加え、<strong>強度体積ヒストグラム(IVH)</strong>を、合成画像でリアルタイムに体験できます。</p>
-</div></div>
+    <a class="cta" href="#lab">▶ すぐに触ってみる</a>
+  </div></div>
 <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/></svg>
 
-<nav class="sticky-nav" aria-label="特徴量グループ" data-active="ih"><a href="index.html">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
+<nav class="sticky-nav" aria-label="特徴量グループ" data-active="ih"><a href="./">ホーム</a><a href="radiomics_basics.html">入門</a><a href="radiomics_features.html">一覧</a><a href="radiomics_shape.html">形状</a><a href="radiomics_intensity_stats.html">強度統計</a><a href="radiomics_ih.html">ヒストグラム</a><a href="radiomics_glcm.html">GLCM</a><a href="radiomics_glrlm.html">GLRLM</a><a href="radiomics_glszm.html">GLSZM</a><a href="radiomics_gldzm.html">GLDZM</a><a href="radiomics_ngtdm.html">NGTDM</a><a href="radiomics_ngldm.html">NGLDM</a></nav>
 
 <main>
   <div class="note" style="margin:24px 0 -10px">🔰 <strong>はじめての方へ：</strong>Radiomics（レディオミクス／ラジオミクス）とは何か・なぜ重要かは<a href="radiomics_basics.html">レディオミクス入門</a>で解説しています。「離散化」「ROI」などの前提用語もそちらでどうぞ。</div>
@@ -58,7 +59,7 @@
     <h2>強度ヒストグラム（IH）とは？</h2>
     <div class="card">
       <p><strong>強度ヒストグラム特徴量</strong>は、ROI（Region of Interest、関心領域）内の輝度の<strong>ヒストグラム（明るさの分布）</strong>から算出されます。<a href="radiomics_intensity_stats.html">強度統計</a>と同じくボクセルの位置は使いませんが、<strong>エントロピー（複雑さ）・一様性（Uniformity）・ヒストグラム勾配</strong>など、<strong>分布の複雑さや偏り</strong>を捉える指標を含むのが特徴です。IBSI <strong>Intensity histogram</strong> グループは<strong>23特徴量</strong>。</p>
-      <div class="highlight">腫瘍の中は<strong>均一？それともまだら？</strong>——明るさの“ちらばり方”を数字にするのがヒストグラム特徴量。なかでも<strong>エントロピー（複雑さ）</strong>は、腫瘍内の不均一性を測る代表選手です。</div>
+      <div class="highlight">輝度をいくつかの段階（ビン）に分け、各段階のボクセル数から計算します。<strong>エントロピー</strong>は腫瘍内不均一性の指標としてよく使われますが、値の内訳だけを見ていて、並び方は見ていません。</div>
       <p style="margin-bottom:0">あわせて <strong>強度体積ヒストグラム(IVH)</strong>（強度閾値と体積割合の関係）も扱います。</p>
     </div>
   </section>
@@ -67,31 +68,32 @@
     <div class="section-label">インタラクティブ実験台</div>
     <h2>画像と離散化ビン数を変えて観察</h2>
     <div class="card">
-      <div class="ngsel" style="margin-bottom:12px"><label for="ngSel">離散化ビン数 Ng（この方式を FBN: Fixed Bin Number と呼びます）:</label>
+      <p class="lab-guide">「高ノイズ」→「2峰性」→「均一」の順に押して、ヒストグラムの形とエントロピーの動きを見てください。</p>
+      <div class="ngsel" style="margin-bottom:12px"><label for="ngSel">離散化ビン数 Ng</label>
         <select id="ngSel"><option>8</option><option selected>16</option><option>32</option><option>64</option></select>
-        <span style="color:var(--muted);font-size:.8rem">（IH/IVHはビン数に依存します）</span></div>
+        <span style="color:var(--muted);font-size:.8rem">輝度の最小値〜最大値を Ng 等分します。この分け方を FBN（Fixed Bin Number、固定ビン数）と呼びます。特徴量の値はビン数によって変わります</span></div>
       <div class="lab-grid">
         <div class="lab-left">
           <div><label>画像パターンを選択</label>
             <div class="pattern-btns">
-              <button class="pat-btn active" data-pat="uniform">均一</button>
+              <button class="pat-btn" data-pat="uniform">均一</button>
               <button class="pat-btn" data-pat="low-noise">低ノイズ</button>
-              <button class="pat-btn" data-pat="high-noise">高ノイズ</button>
+              <button class="pat-btn active" data-pat="high-noise">高ノイズ</button>
               <button class="pat-btn" data-pat="gradient">グラデーション</button>
               <button class="pat-btn" data-pat="bimodal">2峰性</button>
               <button class="pat-btn" data-pat="rskew">右歪み（裾が右）</button>
             </div>
           </div>
-          <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
             <div><label style="display:block;margin-bottom:4px">合成画像</label><canvas role="img" aria-label="選択した画像パターンの合成画像" id="imgCanvas" width="64" height="64"></canvas></div>
-            <div style="flex:1"><label style="display:block;margin-bottom:4px">強度ヒストグラム（IH）</label><canvas role="img" aria-label="輝度ヒストグラム" id="histCanvas" width="400" height="130"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">横軸: 離散化レベル (1〜Ng)・縦軸: 頻度 (ボクセル数)</div></div>
+            <div style="flex:1 1 220px"><label style="display:block;margin-bottom:4px">強度ヒストグラム（IH）</label><canvas role="img" aria-label="輝度ヒストグラム" id="histCanvas" width="400" height="130"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">横軸: 離散化レベル (1〜Ng)・縦軸: 頻度 (ボクセル数)</div></div>
           </div>
           <div><label style="display:block;margin-bottom:4px">強度体積ヒストグラム (IVH)</label><canvas role="img" aria-label="強度体積ヒストグラム（IVH）曲線" id="ivhCanvas" width="400" height="120"></canvas><div style="font-size:.7rem;color:var(--muted)">X軸: 強度割合, Y軸: その強度以上の体積割合 ν</div></div>
         </div>
         <div>
           <label style="display:block;margin-bottom:8px">IBSI 強度ヒストグラム（IH・23）</label>
           <div class="feat-panel" id="featPanel"></div>
-          <label style="display:block;margin:14px 0 6px">強度体積ヒストグラム（IVH・5）</label>
+          <label style="display:block;margin:14px 0 6px">強度体積ヒストグラム（IVH・6つの値）</label>
           <div class="feat-panel" id="ivhPanel" style="grid-template-columns:1fr 1fr"></div>
         </div>
       </div>
@@ -101,8 +103,33 @@
   <section id="ihfeat">
     <div class="section-label">特徴量解説</div>
     <h2>23特徴量の意味</h2>
-    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">いずれも<strong>離散化レベル（ビン化した明るさ）</strong>の上で算出します。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記。数式はクリックすると LaTeX をコピーできます。多くは <a href="radiomics_intensity_stats.html">強度統計</a> と対応し、<strong>Entropy・Uniformity・勾配</strong>は離散化後にのみ定義されます。</p>
-    <div class="feat-cards" id="explainCards"></div>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">いずれも<strong>離散化レベル（ビン化した明るさ）</strong>の上で算出します。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記。数式はクリックすると LaTeX をコピーできます。多くは <a href="radiomics_intensity_stats.html">強度統計</a> と対応し、<strong>最頻値（Mode）・Entropy・Uniformity・勾配</strong>は、離散化したヒストグラムに対して定義される特徴量です。</p>
+    <div class="note" style="margin:0 0 14px"><strong>注意：</strong>この実験台は、ROI内の最小値〜最大値を \(N_g\) 等分する方式（FBN）です。そのため、均一でない画像では<strong>最小値は必ず1、最大値は必ず \(N_g\)、範囲は必ず \(N_g-1\)</strong> になります。「明るい・暗い」もROI内での相対的な位置を表し、画像全体の明るさは反映されません（明るさの違いは<a href="radiomics_intensity_stats.html">強度統計</a>で見ます）。</div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="mean"><div class="fc-header"><h3 class="fc-name">平均</h3><span class="fc-en">Mean</span></div><div class="fc-body"><p>離散化レベルの平均（明るさ）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るい領域が多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗い領域が多い</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: X6K6</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのMeanは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k g_k \]<div class="fdesc">\(g_k\)＝離散化レベル、\(N_v\)＝総ボクセル数</div></div></div></article>
+<article class="feat-card" id="variance"><div class="fc-header"><h3 class="fc-name">分散</h3><span class="fc-en">Variance</span></div><div class="fc-body"><p>レベルのばらつき（2次モーメント）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>ばらつきが大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一（0に近い）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: CH89</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのVarianceは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k (g_k-\mu)^2 \]<div class="fdesc">\(g_k\)＝離散化レベル、\(N_v\)＝総ボクセル数、\(\mu\)＝平均</div></div></div></article>
+<article class="feat-card" id="skewness"><div class="fc-header"><h3 class="fc-name">歪度</h3><span class="fc-en">Skewness</span></div><div class="fc-body"><p>分布の左右非対称性（0で対称）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>右に裾が長い（明るい外れ値）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>左に裾が長い</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 88K1</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのSkewnessは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{\mu_3}{\mu_2^{3/2}} \]<div class="fdesc">\(\mu\)＝平均、\(\mu_k\)＝k次中心モーメント</div></div></div></article>
+<article class="feat-card" id="kurtosis"><div class="fc-header"><h3 class="fc-name">過剰尖度</h3><span class="fc-en">Kurtosis</span></div><div class="fc-body"><p>分布の裾の重さ（正規分布で0になる過剰尖度）。PyRadiomics の Kurtosis は離散化前の輝度から計算し、3も引かないため、この値に3を足しても一致しません。完全に均一な画像は0とします。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>裾が重い（外れ値や、ごく少数の極端に明るい・暗いボクセルがある）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>裾が軽い（一様分布で−1.2、明暗が半々の2値で最小の−2）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: C3I7</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのKurtosisは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{\mu_4}{\mu_2^{2}}-3 \]<div class="fdesc">\(\mu\)＝平均、\(\mu_k\)＝k次中心モーメント</div></div></div></article>
+<article class="feat-card" id="median"><div class="fc-header"><h3 class="fc-name">中央値</h3><span class="fc-en">Median</span></div><div class="fc-body"><p>レベルの中央値（外れ値に頑健）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>明るい領域が多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>暗い領域が多い</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: WIFQ</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのMedianは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \mathrm{median}(g) \]<div class="fdesc">\(g_k\)＝離散化レベル、\(\mathrm{median}\)＝中央値</div></div></div></article>
+<article class="feat-card" id="minimum"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Min</b> 最小値</h3><span class="fc-en">Minimum</span></div><div class="fc-body"><p>最小の離散化レベル。固定ビン数（FBN）では常に1になります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>（固定ビン幅の場合）最小レベルが高い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>低レベルのボクセルがある</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 1PR8</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのMinimumは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \min(g) \]<div class="fdesc">\(g_k\)＝離散化レベル</div></div></div></article>
+<article class="feat-card" id="10th-percentile"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">P10</b> 10パーセンタイル</h3><span class="fc-en">10th percentile</span></div><div class="fc-body"><p>下位10%のレベル。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>暗い側も明るめ</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>低レベルのボクセルが多い</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: GPMT</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderの10Percentileは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ P_{10} \]<div class="fdesc">\(P_k\)＝k パーセンタイル</div></div></div></article>
+<article class="feat-card" id="90th-percentile"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">P90</b> 90パーセンタイル</h3><span class="fc-en">90th percentile</span></div><div class="fc-body"><p>上位10%のレベル。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>高レベルのボクセルが多い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>明るい側も暗め</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: OZ0C</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderの90Percentileは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ P_{90} \]<div class="fdesc">\(P_k\)＝k パーセンタイル</div></div></div></article>
+<article class="feat-card" id="maximum"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Max</b> 最大値</h3><span class="fc-en">Maximum</span></div><div class="fc-body"><p>最大の離散化レベル。固定ビン数（FBN）では、均一な画像を除いて常に \(N_g\) になります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>高レベルのボクセルがある</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>（固定ビン幅の場合）最大レベルが低い</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 3NCY</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのMaximumは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \max(g) \]<div class="fdesc">\(g_k\)＝離散化レベル</div></div></div></article>
+<article class="feat-card" id="mode"><div class="fc-header"><h3 class="fc-name">最頻値</h3><span class="fc-en">Mode</span></div><div class="fc-body"><p>最も頻度の高い離散化レベル。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>高レベルが最頻</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>低レベルが最頻</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: AMMC</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \arg\max_g\,n_g \]<div class="fdesc">\(n_g\)＝レベル g の度数</div></div></div></article>
+<article class="feat-card" id="interquartile-range"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">IQR</b> 四分位範囲</h3><span class="fc-en">Interquartile range</span></div><div class="fc-body"><p>中央50%の広がり（頑健）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>中央部が広く散らばる</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>中央部が揃う</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: WR0O</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのInterquartileRangeは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ P_{75}-P_{25} \]<div class="fdesc">\(P_k\)＝k パーセンタイル</div></div></div></article>
+<article class="feat-card" id="range"><div class="fc-header"><h3 class="fc-name">範囲</h3><span class="fc-en">Range</span></div><div class="fc-body"><p>最大−最小のレベル。固定ビン数（FBN）では、均一な画像を除いて常に \(N_g-1\) になります。固定ビン幅では画像によって変わります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>レベル幅が広い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>狭い範囲</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 5Z3W</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのRangeは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \max(g)-\min(g) \]<div class="fdesc">\(g_k\)＝離散化レベル</div></div></div></article>
+<article class="feat-card" id="mean-absolute-deviation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">MAD</b> 平均絶対偏差</h3><span class="fc-en">Mean absolute deviation</span></div><div class="fc-body"><p>平均からの絶対偏差の平均。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>ばらつきが大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: D2ZX</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのMeanAbsoluteDeviationは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k |g_k-\mu| \]<div class="fdesc">\(g_k\)＝離散化レベル、\(N_v\)＝総ボクセル数、\(\mu\)＝平均</div></div></div></article>
+<article class="feat-card" id="robust-mean-absolute-deviation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Robust MAD</b> 頑健平均絶対偏差</h3><span class="fc-en">Robust mean absolute deviation</span></div><div class="fc-body"><p>\(P_{10}\)〜\(P_{90}\) 内での平均絶対偏差。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>中央部のばらつきが大</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>中央部が均一</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: WRZB</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。firstorderのRobustMeanAbsoluteDeviationは離散化前の輝度で計算され、強度統計の側に対応する。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_{10\text{-}90}}\!\!\sum_{P_{10}\le g_k\le P_{90}}\!\!|g_k-\bar g_{10\text{-}90}| \]<div class="fdesc">\(g_k\)＝離散化レベル、\(P_k\)＝k パーセンタイル、\(N_{10\text{-}90}\)＝\(P_{10}\)〜\(P_{90}\) 内のボクセル数、\(\bar g_{10\text{-}90}\)＝その範囲内の平均</div></div></div></article>
+<article class="feat-card" id="median-absolute-deviation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Median AD</b> 中央絶対偏差</h3><span class="fc-en">Median absolute deviation</span></div><div class="fc-body"><p>中央値からの絶対偏差の平均。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>ばらつきが大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 4RNL</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k |g_k-\mathrm{median}| \]<div class="fdesc">\(g_k\)＝離散化レベル、\(N_v\)＝総ボクセル数、\(\mathrm{median}\)＝中央値</div></div></div></article>
+<article class="feat-card" id="coefficient-of-variation"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">CoV</b> 変動係数</h3><span class="fc-en">Coefficient of variation</span></div><div class="fc-body"><p>標準偏差÷平均（単位によらないばらつき）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>相対的にばらつく</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>安定</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: CWYJ</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{\sigma}{\mu} \]<div class="fdesc">\(\mu\)＝平均、\(\sigma\)＝標準偏差</div></div></div></article>
+<article class="feat-card" id="quartile-coefficient-of-dispersion"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">QCoD</b> 四分位分散係数</h3><span class="fc-en">Quartile coefficient of dispersion</span></div><div class="fc-body"><p>\((P_{75}-P_{25})/(P_{75}+P_{25})\)（頑健）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>相対的に散らばる</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>揃う</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: SLWD</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{P_{75}-P_{25}}{P_{75}+P_{25}} \]<div class="fdesc">\(P_k\)＝k パーセンタイル</div></div></div></article>
+<article class="feat-card" id="entropy"><div class="fc-header"><h3 class="fc-name">エントロピー</h3><span class="fc-en">Entropy</span></div><div class="fc-body"><p>離散化したレベルがどれだけ均等に使われているか（0〜\(\log_2 N_g\)）。腫瘍内不均一性の指標としてよく使われますが、ビンの決め方に強く依存します。また、画素の並び方は見ていません。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>多くのレベルが均等に出現（グラデーション・ノイズ）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>少数のレベルに集中（完全に均一で0、明暗2種類だけなら最大1）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Entropy</code></span><span>IBSI: TLU2</span><span class="fc-pynote">式は同じ。PyRadiomicsの既定は固定ビン幅（binWidth=25）で、本サイトの固定ビン数とは離散化が違うため、値は異なる。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ -\sum_{g} p_g \log_2 p_g \]<div class="fdesc">\(p_g\)＝レベル g の確率</div></div></div></article>
+<article class="feat-card" id="uniformity"><div class="fc-header"><h3 class="fc-name">一様性</h3><span class="fc-en">Uniformity</span></div><div class="fc-body"><p>確率の二乗和。Energy（\(\sum x^2\)）とは別物。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>均一画像（1.0）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>レベルが分散（小さい）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Uniformity</code></span><span>IBSI: BJ5W</span><span class="fc-pynote">式は同じ。PyRadiomicsの既定は固定ビン幅（binWidth=25）で、本サイトの固定ビン数とは離散化が違うため、値は異なる。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \sum_{g} p_g^2 \]<div class="fdesc">\(p_g\)＝レベル g の確率</div></div></div></article>
+<article class="feat-card" id="maximum-histogram-gradient"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Max grad</b> 最大勾配</h3><span class="fc-en">Maximum histogram gradient</span></div><div class="fc-body"><p>隣り合うビンのボクセル数の差から求めた傾きの最大値（急な立ち上がり）。ボクセル数で決まるため、ROIが大きいほど値も大きくなります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>急峻に増えるビンがある</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>なだらかな分布、または最低レベルから減るだけの分布（均一画像・右歪み）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 12CE</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \max_g H^{\prime}(g) \]<div class="fdesc">\(g_k\)＝離散化レベル、\(H^{\prime}(g)\)＝ヒストグラム勾配（隣のビンとの度数差。\((n_{g+1}-n_{g-1})/2\)、両端は隣との差）</div></div></div></article>
+<article class="feat-card" id="maximum-histogram-gradient-intensity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Max grad I</b> 最大勾配の強度</h3><span class="fc-en">Maximum histogram gradient intensity</span></div><div class="fc-body"><p>最大勾配が生じるレベル。はっきりした立ち上がりがない分布（均一・グラデーション・右歪み）では、位置に意味はありません。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>高レベル側で立ち上がる</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>低レベル側で立ち上がる</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: 8E6O</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \arg\max_g H^{\prime}(g) \]<div class="fdesc">\(g_k\)＝離散化レベル、\(H^{\prime}(g)\)＝ヒストグラム勾配（隣のビンとの度数差。\((n_{g+1}-n_{g-1})/2\)、両端は隣との差）</div></div></div></article>
+<article class="feat-card" id="minimum-histogram-gradient"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Min grad</b> 最小勾配</h3><span class="fc-en">Minimum histogram gradient</span></div><div class="fc-body"><p>傾きの最小値（急な下降）。通常はマイナスの値です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>下降が緩やか（0に近い）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>急激に減るビンがある（大きなマイナス）</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: VQB3</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \min_g H^{\prime}(g) \]<div class="fdesc">\(g_k\)＝離散化レベル、\(H^{\prime}(g)\)＝ヒストグラム勾配（隣のビンとの度数差。\((n_{g+1}-n_{g-1})/2\)、両端は隣との差）</div></div></div></article>
+<article class="feat-card" id="minimum-histogram-gradient-intensity"><div class="fc-header"><h3 class="fc-name"><b class="f-ab">Min grad I</b> 最小勾配の強度</h3><span class="fc-en">Minimum histogram gradient intensity</span></div><div class="fc-body"><p>最小勾配が生じる強度レベル。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>高レベル側で下降</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>低レベル側で下降</span></div></div><div class="fc-py"><span>PyRadiomics: なし</span><span>IBSI: RHQZ</span><span class="fc-pynote">PyRadiomicsに相当する特徴量はない。</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \arg\min_g H^{\prime}(g) \]<div class="fdesc">\(g_k\)＝離散化レベル、\(H^{\prime}(g)\)＝ヒストグラム勾配（隣のビンとの度数差。\((n_{g+1}-n_{g-1})/2\)、両端は隣との差）</div></div></div></article>
+<!-- /cards --></div>
   </section>
 
   <section id="ivh">
@@ -111,89 +138,101 @@
     <div class="feat-cards"><div class="feat-card" style="grid-column:1/-1">
       <div class="fc-header"><span class="fc-name">IVH 特徴量</span><span class="fc-en">Intensity-volume histogram</span></div>
       <div class="fc-body">
-        <p>強度閾値 \(g\) 以上を占める体積割合 \(\nu(g)\) の曲線（放射線治療の線量体積ヒストグラムに着想）。<strong>強度割合 x に対応する体積 \(V_x\)</strong>、<strong>体積割合 x に対応する強度 \(I_x\)</strong> と、その差分を特徴量とします。</p>
-        <div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>差（\(V_{10}{-}V_{90}\), \(I_{10}{-}I_{90}\)）が大 ＝ 強度が広く分布し不均一</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>差が小さい ＝ 強度が均一（IVH曲線が急峻）</span></div></div>
-        <div class="note" style="margin:8px 0 0;padding:6px 10px">本サイトの数え方ではIVHは5特徴量です。実験台には V10・V90・I10・I90（\(V_x\)・\(I_x\) を x=10%, 90% の2点で表示）と差分 V10−V90・I10−I90 の<strong>6つの値</strong>が並びます。</div>
-        <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>補足:</strong> IVH は IBSI 公式の特徴量グループで、トップページの網羅表（172）にも算入しています。ただし、最も普及している radiomics ライブラリ <strong>pyradiomics では標準では計算されません</strong>。そのため実際の研究で使われる機会は比較的少なく、本ページでは IH の<strong>補足</strong>として（独立ページではなく）紹介しています。</div>
-        <button class="formula-toggle" onclick="toggleFormula(this)" style="margin-top:10px">数式を見る</button>
+        <p>強度が閾値 \(g\) 以上のボクセルが、ROI全体に占める体積割合 \(\nu(g)\) の曲線です（放射線治療の線量体積ヒストグラムに着想を得たもの）。<strong>強度割合 x に対応する体積 \(V_x\)</strong>、<strong>体積割合 x に対応する強度 \(I_x\)</strong> と、その差分を特徴量とします。</p>
+        <div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>\(I_{10}{-}I_{90}\) が大きい ＝ 強度が広く分布している（グラデーション・2峰性）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>\(I_{10}{-}I_{90}\) が小さい ＝ 大半のボクセルが狭い強度範囲に集中している（均一・低ノイズ）</span></div></div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>\(V_{10}{-}V_{90}\) は向きが違います：</strong>これは「強度範囲の中間（10〜90%）に入るボクセルの割合」です。中間の明るさが多いほど1に近づき（低ノイズで約0.99）、最も暗い値と最も明るい値に二極化するほど0に近づきます（2峰性で0）。大半のボクセルが最小値付近に偏る画像でも小さくなります（右歪みで約0.35、均一で0）。不均一性の大小とは一致しません。</div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px">IBSIのIVHは5特徴量です（\(V_x\)、\(I_x\)、体積割合の差、強度の差、IVH曲線下面積）。実験台では \(V_x\)・\(I_x\) を x=10%・90% の2点で表示し、差分2つと合わせて<strong>6つの値</strong>を並べています。曲線下面積は、IBSIに参照値がなく使用が勧められていないため省きました。なお、ここでの \(V_{10}\) は「強度範囲の下から10%の点以上」を占める体積割合で、放射線治療の \(V_{10}\)（10 Gy以上の体積）とは別物です。</div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>補足:</strong> IVH は IBSI 公式の特徴量グループで、<a href="radiomics_features.html">特徴量一覧</a>の172種にも含めています。ただし、よく使われるライブラリの <strong>PyRadiomicsには実装されていません</strong>。そのため実際の研究で使われる機会は比較的少なく、本ページでは IH の<strong>補足</strong>として（独立ページではなく）紹介しています。</div>
+        <button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)" style="margin-top:10px">数式を見る</button>
         <div class="formula-box">\[ \nu(g)=\frac{1}{N_v}\#\{X_k\ge g\},\quad V_x=\nu\!\big(g_{\min}+x(g_{\max}-g_{\min})\big) \]\[ I_x=\min\{g:\nu(g)\le x\},\quad V_{10}{-}V_{90},\ I_{10}{-}I_{90} \]<div class="fdesc">\(\nu(g)\)＝強度 \(g\) 以上が占める体積割合、\(N_v\)＝総ボクセル数、\(X_k\)＝ボクセル輝度、\(x\)＝割合（例: 10%・90%）、\(V_x\)＝強度割合 \(x\) に対応する体積、\(I_x\)＝体積割合が \(x\) 以下となる最小の強度、\(g_{\min},g_{\max}\)＝強度の最小・最大</div></div>
       </div>
     </div></div>
+  </section>
+
+  <section id="bins">
+    <div class="section-label">実際の解析で</div>
+    <h2>binWidth と binCount はどちらを選ぶ？（PyRadiomics）</h2>
+    <div class="card">
+      <p>輝度を段階に分ける方法は2つあります。この実験台は<strong>固定ビン数</strong>（binCount、IBSIではFBN）ですが、PyRadiomicsの既定は<strong>固定ビン幅</strong>（<code>binWidth=25</code>、IBSIではFBS＝Fixed Bin Size）です。</p>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th></th><th>固定ビン幅（binWidth）</th><th>固定ビン数（binCount）</th></tr></thead>
+        <tbody>
+          <tr><th>分け方</th><td>25 HUごと、のように幅を決める</td><td>32段階、のように数を決める</td></tr>
+          <tr><th>向いている画像</th><td>値そのものに意味がある画像（CTのHU、PETのSUV）</td><td>値が相対的な画像（多くのMRI）</td></tr>
+          <tr><th>気をつけること</th><td>輝度の幅が広い腫瘍ほど段階が増え、エントロピーも大きくなりやすい</td><td>外れ値が1つあると、残りがほとんど同じ段階に押し込まれる</td></tr>
+        </tbody>
+      </table></div>
+      <h3>外れ値1つで、エントロピーはこれだけ変わる</h3>
+      <p>CT値が 20, 30, 30, 40, 40, 40, 50, <strong>60</strong> HU の8ボクセルを4段階に分けると、エントロピーは<strong>1.91</strong>です。最後の1個が <strong>150</strong> HU に変わると、残り7個がすべてレベル1に入り、エントロピーは<strong>0.54</strong>まで下がります。</p>
+      <h3>ビン数の見積もり</h3>
+      <p>PyRadiomicsの公式FAQは、最適な幅に定説はないとしたうえで、ビン数が<strong>30〜130程度</strong>に収まる幅を目安にしています。ROIの最小値と最大値を入れると、段階がいくつになるか計算します。</p>
+      <div class="bincalc"><label>最小値 <input type="number" id="bcMin" value="-100"></label><label>最大値 <input type="number" id="bcMax" value="300"></label><label>binWidth <input type="number" id="bcW" value="25" min="0" step="any"></label><output id="bcOut"></output></div>
+      <p style="margin-bottom:0;font-size:.86rem;color:var(--muted)">出典：<a href="https://pyradiomics.readthedocs.io/en/latest/faq.html" target="_blank" rel="noopener">PyRadiomics FAQ</a>。ROI内の輝度の幅がビン幅より狭いと、ほぼ全ボクセルが1〜2段階に入り、テクスチャ特徴量が0や1ばかりになります。PETのSUVに既定の25をそのまま使うと起こりやすい失敗です。</p>
+    </div>
   </section>
 
   <section id="compare">
     <div class="section-label">まとめ</div>
     <h2>画像パターン × 全23特徴量 比較表</h2>
     <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
-      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全23 IH特徴量をライブ算出</strong>し（現在の Ng）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はマウスオーバー）。エントロピーは均一で0、Uniformityは均一で1になります。</p></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全23 IH特徴量をライブ算出</strong>し（現在の Ng）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はセルをタップ、またはマウスを乗せると表示）。エントロピーは均一で0、Uniformityは均一で1になります。</p></div>
   </section>
-  <nav aria-label="前後のページ" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 0"><a href="radiomics_intensity_stats.html" style="font-weight:700">← 強度統計・局所強度 特徴量</a><a href="radiomics_glcm.html" style="font-weight:700">GLCM（共起行列）特徴量 →</a></nav>
+  <nav aria-label="前後のページ"><a href="radiomics_intensity_stats.html">← Step 1：強度統計</a><a href="radiomics_shape.html">次は Step 3：形状 →</a></nav>
 </main>
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
-<script src="ibsi_engine.js"></script>
-<script src="site.js?v=12"></script>
+<script src="ibsi_engine.js?v=13"></script>
+<script src="site.js?v=13"></script>
 <script>
 const SIZE=64;let NG=16;
-function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+/* 読み込むたびに値が変わらないよう、乱数の種を固定する */
+const rnd=(()=>{let s=20260810;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
 function generatePixels(pat){const n=SIZE*SIZE,px=new Uint8Array(n);
   for(let i=0;i<n;i++){const row=Math.floor(i/SIZE),col=i%SIZE;let base,nz=0;
     switch(pat){case 'uniform':base=128;break;case 'low-noise':base=128;nz=12;break;case 'high-noise':base=128;nz=55;break;
-      case 'gradient':base=Math.round((col/(SIZE-1))*255);break;case 'bimodal':base=Math.random()<0.5?70:185;break;
-      case 'rskew':base=clamp(Math.round(-60*Math.log(Math.random())*0.5));break;default:base=128;}
+      case 'gradient':base=Math.round((col/(SIZE-1))*255);break;case 'bimodal':base=rnd()<0.5?70:185;break;
+      case 'rskew':base=clamp(Math.round(-60*Math.log(rnd())*0.5));break;default:base=128;}
     px[i]=clamp(base+(nz>0?gauss(0,nz):0));}
   return px;}
 /* IBSI Intensity histogram 23特徴量（IBSI順）。en は ibsi_engine.js の戻り値キー。離散化レベル g 上で算出。 */
 const EXPLAIN=[
-  {ab:'Mean',jp:'平均',en:'Mean',desc:'離散化レベルの平均（明るさ）。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\dfrac{1}{N_v}\\sum_k g_k'},
-  {ab:'Variance',jp:'分散',en:'Variance',desc:'レベルのばらつき（2次モーメント）。',up:'ばらつきが大きい',down:'均一（0に近い）',tex:'\\dfrac{1}{N_v}\\sum_k (g_k-\\mu)^2'},
-  {ab:'Skewness',jp:'歪度',en:'Skewness',desc:'分布の左右非対称性（0で対称）。',up:'右に裾が長い（明るい外れ値）',down:'左に裾が長い',tex:'\\dfrac{\\mu_3}{\\mu_2^{3/2}}'},
-  {ab:'Kurtosis',jp:'過剰尖度',en:'Kurtosis',desc:'裾の重さ（正規分布＝0）。',up:'鋭いピーク＋重い裾',down:'平坦',tex:'\\dfrac{\\mu_4}{\\mu_2^{2}}-3'},
-  {ab:'Median',jp:'中央値',en:'Median',desc:'レベルの中央値（外れ値に頑健）。',up:'明るい領域が多い',down:'暗い領域が多い',tex:'\\mathrm{median}(g)'},
-  {ab:'Min',jp:'最小値',en:'Minimum',desc:'最小の離散化レベル。',up:'最小レベルが高い',down:'低レベルのボクセルがある',tex:'\\min(g)'},
-  {ab:'P10',jp:'10パーセンタイル',en:'10th percentile',desc:'下位10%のレベル。',up:'暗い側も明るめ',down:'低レベルのボクセルが多い',tex:'P_{10}'},
-  {ab:'P90',jp:'90パーセンタイル',en:'90th percentile',desc:'上位10%のレベル。',up:'高レベルのボクセルが多い',down:'明るい側も暗め',tex:'P_{90}'},
-  {ab:'Max',jp:'最大値',en:'Maximum',desc:'最大の離散化レベル。',up:'高レベルのボクセルがある',down:'最大レベルが低い',tex:'\\max(g)'},
-  {ab:'Mode',jp:'最頻値',en:'Mode',desc:'最も頻度の高い離散化レベル。',up:'高レベルが最頻',down:'低レベルが最頻',tex:'\\arg\\max_g\\,n_g'},
-  {ab:'IQR',jp:'四分位範囲',en:'Interquartile range',desc:'中央50%の広がり（頑健）。',up:'中央部が広く散らばる',down:'中央部が揃う',tex:'P_{75}-P_{25}'},
-  {ab:'Range',jp:'範囲',en:'Range',desc:'最大−最小レベル。',up:'レベル幅が広い',down:'狭い範囲',tex:'\\max(g)-\\min(g)'},
-  {ab:'MAD',jp:'平均絶対偏差',en:'Mean absolute deviation',desc:'平均からの絶対偏差の平均。',up:'ばらつきが大きい',down:'均一',tex:'\\dfrac{1}{N_v}\\sum_k |g_k-\\mu|'},
-  {ab:'Robust MAD',jp:'頑健平均絶対偏差',en:'Robust mean absolute deviation',desc:'\\(P_{10}\\)〜\\(P_{90}\\) 内での平均絶対偏差。',up:'中央部のばらつきが大',down:'中央部が均一',tex:'\\dfrac{1}{N_{10\\text{-}90}}\\!\\!\\sum_{P_{10}\\le g_k\\le P_{90}}\\!\\!|g_k-\\bar g_{10\\text{-}90}|'},
-  {ab:'Median AD',jp:'中央絶対偏差',en:'Median absolute deviation',desc:'中央値からの絶対偏差の平均。',up:'ばらつきが大きい',down:'均一',tex:'\\dfrac{1}{N_v}\\sum_k |g_k-\\mathrm{median}|'},
-  {ab:'CoV',jp:'変動係数',en:'Coefficient of variation',desc:'標準偏差÷平均（スケール非依存）。',up:'相対的にばらつく',down:'安定',tex:'\\dfrac{\\sigma}{\\mu}'},
-  {ab:'QCoD',jp:'四分位分散係数',en:'Quartile coefficient of dispersion',desc:'\\((P_{75}-P_{25})/(P_{75}+P_{25})\\)（頑健）。',up:'相対的に散らばる',down:'揃う',tex:'\\dfrac{P_{75}-P_{25}}{P_{75}+P_{25}}'},
-  {ab:'Entropy',jp:'エントロピー',en:'Entropy',desc:'離散化分布の不確実性。腫瘍内不均一性の代表指標。',up:'レベルが多様に分散（不均一・複雑）',down:'均一画像（0）',tex:'-\\sum_{g} p_g \\log_2 p_g'},
-  {ab:'Uniformity',jp:'一様性',en:'Uniformity',desc:'確率の二乗和。Energy（\\(\\sum x^2\\)）とは別物。',up:'均一画像（1.0）',down:'レベルが分散（小さい）',tex:'\\sum_{g} p_g^2'},
-  {ab:'Max grad',jp:'最大勾配',en:'Maximum histogram gradient',desc:'ヒストグラム度数の傾きの最大（急な立ち上がり）。',up:'急峻に増えるビンがある',down:'なだらかな分布',tex:'\\max_g H^{\\prime}(g)'},
-  {ab:'Max grad I',jp:'最大勾配の強度',en:'Maximum histogram gradient intensity',desc:'最大勾配が生じる強度レベル。',up:'高レベル側で立ち上がる',down:'低レベル側で立ち上がる',tex:'\\arg\\max_g H^{\\prime}(g)'},
-  {ab:'Min grad',jp:'最小勾配',en:'Minimum histogram gradient',desc:'傾きの最小（急な下降）。',up:'下降が緩やか',down:'急峻に減るビンがある',tex:'\\min_g H^{\\prime}(g)'},
-  {ab:'Min grad I',jp:'最小勾配の強度',en:'Minimum histogram gradient intensity',desc:'最小勾配が生じる強度レベル。',up:'高レベル側で下降',down:'低レベル側で下降',tex:'\\arg\\min_g H^{\\prime}(g)'}
+  {"ab": "Mean", "jp": "平均", "en": "Mean"},
+  {"ab": "Variance", "jp": "分散", "en": "Variance"},
+  {"ab": "Skewness", "jp": "歪度", "en": "Skewness"},
+  {"ab": "Kurtosis", "jp": "過剰尖度", "en": "Kurtosis"},
+  {"ab": "Median", "jp": "中央値", "en": "Median"},
+  {"ab": "Min", "jp": "最小値", "en": "Minimum"},
+  {"ab": "P10", "jp": "10パーセンタイル", "en": "10th percentile"},
+  {"ab": "P90", "jp": "90パーセンタイル", "en": "90th percentile"},
+  {"ab": "Max", "jp": "最大値", "en": "Maximum"},
+  {"ab": "Mode", "jp": "最頻値", "en": "Mode"},
+  {"ab": "IQR", "jp": "四分位範囲", "en": "Interquartile range"},
+  {"ab": "Range", "jp": "範囲", "en": "Range"},
+  {"ab": "MAD", "jp": "平均絶対偏差", "en": "Mean absolute deviation"},
+  {"ab": "Robust MAD", "jp": "頑健平均絶対偏差", "en": "Robust mean absolute deviation"},
+  {"ab": "Median AD", "jp": "中央絶対偏差", "en": "Median absolute deviation"},
+  {"ab": "CoV", "jp": "変動係数", "en": "Coefficient of variation"},
+  {"ab": "QCoD", "jp": "四分位分散係数", "en": "Quartile coefficient of dispersion"},
+  {"ab": "Entropy", "jp": "エントロピー", "en": "Entropy"},
+  {"ab": "Uniformity", "jp": "一様性", "en": "Uniformity"},
+  {"ab": "Max grad", "jp": "最大勾配", "en": "Maximum histogram gradient"},
+  {"ab": "Max grad I", "jp": "最大勾配の強度", "en": "Maximum histogram gradient intensity"},
+  {"ab": "Min grad", "jp": "最小勾配", "en": "Minimum histogram gradient"},
+  {"ab": "Min grad I", "jp": "最小勾配の強度", "en": "Minimum histogram gradient intensity"}
 ];
 const IVHFEAT=[['V10','Volume at intensity fraction (V10)'],['V90','Volume at intensity fraction (V90)'],['I10','Intensity at volume fraction (I10)'],['I90','Intensity at volume fraction (I90)'],['V10−V90','Volume fraction difference (V10-V90)'],['I10−I90','Intensity fraction difference (I10-I90)']];
-const VARDEF=[
-  {keys:['g_k','(g)','^{\\prime}(g)'],tex:'g_k',desc:'離散化レベル'},
-  {keys:['N_v'],tex:'N_v',desc:'総ボクセル数'},
-  {keys:['p_g'],tex:'p_g',desc:'レベル g の確率'},
-  {keys:['\\mu'],tex:'\\mu',desc:'平均'},
-  {keys:['\\sigma'],tex:'\\sigma',desc:'標準偏差'},
-  {keys:['\\mu_2','\\mu_3','\\mu_4'],tex:'\\mu_k',desc:'k次中心モーメント'},
-  {keys:['P_{10}','P_{25}','P_{75}','P_{90}'],tex:'P_k',desc:'k パーセンタイル'},
-  {keys:['n_g'],tex:'n_g',desc:'レベル g の度数'},
-  {keys:['H^{\\prime}'],tex:'H^{\\prime}(g)',desc:'ヒストグラム勾配'},
-  {keys:['\\mathrm{median}'],tex:'\\mathrm{median}',desc:'中央値'}
-];
 let RANGES={};
 function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
 function buildPanels(){
   buildFeatPanel('featPanel',EXPLAIN);
   document.getElementById('ivhPanel').innerHTML=IVHFEAT.map(([l,k])=>`<div class="feat-val"><span class="fname">${l}</span><span class="fval iv" data-k="${k}">—</span></div>`).join('');
 }
-function renderExplain(){let h='';for(const e of EXPLAIN){h+=`<div class="feat-card"><div class="fc-header"><span class="fc-name">${e.ab}　${e.jp}</span><span class="fc-en">${e.en}</span></div><div class="fc-body"><p>${e.desc}</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>${e.up}</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>${e.down}</span></div></div><button class="formula-toggle" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\\[ ${e.tex} \\]</div></div></div>`;}document.getElementById('explainCards').innerHTML=h;}
 function drawImage(px){const ctx=document.getElementById('imgCanvas').getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
 function drawHist(levels){const c=document.getElementById('histCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);const hist=new Array(NG+1).fill(0);for(const l of levels)hist[l]++;const max=Math.max(...hist),bw=W/NG;ctx.fillStyle='#0e7490';for(let g=1;g<=NG;g++){const bH=(hist[g]/max)*(H-8);ctx.fillRect((g-1)*bw,H-bH,Math.max(1,bw-1),bH);}ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();}
 function drawIVH(levels){const c=document.getElementById('ivhCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);const Nv=levels.length;ctx.strokeStyle='#0891b2';ctx.lineWidth=2;ctx.beginPath();for(let s=0;s<=100;s++){const x=s/100;const g=1+x*(NG-1);let cnt=0;for(const l of levels)if(l>=g)cnt++;const nu=cnt/Nv;const px=x*W,py=H-nu*(H-6)-3;if(s===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();}
-let currentPat='uniform';
+let currentPat='high-noise';
 function updateDisplay(){
   const px=generatePixels(currentPat);const vals=Array.prototype.slice.call(px);
   const levels=IBSI.discretizeFBN(vals,NG);
@@ -212,9 +251,13 @@ function buildCmpTable(){
   for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
   h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
 }
-function toggleFormula(btn){const b=btn.nextElementSibling;b.classList.toggle('open');btn.textContent=b.classList.contains('open')?'数式を閉じる':'数式を見る';}
 document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
 document.getElementById('ngSel').addEventListener('change',e=>{NG=parseInt(e.target.value);updateDisplay();buildCmpTable();});
-buildPanels();renderExplainCards('explainCards',EXPLAIN,VARDEF);buildCmpTable();updateDisplay();
+/* binWidth 早見計算（PyRadiomics の区切り方: 端を binWidth の倍数にそろえる） */
+(function(){const g=id=>document.getElementById(id);function calc(){const a=parseFloat(g('bcMin').value),b=parseFloat(g('bcMax').value),w=parseFloat(g('bcW').value),o=g('bcOut');
+  if(!(isFinite(a)&&isFinite(b)&&w>0&&b>=a)){o.textContent='最小値 ≦ 最大値、binWidth は0より大きい数を入れてください';return;}
+  const n=Math.floor(b/w)-Math.floor(a/w)+1;o.innerHTML='ビン数 <strong>'+n+'</strong>'+(n<30?'：目安（30〜130）より少なめです。幅を小さくしてみてください':n>130?'：目安（30〜130）より多めです。幅を大きくしてみてください':'：目安（30〜130）の範囲です');}
+  ['bcMin','bcMax','bcW'].forEach(id=>g(id).addEventListener('input',calc));calc();})();
+buildPanels();buildCmpTable();updateDisplay();
 </script>
 </body></html>
