@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGLDM (GLDM) Texture Features Explained with PyRadiomics Names</title>
+  <meta name="description" content="What each NGLDM texture feature means. PyRadiomics calls this matrix GLDM and names some features differently. Interactive demo and formulas.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/ngldm.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_ngldm.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/ngldm.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/ngldm.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/ngldm.html">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="NGLDM (GLDM) Texture Features Explained with PyRadiomics Names">
+  <meta property="og:description" content="Change the image and watch the dependence map and all 17 NGLDM (GLDM) features respond. Plain-language meanings, formulas and PyRadiomics names.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/en/ngldm.html","@id":"https://magome-laboratory.github.io/radiomics-site/en/ngldm.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"NGLDM (GLDM) texture features explained","inLanguage":"en","about":"Neighboring gray level dependence matrix (NGLDM, called GLDM in PyRadiomics) texture features in radiomics","isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},"author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   {"@type":"ListItem","position":2,"name":"NGLDM texture features","item":"https://magome-laboratory.github.io/radiomics-site/en/ngldm.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{--fam:#6d28d9;--fam-dark:#4c1d95;--hero1:#4c1d95;--hero2:#6d28d9;--hero3:#0891b2;--hero-span:#c4b5fd;
+      --hl1:#ede9fe;--hl2:#cffafe;--hl-border:#6d28d9;--hl-text:#4c1d95;--cmp-even:#f5f3ff;--footer-bg:#4c1d95;}
+    #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    #depCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    .feat-val .fval{color:#4c1d95}
+  </style>
+</head>
+<body>
+<div class="hero"><a class="lang-sw" href="../radiomics_ngldm.html" hreflang="ja" lang="ja">日本語</a><div class="hero-content">
+  <div class="hero-badge"><strong>Radiomics Decoded</strong> <span class="sep">· </span><span class="nw">Based on IBSI definitions</span></div>
+  <h1>NGLDM (GLDM) texture features<br><span>explained</span></h1>
+  <p>What all 17 neighboring gray level dependence matrix features measure, and what makes each one high or low. PyRadiomics calls this matrix GLDM. Change the image and watch the dependence map and the numbers respond.</p>
+    <a class="cta" href="#lab">▶ Try the interactive demo</a>
+  </div></div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/></svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="ngldm"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+  <div class="note" style="margin:24px 0 -10px"><strong>New to radiomics?</strong> Start with the <a href="basics.html">introduction</a>. It explains what radiomics is, and terms such as “ROI” and “discretization”.</div>
+
+  <section style="margin-top:32px">
+    <div class="section-label">Overview</div>
+    <h2>What is an NGLDM?</h2>
+    <div class="card">
+      <p>A <strong>neighboring gray level dependence matrix (NGLDM)</strong> is a table built from one question: <strong>of the 8 voxels around each voxel, how many have a similar gray level?</strong> The answers are counted separately for each gray level. The number of similar neighbors, plus 1 for the voxel itself, is called the <strong>dependence count</strong>. The Image Biomarker Standardisation Initiative (IBSI) defines <strong>17 features</strong> that turn this table into single numbers. PyRadiomics calls the matrix GLDM, and some of its feature names differ too (<a href="#diff">see the differences</a>).</p>
+      <div class="highlight">Each voxel asks: “How many of my neighbors look like me?” In uniform areas the dependence count is high (high dependence). In noise it is low (low dependence).</div>
+      <p style="margin-bottom:0">On this page, the brightness values are first grouped into 32 gray levels. <strong>Only voxels with the same gray level count as “similar neighbors”.</strong> Each slice is calculated separately, and the results are then averaged.</p>
+      <details class="more"><summary>Symbols and settings in detail</summary><p>Neighbors are voxels that touch horizontally, vertically or diagonally (Chebyshev distance <span class="nw">\(\delta=1\)).</span> A neighbor counts as “dependent” when its gray level differs from the center by no more than a threshold, the coarseness parameter <span class="nw">\(\alpha\).</span> This page uses <span class="nw">\(\alpha=0\).</span> In the matrix <span class="nw">\(s_{ij}\),</span> \(i\) is the gray level of the center and \(j\) is the dependence count (at least 1).</p><p>The method is the IBSI “2D” one, which uses only the 8 neighbors in the same slice. Gray levels are set with a fixed bin number (FBN), which splits the range from the minimum to the maximum of the region of interest (ROI) into \(N_g=32\) equal bins.</p></details>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">Interactive demo</div>
+    <h2>Change the image and watch all 17 features</h2>
+    <div class="card">
+      <p class="lab-guide">Press “High noise”, then “Coarse blocks”, then “Gradient”. Watch the colors of the dependence map, and how Low dependence emphasis (LDE) and High dependence emphasis (HDE) move.</p><div class="lab-grid">
+      <div>
+        <label>Image pattern</label>
+        <div class="pattern-btns">
+          <button class="pat-btn" data-pat="uniform">Uniform</button>
+          <button class="pat-btn" data-pat="low-noise">Low noise</button>
+          <button class="pat-btn active" data-pat="high-noise">High noise</button>
+          <button class="pat-btn" data-pat="coarse">Coarse blocks</button>
+          <button class="pat-btn" data-pat="fine-checker">Fine checkerboard</button>
+          <button class="pat-btn" data-pat="gradient">Gradient</button>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+          <div><label style="display:block;margin-bottom:4px">Synthetic image (discretized)</label><canvas role="img" aria-label="Synthetic image for the selected pattern" id="imgCanvas" width="64" height="64"></canvas></div>
+          <div><label style="display:block;margin-bottom:4px">Dependence map (count j)</label><canvas role="img" aria-label="Dependence map. The color of each voxel shows its dependence count" id="depCanvas" width="64" height="64"></canvas><div style="display:flex;align-items:center;gap:5px;font-size:.62rem;color:var(--muted);margin-top:4px;width:160px"><span>Low (j=1)</span><span style="flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)"></span><span>High (j=9)</span></div></div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:8px">17 NGLDM features (IBSI name, PyRadiomics name below)</label>
+        <div class="feat-panel" id="featPanel"></div>
+        <div class="note" style="margin-top:12px">64×64 voxels, 32 gray levels, checking the 8 neighbors of each voxel. Each bar shows where the value falls between the lowest and highest of the six patterns.</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">How it works</div>
+    <h2>How to build an NGLDM, step by step</h2>
+    <div class="card">
+      <p>An NGLDM is a table of counts: how many voxels are there for each gray level \(i\) and each <strong>dependence count \(j\) (similar neighbors + 1)</strong>? The element \(s_{ij}\) is the number of voxels with gray level \(i\) and dependence count <span class="nw">\(j\).</span></p>
+      <ol class="mat-steps">
+        <li>Take one voxel as the center and look at its 8 neighbors.</li>
+        <li>Count the “dependent” neighbors: those whose gray level differs from the center by \(\alpha\) or less. The default is 0, so only neighbors with the same gray level count.</li>
+        <li><strong>Dependence count \(j\) = 1 + number of dependent neighbors</strong> (the 1 is the center itself).</li>
+        <li>Repeat for every voxel, and count the voxels for each pair of gray level \(i\) and dependence count <span class="nw">\(j\).</span> This gives the matrix <span class="nw">\(s_{ij}\).</span> Calculate the features from the matrix of each slice, then average them over the slices (IBSI “2D”).</li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">The example below shows one center voxel with gray level 2. It has 5 neighbors with the same gray level, so its dependence count is <span class="nw">\(j = 1+5 = 6\).</span></p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell" style="background:#ddd6fe">2</td><td class="gcell" style="background:#ddd6fe">2</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell hl" style="background:#c4b5fd">2</td><td class="gcell" style="background:#ddd6fe">2</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell" style="background:#ddd6fe">2</td><td class="gcell" style="background:#ddd6fe">2</td></tr>
+          </table>
+          <figcaption>1. Center (gray level \(i=2\)) and its 8 neighbors<br>Purple: same gray level</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <div class="note" style="margin:0;min-width:150px">Neighbors with the same gray level: <strong>5</strong><br><br>Dependence count \(j = 1 + 5 = 6\)</div>
+          <figcaption>2. Dependence count</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th></th><th>…</th><th>j=6</th><th>…</th></tr>
+            <tr><th>i=1</th><td class="mcell">…</td><td class="mcell">·</td><td class="mcell">…</td></tr>
+            <tr><th>i=2</th><td class="mcell">…</td><td class="mcell pos hl">+1</td><td class="mcell">…</td></tr>
+            <tr><th>i=3</th><td class="mcell">…</td><td class="mcell">·</td><td class="mcell">…</td></tr>
+          </table>
+          <figcaption>3. Matrix \(s_{ij}\)<br>This voxel adds 1 to \(s_{2,6}\)</figcaption>
+        </figure>
+      </div>
+      <div class="legend-dots">
+        <span><i style="background:#fff"></i>Level 1</span><span><i style="background:#ddd6fe"></i>Level 2 (dependent)</span><span><i style="background:#c4b5fd;border-color:var(--fam)"></i>Center</span>
+      </div>
+      <div class="note" style="margin-top:10px">Uniform areas have high dependence counts, so <strong>High dependence emphasis (HDE)</strong> goes up. Noise has low dependence counts, so <strong>Low dependence emphasis (LDE)</strong> goes up. The dependence map in the demo above shows the dependence count \(j\) of each voxel as a color.</div>
+      <h3>Worked example: calculate NGLDM features by hand</h3>
+      <p>Suppose the 3×3 image in the first figure is the whole ROI. The dependence counts of its 9 voxels are then: 3, 4, 1 (top row); 2, 6, 5 (middle row); 2, 4, 4 (bottom row).</p>
+      <ul class="calc">
+        <li><a href="#low-dependence-emphasis">Low dependence emphasis (LDE)</a> = average of 1/j² = <strong>0.207</strong></li>
+        <li><a href="#high-dependence-emphasis">High dependence emphasis (HDE)</a> = average of j² = (9 + 16 + 1 + 4 + 36 + 25 + 4 + 16 + 16) / 9 = <strong>14.1</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">Feature guide</div>
+    <h2>What each NGLDM feature means</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>Each of the 17 features sums up the matrix \(s_{ij}\) in one number.</strong> In the cards, the “similar neighbors” of a voxel are those of its 8 neighbors that have the same gray level. The “dependence count” is the number of similar neighbors plus 1 for the voxel itself. Click a formula to copy its LaTeX.</p>
+    <div class="note" style="margin:0 0 14px">“High” and “Low” list examples of images that give a high or a low value. “Bright” and “dark” mean <strong>bright or dark compared with the rest of the region of interest (ROI)</strong>.<details class="more"><summary>Before you compare with PyRadiomics values</summary><p>The same formula gives different numbers under different settings. This page uses 2D matrices and 32 bins, calculates each slice separately and averages the results. PyRadiomics defaults to 3D and a bin width of 25. Even in 2D mode it pools all slices, so with two or more slices the values usually still differ.</p></details><details class="more"><summary>More about “bright” and “dark”</summary><p>The range from the minimum to the maximum of the ROI is split into 32 levels before anything is calculated. Making the whole image evenly brighter, or stretching its contrast evenly, therefore changes nothing. In a uniform image every voxel becomes level 1, the darkest level, so the table below treats it as a dark image.</p></details></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="low-dependence-emphasis"><div class="fc-header"><h3 class="fc-name">Low dependence emphasis (LDE)</h3><span class="fc-en">Also called: Small dependence emphasis (SDE)</span></div><div class="fc-body"><p>How scattered the pattern is. The fewer similar neighbors the voxels have, the higher the value. PyRadiomics calls this feature Small dependence emphasis (SDE). There, “LDE” means the opposite feature (HDE).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Few neighbors have the same gray level (noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many neighbors have the same gray level (uniform, coarse blocks)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_SmallDependenceEmphasis</code></span><span>IBSI: SODN</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{LDE}=\dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{j^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div><div class="fmore"><b>Details</b> It is the average of the weight <span class="nw">\(1/j^2\),</span> where \(j\) is the dependence count. A fine checkerboard does not score high, because the 4 diagonal neighbors have the same gray level.</div></div></div></article>
+<article class="feat-card" id="high-dependence-emphasis"><div class="fc-header"><h3 class="fc-name">High dependence emphasis (HDE)</h3><span class="fc-en">Also called: Large dependence emphasis (LDE in PyRadiomics)</span></div><div class="fc-body"><p>How well similar voxels group together into patches. The more similar neighbors the voxels have, the higher the value. PyRadiomics calls this feature Large dependence emphasis and shortens it to LDE.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many neighbors have the same gray level (uniform, coarse blocks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Few neighbors have the same gray level (noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_LargeDependenceEmphasis</code></span><span>IBSI: IMOQ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{HDE}=\dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,j^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div><div class="fmore"><b>Details</b> It is the average of <span class="nw">\(j^2\),</span> where \(j\) is the dependence count.</div></div></div></article>
+<article class="feat-card" id="low-grey-level-count-emphasis"><div class="fc-header"><h3 class="fc-name">Low grey level count emphasis</h3><span class="fc-en">Also called: Low gray level emphasis</span></div><div class="fc-body"><p>High when many of the voxels are dark. Voxels at the darkest level count by far the most.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many voxels at the darkest level (level 1)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Almost no voxels at the darkest level (noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_LowGrayLevelEmphasis</code></span><span>IBSI: TL9H</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{i^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div><div class="fmore"><b>Details</b> It is the average of the weight <span class="nw">\(1/i^2\),</span> where \(i\) is the gray level. The weight drops quickly: 1 for level 1, 1/4 for level 2 and 1/9 for level 3.</div></div></div></article>
+<article class="feat-card" id="high-grey-level-count-emphasis"><div class="fc-header"><h3 class="fc-name">High grey level count emphasis</h3><span class="fc-en">Also called: High gray level emphasis</span></div><div class="fc-body"><p>High when many of the voxels are bright.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many bright voxels</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many dark voxels</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_HighGrayLevelEmphasis</code></span><span>IBSI: OAE7</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,i^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div></div></div></article>
+<article class="feat-card" id="low-dependence-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Low dependence low grey level emphasis</h3><span class="fc-en">Also called: Small dependence low gray level emphasis</span></div><div class="fc-body"><p>High when many voxels are both dark and scattered (they have few similar neighbors). Voxels at the darkest level count by far the most.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Voxels at the darkest level are scattered over the image</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Bright noise, or areas that are dark but uniform</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_SmallDependenceLowGrayLevelEmphasis</code></span><span>IBSI: EQ3F</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{i^2 j^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div></div></div></article>
+<article class="feat-card" id="low-dependence-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Low dependence high grey level emphasis</h3><span class="fc-en">Also called: Small dependence high gray level emphasis</span></div><div class="fc-body"><p>High when many voxels are both bright and scattered (they have few similar neighbors).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright voxels are scattered over the image, like noise</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Dark noise, or areas that are bright but uniform</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_SmallDependenceHighGrayLevelEmphasis</code></span><span>IBSI: JA6D</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}\,i^2}{j^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div></div></div></article>
+<article class="feat-card" id="high-dependence-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">High dependence low grey level emphasis</h3><span class="fc-en">Also called: Large dependence low gray level emphasis</span></div><div class="fc-body"><p>How large the dark, uniform areas are (areas where voxels have many similar neighbors). Voxels at the darkest level count by far the most.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A large, uniform area at the darkest level</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>A bright, uniform area, or dark noise</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_LargeDependenceLowGrayLevelEmphasis</code></span><span>IBSI: NBZI</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}\,j^2}{i^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div></div></div></article>
+<article class="feat-card" id="high-dependence-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">High dependence high grey level emphasis</h3><span class="fc-en">Also called: Large dependence high gray level emphasis</span></div><div class="fc-body"><p>How large the bright, uniform areas are (areas where voxels have many similar neighbors).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A large, bright, uniform area</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>A dark, uniform area, or bright noise</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_LargeDependenceHighGrayLevelEmphasis</code></span><span>IBSI: 9QMG</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,i^2 j^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div></div></div></article>
+<article class="feat-card" id="grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name">Grey level non-uniformity (GLN)</h3><span class="fc-en">Also called: GLNU</span></div><div class="fc-body"><p>How strongly the voxels are concentrated in a few gray levels. Despite its name, it does not show how patchy a tumor looks. A large ROI alone also raises it.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A few gray levels dominate (uniform), or the ROI is large</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Voxels are spread evenly over many gray levels (gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_GrayLevelNonUniformity</code></span><span>IBSI: FP8K</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{GLNU}=\dfrac{1}{N_s}\sum_i\Big(\sum_j s_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div><div class="fmore"><b>Details</b> If the share of each gray level stays the same, the value is proportional to the number of ROI voxels in one slice.</div></div></div></article>
+<article class="feat-card" id="normalised-grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name">Normalised grey level non-uniformity (GLNN)</h3><span class="fc-en">Also called: Gray level non-uniformity normalized</span></div><div class="fc-body"><p>How strongly the voxels are concentrated in a few gray levels (maximum 1). Despite its name, it does not show how patchy a tumor looks. For a single slice, it equals the Uniformity of the histogram.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A few gray levels dominate (uniform = 1)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Voxels are spread evenly over many gray levels (gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Uniformity</code></span><span>IBSI: 5SPA</span><span class="fc-pynote">gldm_GrayLevelNonUniformityNormalized is deprecated. Use firstorder_Uniformity instead.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_i\Big(\sum_j s_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div><div class="fmore"><b>Details</b> It is GLN divided by the number of voxels. To compare it with Uniformity, use the same ROI and the same discretization (“Gradient” with 32 levels gives 0.03125 for both). With two or more slices the two usually differ, because this feature is averaged over the slices.</div></div></div></article>
+<article class="feat-card" id="dependence-count-non-uniformity"><div class="fc-header"><h3 class="fc-name">Dependence count non-uniformity</h3><span class="fc-en">Also called: Dependence non-uniformity</span></div><div class="fc-body"><p>How alike the voxels are in their number of similar neighbors (dependence count). Despite its name, it does not show how patchy a tumor looks. A large ROI alone also raises it.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The number of similar neighbors is about the same everywhere (gradient), or the ROI is large</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The number of similar neighbors differs from voxel to voxel (low noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_DependenceNonUniformity</code></span><span>IBSI: Z87G</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{DCNU}=\dfrac{1}{N_s}\sum_j\Big(\sum_i s_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div><div class="fmore"><b>Details</b> If the share of each dependence count stays the same, the value is proportional to the number of ROI voxels in one slice. With strong noise or many bins, most voxels have a dependence count of 1, and the value rises again.</div></div></div></article>
+<article class="feat-card" id="normalised-dependence-count-non-uniformity"><div class="fc-header"><h3 class="fc-name">Normalised dependence count non-uniformity</h3><span class="fc-en">Also called: Dependence non-uniformity normalized</span></div><div class="fc-body"><p>How alike the voxels are in their number of similar neighbors (dependence count). The maximum is 1. Despite its name, it does not show how patchy a tumor looks.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The number of similar neighbors is about the same everywhere (gradient, uniform)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The number of similar neighbors differs from voxel to voxel (low noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_DependenceNonUniformityNormalized</code></span><span>IBSI: OKJI</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_j\Big(\sum_i s_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of voxels with gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted)</div><div class="fmore"><b>Details</b> It is Dependence count non-uniformity divided by the number of voxels. With strong noise or many bins, most voxels have a dependence count of 1, and the value rises again.</div></div></div></article>
+<article class="feat-card" id="dependence-count-percentage"><div class="fc-header"><h3 class="fc-name">Dependence count percentage</h3><span class="fc-en">Also called: Dependence percentage</span></div><div class="fc-body"><p>Always 1, whatever the image, so it cannot show any difference between images. The reason is that the IBSI definition counts every voxel in the ROI.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Does not change (always 1)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Does not change (always 1)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 6XV8</span><span class="fc-pynote">gldm_DependencePercentage is deprecated, because it is always 1.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{DCP}=\dfrac{N_s}{N_v} \]<div class="fdesc"><span class="nw">\(N_s\):</span> sum of all elements (number of voxels counted); <span class="nw">\(N_v\):</span> number of voxels in the ROI (equal to \(N_s\) in the IBSI definition)</div><div class="fmore"><b>Details</b> The formula is the number of voxels counted divided by the number of voxels in the ROI. Voxels without any similar neighbor are counted too, with a dependence count of 1.</div></div></div></article>
+<article class="feat-card" id="grey-level-variance"><div class="fc-header"><h3 class="fc-name">Grey level variance (GLV)</h3></div><div class="fc-body"><p>How widely the gray levels of the voxels are spread.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Voxels are either clearly bright or clearly dark (fine checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>All voxels have a similar gray level (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_GrayLevelVariance</code></span><span>IBSI: 1PFV</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{GLV}=\sum_{i,j}(i-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} i\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of voxels that have gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(\mu\):</span> mean gray level</div></div></div></article>
+<article class="feat-card" id="dependence-count-variance"><div class="fc-header"><h3 class="fc-name">Dependence count variance</h3><span class="fc-en">Also called: Dependence variance</span></div><div class="fc-body"><p>How much the number of similar neighbors (dependence count) differs from voxel to voxel.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Uniform areas and noisy areas are mixed</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The number of similar neighbors is about the same everywhere (gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_DependenceVariance</code></span><span>IBSI: DNX2</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{DCV}=\sum_{i,j}(j-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} j\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of voxels that have gray level \(i\) and dependence count \(j\) (similar neighbors + 1); <span class="nw">\(\mu\):</span> mean dependence count</div><div class="fmore"><b>Details</b> Even the uniform image in the demo does not give 0. Voxels at the edge of the image have fewer neighbors, so their dependence counts are lower.</div></div></div></article>
+<article class="feat-card" id="dependence-count-entropy"><div class="fc-header"><h3 class="fc-name">Dependence count entropy</h3><span class="fc-en">Also called: Dependence entropy</span></div><div class="fc-body"><p>How varied and unpredictable the combinations of gray level and number of similar neighbors (dependence count) are.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Gray levels and numbers of similar neighbors vary widely (noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Gray level and number of similar neighbors are about the same everywhere (uniform)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>gldm_DependenceEntropy</code></span><span>IBSI: FCBV</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ -\sum_{i,j} p_{ij}\,\log_2 p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of voxels that have gray level \(i\) and dependence count \(j\) (similar neighbors + 1)</div></div></div></article>
+<article class="feat-card" id="dependence-count-energy"><div class="fc-header"><h3 class="fc-name">Dependence count energy</h3></div><div class="fc-body"><p>How strongly a few combinations of gray level and number of similar neighbors (dependence count) dominate the image.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Few different gray levels and numbers of similar neighbors (uniform, fine checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Gray levels or numbers of similar neighbors vary widely (noise, gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: CAS9</span><span class="fc-pynote">The PyRadiomics GLDM has no matching feature.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_{i,j} p_{ij}^2 \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of voxels that have gray level \(i\) and dependence count \(j\) (similar neighbors + 1)</div><div class="fmore"><b>Details</b> The formula squares the fraction \(p_{ij}\) in each cell of the matrix and adds up all the results. The idea is the same as Angular second moment in the GLCM.</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="diff">
+    <div class="section-label">Names by software</div>
+    <h2>Is the NGLDM the same as the GLDM in PyRadiomics?</h2>
+    <div class="card">
+      <p>Yes. The <strong>GLDM</strong> (gray level dependence matrix) in PyRadiomics is built on the same idea as the NGLDM on this page, and matching features use the same formulas. However, <strong>the features are named differently</strong>.</p><details class="more" style="margin:0 0 12px"><summary>With two or more slices, the values usually differ</summary><p>This page calculates each slice separately and averages the results. PyRadiomics builds one matrix for the whole ROI. This difference remains even if you set PyRadiomics to 2D. The effect is especially large for Grey level non-uniformity and Dependence count non-uniformity.</p></details>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th>IBSI (this page)</th><th>Abbreviation</th><th>PyRadiomics</th><th>Abbreviation</th></tr></thead>
+        <tbody>
+          <tr><th><a href="#low-dependence-emphasis">Low dependence emphasis</a></th><td><strong>LDE</strong></td><td>gldm_SmallDependenceEmphasis</td><td>SDE</td></tr>
+          <tr><th><a href="#high-dependence-emphasis">High dependence emphasis</a></th><td>HDE</td><td>gldm_LargeDependenceEmphasis</td><td><strong>LDE</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>The abbreviation “LDE” therefore has <strong>opposite meanings</strong>. In papers and tables of results, check the full name, not the abbreviation.</p>
+      <p style="margin-bottom:0"><strong>If you use LIFEx:</strong> some versions of LIFEx show Coarseness, Contrast and Busyness under the name “NGLDM”. In the IBSI classification, these three belong to the <a href="ngtdm.html">NGTDM</a>.</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">Summary</div>
+    <h2>How the 17 NGLDM features respond to six image patterns</h2>
+    <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px"><strong>A longer bar means a higher value for that image.</strong> Compare bars within a row, because each row has its own scale. Tap a cell, or hover over it, to see the number. High dependence emphasis is high for the uniform image, and Low dependence emphasis is high for noise.</p></div>
+  </section>
+  <nav class="pager" aria-label="Previous and next pages"><a href="ngtdm.html">← NGTDM (neighborhood gray tone difference matrix)</a><a href="features.html">Next: Features list (all 172) →</a></nav>
+</main>
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script>
+const SIZE=64,NG=32;
+/* Restart the random numbers for every image, so the same pattern always gives the same image and values in the demo and in the table */
+let seed;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;}
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pat){seed=20260810;const n=SIZE,px=new Uint8Array(n*n);
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
+    switch(pat){case 'uniform':v=128;break;case 'low-noise':v=clamp(gauss(128,12));break;case 'high-noise':v=clamp(gauss(128,60));break;
+      case 'coarse':v=((Math.floor(row/16)*4+Math.floor(col/16))%5)*50+15;break;
+      case 'fine-checker':v=((row+col)%2===0)?230:25;break;case 'gradient':v=Math.round((col/(n-1))*255);break;default:v=128;}
+    px[i]=clamp(v);}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+/* The 17 IBSI NGLDM features, in IBSI order. "en" is the key returned by ibsi_engine.js. */
+const EXPLAIN=[
+  {"en": "Low dependence emphasis", "py": "SmallDependenceEmphasis"},
+  {"en": "High dependence emphasis", "py": "LargeDependenceEmphasis"},
+  {"en": "Low grey level count emphasis", "py": "LowGrayLevelEmphasis"},
+  {"en": "High grey level count emphasis", "py": "HighGrayLevelEmphasis"},
+  {"en": "Low dependence low grey level emphasis", "py": "SmallDependenceLowGrayLevelEmphasis"},
+  {"en": "Low dependence high grey level emphasis", "py": "SmallDependenceHighGrayLevelEmphasis"},
+  {"en": "High dependence low grey level emphasis", "py": "LargeDependenceLowGrayLevelEmphasis"},
+  {"en": "High dependence high grey level emphasis", "py": "LargeDependenceHighGrayLevelEmphasis"},
+  {"en": "Grey level non-uniformity", "py": "GrayLevelNonUniformity"},
+  {"en": "Normalised grey level non-uniformity", "py": "Uniformity"},
+  {"en": "Dependence count non-uniformity", "py": "DependenceNonUniformity"},
+  {"en": "Normalised dependence count non-uniformity", "py": "DependenceNonUniformityNormalized"},
+  {"en": "Dependence count percentage", "py": ""},
+  {"en": "Grey level variance", "py": "GrayLevelVariance"},
+  {"en": "Dependence count variance", "py": "DependenceVariance"},
+  {"en": "Dependence count entropy", "py": "DependenceEntropy"},
+  {"en": "Dependence count energy", "py": ""}
+];
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+let RANGES={};
+function drawImage(slice){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=Math.round((slice.g[i]-1)/(NG-1)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function vir(t){t=t<0?0:t>1?1:t;const s=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];const f=t*4,i=Math.min(3,Math.floor(f)),u=f-i,a=s[i],b=s[i+1];return [Math.round(a[0]+(b[0]-a[0])*u),Math.round(a[1]+(b[1]-a[1])*u),Math.round(a[2]+(b[2]-a[2])*u)];}
+function drawDep(slice){const c=document.getElementById('depCanvas'),ctx=c.getContext('2d');const {w,h,g}=slice;const img=ctx.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const gi=g[y*w+x];let j=1;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dy&&!dx)continue;const yy=y+dy,xx=x+dx;if(yy>=0&&yy<h&&xx>=0&&xx<w&&g[yy*w+xx]===gi)j++;}const rgb=vir((j-1)/8);const k=(y*w+x)*4;img.data[k]=rgb[0];img.data[k+1]=rgb[1];img.data[k+2]=rgb[2];img.data[k+3]=255;}ctx.putImageData(img,0,0);}
+let currentPat='high-noise';
+function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.ngldm2D([slice],NG,0);drawImage(slice);drawDep(slice);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+const CMP=[['Uniform','uniform'],['Low noise','low-noise'],['High noise','high-noise'],['Coarse blocks','coarse'],['Fine checker','fine-checker'],['Gradient','gradient']];
+function buildCmpTable(){const data=CMP.map(([l,p])=>IBSI.ngldm2D([sliceOf(generatePixels(p))],NG,0));RANGES=computeRanges(data);let h='<thead><tr><th>Feature</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
+</script>
+</body></html>

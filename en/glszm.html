@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLSZM Texture Features Explained: 16 Features with PyRadiomics Names</title>
+  <meta name="description" content="What each GLSZM texture feature means: small and large zone emphasis, zone percentage and 13 more. Interactive zone map, formulas and PyRadiomics names.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/glszm.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_glszm.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/glszm.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/glszm.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/glszm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="GLSZM Texture Features Explained: 16 Features with PyRadiomics Names">
+  <meta property="og:description" content="Change the image and watch the zone map and all 16 GLSZM features respond. Plain-language meanings, formulas and PyRadiomics names.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/en/glszm.html","@id":"https://magome-laboratory.github.io/radiomics-site/en/glszm.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"GLSZM texture features explained",
+   "inLanguage":"en","about":"Gray level size zone matrix (GLSZM) texture features in radiomics","isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   {"@type":"ListItem","position":2,"name":"GLSZM texture features","item":"https://magome-laboratory.github.io/radiomics-site/en/glszm.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{--fam:#92400e;--fam-dark:#78350f;--hero1:#5c2708;--hero2:#92400e;--hero3:#c2620a;--hero-span:#fef3c7;
+      --hl1:#fef3c7;--hl2:#fde68a;--hl-border:#92400e;--hl-text:#78350f;--cmp-even:#fffbeb;--footer-bg:#78350f;}
+    #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    #zoneCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    .feat-val .fval{color:#78350f}
+    #zone-stats{margin-top:10px;font-size:.8rem;color:#7c2d12;padding:8px 12px;background:#fffbeb;border-radius:8px;border:1px solid #fcd34d}
+  </style>
+</head>
+<body>
+
+<div class="hero"><a class="lang-sw" href="../radiomics_glszm.html" hreflang="ja" lang="ja">日本語</a>
+  <div class="hero-content">
+    <div class="hero-badge"><strong>Radiomics Decoded</strong> <span class="sep">· </span><span class="nw">Based on IBSI definitions</span></div>
+    <h1>GLSZM texture features<br><span>explained</span></h1>
+    <p>What all 16 gray-level size zone matrix features measure, and what makes each one high or low. Change the image and watch the zone map and the numbers respond.</p>
+    <a class="cta" href="#lab">▶ Try the interactive demo</a>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="glszm"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+  <div class="note" style="margin:24px 0 -10px"><strong>New to radiomics?</strong> Start with the <a href="basics.html">introduction</a>. It explains what radiomics is, and terms such as “ROI” and “discretization”.</div>
+
+  <section style="margin-top:32px">
+    <div class="section-label">Overview</div>
+    <h2>What is a GLSZM?</h2>
+    <div class="card">
+      <p>A <strong>gray-level size zone matrix (GLSZM)</strong> is a table that counts connected patches of the same gray level, sorted by gray level and size. Each patch is called a <strong>zone</strong>. Before counting, the brightness values are grouped into a fixed number of gray levels (discretization). The Image Biomarker Standardisation Initiative (IBSI) defines <strong>16 features</strong> that turn this table into single numbers. “How it works” below uses a picture to show how the table is built.</p>
+      <div class="highlight">A GLRLM (run length matrix) looks at <strong>length</strong>: how far one gray level continues in a straight line. A GLSZM looks at <strong>size</strong>: how large a connected patch is. Many large zones mean a coarse texture, and many small zones mean a fine one.</div>
+      <p style="margin-bottom:0">The <strong>zone map</strong> in the demo below shows each zone in its own color. Two patches that are not connected are separate zones, even if they have the same gray level.</p><details class="more"><summary>Settings in detail</summary><p>Voxels count as connected if they touch in any of 8 directions: horizontal, vertical or diagonal (<strong>8-connectivity</strong>). In 3D there are 26 directions (26-connectivity). The features are calculated for each slice and then averaged (the IBSI “2D” method). Gray levels are set with a fixed bin number (FBN), which splits the range from the minimum to the maximum of the region of interest (ROI) into 32 equal bins. The zone map has a limited number of colors, so two separate zones can have similar colors.</p></details>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">Interactive demo</div>
+    <h2>Change the image and watch all 16 features</h2>
+    <div class="card">
+      <p class="lab-guide">Press “Mixed”, then “Fine noise”, then “Uniform”. Watch the size of the colored zones, and see how Small zone emphasis (SZE) and Large zone emphasis (LZE) change. PyRadiomics calls them small area emphasis and large area emphasis. SZE is already high for “Mixed”, because its noisy part holds almost all of the zones (785 of 788).</p>
+      <div class="lab-grid">
+        <div>
+          <label>Image pattern</label>
+          <div class="pattern-btns">
+            <button class="pat-btn" data-pat="uniform">Uniform (1 zone)</button>
+            <button class="pat-btn" data-pat="fine-noise">Fine noise</button>
+            <button class="pat-btn" data-pat="blocks8">8-px blocks</button>
+            <button class="pat-btn" data-pat="blocks16">16-px blocks</button>
+            <button class="pat-btn active" data-pat="mixed">Mixed</button>
+            <button class="pat-btn" data-pat="gradient">Gradient</button>
+          </div>
+          <div class="canvases-row" style="margin-top:14px">
+            <div class="canvas-box"><label style="display:block;margin-bottom:4px">Synthetic image (discretized)</label><canvas role="img" aria-label="Synthetic image for the selected pattern" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div class="canvas-box"><label style="display:block;margin-bottom:4px">Zone map</label><canvas role="img" aria-label="Zone map. Each connected zone is shown in its own color" id="zoneCanvas" width="64" height="64"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">One color = one zone</div></div>
+          </div>
+          <div id="zone-stats"></div>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px">16 GLSZM features (IBSI name, PyRadiomics name below)</label>
+          <div class="feat-panel" id="featPanel"></div>
+          <div class="note" style="margin-top:12px">64×64 voxels, 32 gray levels, calculated in 2D. “M” stands for million, so 16.78M is about 16,780,000. Each bar shows where the value falls between the lowest and highest of the six patterns.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">How it works</div>
+    <h2>How to build a GLSZM, step by step</h2>
+    <div class="card">
+      <p>Split the image into <strong>zones</strong> (connected patches of one gray level). Then count the zones by gray level and size. The result is the matrix <span class="nw">\(s_{ij}\).</span> It tells you how many zones have <strong>gray level \(i\) and size \(j\) (number of voxels)</strong>.</p>
+      <ol class="mat-steps">
+        <li>Find the <strong>connected zones</strong> of equal gray level. Diagonal neighbors also count as connected (8-connectivity).</li>
+        <li>Find the <strong>size \(j\)</strong> of each zone by counting its voxels.</li>
+        <li>For each combination of gray level \(i\) and size <span class="nw">\(j\),</span> count the <strong>number of zones</strong>. This gives the matrix <span class="nw">\(s_{ij}\).</span></li>
+        <li>Calculate the features from the matrix of each slice, then <strong>average</strong> them over the slices (IBSI “2D”).</li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">The example below is a <strong>4×4 image with four gray levels</strong>. The large flat area (level 1, size 6) goes into a column for large sizes. The smaller patches go into columns for smaller sizes.</p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell hl">1</td><td class="gcell hl">1</td><td class="gcell hl">1</td><td class="gcell" style="background:#fde68a">2</td></tr>
+            <tr><td class="gcell hl">1</td><td class="gcell hl">1</td><td class="gcell hl">1</td><td class="gcell" style="background:#fde68a">2</td></tr>
+            <tr><td class="gcell" style="background:#fbbf24">3</td><td class="gcell" style="background:#fbbf24">3</td><td class="gcell" style="background:#f59e0b">4</td><td class="gcell" style="background:#fde68a">2</td></tr>
+            <tr><td class="gcell" style="background:#fbbf24">3</td><td class="gcell" style="background:#fbbf24">3</td><td class="gcell" style="background:#f59e0b">4</td><td class="gcell" style="background:#f59e0b">4</td></tr>
+          </table>
+          <figcaption>1. Image (gray level \(i\))<br>Outlined: the zone with level 1 and size 6</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th></th><th>j=1</th><th>j=2</th><th>j=3</th><th>j=4</th><th>j=5</th><th>j=6</th></tr>
+            <tr><th>i=1</th><td class="mcell">0</td><td class="mcell">0</td><td class="mcell">0</td><td class="mcell">0</td><td class="mcell">0</td><td class="mcell pos hl">1</td></tr>
+            <tr><th>i=2</th><td class="mcell">0</td><td class="mcell">0</td><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell">0</td><td class="mcell">0</td></tr>
+            <tr><th>i=3</th><td class="mcell">0</td><td class="mcell">0</td><td class="mcell">0</td><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell">0</td></tr>
+            <tr><th>i=4</th><td class="mcell">0</td><td class="mcell">0</td><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell">0</td><td class="mcell">0</td></tr>
+          </table>
+          <figcaption>2. Size zone matrix<br>Columns: zone size \(j\)</figcaption>
+        </figure>
+      </div>
+      <div class="legend-dots">
+        <span><i style="background:#fff"></i>Level 1</span><span><i style="background:#fde68a"></i>Level 2</span><span><i style="background:#fbbf24"></i>Level 3</span><span><i style="background:#f59e0b"></i>Level 4</span>
+        <span><i style="background:var(--hl1);border-color:var(--fam)"></i>Example zone and its cell</span>
+      </div>
+      <div class="note" style="margin-top:10px">Many <strong>large zones</strong> mean a coarse texture or a uniform image. Many <strong>small zones</strong> mean a fine texture.</div>
+      <h3>Worked example: calculate GLSZM features by hand</h3>
+      <p>The image above has 4 zones, with sizes 6, 3, 4 and 3. Each zone is counted once, so the calculation is simple. SZE averages 1/size² over the zones, and LZE averages size².</p>
+      <ul class="calc">
+        <li><a href="#small-zone-emphasis">Small zone emphasis (SZE)</a> = (1/36 + 1/9 + 1/16 + 1/9) / 4 = <strong>0.078</strong></li>
+        <li><a href="#large-zone-emphasis">Large zone emphasis (LZE)</a> = (36 + 9 + 16 + 9) / 4 = <strong>17.5</strong></li>
+        <li><a href="#zone-percentage">Zone percentage (ZP)</a> = 4 zones / 16 voxels = <strong>0.25</strong></li>
+      </ul>
+      <p style="font-size:.86rem;color:var(--muted)">No zone has size 1, so SZE is low. Even if every zone had size 2, it would be only 1/4 = 0.25. The larger a zone, the more it adds to LZE. Here the zone of size 6 alone gives 36 of the total of 70.</p>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">Feature guide</div>
+    <h2>What each GLSZM feature means</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>Each of the 16 features sums up the matrix \(s_{ij}\) in one number.</strong> Every zone counts as one, whether it is large or small. The first eight features look at whether zones are small or large, and dark or bright. Click a formula to copy its LaTeX.</p>
+    <div class="note" style="margin:0 0 14px">“High” and “Low” list examples of images that give a high or a low value. “Bright” and “dark” mean <strong>bright or dark compared with the rest of the region of interest (ROI)</strong>.<details class="more"><summary>Before you compare with PyRadiomics values</summary><p>The same formula gives different numbers under different settings. This page uses 2D matrices and 32 bins, calculates each slice separately and averages the results. PyRadiomics defaults to 3D and a bin width of 25. Even in 2D mode it pools all slices, so with two or more slices the values usually still differ.</p></details><details class="more"><summary>More about “bright” and “dark”</summary><p>The range from the minimum to the maximum of the ROI is split into 32 levels before anything is calculated. Making the whole image evenly brighter, or stretching its contrast evenly, therefore changes nothing. In a uniform image every voxel becomes level 1, the darkest level, so the table below treats it as a dark image.</p></details></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="small-zone-emphasis"><div class="fc-header"><h3 class="fc-name">Small zone emphasis (SZE)</h3><span class="fc-en">Also called: Small area emphasis</span></div><div class="fc-body"><p>How fine the texture is (maximum 1). Each zone (a connected patch of one gray level) gets a score, higher for smaller zones, and the scores are averaged. Noise in just one part of the image is enough to make the value high.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Almost all zones are small (fine noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Almost all zones are large (uniform, coarse blocks)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SmallAreaEmphasis</code></span><span>IBSI: 5QRC</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{SZE}=\dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{j^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> Each zone has the weight <span class="nw">\(1/j^2\):</span> 1 for size 1 and 1/4 for size 2. The average is taken over the number of zones, not over their area. If part of the image is noisy, many small zones appear there, so the value rises.</div></div></div></article>
+<article class="feat-card" id="large-zone-emphasis"><div class="fc-header"><h3 class="fc-name">Large zone emphasis (LZE)</h3><span class="fc-en">Also called: Large area emphasis</span></div><div class="fc-body"><p>How large the zones (connected patches of one gray level) are. Even a few large zones are enough to make the value high.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Almost all zones are large (highest for a uniform image)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Almost all zones are small (fine noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_LargeAreaEmphasis</code></span><span>IBSI: 48P8</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{LZE}=\dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,j^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> Each zone has the weight <span class="nw">\(j^2\):</span> 4 for size 2 and 100 for size 10. The average is taken over the number of zones, so many small zones in the mix lower the value.</div></div></div></article>
+<article class="feat-card" id="low-grey-level-zone-emphasis"><div class="fc-header"><h3 class="fc-name">Low grey level zone emphasis (LGLZE)</h3></div><div class="fc-body"><p>High when a large share of the zones (connected patches of one gray level) is dark. What counts is the number of dark zones, not the size of the dark area.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many dark zones (dark spots on a bright background)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only zones with bright or medium gray levels</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_LowGrayLevelZoneEmphasis</code></span><span>IBSI: XMSY</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{i^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> Each zone has the weight <span class="nw">\(1/i^2\):</span> 1 for level 1 and 1/4 for level 2. Only zones in the few darkest levels have a strong effect. In a uniform image every voxel becomes level 1, so the value is 1, the maximum.</div></div></div></article>
+<article class="feat-card" id="high-grey-level-zone-emphasis"><div class="fc-header"><h3 class="fc-name">High grey level zone emphasis (HGLZE)</h3></div><div class="fc-body"><p>High when a large share of the zones (connected patches of one gray level) is bright. What counts is the number of bright zones, not the size of the bright area.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many bright zones (bright spots on a dark background)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many dark zones (dark spots on a bright background)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_HighGrayLevelZoneEmphasis</code></span><span>IBSI: 5GN9</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,i^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> Each zone has the weight <span class="nw">\(i^2\).</span> In a uniform image every voxel becomes level 1, the darkest level, so the value is 1, the minimum.</div></div></div></article>
+<article class="feat-card" id="small-zone-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Small zone low grey level emphasis (SZLGLE)</h3><span class="fc-en">Also called: Small area low gray level emphasis</span></div><div class="fc-body"><p>How fine the texture is in the dark areas. The value is high when many zones (connected patches of one gray level) are both small and dark.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A fine, dark texture (many black specks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only bright zones, or only large zones</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SmallAreaLowGrayLevelEmphasis</code></span><span>IBSI: 5RAI</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}}{i^2 j^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div></div></div></article>
+<article class="feat-card" id="small-zone-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Small zone high grey level emphasis (SZHGLE)</h3><span class="fc-en">Also called: Small area high gray level emphasis</span></div><div class="fc-body"><p>How fine the texture is in the bright areas. The value is high when many zones (connected patches of one gray level) are both small and bright.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A fine, bright texture (many white specks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only dark zones, or only large zones</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SmallAreaHighGrayLevelEmphasis</code></span><span>IBSI: HW1V</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}\,i^2}{j^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div></div></div></article>
+<article class="feat-card" id="large-zone-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Large zone low grey level emphasis (LZLGLE)</h3><span class="fc-en">Also called: Large area low gray level emphasis</span></div><div class="fc-body"><p>How large the connected dark areas are. The value is high when many zones (connected patches of one gray level) are both large and dark.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Dark areas form large patches (evenly dark necrosis)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only small zones (fine noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_LargeAreaLowGrayLevelEmphasis</code></span><span>IBSI: YH51</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{s_{ij}\,j^2}{i^2} \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> Each zone has the weight <span class="nw">\(j^2/i^2\).</span> Of two zones with the same size, the brighter one counts less. Noise in a dark area breaks it into many small zones, so the value does not get very high.</div></div></div></article>
+<article class="feat-card" id="large-zone-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Large zone high grey level emphasis (LZHGLE)</h3><span class="fc-en">Also called: Large area high gray level emphasis</span></div><div class="fc-body"><p>How large the connected bright areas are. The value is high when many zones (connected patches of one gray level) are both large and bright.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright areas form large patches (coarse blocks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only small zones (fine noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_LargeAreaHighGrayLevelEmphasis</code></span><span>IBSI: J17V</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j s_{ij}\,i^2 j^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> Each zone has the weight (gray level × size)², so gray level and size have equally strong effects. Of two zones with the same size, the darker one counts less.</div></div></div></article>
+<article class="feat-card" id="grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name">Grey level non-uniformity (GLN)</h3><span class="fc-en">Also called: GLNU</span></div><div class="fc-body"><p>How strongly the zones (connected patches of one gray level) are concentrated in a few gray levels. A fine texture or a large ROI alone also raises it. To look only at the concentration, use the normalized version (GLNN).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many zones (fine noise, large ROI)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Few zones (uniform = 1, the minimum)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_GrayLevelNonUniformity</code></span><span>IBSI: JNSA</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{GLNU}=\dfrac{1}{N_s}\sum_i\Big(\sum_j s_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> Despite its name, it does not show how patchy a tumor looks. The value is “concentration in a few gray levels × number of zones”. With the same number of zones, it is higher when fewer gray levels dominate. “Large ROI” means large within one slice.</div></div></div></article>
+<article class="feat-card" id="normalised-grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name">Normalised grey level non-uniformity (GLNN)</h3><span class="fc-en">Also called: Gray level non-uniformity normalized</span></div><div class="fc-body"><p>How strongly the zones (connected patches of one gray level) are concentrated in a few gray levels (maximum 1). Despite its name, it does not show how patchy a tumor looks.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A few gray levels dominate (uniform = 1, the maximum)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Zones are spread evenly over many gray levels (fine noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_GrayLevelNonUniformityNormalized</code></span><span>IBSI: Y1RO</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_i\Big(\sum_j s_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> It is GLN divided by the number of zones.</div></div></div></article>
+<article class="feat-card" id="zone-size-non-uniformity"><div class="fc-header"><h3 class="fc-name">Zone size non-uniformity (ZSN)</h3><span class="fc-en">Also called: Size zone non-uniformity, ZSNU</span></div><div class="fc-body"><p>How strongly the zones (connected patches of one gray level) are concentrated in a few sizes. A fine texture or a large ROI alone also raises it. To look only at the concentration, use the normalized version.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many zones (fine noise, large ROI)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Few zones (uniform = 1, the minimum)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SizeZoneNonUniformity</code></span><span>IBSI: 4JP3</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{ZSNU}=\dfrac{1}{N_s}\sum_j\Big(\sum_i s_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> Despite its name, it does not show how patchy a tumor looks. The value is “concentration in a few sizes × number of zones”. With the same number of zones, it is higher when more of them have the same size. “Large ROI” means large within one slice.</div></div></div></article>
+<article class="feat-card" id="normalised-zone-size-non-uniformity"><div class="fc-header"><h3 class="fc-name">Normalised zone size non-uniformity</h3><span class="fc-en">Also called: Size zone non-uniformity normalized</span></div><div class="fc-body"><p>How similar the zones (connected patches of one gray level) are in size (maximum 1). Despite its name, it does not show how patchy a tumor looks.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>All zones have a similar size (uniform, coarse blocks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Zones of many different sizes are mixed</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_SizeZoneNonUniformityNormalized</code></span><span>IBSI: VB3A</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_j\Big(\sum_i s_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(s_{ij}\):</span> number of zones with gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(N_s\):</span> total number of zones</div><div class="fmore"><b>Details</b> It is ZSN divided by the number of zones.</div></div></div></article>
+<article class="feat-card" id="zone-percentage"><div class="fc-header"><h3 class="fc-name">Zone percentage (ZP)</h3></div><div class="fc-body"><p>How fine the texture is. It is the number of zones (connected patches of one gray level) divided by the number of voxels. If every zone is a single voxel, the value is 1, the maximum.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Almost all zones are small (fine noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Almost all zones are large (lowest for a uniform image)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_ZonePercentage</code></span><span>IBSI: P30P</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{ZP}=\dfrac{N_s}{N_v} \]<div class="fdesc"><span class="nw">\(N_s\):</span> total number of zones; <span class="nw">\(N_v\):</span> total number of voxels</div></div></div></article>
+<article class="feat-card" id="grey-level-variance"><div class="fc-header"><h3 class="fc-name">Grey level variance (GLV)</h3></div><div class="fc-body"><p>How much the gray level varies from zone to zone (a zone is a connected patch of one gray level). The value is high when bright zones and dark zones are mixed.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright zones and dark zones are mixed (16-px blocks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>All zones have a similar gray level (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_GrayLevelVariance</code></span><span>IBSI: BYLV</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{GLV}=\sum_{i,j}(i-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} i\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of all zones that have gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(\mu\):</span> mean gray level of the zones</div></div></div></article>
+<article class="feat-card" id="zone-size-variance"><div class="fc-header"><h3 class="fc-name">Zone size variance (ZSV)</h3><span class="fc-en">Also called: Zone variance</span></div><div class="fc-body"><p>How much the size varies from zone to zone (a zone is a connected patch of one gray level). The value is high when large zones and small zones are mixed.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Large zones and small zones are mixed (mixed pattern)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>All zones have the same size (uniform = 0, coarse blocks = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_ZoneVariance</code></span><span>IBSI: 3NSA</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{ZSV}=\sum_{i,j}(j-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} j\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of all zones that have gray level \(i\) and size \(j\) (number of voxels); <span class="nw">\(\mu\):</span> mean zone size</div></div></div></article>
+<article class="feat-card" id="zone-size-entropy"><div class="fc-header"><h3 class="fc-name">Zone size entropy</h3><span class="fc-en">Also called: Zone entropy</span></div><div class="fc-body"><p>How many kinds of zones (connected patches of one gray level) there are. Each combination of gray level and size is one kind. The value is high when many kinds occur about equally often.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Zones vary in gray level or size (fine noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>All zones are alike (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glszm_ZoneEntropy</code></span><span>IBSI: GU8N</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ -\sum_{i,j} p_{ij}\,\log_2 p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of all zones that have gray level \(i\) and size \(j\) (number of voxels)</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="diff">
+    <div class="section-label">Similar features</div>
+    <h2>GLSZM, GLRLM or GLDZM: which one shows what?</h2>
+    <div class="card">
+      <p>A GLSZM looks only at the <strong>gray level and size</strong> of each zone. Where a zone is and which way it points make no difference.</p>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th>Matrix</th><th>What it looks at</th><th>What it ignores</th></tr></thead>
+        <tbody>
+          <tr><th>GLSZM</th><td>The <strong>area</strong> of connected patches</td><td>Where the patches are and which way they point</td></tr>
+          <tr><th><a href="glrlm.html">GLRLM</a></th><td>The <strong>length</strong> of straight runs</td><td>How far a patch spreads in two dimensions (after averaging over four directions, also whether runs are horizontal or vertical)</td></tr>
+          <tr><th><a href="gldzm.html">GLDZM</a></th><td>The <strong>distance from the edge of the ROI</strong> to connected patches</td><td>How large the patches are</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0"><strong>If you use PyRadiomics:</strong> PyRadiomics says “area” where IBSI says “zone size”. <code>glszm_SmallAreaEmphasis</code> has the same formula as Small zone emphasis (SZE) on this page.</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">Summary</div>
+    <h2>How the 16 GLSZM features respond to six image patterns</h2>
+    <div class="card">
+      <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px"><strong>A longer bar means a higher value for that image.</strong> Compare bars within a row, because each row has its own scale. Tap a cell, or hover over it, to see the number.</p>
+    </div>
+  </section>
+  <nav class="pager" aria-label="Previous and next pages"><a href="glrlm.html">← GLRLM (run length matrix)</a><a href="gldzm.html">Next: GLDZM (distance zone matrix) →</a></nav>
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script>
+const SIZE=64,NG=32;
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function seeded(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n);const rng=seeded(42);
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
+    switch(pat){case 'uniform':v=128;break;case 'fine-noise':v=clamp(Math.floor(rng()*256));break;
+      case 'blocks8':{const br=Math.floor(row/8),bc=Math.floor(col/8);v=((3*br+7*bc)%8)*28+18;break;}
+      case 'blocks16':{const br=Math.floor(row/16),bc=Math.floor(col/16);v=((3*br+7*bc)%6)*40+18;break;}
+      case 'mixed':{if(row<20&&col<20)v=60;else if(row<20)v=clamp(Math.floor(rng()*256));else if(col<20)v=200;else{const br=Math.floor((row-20)/16),bc=Math.floor((col-20)/16);v=((3*br+7*bc)%5)*45+25;}break;}
+      case 'gradient':v=Math.round((col/(n-1))*255);break;default:v=128;}
+    px[i]=clamp(v);}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+function labelZones(slice){const {w,h,g}=slice;const lab=new Int32Array(w*h).fill(-1);let id=0;const sizes=[];
+  for(let k=0;k<w*h;k++){if(lab[k]!==-1)continue;const gl=g[k];const stack=[k];lab[k]=id;let sz=0;
+    while(stack.length){const c=stack.pop();sz++;const cy=Math.floor(c/w),cx=c%w;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dy&&!dx)continue;const yy=cy+dy,xx=cx+dx;if(yy>=0&&yy<h&&xx>=0&&xx<w){const kk=yy*w+xx;if(lab[kk]===-1&&g[kk]===gl){lab[kk]=id;stack.push(kk);}}}}
+    sizes.push(sz);id++;}
+  return {lab,nZones:id,sizes};}
+function hslRGB(hh,s,l){const k=n=>(n+hh/30)%12;const a=s*Math.min(l,1-l);const f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[Math.round(f(0)*255),Math.round(f(8)*255),Math.round(f(4)*255)];}
+/* The 16 IBSI features, in IBSI order. "en" is the key returned by ibsi_engine.js. */
+const EXPLAIN=[
+  {"en": "Small zone emphasis", "py": "SmallAreaEmphasis"},
+  {"en": "Large zone emphasis", "py": "LargeAreaEmphasis"},
+  {"en": "Low grey level zone emphasis", "py": "LowGrayLevelZoneEmphasis"},
+  {"en": "High grey level zone emphasis", "py": "HighGrayLevelZoneEmphasis"},
+  {"en": "Small zone low grey level emphasis", "py": "SmallAreaLowGrayLevelEmphasis"},
+  {"en": "Small zone high grey level emphasis", "py": "SmallAreaHighGrayLevelEmphasis"},
+  {"en": "Large zone low grey level emphasis", "py": "LargeAreaLowGrayLevelEmphasis"},
+  {"en": "Large zone high grey level emphasis", "py": "LargeAreaHighGrayLevelEmphasis"},
+  {"en": "Grey level non-uniformity", "py": "GrayLevelNonUniformity"},
+  {"en": "Normalised grey level non-uniformity", "py": "GrayLevelNonUniformityNormalized"},
+  {"en": "Zone size non-uniformity", "py": "SizeZoneNonUniformity"},
+  {"en": "Normalised zone size non-uniformity", "py": "SizeZoneNonUniformityNormalized"},
+  {"en": "Zone percentage", "py": "ZonePercentage"},
+  {"en": "Grey level variance", "py": "GrayLevelVariance"},
+  {"en": "Zone size variance", "py": "ZoneVariance"},
+  {"en": "Zone size entropy", "py": "ZoneEntropy"}
+];
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+let RANGES={};
+function drawImage(slice){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=Math.round((slice.g[i]-1)/(NG-1)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function drawZones(slice,lab){const c=document.getElementById('zoneCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const z=lab[i];const[r,g2,b]=hslRGB((z*47)%360,0.65,0.55);img.data[i*4]=r;img.data[i*4+1]=g2;img.data[i*4+2]=b;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+let currentPat='mixed';
+function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.glszm2D([slice],NG);const {lab,nZones,sizes}=labelZones(slice);drawImage(slice);drawZones(slice,lab);const maxSz=Math.max(...sizes),avgSz=sizes.reduce((a,b)=>a+b,0)/sizes.length;document.getElementById('zone-stats').textContent=`Zones: ${nZones} | Largest: ${maxSz} voxels | Average size: ${avgSz.toFixed(1)} voxels`;document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+const CMP_PATTERNS=[['Uniform','uniform'],['Fine noise','fine-noise'],['8-px blocks','blocks8'],['16-px blocks','blocks16'],['Mixed','mixed'],['Gradient','gradient']];
+function buildCmpTable(){
+  const data=CMP_PATTERNS.map(([label,pat])=>IBSI.glszm2D([sliceOf(generatePixels(pat))],NG));
+  RANGES=computeRanges(data);
+  let h='<thead><tr><th>Feature</th>'+CMP_PATTERNS.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
+  h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
+}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
+</script>
+</body>
+</html>

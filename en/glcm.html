@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLCM Texture Features Explained: 25 Features with PyRadiomics Names</title>
+  <meta name="description" content="What each GLCM texture feature means: contrast, correlation, energy, homogeneity, IMC1 and 20 more. Interactive demo, formulas and PyRadiomics names.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/glcm.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_glcm.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/glcm.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/glcm.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/glcm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="GLCM Texture Features Explained: 25 Features with PyRadiomics Names">
+  <meta property="og:description" content="Change the image and watch the co-occurrence matrix and all 25 GLCM features respond. Plain-language meanings, formulas and PyRadiomics names.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/en/glcm.html","@id":"https://magome-laboratory.github.io/radiomics-site/en/glcm.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"GLCM texture features explained",
+   "inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},"about":"Gray level co-occurrence matrix (GLCM) texture features in radiomics",
+   "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   {"@type":"ListItem","position":2,"name":"GLCM texture features","item":"https://magome-laboratory.github.io/radiomics-site/en/glcm.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{--fam:#7b1fa2;--fam-dark:#4a148c;--hero1:#0d3d6e;--hero2:#1a5fa8;--hero3:#7b1fa2;--hero-span:#ce93d8;
+      --hl1:#f3e5f5;--hl2:#e8eaf6;--hl-border:#7b1fa2;--hl-text:#4a148c;--cmp-even:#faf5ff;--footer-bg:#0d3d6e;}
+    #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    #glcmCanvas{width:160px;height:160px;border:2px solid var(--border);background:#000;border-radius:0}
+    .feat-val .fval{color:#4a148c}
+  </style>
+</head>
+<body>
+
+<div class="hero"><a class="lang-sw" href="../radiomics_glcm.html" hreflang="ja" lang="ja">日本語</a>
+  <div class="hero-content">
+    <div class="hero-badge"><strong>Radiomics Decoded</strong> <span class="sep">· </span><span class="nw">Based on IBSI definitions</span></div>
+    <h1>GLCM texture features<br><span>explained</span></h1>
+    <p>What all 25 gray-level co-occurrence matrix features measure, and what makes each one high or low. Change the image and watch the matrix and the numbers respond.</p>
+    <a class="cta" href="#lab">▶ Try the interactive demo</a>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="glcm"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+  <div class="note" style="margin:24px 0 -10px"><strong>New to radiomics?</strong> Start with the <a href="basics.html">introduction</a>. It explains what radiomics is, and terms such as “ROI” and “discretization”.</div>
+
+  <section style="margin-top:32px">
+    <div class="section-label">Overview</div>
+    <h2>What is a GLCM?</h2>
+    <div class="card">
+      <p>A <strong>gray-level co-occurrence matrix (GLCM)</strong> is a table that counts how often each pair of gray levels occurs side by side in an image. The row gives the gray level of one pixel, and the column gives the gray level of its neighbor. <strong>GLCM texture features</strong> turn this table into single numbers. The Image Biomarker Standardisation Initiative (IBSI) defines <strong>25</strong> of them.</p>
+      <div class="highlight">In a flat image, neighbors share the same gray level, so the counts collect on the <strong>diagonal</strong> of the table (top left to bottom right). Where bright and dark alternate, neighbors differ, so the counts collect in cells <strong>far from the diagonal</strong>. Each feature describes where in the table the counts sit.</div>
+      <p>On this page, the brightness values are first grouped into 32 gray levels. One table is then built for each of four directions (horizontal, vertical and two diagonals). Each feature is calculated from every table, and the four results are averaged.</p>
+      <details class="more" style="margin-bottom:12px"><summary>Symbols and settings in detail</summary><p>The element \(p_{ij}\) is the probability that, if you pick a pair of neighbors at random and take its two pixels in random order, the first has gray level \(i\) and the second has gray level <span class="nw">\(j\).</span> All the elements add up to 1.</p><p>The method is the IBSI “2D, averaged” one: build one matrix for each direction (0°, 45°, 90°, 135°), calculate the features from each matrix, then average them. The demo heatmap shows the average of the four matrices, so a feature worked out from it can differ from the value shown (fine checkerboard: ASM 0.25 instead of about 0.50). Gray levels are set with a fixed bin number (FBN), which splits the range from the minimum to the maximum of the region of interest (ROI) into \(N_g=32\) equal bins.</p></details>
+      <p style="margin-bottom:0;font-size:.86rem;color:var(--muted)">For the IBSI digital phantom, all 25 values from this page’s code match the published reference values to three significant figures (<a href="verification.html#glcm">see the results</a>). We have not tested the code on the IBSI CT phantom yet, so use this page for learning rather than for analysis.</p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">Interactive demo</div>
+    <h2>Change the image and watch all 25 features</h2>
+    <div class="card">
+      <p class="lab-guide">Press “High noise”, then “Gradient”, then “Uniform”. Watch which cells of the heatmap light up and how the numbers move. The farther the bright cells are from the diagonal, the higher Contrast is.</p>
+      <div class="lab-grid">
+        <div>
+          <label>Image pattern</label>
+          <div class="pattern-btns">
+            <button class="pat-btn" data-pat="uniform">Uniform</button>
+            <button class="pat-btn" data-pat="low-noise">Low noise</button>
+            <button class="pat-btn active" data-pat="high-noise">High noise</button>
+            <button class="pat-btn" data-pat="gradient">Gradient</button>
+            <button class="pat-btn" data-pat="fine-checker">Fine checkerboard</button>
+            <button class="pat-btn" data-pat="coarse-checker">Coarse checkerboard</button>
+            <button class="pat-btn" data-pat="stripes">Stripes</button>
+          </div>
+          <div class="canvases-row" style="margin-top:14px">
+            <div class="canvas-box"><label>Synthetic image</label><canvas role="img" aria-label="Synthetic image for the selected pattern" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div class="canvas-box"><label>GLCM heatmap</label><canvas role="img" aria-label="Heatmap of the GLCM, averaged over four directions. Rows are gray level i, columns are gray level j, and brighter cells are more probable" id="glcmCanvas" width="32" height="32"></canvas></div>
+          </div>
+          <p style="font-size:.78rem;color:var(--muted);margin-top:8px">The heatmap is the average of the four directions. Rows are gray level i and columns are gray level j, from 1 at the top left to 32 at the bottom right. Brighter cells are more probable. “Uniform” lights a single cell at the top left. Checkerboards and stripes have only two gray levels, so only the four corners light up.</p>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px">25 GLCM features (IBSI name, PyRadiomics name below)</label>
+          <div class="feat-panel" id="featPanel"></div>
+          <div class="note" style="margin-top:12px">64×64 pixels, \(N_g=32\) gray levels, averaged over four directions. Each bar shows where the value falls between the lowest and highest of the seven patterns.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">How it works</div>
+    <h2>How to build a GLCM, step by step</h2>
+    <div class="card">
+      <p>A GLCM is a table of counts: how many times does gray level \(j\) appear next to gray level \(i\)?</p>
+      <ol class="mat-steps">
+        <li>Choose a direction (for example, one pixel to the right) and a distance (here, 1 pixel).</li>
+        <li>For every pair of neighbors, read the two gray levels \((i,j)\) and add 1 to that cell.</li>
+        <li><strong>Make the matrix symmetric</strong>: count each pair both ways, so “2 next to 1” also counts as “1 next to 2”. Then <strong>divide by the total</strong> so that all the cells add up to 1. This gives <span class="nw">\(p_{ij}\).</span></li>
+        <li>Repeat for 0°, 45°, 90° and 135°, calculate the features from each matrix, and <strong>average</strong> them (IBSI “2D, averaged”).</li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">The example below is a <strong>4×4 image with three gray levels</strong>, counting pairs to the right, before step 3. Flat areas add to the <strong>diagonal</strong>. Edges between gray levels add to cells <strong>off the diagonal</strong>.</p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell">1</td><td class="gcell hl">1</td><td class="gcell hl" style="background:#e9d5ff">2</td><td class="gcell" style="background:#e9d5ff">2</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell">1</td><td class="gcell" style="background:#e9d5ff">2</td><td class="gcell" style="background:#e9d5ff">2</td></tr>
+            <tr><td class="gcell" style="background:#e9d5ff">2</td><td class="gcell" style="background:#e9d5ff">2</td><td class="gcell" style="background:#c084fc">3</td><td class="gcell" style="background:#c084fc">3</td></tr>
+            <tr><td class="gcell" style="background:#e9d5ff">2</td><td class="gcell" style="background:#e9d5ff">2</td><td class="gcell" style="background:#c084fc">3</td><td class="gcell" style="background:#c084fc">3</td></tr>
+          </table>
+          <figcaption>1. Image (gray levels)<br>Outlined: a 2 to the right of a 1</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th></th><th>j=1</th><th>j=2</th><th>j=3</th></tr>
+            <tr><th>i=1</th><td class="mcell pos">2</td><td class="mcell hl">2</td><td class="mcell">0</td></tr>
+            <tr><th>i=2</th><td class="mcell">0</td><td class="mcell pos">4</td><td class="mcell">2</td></tr>
+            <tr><th>i=3</th><td class="mcell">0</td><td class="mcell">0</td><td class="mcell pos">2</td></tr>
+          </table>
+          <figcaption>2. Counts of pairs to the right<br>Diagonal: equal neighbors</figcaption>
+        </figure>
+      </div>
+      <div class="legend-dots">
+        <span><i style="background:#fff"></i>Level 1</span><span><i style="background:#e9d5ff"></i>Level 2</span><span><i style="background:#c084fc"></i>Level 3</span>
+        <span><i style="background:var(--hl1);border-color:var(--fam)"></i>Example pair and its cell</span>
+      </div>
+      <h3>Worked example: calculate GLCM features by hand</h3>
+      <p>The matrix above holds 12 pairs. Making it symmetric counts each pair twice, so the total becomes 24. The diagonal cells (equal gray levels) now hold 4 + 8 + 4 = 16 of them. Four cells next to the diagonal (gray levels that differ by one) hold 2 each, which makes the other 8. That is all you need for these three features:</p>
+      <ul class="calc">
+        <li><a href="#contrast">Contrast</a> = 0² × 16/24 + 1² × 8/24 = <strong>0.333</strong> (the difference in each pair, squared and then averaged)</li>
+        <li><a href="#inverse-difference">Inverse difference (ID)</a> = 1 × 16/24 + (1/2) × 8/24 = <strong>0.833</strong> (an equal pair scores 1, a pair that differs by one level scores 1/2, and the scores are averaged)</li>
+        <li><a href="#angular-second-moment">Angular second moment (ASM)</a> = (4² + 8² + 4² + 2² × 4) / 24² = 112/576 = <strong>0.194</strong> (each cell divided by the total, squared, and then added up)</li>
+      </ul>
+      <p style="font-size:.86rem;color:var(--muted);margin-bottom:0">This covers the horizontal direction only. The full calculation repeats it for all four directions and averages the results.</p>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">Feature guide</div>
+    <h2>What each GLCM feature means</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>Each of the 25 features sums up the matrix \(p_{ij}\) in one number.</strong> In the cards, “neighbors” are two pixels that touch horizontally, vertically or diagonally. Each feature is calculated once per direction, and the four values are then averaged. Click a formula to copy its LaTeX.</p>
+    <div class="note" style="margin:0 0 14px">“High” and “Low” list examples of images that give a high or a low value. “Bright” and “dark” mean <strong>bright or dark compared with the rest of the region of interest (ROI)</strong>.<details class="more"><summary>Before you compare with PyRadiomics values</summary><p>The same formula gives different numbers under different settings. This page uses 2D matrices and 32 bins, calculates each slice separately and averages the results. PyRadiomics defaults to 3D and a bin width of 25. Even in 2D mode it pools all slices, so with two or more slices the values usually still differ.</p></details><details class="more"><summary>More about “bright” and “dark”</summary><p>The range from the minimum to the maximum of the ROI is split into 32 levels before anything is calculated. Making the whole image evenly brighter, or stretching its contrast evenly, therefore changes nothing. In a uniform image every pixel becomes level 1, the darkest level, so the table below treats it as a dark image.</p></details></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="joint-maximum"><div class="fc-header"><h3 class="fc-name">Joint maximum</h3><span class="fc-en">Also called: Maximum probability</span></div><div class="fc-body"><p>How strongly one pair of gray levels dominates the image. It is the largest probability in the matrix, so it can be at most 1.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The same pair appears again and again (uniform image, fine checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many different pairs appear (noise, gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_MaximumProbability</code></span><span>IBSI: GYBY</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \max_{i,j}\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column)</div><div class="fmore"><b>Details</b> A pair with two different gray levels is split between the cells \((i,j)\) and <span class="nw">\((j,i)\).</span> So even if every pair is bright-dark, the value is 0.5, not 1.</div></div></div></article>
+<article class="feat-card" id="joint-average"><div class="fc-header"><h3 class="fc-name">Joint average</h3></div><div class="fc-body"><p>The average brightness over all pairs of neighbors. A pixel counts once for every pair it belongs to, so the value can differ a little from the plain average of the region. It says almost nothing about texture.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Mostly bright pixels</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Mostly dark pixels</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_JointAverage</code></span><span>IBSI: 60VM</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column); <span class="nw">\(\mu\):</span> mean gray level</div></div></div></article>
+<article class="feat-card" id="joint-variance"><div class="fc-header"><h3 class="fc-name">Joint variance</h3><span class="fc-en">Also called: Sum of squares: variance</span></div><div class="fc-body"><p>How widely the gray levels are spread. It grows when many pixels are far from the mean gray level.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Pixels are either clearly bright or clearly dark (checkerboards, stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Most pixels have a similar gray level (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_SumSquares</code></span><span>IBSI: UR99</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \sum_i\sum_j (i-\mu)^2 p_{ij},\ \ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column); <span class="nw">\(\mu\):</span> mean gray level</div></div></div></article>
+<article class="feat-card" id="joint-entropy"><div class="fc-header"><h3 class="fc-name">Joint entropy</h3><span class="fc-en">Also called: Entropy</span></div><div class="fc-body"><p>How varied and unpredictable the pairs of neighbors are. It is not the same as the histogram Entropy, which looks at single voxels and ignores their neighbors.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many different pairs occur about equally often (noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>A few pairs account for almost everything (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_JointEntropy</code></span><span>IBSI: TU9B</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ -\sum_i\sum_j p_{ij}\log_2 p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column)</div><div class="fmore"><b>Details</b> The unit is bits. A fine checkerboard gives 1.</div></div></div></article>
+<article class="feat-card" id="difference-average"><div class="fc-header"><h3 class="fc-name">Difference average</h3></div><div class="fc-body"><p>The average difference in gray level between neighbors. Always equal to Dissimilarity.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Neighbors differ a lot (fine checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Neighbors are similar (uniform = 0, smooth gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_DifferenceAverage</code></span><span>IBSI: TF7R</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{DA}=\sum_{k} k\,p_{i-j}(k) \]<div class="fdesc"><span class="nw">\(p_{i-j}(k)\):</span> probability that two neighbors differ by \(k\) gray levels</div></div></div></article>
+<article class="feat-card" id="difference-variance"><div class="fc-header"><h3 class="fc-name">Difference variance</h3></div><div class="fc-body"><p>How much the difference between neighbors changes from place to place.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>No difference in some places, a big jump in others (coarse checkerboard, stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The difference is about the same everywhere (uniform = 0, gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_DifferenceVariance</code></span><span>IBSI: D3YU</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_{k}(k-\mathrm{DA})^2 p_{i-j}(k) \]<div class="fdesc"><span class="nw">\(p_{i-j}(k)\):</span> probability that two neighbors differ by \(k\) gray levels; <span class="nw">\(\mathrm{DA}\):</span> Difference average</div><div class="fmore"><b>Details</b> A fine checkerboard also gives 0. Every difference is 31 horizontally and vertically, and 0 along the diagonals, so within each direction the differences do not vary.</div></div></div></article>
+<article class="feat-card" id="difference-entropy"><div class="fc-header"><h3 class="fc-name">Difference entropy</h3></div><div class="fc-body"><p>How varied and unpredictable the differences between neighbors are.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Differences of many sizes occur (noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>One difference dominates (uniform = 0, fine checkerboard = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_DifferenceEntropy</code></span><span>IBSI: NTRS</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ -\sum_{k} p_{i-j}(k)\log_2 p_{i-j}(k) \]<div class="fdesc"><span class="nw">\(p_{i-j}(k)\):</span> probability that two neighbors differ by \(k\) gray levels</div></div></div></article>
+<article class="feat-card" id="sum-average"><div class="fc-header"><h3 class="fc-name">Sum average</h3></div><div class="fc-body"><p>The gray levels of two neighbors added together, then averaged over all pairs. It shows overall brightness and is always exactly twice Joint average.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Mostly bright pixels</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Mostly dark pixels</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_SumAverage</code></span><span>IBSI: ZGXS</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{SA}=\sum_{k} k\,p_{i+j}(k) \]<div class="fdesc"><span class="nw">\(p_{i+j}(k)\):</span> probability that the two gray levels add up to \(k\)</div></div></div></article>
+<article class="feat-card" id="sum-variance"><div class="fc-header"><h3 class="fc-name">Sum variance</h3></div><div class="fc-body"><p>How much the brightness varies from one pair of neighbors to another. The brightness of a pair is its two gray levels added together. Always equal to Cluster tendency.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright regions and dark regions are clearly separate (coarse checkerboard, stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (0), and images with mostly medium gray levels</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_ClusterTendency</code></span><span>IBSI: OEEB</span><span class="fc-pynote">glcm_SumVariance is deprecated and returns no value. Use glcm_ClusterTendency, which gives the same number.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_{k}(k-\mathrm{SA})^2 p_{i+j}(k) \]<div class="fdesc"><span class="nw">\(p_{i+j}(k)\):</span> probability that the two gray levels add up to <span class="nw">\(k\);</span> <span class="nw">\(\mathrm{SA}\):</span> Sum average</div><div class="fmore"><b>Details</b> A fine checkerboard does not score low, because pixels with the same gray level touch along the diagonals.</div></div></div></article>
+<article class="feat-card" id="sum-entropy"><div class="fc-header"><h3 class="fc-name">Sum entropy</h3></div><div class="fc-body"><p>How varied the brightness of the pairs of neighbors is. The brightness of a pair is its two gray levels added together.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many different sums occur (gradients, noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>A few sums dominate (uniform = 0, fine checkerboard = 0.5)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_SumEntropy</code></span><span>IBSI: P6QZ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ -\sum_{k} p_{i+j}(k)\log_2 p_{i+j}(k) \]<div class="fdesc"><span class="nw">\(p_{i+j}(k)\):</span> probability that the two gray levels add up to \(k\)</div></div></div></article>
+<article class="feat-card" id="angular-second-moment"><div class="fc-header"><h3 class="fc-name">Angular second moment (ASM)</h3><span class="fc-en">Also called: Energy, Joint energy, Uniformity</span></div><div class="fc-body"><p>How strongly a few pairs of gray levels dominate the image. PyRadiomics calls it JointEnergy. It is not the same as first-order Energy.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A few pairs dominate (uniform image, fine checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many different pairs appear (noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_JointEnergy</code></span><span>IBSI: 8ZQL</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_i\sum_j p_{ij}^2 \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column)</div><div class="fmore"><b>Details</b> It is the sum of the squared probabilities, with a maximum of 1. MATLAB calls it Energy.</div></div></div></article>
+<article class="feat-card" id="contrast"><div class="fc-header"><h3 class="fc-name">Contrast</h3><span class="fc-en">Also called: Inertia</span></div><div class="fc-body"><p>How much neighbors differ in gray level. The differences are squared before averaging, so large jumps count far more than small ones. It looks only at neighbors, so it is not the same as the contrast of an X-ray image.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Neighbors differ strongly (fine checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Neighbors are the same or similar (uniform = 0, gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Contrast</code></span><span>IBSI: ACUI</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_i\sum_j (i-j)^2 p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column)</div><div class="fmore"><b>Details</b> This page first stretches the range from the minimum to the maximum of the ROI over 32 levels, so even a faint pattern can give a high value.</div></div></div></article>
+<article class="feat-card" id="dissimilarity"><div class="fc-header"><h3 class="fc-name">Dissimilarity</h3></div><div class="fc-body"><p>The average difference in gray level between neighbors. Unlike Contrast, the differences are not squared. Always equal to Difference average.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Neighbors differ a lot (fine checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Neighbors are similar (uniform = 0, smooth gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_DifferenceAverage</code></span><span>IBSI: 8S9J</span><span class="fc-pynote">glcm_Dissimilarity is deprecated and returns no value. Use glcm_DifferenceAverage, which gives the same number.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \sum_i\sum_j |i-j|\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column)</div></div></div></article>
+<article class="feat-card" id="inverse-difference"><div class="fc-header"><h3 class="fc-name">Inverse difference (ID)</h3><span class="fc-en">Also called: Homogeneity (MATLAB), Homogeneity 1</span></div><div class="fc-body"><p>How alike neighbors are. The more neighbors with the same or similar gray levels, the higher the value (maximum 1).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many neighbors share the same gray level (uniform = 1, coarse checkerboard, stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Most neighbors differ by several gray levels (noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Id</code></span><span>IBSI: IB1Z</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_i\sum_j \dfrac{p_{ij}}{1+|i-j|} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column)</div><div class="fmore"><b>Details</b> It is the average of the weight \(1/(1+|i-j|)\) over all pairs. The weight is 1 for equal gray levels, 1/2 for a difference of one level and 1/3 for two levels.</div></div></div></article>
+<article class="feat-card" id="normalised-inverse-difference"><div class="fc-header"><h3 class="fc-name">Normalised inverse difference (IDN)</h3><span class="fc-en">Also called: Inverse difference normalized</span></div><div class="fc-body"><p>How alike neighbors are, from about 0.5 to 1. Unlike ID, each difference is first divided by the number of gray levels.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Differences between neighbors are small (uniform = 1, gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Differences between neighbors are large (fine checkerboard)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Idn</code></span><span>IBSI: NDRX</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_i\sum_j \dfrac{p_{ij}}{1+|i-j|/N_g} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column); <span class="nw">\(N_g\):</span> number of gray levels</div><div class="fmore"><b>Details</b> Images can rank differently than they do with ID. In the table below, ID is lowest for high noise, but this feature is lowest for the fine checkerboard.</div></div></div></article>
+<article class="feat-card" id="inverse-difference-moment"><div class="fc-header"><h3 class="fc-name">Inverse difference moment (IDM)</h3><span class="fc-en">Also called: Homogeneity (scikit-image), Homogeneity 2</span></div><div class="fc-body"><p>How alike neighbors are (maximum 1). It works like ID, but pairs with a large difference count even less.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many neighbors share the same gray level (uniform = 1, coarse checkerboard, stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Most neighbors differ by several gray levels (noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Idm</code></span><span>IBSI: WF0Z</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_i\sum_j \dfrac{p_{ij}}{1+(i-j)^2} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column)</div><div class="fmore"><b>Details</b> It is the average of the weight \(1/(1+(i-j)^2)\) over all pairs. The weight is 1 for equal gray levels, 1/2 for a difference of one level and 1/5 for two levels.</div></div></div></article>
+<article class="feat-card" id="normalised-inverse-difference-moment"><div class="fc-header"><h3 class="fc-name">Normalised inverse difference moment (IDMN)</h3><span class="fc-en">Also called: Inverse difference moment normalized</span></div><div class="fc-body"><p>How alike neighbors are, from about 0.5 to 1. Unlike IDM, each difference is first divided by the number of gray levels.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Differences between neighbors are small (uniform = 1, gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Differences between neighbors are large (fine checkerboard)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Idmn</code></span><span>IBSI: 1QCO</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \sum_i\sum_j \dfrac{p_{ij}}{1+(i-j)^2/N_g^2} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column); <span class="nw">\(N_g\):</span> number of gray levels</div></div></div></article>
+<article class="feat-card" id="inverse-variance"><div class="fc-header"><h3 class="fc-name">Inverse variance</h3></div><div class="fc-body"><p>How many neighbors differ by just a little. Neighbors with the same gray level are not counted.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many neighbors differ by only one or two levels (gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Neighbors are either the same or far apart (uniform = 0, checkerboards, stripes)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_InverseVariance</code></span><span>IBSI: E8JP</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_{i\neq j} \dfrac{p_{ij}}{(i-j)^2} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column)</div><div class="fmore"><b>Details</b> Despite its name, it is not 1 divided by the variance. A very gentle gradient scores lower, because most neighbors then share the same gray level.</div></div></div></article>
+<article class="feat-card" id="correlation"><div class="fc-header"><h3 class="fc-name">Correlation</h3></div><div class="fc-body"><p>How closely the gray levels of neighbors go together, from −1 to 1. It is close to 1 when bright pixels sit next to bright ones and dark next to dark.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Smooth changes or large regions (gradient, stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Neighbors are unrelated (about 0 for noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Correlation</code></span><span>IBSI: NI2N</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{\sigma^2}\Big(\sum_i\sum_j i\,j\,p_{ij}-\mu^2\Big),\ \ \mu=\sum_i\sum_j i\,p_{ij},\ \sigma^2=\sum_i\sum_j (i-\mu)^2 p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column); <span class="nw">\(\mu\),</span> <span class="nw">\(\sigma\):</span> mean and standard deviation of the gray levels</div><div class="fmore"><b>Details</b> It is negative in directions where bright and dark alternate. A fine checkerboard gives −1 horizontally and vertically and 1 along the diagonals, so the average is 0. The value cannot be calculated for a uniform image: this page and PyRadiomics return 1, while MATLAB returns NaN.</div></div></div></article>
+<article class="feat-card" id="autocorrelation"><div class="fc-header"><h3 class="fc-name">Autocorrelation</h3></div><div class="fc-body"><p>High when there are many bright pixels and they sit next to each other. It is not the autocorrelation used in signal processing.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many bright pixels, grouped together (stripes, coarse checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Mostly dark pixels</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Autocorrelation</code></span><span>IBSI: QWB0</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_i\sum_j i\,j\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column)</div><div class="fmore"><b>Details</b> It is the average of the product \(i\times j\) over all pairs. In each direction it equals the square of the mean gray level plus the covariance between neighbors.</div></div></div></article>
+<article class="feat-card" id="cluster-tendency"><div class="fc-header"><h3 class="fc-name">Cluster tendency</h3></div><div class="fc-body"><p>High when bright pixels sit next to bright ones and dark pixels next to dark ones. Always equal to Sum variance.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright regions and dark regions are clearly separate (coarse checkerboard, stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (0), and images with mostly medium gray levels</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_ClusterTendency</code></span><span>IBSI: DG8W</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_i\sum_j (i+j-2\mu)^2 p_{ij},\ \ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column); <span class="nw">\(\mu\):</span> mean gray level</div><div class="fmore"><b>Details</b> It is the average of <span class="nw">\((i+j-2\mu)^2\).</span> A fine checkerboard does not score low, because pixels with the same gray level touch along the diagonals.</div></div></div></article>
+<article class="feat-card" id="cluster-shade"><div class="fc-header"><h3 class="fc-name">Cluster shade</h3></div><div class="fc-body"><p>Positive when a dark image has a few bright spots, and negative when a bright image has a few dark spots. About 0 when bright and dark are balanced.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Positive: a few bright spots on a dark background</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Negative: a few dark spots on a bright background</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_ClusterShade</code></span><span>IBSI: 7NFM</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_i\sum_j (i+j-2\mu)^3 p_{ij},\ \ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column); <span class="nw">\(\mu\):</span> mean gray level</div><div class="fmore"><b>Details</b> It is the average of <span class="nw">\((i+j-2\mu)^3\).</span> It is not divided by the variance, so its size also depends on the spread of the gray levels after binning. “Stripes” is negative because it has slightly more bright rows than dark ones.</div></div></div></article>
+<article class="feat-card" id="cluster-prominence"><div class="fc-header"><h3 class="fc-name">Cluster prominence</h3></div><div class="fc-body"><p>High when bright pixels sit next to bright ones and dark next to dark. It gives more weight than Cluster tendency to very bright and very dark regions.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Large regions that are clearly bright or clearly dark (coarse checkerboard, stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (0), and images with mostly medium gray levels</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_ClusterProminence</code></span><span>IBSI: AE86</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_i\sum_j (i+j-2\mu)^4 p_{ij},\ \ \mu=\sum_i\sum_j i\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> normalized co-occurrence probability; <span class="nw">\(i\),</span> <span class="nw">\(j\):</span> gray levels (row, column); <span class="nw">\(\mu\):</span> mean gray level</div><div class="fmore"><b>Details</b> It is the average of <span class="nw">\((i+j-2\mu)^4\).</span> It is not divided by the variance, so the same pattern gives a larger value when its gray levels after binning are spread more widely. In a bright-dark pair the two deviations partly cancel, so such pairs count less.</div></div></div></article>
+<article class="feat-card" id="information-correlation-1"><div class="fc-header"><h3 class="fc-name">Information correlation 1 (IMC1)</h3><span class="fc-en">Also called: Informational measure of correlation 1</span></div><div class="fc-body"><p>How well you can predict a gray level from its neighbor. It runs from −1 (fully predictable) to 0 (not predictable at all). In a small ROI, even noise can move clearly away from 0.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Close to 0: neighbors are unrelated (noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Close to −1: neighbors are strongly related (fine checkerboard, gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Imc1</code></span><span>IBSI: R8DG</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{\mathrm{HXY}-\mathrm{HXY1}}{\max(\mathrm{HX},\mathrm{HY})} \]<div class="fdesc"><span class="nw">\(\mathrm{HXY}\):</span> joint entropy <span class="nw">\(-\sum p_{ij}\log_2 p_{ij}\);</span> <span class="nw">\(\mathrm{HX},\mathrm{HY}\):</span> entropies of the marginals <span class="nw">\(p_i\),</span> <span class="nw">\(p_j\);</span> <span class="nw">\(\mathrm{HXY1}\):</span> \(-\sum p_{ij}\log_2(p_i\,p_j)\)</div><div class="fmore"><b>Details</b> It is the information shared by neighbors (mutual information) divided by the entropy, with a minus sign. Noise in a small ROI moves away from 0 because of chance patterns. A uniform image is set to 0 by convention.</div></div></div></article>
+<article class="feat-card" id="information-correlation-2"><div class="fc-header"><h3 class="fc-name">Information correlation 2 (IMC2)</h3><span class="fc-en">Also called: Informational measure of correlation 2</span></div><div class="fc-body"><p>How well you can predict a gray level from its neighbor, from 0 to just under 1. In a small ROI, even noise gives a high value.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Gray levels can be predicted from their neighbors (gradient, fine checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (0), and noise in large images</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glcm_Imc2</code></span><span>IBSI: JN9H</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sqrt{1-e^{-2(\mathrm{HXY2}-\mathrm{HXY})}} \]<div class="fdesc"><span class="nw">\(\mathrm{HXY}\):</span> joint entropy <span class="nw">\(-\sum p_{ij}\log_2 p_{ij}\);</span> <span class="nw">\(\mathrm{HXY2}\):</span> <span class="nw">\(-\sum p_i\,p_j\log_2(p_i\,p_j)\),</span> the joint entropy if neighbors were independent</div><div class="fmore"><b>Details</b> Like IMC1, it is based on the information shared by neighbors (mutual information). Even the 64×64 noise images on this page give about 0.4, not 0.</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="names">
+    <div class="section-label">Names by software</div>
+    <h2>GLCM homogeneity and energy: same name, different formulas</h2>
+    <div class="card">
+      <p>The same name can stand for different formulas in different software. When you compare published values or report your own, check the formula as well as the name.</p>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th>Formula</th><th>IBSI (this page)</th><th>PyRadiomics</th><th>MATLAB<br><small>graycoprops</small></th><th>scikit-image<br><small>graycoprops</small></th></tr></thead>
+        <tbody>
+          <tr><th>\(\sum p_{ij}^2\)</th><td><a href="#angular-second-moment">Angular second moment</a></td><td>JointEnergy</td><td><strong>Energy</strong></td><td>ASM</td></tr>
+          <tr><th>\(\sqrt{\sum p_{ij}^2}\)</th><td>none</td><td>none</td><td>none</td><td><strong>energy</strong></td></tr>
+          <tr><th>\(\sum \dfrac{p_{ij}}{1+|i-j|}\)</th><td><a href="#inverse-difference">Inverse difference</a></td><td>Id<br><small>(formerly Homogeneity1)</small></td><td><strong>Homogeneity</strong></td><td>none</td></tr>
+          <tr><th>\(\sum \dfrac{p_{ij}}{1+(i-j)^2}\)</th><td><a href="#inverse-difference-moment">Inverse difference moment</a></td><td>Idm<br><small>(formerly Homogeneity2)</small></td><td>none</td><td><strong>homogeneity</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Uniformity is a third name to watch.</strong> The MATLAB documentation also calls \(\sum p_{ij}^2\) “uniformity”. In PyRadiomics, <code>firstorder_Uniformity</code> is \(\sum p_g^2\) of the gray-level histogram, not of the GLCM (<a href="histogram.html#uniformity">histogram uniformity</a>). Homogeneity asks whether neighbors are alike. Uniformity asks whether a few values dominate.</p>
+      <p><strong>Symmetry also changes the result.</strong> By default, <code>graycomatrix</code> counts each pair in one direction only, in both MATLAB and scikit-image. To count pairs the way IBSI and PyRadiomics do, set <code>Symmetric</code> to true in MATLAB, or <code>symmetric=True</code> in scikit-image.</p><details class="more" style="margin:0 0 12px"><summary>An example, and other settings to match</summary><p>In the worked example above, counting one way gives an ASM of 0.222 instead of 0.194, while Contrast and ID stay the same. The gray levels and directions must match too: by default, MATLAB uses 8 levels and one direction.</p></details>
+      <div class="note" style="margin-bottom:0">PyRadiomics reports 24 GLCM features. It leaves out Sum variance and Dissimilarity, which duplicate other features, and adds the <strong>maximal correlation coefficient</strong> (<code>glcm_MCC</code>), which is not among the 25 IBSI features.</div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">Summary</div>
+    <h2>How the 25 GLCM features respond to seven image patterns</h2>
+    <div class="card">
+      <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin:12px 0 0"><strong>A longer bar means a higher value for that image.</strong> Compare bars within a row, because each row has its own scale. Tap a cell, or hover over it, to see the number.</p>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Previous and next pages"><a href="shape.html">← Step 3: Shape</a><a href="glrlm.html">Next: GLRLM (run length matrix) →</a></nav>
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual; PyRadiomics documentation; MATLAB and scikit-image documentation for graycomatrix and graycoprops"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script>
+const SIZE=64,NG=32;
+/* Restart the random numbers for every image, so the same pattern always gives the same image and values in the demo and in the table */
+let seed;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;}
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pat){seed=20260810;const n=SIZE,px=new Uint8Array(n*n);
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
+    switch(pat){case 'uniform':v=128;break;case 'low-noise':v=clamp(gauss(128,12));break;case 'high-noise':v=clamp(gauss(128,60));break;
+      case 'gradient':v=Math.round((col/(n-1))*255);break;case 'fine-checker':v=((row+col)%2===0)?230:25;break;
+      case 'coarse-checker':v=((Math.floor(row/8)+Math.floor(col/8))%2===0)?230:25;break;case 'stripes':v=(Math.floor(row/6)%2===0)?200:55;break;default:v=128;}
+    px[i]=v;}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+function avgGLCM(slice){const tot=new Float64Array(NG*NG);for(const[dy,dx]of IBSI.DIRS2D){const P=IBSI.glcmMatrix(slice,dy,dx,NG);let s=0;for(let k=0;k<P.length;k++)s+=P[k];if(s>0)for(let k=0;k<P.length;k++)tot[k]+=P[k]/s;}for(let k=0;k<tot.length;k++)tot[k]/=4;return tot;}
+/* The 25 IBSI features, in IBSI order. "en" is the key returned by ibsi_engine.js. */
+const EXPLAIN=[
+  {"en": "Joint maximum", "py": "MaximumProbability"},
+  {"en": "Joint average", "py": "JointAverage"},
+  {"en": "Joint variance", "py": "SumSquares"},
+  {"en": "Joint entropy", "py": "JointEntropy"},
+  {"en": "Difference average", "py": "DifferenceAverage"},
+  {"en": "Difference variance", "py": "DifferenceVariance"},
+  {"en": "Difference entropy", "py": "DifferenceEntropy"},
+  {"en": "Sum average", "py": "SumAverage"},
+  {"en": "Sum variance", "py": "ClusterTendency"},
+  {"en": "Sum entropy", "py": "SumEntropy"},
+  {"en": "Angular second moment", "py": "JointEnergy"},
+  {"en": "Contrast", "py": "Contrast"},
+  {"en": "Dissimilarity", "py": "DifferenceAverage"},
+  {"en": "Inverse difference", "py": "Id"},
+  {"en": "Normalised inverse difference", "py": "Idn"},
+  {"en": "Inverse difference moment", "py": "Idm"},
+  {"en": "Normalised inverse difference moment", "py": "Idmn"},
+  {"en": "Inverse variance", "py": "InverseVariance"},
+  {"en": "Correlation", "py": "Correlation"},
+  {"en": "Autocorrelation", "py": "Autocorrelation"},
+  {"en": "Cluster tendency", "py": "ClusterTendency"},
+  {"en": "Cluster shade", "py": "ClusterShade"},
+  {"en": "Cluster prominence", "py": "ClusterProminence"},
+  {"en": "Information correlation 1", "py": "Imc1"},
+  {"en": "Information correlation 2", "py": "Imc2"}
+];
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+let RANGES={};
+function drawImage(px){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function drawGLCM(mat){const c=document.getElementById('glcmCanvas');c.width=NG;c.height=NG;const ctx=c.getContext('2d');let mx=0;for(let k=0;k<mat.length;k++)if(mat[k]>mx)mx=mat[k];const img=ctx.createImageData(NG,NG);for(let k=0;k<NG*NG;k++){const v=Math.round((mat[k]/Math.max(mx,1e-9))*255);img.data[k*4]=Math.round(v*0.8+50);img.data[k*4+1]=Math.round(v*0.3);img.data[k*4+2]=Math.round(v*0.9+30);img.data[k*4+3]=255;}ctx.putImageData(img,0,0);}
+let currentPat='high-noise';
+function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.glcm2Daveraged([slice],NG);drawImage(px);drawGLCM(avgGLCM(slice));document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+const CMP_PATTERNS=[['Uniform','uniform'],['Low noise','low-noise'],['High noise','high-noise'],['Gradient','gradient'],['Fine checker','fine-checker'],['Coarse checker','coarse-checker'],['Stripes','stripes']];
+function buildCmpTable(){
+  const data=CMP_PATTERNS.map(([label,pat])=>IBSI.glcm2Daveraged([sliceOf(generatePixels(pat))],NG));
+  RANGES=computeRanges(data);
+  let h='<thead><tr><th>Feature</th>'+CMP_PATTERNS.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
+  h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
+}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
+</script>
+</body>
+</html>

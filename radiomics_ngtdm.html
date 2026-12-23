@@ -7,6 +7,9 @@
   <meta name="description" content="レディオミクス（ラジオミクス）のNGTDM（近傍グレートーン差分行列）テクスチャ特徴量5種（粗さ・コントラスト・複雑さなど）を合成画像で学べます。IBSIの定義式で解説。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/ngtdm.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/ngtdm.html">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html">
   <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics大全">
   <meta property="og:title" content="NGTDM特徴量とは？ 粗さ・複雑さなど5特徴量 | Radiomics大全">
@@ -16,8 +19,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html","@id":"https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html","isAccessibleForFree":true,"learningResourceType":"interactive simulation","name":"NGTDM（近傍グレートーン差分行列）特徴量","inLanguage":"ja","about":"Radiomics NGTDM (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全","url":"https://magome-laboratory.github.io/radiomics-site/"},"author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html","@id":"https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"NGTDM（近傍グレートーン差分行列）特徴量","inLanguage":"ja","about":"Radiomics NGTDM (IBSI)","isPartOf":{"@type":"WebSite","name":"Radiomics大全","url":"https://magome-laboratory.github.io/radiomics-site/"},"author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
@@ -27,7 +31,7 @@
   <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
   <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=13">
+  <link rel="stylesheet" href="assets.css?v=19">
   <style>
     :root{--fam:#9d174d;--fam-dark:#831843;--hero1:#831843;--hero2:#9d174d;--hero3:#db2777;--hero-span:#fbcfe8;
       --hl1:#fce7f3;--hl2:#fbcfe8;--hl-border:#9d174d;--hl-text:#831843;--cmp-even:#fdf2f8;--footer-bg:#831843;}
@@ -36,7 +40,7 @@
   </style>
 </head>
 <body>
-<div class="hero"><div class="hero-content">
+<div class="hero"><a class="lang-sw" href="en/ngtdm.html" hreflang="en" lang="en">English</a><div class="hero-content">
   <div class="hero-badge">テクスチャ解析 · Radiomics · IBSIの定義</div>
   <h1>NGTDM<br><span>近傍グレートーン差分<wbr>特徴量</span></h1>
   <p>Neighbourhood Grey Tone Difference Matrix から算出される <strong>IBSI 5特徴量</strong>（粗さ・複雑さなど）を、合成画像でリアルタイムに体験できます。</p>
@@ -53,9 +57,10 @@
     <div class="section-label">概要</div>
     <h2>NGTDM（近傍グレートーン差分行列）とは？</h2>
     <div class="card">
-      <p><strong>NGTDM</strong>は、各ボクセルの輝度と<strong>その近傍（縦・横・斜めに接するボクセル。Chebyshev距離 \(\delta=1\) といい、2Dでは8個）の平均輝度との差</strong>を、輝度レベルごとに集計したものです。輝度レベル \(i\) について、差の総和 \(s_i\)、該当ボクセル数 \(n_i\)、出現確率 \(p_i=n_i/N_{v,c}\)（\(N_{v,c}\) は近傍を1つ以上もつボクセルの総数。この実験台では全ボクセル数と同じ）を用いて5特徴量を定義します。IBSI <strong>NGTDM</strong> グループは<strong>5特徴量</strong>。</p>
-      <div class="highlight">「自分の輝度」と「周りの平均輝度」のズレ——これが NGTDM の核心。粗いテクスチャは差が小さく、細かく入り組んだテクスチャは差が大きくなります。</div>
-      <p style="margin-bottom:0">本ページは IBSI「2D」（スライス毎に算出して平均、近傍は面内8近傍）、離散化は固定ビン数（FBN：ROI内の最小値〜最大値を \(N_g=32\) 段階に等分）で固定。</p>
+      <p><strong>NGTDM</strong>（近傍グレートーン差分行列）は、<strong>各ボクセルの明るさが、まわり8個の平均とどれだけ違うか</strong>を調べ、明るさの段階ごとに合計した表です。この表から、IBSIの<strong>5特徴量</strong>を計算します。</p>
+      <div class="highlight">「自分の明るさ」と「まわりの平均」のズレを見るのが、NGTDM の考え方です。粗いテクスチャではズレが小さく、細かく入り組んだテクスチャではズレが大きくなります。</div>
+      <p style="margin-bottom:0">このページでは、明るさを32段階に分け、スライスごとに計算して平均します。</p>
+      <details class="more"><summary>記号と計算の設定をくわしく</summary><p>まわり（近傍）とは、縦・横・斜めに接するボクセルのことです（Chebyshev距離 \(\delta=1\)）。輝度レベル \(i\) について、差の総和を \(s_i\)、ボクセル数を \(n_i\)、出現確率を \(p_i=n_i/N_{v,c}\) と書きます。\(N_{v,c}\) は近傍を1つ以上もつボクセルの総数で、この実験台では全ボクセル数と同じです。</p><p>計算はIBSIの「2D」という方法で、同じスライスの中の8近傍だけを使います。離散化は固定ビン数（FBN）で、ROI内の最小値〜最大値を \(N_g=32\) 段階に等分します。</p></details>
     </div>
   </section>
 
@@ -80,7 +85,7 @@
       <div>
         <label style="display:block;margin-bottom:8px">IBSI NGTDM特徴量（5・2D）</label>
         <div class="feat-panel" id="featPanel" style="grid-template-columns:1fr"></div>
-        <div class="note" style="margin-top:12px">※ 64×64ボクセル・FBN \(N_g=32\)・面内8近傍（Chebyshev \(\delta=1\)）</div>
+        <div class="note" style="margin-top:12px">※ 64×64ボクセル・明るさ32段階・まわり8個の平均と比較。数値の「M」は100万</div>
       </div>
     </div></div>
   </section>
@@ -89,12 +94,12 @@
     <div class="section-label">仕組み</div>
     <h2>NGTDM（近傍との差）の作り方</h2>
     <div class="card">
-      <p>NGTDM は行×列の行列ではなく、<strong>各輝度レベル \(i\) ごとの「近傍との差の合計 \(s_i\)」</strong>を集めた表です。</p>
+      <p>NGTDM は、ほかの行列より単純です。輝度レベル \(i\) ごとに1行ずつの短い表で、中心になるのは<strong>「まわりの平均との差の合計 \(s_i\)」</strong>です。</p>
       <ol class="mat-steps">
         <li>各ボクセルについて、<strong>周囲8近傍の平均輝度 \(\bar A\)</strong> を求める（ROIの端では、ROI内にある近傍だけで平均する）。</li>
         <li>中心の輝度 \(i\) と近傍平均の差の絶対値 \(|i-\bar A|\) を計算する。</li>
-        <li>同じ輝度 \(i\) を持つ全ボクセルでこの差を合計 → \(s_i\)（個数 \(n_i\)、確率 \(p_i=n_i/N_{v,c}\)）。</li>
-        <li>\(s_i, p_i\) から5特徴量を計算（スライス毎に算出して平均, IBSI「2D」）。</li>
+        <li>同じ輝度 \(i\) を持つ全ボクセルでこの差を合計する → \(s_i\)。ボクセルの個数 \(n_i\) と、全体に占める割合 \(p_i\) も求める。</li>
+        <li>\(s_i\) と \(p_i\) から5特徴量を計算する。これをスライスごとに行い、最後に平均する。</li>
       </ol>
       <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">下は中心ボクセル（輝度2）の例。8近傍の平均は 1.75、差は \(|2-1.75|=0.25\)。これを全ボクセルで集計します。</p>
       <div class="matfig">
@@ -122,7 +127,7 @@
           <figcaption>③ 輝度ごとに差を集計<br>（この例は \(s_2\) に 0.25 を加算）</figcaption>
         </figure>
       </div>
-      <div class="note" style="margin-top:10px">粗いテクスチャは差 \(s_i\) が小さく、細かいテクスチャは差が大きくなります。輝度の分布が同じなら、細かいほど <strong>Coarseness</strong> は小さく、<strong>Busyness</strong> は大きくなります。</div>
+      <div class="note" style="margin-top:10px">粗いテクスチャは近傍平均との差 \(|i-\bar A|\) が小さく、細かいテクスチャは大きくなります。輝度の分布が同じなら、ふつうは細かいほど <strong>Coarseness</strong> は小さく、<strong>Busyness</strong> は大きくなります。</div>
       <h3>GLCM の Contrast とどう違う？</h3>
       <p style="margin-bottom:0"><a href="radiomics_glcm.html#contrast">GLCMの Contrast</a>は、隣の1ボクセルとの差を1組ずつ見ます。NGTDMは、まわり8ボクセルの<strong>平均</strong>との差を見ます。差を2乗しない点も、GLCMの Contrast と違います。NGTDMにも Contrast という名前の特徴量がありますが、式は別のものです。論文では「GLCMの Contrast」「NGTDMの Contrast」と、必ず行列の名前を付けて書いてください。</p>
     </div>
@@ -131,14 +136,14 @@
   <section id="feat">
     <div class="section-label">特徴量解説</div>
     <h2>5特徴量の意味</h2>
-    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>以下の5特徴量は、すべて上で作った近傍差テーブル（各輝度の \(s_i, n_i, p_i\)）から計算します</strong>（画像から直接ではなく、テーブルを1つの数値に要約したものです）。各特徴が<strong>どんな画像で大きく／小さくなるか</strong>を併記します。数式はクリックすると LaTeX をコピーできます。</p>
-    <div class="note" style="margin:0 0 14px">「大」「小」は、その特徴量が<strong>どんな画像で大きく／小さくなるか</strong>です。定義式が同じでも、設定が違えば値は変わります。本サイトは2D・ビン数32固定、PyRadiomicsの既定は3D・ビン幅25なので、比べるときは設定をそろえてください。</div>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>5つの特徴量は、どれも上で作った表（\(s_i\) と \(p_i\)）を1つの数値にまとめたものです。</strong>Coarseness・Busyness・Strength は、模様が同じでも<strong>ROIの広さだけで値が変わる</strong>ので、大きさの違うROIどうしを比べるときは注意してください（<a href="#diff">くわしく</a>）。数式はクリックすると LaTeX をコピーできます。</p>
+    <div class="note" style="margin:0 0 14px">「大」「小」は、<strong>どんな画像で値が大きく／小さくなるか</strong>の例です。<details class="more"><summary>PyRadiomicsの値と比べるときは</summary><p>同じ式でも、設定が違えば値は変わります。本サイトは2D（スライスごとに計算して平均）・32段階、PyRadiomicsの既定は3D・ビン幅25です。PyRadiomicsは2Dに設定しても全スライスをまとめて計算するため、スライスが2枚以上あると値はふつう一致しません。</p></details></div>
     <div class="feat-cards" id="explainCards"><!-- cards -->
-<article class="feat-card" id="coarseness"><div class="fc-header"><h3 class="fc-name">粗さ</h3><span class="fc-en">Coarseness</span></div><div class="fc-body"><p>テクスチャの粗さ。近傍との差 \(s_i\) が小さいほど大きくなります。\(s_i\) は合計なので、同じ模様でもROIが大きいほど値は小さくなります（大きさの違うROIどうしの比較に注意）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>なめらかな変化（グラデーション）。輝度の分布が同じなら、塊が大きいほど大きい（輝度レベルの種類が少ない画像では、塊が大きくても値は小さめ）。完全に均一な画像は分母が0になるため、上限値 10⁶ とする約束</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>細かく変化する（特に細チェッカー）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Coarseness</code></span><span>IBSI: QCDE</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{\sum_{i=1}^{N_g} p_i\,s_i} \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(N_g\)＝離散化レベル数、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div></div></div></article>
-<article class="feat-card" id="contrast"><div class="fc-header"><h3 class="fc-name">コントラスト</h3><span class="fc-en">Contrast</span></div><div class="fc-body"><p>輝度の開き × 局所変化の大きさ。使われている輝度レベルの数で割るため、少ないレベルで白黒がはっきりした画像ほど大きくなります（GLCM の Contrast とは別の式）。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>少数の輝度がはっきり分かれ、隣どうしで激しく変わる（細チェッカー）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣どうしの差が小さい（均一は0、グラデーションも小さい）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Contrast</code></span><span>IBSI: 65HE</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \Big(\dfrac{1}{N_{g,p}(N_{g,p}-1)}\sum_{i_1}\sum_{i_2} p_{i_1}p_{i_2}(i_1-i_2)^2\Big)\Big(\dfrac{1}{N_{v,c}}\sum_i s_i\Big) \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(N_{g,p}\)＝出現する輝度数、\(N_{v,c}\)＝近傍を1つ以上もつボクセルの数、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div></div></div></article>
-<article class="feat-card" id="busyness"><div class="fc-header"><h3 class="fc-name">せわしなさ</h3><span class="fc-en">Busyness</span></div><div class="fc-body"><p>隣どうしで輝度がどれだけせわしなく変わるか。使われている輝度レベルが少ない画像でも大きくなるので、輝度の分布が近い画像どうしで比べます。同じ模様でもROIが大きいほど大きくなります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>（輝度の分布が同じなら）細かく入り組んだ配置。白黒2値の細チェッカーで極端に大きい</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>なめらかな変化（グラデーション）。均一画像は慣例で0</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Busyness</code></span><span>IBSI: NQ30</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{\sum_i p_i s_i}{\sum_{i_1}\sum_{i_2}\left|i_1 p_{i_1}-i_2 p_{i_2}\right|},\qquad p_{i_1}\neq 0,\ p_{i_2}\neq 0 \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div></div></div></article>
-<article class="feat-card" id="complexity"><div class="fc-header"><h3 class="fc-name">複雑さ</h3><span class="fc-en">Complexity</span></div><div class="fc-body"><p>輝度の種類が多く、しかも隣どうしの変化が大きいほど大きくなります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>多様な輝度が入り混じり、隣どうしの変化が大きい（ノイズ）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一（0）、少数の輝度でできた大きな塊（粗いブロック）、なめらかな変化（グラデーション）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Complexity</code></span><span>IBSI: HDEZ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_{v,c}}\sum_{i_1}\sum_{i_2}|i_1-i_2|\dfrac{p_{i_1}s_{i_1}+p_{i_2}s_{i_2}}{p_{i_1}+p_{i_2}},\qquad p_{i_1}\neq 0,\ p_{i_2}\neq 0 \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(N_{v,c}\)＝近傍を1つ以上もつボクセルの数、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div></div></div></article>
-<article class="feat-card" id="strength"><div class="fc-header"><h3 class="fc-name">テクスチャの明瞭さ</h3><span class="fc-en">Strength</span></div><div class="fc-body"><p>テクスチャを作る塊の見分けやすさ。画像全体での輝度の開きが大きく、隣どうしの差 \(s_i\) が小さいほど大きくなります。同じ模様でもROIが大きいほど小さくなります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>隣どうしはなめらかなのに、全体では輝度差が大きい（グラデーション、コントラストの高い大きな塊）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣どうしで激しく変わり、塊が見えない（ノイズ・細チェッカー）。均一画像は慣例で0</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Strength</code></span><span>IBSI: 1X9X</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{\sum_{i_1}\sum_{i_2}(p_{i_1}+p_{i_2})(i_1-i_2)^2}{\sum_i s_i},\qquad p_{i_1}\neq 0,\ p_{i_2}\neq 0 \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div></div></div></article>
+<article class="feat-card" id="coarseness"><div class="fc-header"><h3 class="fc-name">粗さ</h3><span class="fc-en">Coarseness</span></div><div class="fc-body"><p>模様の粗さを表す値です。まわりの平均との明るさの差が小さいほど大きくなります。明るさの種類が少ない画像では、塊が大きくても小さめです。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>なめらかな変化（グラデーション）、均一（上限値の10⁶）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>明るさが細かく入れ替わる（細チェッカー）、またはROIが広い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Coarseness</code></span><span>IBSI: QCDE</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式と補足を見る</button><div class="formula-box">\[ \dfrac{1}{\sum_{i=1}^{N_g} p_i\,s_i} \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(N_g\)＝離散化レベル数、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div><div class="fmore"><b>補足</b> 明るさの分布が同じ画像どうしなら、ふつうは塊が大きいほど大きくなります。均一画像は、分母が0になって計算できないため、上限値 10⁶ とする約束です。</div></div></div></article>
+<article class="feat-card" id="contrast"><div class="fc-header"><h3 class="fc-name">コントラスト</h3><span class="fc-en">Contrast</span></div><div class="fc-body"><p>全体の明暗の差が大きく、隣どうしの明暗の差も大きいほど、大きくなる値です。GLCM の Contrast とは別の式です。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>白黒がはっきり分かれ、細かく入れ替わる（細チェッカー）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣どうしの差が小さい（均一は0、グラデーション）、または明るさの種類が多い（ノイズ）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Contrast</code></span><span>IBSI: 65HE</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式と補足を見る</button><div class="formula-box">\[ \Big(\dfrac{1}{N_{g,p}(N_{g,p}-1)}\sum_{i_1}\sum_{i_2} p_{i_1}p_{i_2}(i_1-i_2)^2\Big)\Big(\dfrac{1}{N_{v,c}}\sum_i s_i\Big) \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(N_{g,p}\)＝出現する輝度数、\(N_{v,c}\)＝近傍を1つ以上もつボクセルの数、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div><div class="fmore"><b>補足</b> 使われている明るさの種類の数で割るため、種類が少ない画像ほど大きくなります。ノイズは、隣どうしの差は大きいものの、種類が多いため小さめです。</div></div></div></article>
+<article class="feat-card" id="busyness"><div class="fc-header"><h3 class="fc-name">せわしなさ</h3><span class="fc-en">Busyness</span></div><div class="fc-body"><p>隣どうしの明るさが、どれだけせわしなく変わるかを表す値です。明るさの種類が少ないだけでも大きくなるので、明るさの分布が近い画像どうしで比べます。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>細かく入り組んだ模様（細チェッカーで極端に大きい）、またはROIが広い</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>なめらかな変化（グラデーション）、均一（0）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Busyness</code></span><span>IBSI: NQ30</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式と補足を見る</button><div class="formula-box">\[ \dfrac{\sum_i p_i s_i}{\sum_{i_1}\sum_{i_2}\left|i_1 p_{i_1}-i_2 p_{i_2}\right|},\qquad p_{i_1}\neq 0,\ p_{i_2}\neq 0 \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div><div class="fmore"><b>補足</b> 均一画像は0とする約束です。\(i\,p_i\) がどの輝度でもほぼ等しい特別な画像では、分母が0に近づき、値が極端に大きくなります。完全に等しいと計算できないため、「—」と表示します。</div></div></div></article>
+<article class="feat-card" id="complexity"><div class="fc-header"><h3 class="fc-name">複雑さ</h3><span class="fc-en">Complexity</span></div><div class="fc-body"><p>模様の複雑さを表す値です。明るさの種類が多く、隣どうしの変化も大きいほど大きくなります。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>多くの明るさが入り混じり、隣どうしの差も大きい（ノイズ）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>均一（0）、少ない種類の明るさでできた大きな塊（粗いブロック）</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Complexity</code></span><span>IBSI: HDEZ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式を見る</button><div class="formula-box">\[ \dfrac{1}{N_{v,c}}\sum_{i_1}\sum_{i_2}|i_1-i_2|\dfrac{p_{i_1}s_{i_1}+p_{i_2}s_{i_2}}{p_{i_1}+p_{i_2}},\qquad p_{i_1}\neq 0,\ p_{i_2}\neq 0 \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(N_{v,c}\)＝近傍を1つ以上もつボクセルの数、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div></div></div></article>
+<article class="feat-card" id="strength"><div class="fc-header"><h3 class="fc-name">テクスチャの明瞭さ</h3><span class="fc-en">Strength</span></div><div class="fc-body"><p>全体の明暗差は大きいのに、隣どうしはなめらかなほど大きくなる値です。明るさの種類が少ないと、塊がはっきりしていても小さめです。</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">大</span><span>隣どうしはなめらかで、全体の明暗差は大きい（グラデーション）</span></div><div class="bs-row"><span class="bs-tag bs-down">小</span><span>隣どうしで激しく変わる（細チェッカー、ノイズ）、均一（0）、またはROIが広い</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Strength</code></span><span>IBSI: 1X9X</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">数式と補足を見る</button><div class="formula-box">\[ \dfrac{\sum_{i_1}\sum_{i_2}(p_{i_1}+p_{i_2})(i_1-i_2)^2}{\sum_i s_i},\qquad p_{i_1}\neq 0,\ p_{i_2}\neq 0 \]<div class="fdesc">\(s_i\)＝輝度 i の近傍差の合計、\(p_i\)＝輝度 i の出現確率、\(i\)＝輝度レベル（\(i_1\), \(i_2\) は2つの輝度）</div><div class="fmore"><b>補足</b> 均一画像は0とする約束です。</div></div></div></article>
 <!-- /cards --></div>
   </section>
 
@@ -146,8 +151,8 @@
     <div class="section-label">読むときの注意</div>
     <h2>NGTDM の値は ROI の大きさで変わる</h2>
     <div class="card">
-      <p>Coarseness・Busyness・Strength は、模様がまったく同じでも<strong>ROIが大きいだけで値が変わります</strong>。輝度ごとの差 \(s_i\) を平均せずに合計しているためです。ROIが大きいほど Coarseness と Strength は小さく、Busyness は大きくなります。</p>
-      <p>大きさの違う腫瘍を比べて「粗さが違う」と結論する前に、体積との相関を確かめてください。</p>
+      <p>Coarseness・Busyness・Strength は、模様がまったく同じでも、<strong>1枚のスライスの中でROIが広いだけで値が変わります</strong>。ROIが広いほど Coarseness と Strength は小さく、Busyness は大きくなります。</p>
+      <p>大きさの違う腫瘍を比べて「粗さが違う」と結論する前に、体積との相関を確かめてください。</p><details class="more" style="margin:0 0 12px"><summary>値が変わる理由</summary><p>輝度ごとの差 \(s_i\) を、平均せずに合計しているためです。ROIが広いほど、足す数が増えます。なお、このサイトはスライスごとに計算して平均するので、同じスライスを重ねて枚数を増やしただけなら、値は変わりません。</p></details>
       <p style="margin-bottom:0"><strong>LIFExをお使いの方へ：</strong>LIFExでは版によって、Coarseness・Contrast・Busyness が「NGLDM」という名前で表示されます。IBSIの分類では、この3つはこのページのNGTDMです。</p>
     </div>
   </section>
@@ -156,21 +161,21 @@
     <div class="section-label">まとめ</div>
     <h2>画像パターン × 全5特徴量 比較表</h2>
     <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
-      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">各プリセット画像で<strong>全5特徴量をライブ算出</strong>し（2D, \(N_g=32\)）、各行＝特徴量ごとにパターン間で相対比較し、<strong>バーの長さと色</strong>で大小を表示しています（各行の最大・最小を明示）（数値はセルをタップ、またはマウスを乗せると表示）。低ノイズ・高ノイズの列は、乱数で作った画像4枚の平均です。実験台ではボタンを押すたびに新しいノイズ画像を作るので、値は少し違います。均一画像で Coarseness が最大、細かいテクスチャで Busyness が大きくなります。 均一画像の Coarseness は、計算上の上限値（10⁶。実験台では 1.00M と表示）です。この値と、細チェッカーの Busyness が桁違いに大きいため、この2行ではほかの画像のバーがどれも同じ短さに見えます。違いは数値で比べてください。Coarseness と Busyness は、使われる輝度レベルの数にも左右されます。5レベルしかない粗いブロックは、ノイズと比べて Coarseness が同じくらい小さく、Busyness は大きくなります。</p></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px"><strong>バーが長いほど、その画像で値が大きい</strong>ことを示します（1行ごとの比較）。セルをタップするか、マウスを乗せると数値が出ます。Coarseness は均一画像の、Contrast と Busyness は細チェッカーの値だけが桁違いに大きいため、ほかの画像のバーはどれも短く見えます。違いは数値で比べてください。</p></div>
   </section>
-  <nav aria-label="前後のページ"><a href="radiomics_gldzm.html">← GLDZM（距離ゾーン行列）</a><a href="radiomics_ngldm.html">次は NGLDM（近傍依存行列） →</a></nav>
+  <nav class="pager" aria-label="前後のページ"><a href="radiomics_gldzm.html">← GLDZM（距離ゾーン行列）</a><a href="radiomics_ngldm.html">次は NGLDM（近傍依存行列） →</a></nav>
 </main>
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
-<script src="ibsi_engine.js?v=13"></script>
-<script src="site.js?v=13"></script>
+<script src="ibsi_engine.js?v=16"></script>
+<script src="site.js?v=19"></script>
 <script>
 const SIZE=64,NG=32;
-/* 読み込むたびに値が変わらないよう、乱数の種を固定する */
-const rnd=(()=>{let s=20260810;return()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();
+/* 画像を作るたびに乱数を同じ種から始める。同じパターンなら、実験台でも比較表でも同じ画像・同じ値になる */
+let seed;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;}
 function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
-function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n);
+function generatePixels(pat){seed=20260810;const n=SIZE,px=new Uint8Array(n*n);
   for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
     switch(pat){case 'uniform':v=128;break;case 'low-noise':v=clamp(gauss(128,12));break;case 'high-noise':v=clamp(gauss(128,60));break;
       case 'coarse':v=((Math.floor(row/16)*4+Math.floor(col/16))%5)*50+15;break;
@@ -186,13 +191,13 @@ const EXPLAIN=[
   {"ab": "Complexity", "jp": "複雑さ", "en": "Complexity"},
   {"ab": "Strength", "jp": "テクスチャの明瞭さ", "en": "Strength"}
 ];
-function fmt(v){if(v===undefined||v===null||isNaN(v))return '—';const a=Math.abs(v);if(a!==0&&a<1e-3)return v.toExponential(2);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
 let RANGES={};
 function drawImage(px){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
 let currentPat='high-noise';
-function updateDisplay(){const px=generatePixels(currentPat);const f=IBSI.ngtdm2D([sliceOf(px)],NG);drawImage(px);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+function updateDisplay(){const px=generatePixels(currentPat);const f=IBSI.ngtdm2D([sliceOf(px)],NG);drawImage(px);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES,currentPat==='uniform'?{'Coarseness':'分母が0のときの約束値（棒の目盛りの対象外）'}:null);}
 const CMP=[['均一','uniform'],['低ノイズ','low-noise'],['高ノイズ','high-noise'],['粗ブロック','coarse'],['細チェッカー','fine-checker'],['グラデーション','gradient']];
-function buildCmpTable(){const data=CMP.map(([l,p])=>{const acc={};const R=(p.includes('noise'))?4:1;for(let r=0;r<R;r++){const f=IBSI.ngtdm2D([sliceOf(generatePixels(p))],NG);for(const e of EXPLAIN)acc[e.en]=(acc[e.en]||0)+f[e.en]/R;}return acc;});RANGES=computeRanges(data);{const c=data.slice(1).map(d=>d['Coarseness']);RANGES['Coarseness']={min:Math.min(...c),max:Math.max(...c)};}/* 均一画像の約束値 10⁶ はバーの目盛りから除く */let h='<thead><tr><th>特徴量</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});}
+function buildCmpTable(){const data=CMP.map(([l,p])=>IBSI.ngtdm2D([sliceOf(generatePixels(p))],NG));RANGES=computeRanges(data);{const c=data.slice(1).map(d=>d['Coarseness']);RANGES['Coarseness']={min:Math.min(...c),max:Math.max(...c)};}/* 均一画像の約束値 10⁶ はバーの目盛りから除く */let h='<thead><tr><th>特徴量</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});}
 document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
 buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
 </script>

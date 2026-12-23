@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ===== SEO ===== -->
+  <title>Radiomics Decoded: Learn 172 Radiomics Features Interactively</title>
+  <meta name="description" content="Learn 172 radiomics features by changing synthetic images. Free explanations of GLCM, GLSZM and more, PyRadiomics names and a beginner’s introduction.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="Radiomics Decoded: Learn 172 Radiomics Features Interactively">
+  <meta property="og:description" content="Move a slider, watch the numbers change, and learn what 172 radiomics features mean. Includes PyRadiomics names. By Magome Laboratory, Komazawa University.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Radiomics Decoded: Learn 172 Radiomics Features Interactively">
+  <meta name="twitter:description" content="Move a slider, watch the numbers change, and learn what 172 radiomics features mean. By Magome Laboratory, Komazawa University.">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"Radiomics Decoded",
+    "url":"https://magome-laboratory.github.io/radiomics-site/en/",
+    "@id":"https://magome-laboratory.github.io/radiomics-site/en/",
+    "inLanguage":"en",
+    "license":"https://creativecommons.org/licenses/by/4.0/",
+    "description":"An educational site for learning radiomics features by changing synthetic images",
+    "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"},
+    "about":["Radiomics","Medical imaging","Texture analysis","IBSI"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{
+      --fam:#4338ca;--fam-dark:#312e81;
+      --hero1:#0d3d6e;--hero2:#6d28d9;--hero3:#0891b2;--hero-span:#a5f3fc;
+      --hl1:#eef2ff;--hl2:#e0e7ff;--hl-border:#4338ca;--hl-text:#312e81;
+      --cmp-even:#f5f3ff;--footer-bg:#1e1b4b;
+    }
+    .hero h1{font-size:clamp(2.2rem,7vw,4rem);letter-spacing:.02em}
+    .hero .lead{font-size:clamp(1rem,2.3vw,1.3rem);margin-top:6px}
+    .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+    .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 22px;min-width:120px}
+    .stat .n{font-size:1.8rem;font-weight:800;color:#fff}
+    .stat .l{font-size:.78rem;color:rgba(255,255,255,.94)}
+    .cta-ghost{display:inline-block;margin:26px 0 0 12px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);font-weight:700;padding:10px 24px;border-radius:30px;text-decoration:none;transition:background .15s}
+    .cta-ghost:hover{background:rgba(255,255,255,.15)}
+    /* The stat cards are links, so set white here; the default link color would make .l hard to read */
+    a.stat{text-decoration:none;color:#fff}
+    a.stat:hover{background:rgba(255,255,255,.22)}
+    .route-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.88rem}
+    .route-strip b{color:var(--fam-dark)}
+    .route-strip a{font-weight:700;white-space:nowrap}
+    .route-strip .sep{color:var(--muted)}
+    .lookup{display:flex;gap:8px}.lookup input{flex:1;min-width:0;font-size:1rem;padding:11px 14px;border:2px solid var(--border);border-radius:10px}.lookup button{font-size:.95rem;font-weight:700;padding:0 20px;border:none;border-radius:10px;background:var(--fam);color:#fff;cursor:pointer}
+    .demo-slider{max-width:340px}.demo-slider span{font-size:.8rem;white-space:nowrap}
+    .fc-lv{font-size:.68rem;font-weight:800;color:#b45309;white-space:nowrap}
+    .workflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;counter-reset:step}
+    .wf-step{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 16px;position:relative}
+    .wf-step::before{counter-increment:step;content:counter(step);position:absolute;top:-12px;left:16px;width:26px;height:26px;border-radius:50%;background:var(--fam);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+    .wf-step h3{margin:6px 0 6px;color:var(--fam-dark);font-size:.98rem}
+    .wf-step p{font-size:.82rem;color:var(--muted)}
+    .wf-img{width:56px;height:56px;border-radius:8px;border:1px solid var(--border);image-rendering:pixelated;display:block;margin:4px 0 8px;background:#0d1117}
+    .families{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .fam-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--c);border-radius:12px;padding:16px 18px;transition:transform .15s,box-shadow .15s}
+    .fam-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.1)}
+    .fam-card .fc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+    .fam-card .fc-jp{font-weight:800;color:var(--fam-dark);font-size:1.02rem}
+    .fam-card .fc-cnt{font-size:.72rem;font-weight:800;color:var(--fam-dark);background:rgba(0,0,0,.07);border:1px solid var(--border);border-radius:20px;padding:2px 10px;white-space:nowrap}
+    .fam-card .fc-en{font-size:.74rem;color:var(--muted);margin-top:2px}
+    .fam-card .fc-desc{font-size:.82rem;color:var(--text);margin-top:8px}
+    .fam-card .fc-soon{font-size:.7rem;color:var(--muted);font-weight:700;margin-top:8px}
+    .fam-card.soon{opacity:.72}
+    .credit-card{background:linear-gradient(135deg,#eef2ff,#e0f2fe);border:1px solid #c7d2fe}
+  </style>
+</head>
+<body>
+
+<div class="hero"><a class="lang-sw" href="../" hreflang="ja" lang="ja">日本語</a>
+  <div class="hero-content">
+    <div class="hero-badge">Learn radiomics by trying it</div>
+    <h1>Radiomics <span>Decoded</span></h1>
+    <p class="lead">Radiomics features are numbers calculated from CT, MRI and PET images. Learn what they mean by changing synthetic images.</p>
+    <div class="stats">
+      <a class="stat" href="basics.html"><div class="n">About 20 min</div><div class="l">to read the introduction</div></a>
+      <a class="stat" href="features.html"><div class="n">172</div><div class="l">features in the list</div></a>
+      <a class="stat" href="verification.html"><div class="n">165</div><div class="l">match the international standard (IBSI) values</div></a>
+    </div>
+    <a class="cta" href="basics.html">New to radiomics? Read the introduction</a><a class="cta-ghost" href="features.html">Look up a PyRadiomics name</a>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="home"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+
+  <!-- Demo -->
+  <section id="try" style="margin-top:32px">
+    <div class="section-label">Try it</div>
+    <h2>Move the slider and watch the numbers</h2>
+    <div class="card">
+      <div class="demo-grid">
+        <div class="canvas-box"><label>Synthetic tumor image</label><canvas id="demoCanvas" width="64" height="64" role="img" aria-label="Synthetic tumor image. The slider changes how uneven the inside looks."></canvas></div>
+        <div>
+          <div class="noise-row demo-slider"><span>Less uneven</span><input type="range" id="hetSlider" min="0" max="100" value="55" aria-label="Unevenness inside the tumor"><span>More uneven</span></div>
+          <div class="demo-vals">
+            <div class="dv"><div class="l">Variety of brightness<br><a href="histogram.html#entropy">Entropy</a></div><div class="v" id="dvEnt">—</div></div>
+            <div class="dv"><div class="l">Difference between neighbors<br><a href="glcm.html#contrast">Contrast (GLCM)</a></div><div class="v" id="dvCon">—</div></div>
+          </div>
+          <p style="font-size:.9rem;margin:0">The unevenness in the image has become two numbers. Entropy is higher when many different brightness values appear about equally often. Contrast is higher when neighboring pixels differ more in brightness. Numbers like these, which describe an image, are called <strong>features</strong>. Using many features to study a disease is called <strong>radiomics</strong>.</p>
+          <p style="margin:10px 0 0"><a href="basics.html#demo"><strong>See how the two numbers differ when you rearrange the pixels →</strong></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookup -->
+  <section id="lookup">
+    <div class="section-label">Look it up</div>
+    <h2>Find out what a feature name means</h2>
+    <div class="card">
+      <form action="features.html" method="get" class="lookup" id="lookupForm"><input type="search" autocomplete="off" placeholder="e.g. original_glszm_SmallAreaEmphasis, entropy, GLCM" aria-label="Feature name"><button type="submit">Search</button></form>
+      <p style="font-size:.88rem;color:var(--muted);margin:10px 0 0">Use this box when you meet a feature name in a paper or in your own results. If you are new here, skip it and go on to “What is radiomics?” below. You can search by a column name from the output (CSV) of PyRadiomics, a free tool that calculates features. The standard (IBSI) name or an everyday word also works. Do not enter patient IDs, patient information or measured values. <a href="features.html">See the list of all 172 features →</a></p>
+    </div>
+  </section>
+
+  <!-- What is Radiomics -->
+  <section id="what">
+    <div class="section-label">The basics</div>
+    <h2>What is radiomics?</h2>
+    <div class="card">
+      <p>We usually look at medical images such as CT, MRI and PET to make a diagnosis. The same images can also be analyzed as numbers. <strong>Radiomics</strong> is a research field that calculates many <strong>features</strong> from images. It then studies how they relate to the nature of a tumor, the effect of treatment and the prognosis (how the disease is likely to develop). A feature sums up one property of an image in a single number. Examples are the mean CT value, the volume, and the difference in brightness between neighbors.</p>
+      <p>Imagine two tumors of the same size. One may be even inside, and the other uneven. One may have a smooth outline, and the other a spiky one. Studies have reported that such differences can be related to how malignant a tumor is and how it responds to treatment. However, these differences alone cannot decide the diagnosis or prognosis of an individual patient.</p>
+      <p style="margin-bottom:0">The <a href="basics.html"><strong>introduction to radiomics</strong></a> explains how the field began, the key studies, the limits and open problems, and how to start with free tools.</p>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="flow">
+    <div class="section-label">The big picture</div>
+    <h2>The radiomics workflow</h2>
+    <div class="card">
+      <div class="workflow">
+        <div class="wf-step"><h3>Image acquisition</h3><canvas class="wf-img" id="wf1" width="48" height="48"></canvas><p>Scan the tumor with CT, MRI or PET. The scan and reconstruction settings change the values, so it is important to keep them the same. An image is made of <strong>voxels</strong> (the smallest units, like pixels in 3D).</p></div>
+        <div class="wf-step"><h3>Segmentation (region of interest, ROI)</h3><canvas class="wf-img" id="wf2" width="48" height="48"></canvas><p>Draw around the area you want to study, such as a tumor. This is done by hand, or automatically with AI or other tools. The area is called the ROI (red line).</p></div>
+        <div class="wf-step"><h3>Preprocessing and discretization</h3><canvas class="wf-img" id="wf3" width="48" height="48"></canvas><p>Give all images the same voxel size and brightness scale. Then group the brightness into, for example, 32 gray levels (<strong>discretization</strong>). Image filters are sometimes used too (see “Advanced” below).</p></div>
+        <div class="wf-step"><h3>Feature extraction</h3><canvas class="wf-img" id="wf4" width="48" height="48"></canvas><p>Calculate hundreds of features that describe shape, brightness and texture. <strong>This step is the main topic of our site</strong>.</p></div>
+        <div class="wf-step"><h3>Model building</h3><canvas class="wf-img" id="wf5" width="48" height="48"></canvas><p>Link the features to clinical data with machine learning or statistics. Then study whether they help to predict the diagnosis, the prognosis or the effect of treatment.</p></div>
+      </div>
+      <div class="note" style="margin-top:18px">If every study calculates features in its own way, the results cannot be compared. An international project, the <strong>Image Biomarker Standardisation Initiative (IBSI)</strong>, therefore defined the features. It also published reference values, which you can use to check that your calculation is correct. Our <a href="verification.html">verification page</a> shows how the calculations on this site compare with these values.</div>
+    </div>
+
+    <details class="card" style="margin-top:18px">
+      <summary style="cursor:pointer;font-weight:800;color:var(--fam-dark);font-size:1.02rem">Advanced: preprocessing filters (LoG and wavelet). You can skip this at first</summary>
+      <p style="margin-top:14px">Features can be calculated from the original image, and also from <strong>“derived images”, which are made by applying a filter</strong>. A filter brings out coarse or fine structures that are hard to see in the original image. Here are two common ones.</p>
+      <div class="lab-grid">
+        <div class="note" style="margin:0">
+          <strong style="color:var(--fam-dark)">LoG filter (Laplacian of Gaussian)</strong><br>
+          This filter first blurs the image a little. It then picks out how much each point differs in brightness from its surroundings (the Laplacian, a second derivative). The result <strong>emphasizes edges and spots</strong>. The value σ (sigma) is the strength of the blur, and in real analyses it is given in mm. A small σ brings out fine texture. A large σ brings out coarse structures. Several images are made with different values of σ, and features are calculated from each of them.
+        </div>
+        <div class="note" style="margin:0">
+          <strong style="color:var(--fam-dark)">Wavelet transform</strong><br>
+          This splits the image into <strong>low frequencies (broad light and dark areas, L) and high frequencies (fine detail and edges, H)</strong>. In 2D, the vertical and the horizontal direction are each split into L and H. This gives four components, <strong>LL, LH, HL and HH</strong> (eight components in 3D). Features are calculated from each component, so you can study the texture by direction and by fineness.
+        </div>
+      </div>
+      <div class="canvases-row" style="justify-content:center;gap:20px;align-items:flex-start;margin-top:16px">
+        <div class="canvas-box"><label>Original image</label><canvas role="img" aria-label="Original image, before any filter" id="ppBase" width="64" height="64" style="width:104px;height:104px;border:1px solid var(--border);border-radius:8px;image-rendering:pixelated"></canvas></div>
+        <div class="canvas-box"><label>LoG filter (σ = 1.4)</label><canvas role="img" aria-label="Image after the LoG filter, with edges and spots emphasized" id="ppLoG" width="64" height="64" style="width:104px;height:104px;border:1px solid var(--border);border-radius:8px;image-rendering:pixelated"></canvas></div>
+        <div class="canvas-box"><label>Wavelet (4 components)</label><canvas role="img" aria-label="The four components after the wavelet transform" id="ppWav" width="64" height="64" style="width:104px;height:104px;border:1px solid var(--border);border-radius:8px;image-rendering:pixelated"></canvas></div>
+      </div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:6px;text-align:center">The filters applied to a synthetic image. LoG emphasizes the rims of the spots, where the brightness changes sharply. The wavelet picture has four parts. The top left (LL) shows the broad light and dark areas, and the other three show fine changes.</div>
+      <details class="more"><summary>How these pictures were made</summary><p>In the LoG picture, the sign is reversed so that places brighter than their surroundings look bright. The spots are large compared with σ, so their centers stay gray. In the wavelet picture, the three parts other than the top left are enhanced to make them easier to see. To keep the picture simple, we used a transform that shrinks the image. PyRadiomics and similar tools use one in which every component keeps the size of the original image.</p></details>
+      <div class="note" style="margin-top:12px">Both filters follow the same path: <strong>filter → derived image → feature extraction</strong>. The kinds of features are the same as the ones you learn on this site, such as first-order features and GLCM. The definitions of LoG, wavelet and other filters were also standardized in 2024, as chapter 2 of IBSI.</div>
+    </details>
+  </section>
+
+  <!-- Families -->
+  <section id="families">
+    <div class="section-label">Feature catalog</div>
+    <h2>11 groups, 172 features</h2>
+    <div class="route-strip"><b>Suggested order:</b><a href="basics.html">Introduction (What is radiomics?)</a><span class="sep">→</span><a href="first-order.html">Step 1: First-order</a><span class="sep">→</span><a href="histogram.html">Step 2: Histogram</a><span class="sep">→</span><a href="shape.html">Step 3: Shape</a><span class="sep">→</span><a href="glcm.html">Step 4: GLCM</a><span class="sep">→</span><span style="color:var(--muted)">The other matrix groups (GLRLM, GLSZM, GLDZM, NGTDM and NGLDM) are advanced. The numbers 1–11 on the cards below are the order in the IBSI manual, not the order to read them in.</span></div>
+    <div class="families">
+      <a class="fam-card" href="shape.html" style="--c:#c62828">
+        <div class="fc-top"><span class="fc-jp">1. Shape (morphology)</span><span class="fc-cnt">29</span></div>
+        <div class="fc-en">Morphological features · <span class="fc-lv">★★ Medium</span></div>
+        <div class="fc-desc">Measures the size and shape of the ROI, such as volume, surface area, roundness (sphericity) and elongation.</div>
+      </a>
+      <a class="fam-card" href="first-order.html#local" style="--c:#06b6d4">
+        <div class="fc-top"><span class="fc-jp">2. Local intensity</span><span class="fc-cnt">2</span></div>
+        <div class="fc-en">Local intensity features · <span class="fc-lv">★★ Easy</span></div>
+        <div class="fc-desc">How bright the brightest part of the ROI is. It does not rely on a single voxel. It takes an average that includes the surrounding voxels.</div>
+      </a>
+      <a class="fam-card" href="first-order.html" style="--c:#1a5fa8">
+        <div class="fc-top"><span class="fc-jp">3. First-order features</span><span class="fc-cnt">18</span></div>
+        <div class="fc-en">Intensity-based statistical features · <span class="fc-lv">★ Start here</span></div>
+        <div class="fc-desc">Statistics that sum up the brightness in the ROI, such as the mean, variance, maximum and minimum.</div>
+      </a>
+      <a class="fam-card" href="histogram.html" style="--c:#0e7490">
+        <div class="fc-top"><span class="fc-jp">4. Intensity histogram</span><span class="fc-cnt">23</span></div>
+        <div class="fc-en">Intensity histogram features · <span class="fc-lv">★★ Easy</span></div>
+        <div class="fc-desc">Groups the brightness into levels (discretization) and uses the number of voxels in each level. Entropy is one example.</div>
+      </a>
+      <a class="fam-card" href="histogram.html#ivh" style="--c:#0891b2">
+        <div class="fc-top"><span class="fc-jp">5. Intensity-volume histogram</span><span class="fc-cnt">5</span></div>
+        <div class="fc-en">Intensity-volume histogram features · <span class="fc-lv">★★ Easy</span></div>
+        <div class="fc-desc">Shows, for example, what percentage of the volume has at least a certain brightness. The idea is similar to the dose-volume histogram (DVH) in radiotherapy.</div>
+      </a>
+      <a class="fam-card" href="glcm.html" style="--c:#7b1fa2">
+        <div class="fc-top"><span class="fc-jp">6. GLCM (co-occurrence matrix)</span><span class="fc-cnt">25</span></div>
+        <div class="fc-en">Grey level co-occurrence matrix · <span class="fc-lv">★★★ Harder</span></div>
+        <div class="fc-desc">Counts which pairs of brightness values occur in neighboring voxels. Contrast is one example.</div>
+      </a>
+      <a class="fam-card" href="glrlm.html" style="--c:#2e7d32">
+        <div class="fc-top"><span class="fc-jp">7. GLRLM (run length matrix)</span><span class="fc-cnt">16</span></div>
+        <div class="fc-en">Grey level run length matrix · <span class="fc-lv">★★★ Advanced</span></div>
+        <div class="fc-desc">Counts the lengths of runs. A run is a straight line of voxels with the same brightness.</div>
+      </a>
+      <a class="fam-card" href="glszm.html" style="--c:#92400e">
+        <div class="fc-top"><span class="fc-jp">8. GLSZM (size zone matrix)</span><span class="fc-cnt">16</span></div>
+        <div class="fc-en">Grey level size zone matrix · <span class="fc-lv">★★★ Advanced</span></div>
+        <div class="fc-desc">Counts the sizes of zones. A zone is a connected patch with the same brightness.</div>
+      </a>
+      <a class="fam-card" href="gldzm.html" style="--c:#b45309">
+        <div class="fc-top"><span class="fc-jp">9. GLDZM (distance zone matrix)</span><span class="fc-cnt">16</span></div>
+        <div class="fc-en">Grey level distance zone matrix · <span class="fc-lv">★★★ Advanced</span></div>
+        <div class="fc-desc">Counts how far the zones are from the edge of the ROI.</div>
+      </a>
+      <a class="fam-card" href="ngtdm.html" style="--c:#9d174d">
+        <div class="fc-top"><span class="fc-jp">10. NGTDM (neighborhood gray tone difference matrix)</span><span class="fc-cnt">5</span></div>
+        <div class="fc-en">Neighbourhood grey tone difference matrix · <span class="fc-lv">★★★ Advanced</span></div>
+        <div class="fc-desc">Adds up how much each voxel differs from the average of its surroundings. Shows, for example, how coarse or complex the texture is.</div>
+      </a>
+      <a class="fam-card" href="ngldm.html" style="--c:#6d28d9">
+        <div class="fc-top"><span class="fc-jp">11. NGLDM (neighboring gray level dependence matrix)</span><span class="fc-cnt">17</span></div>
+        <div class="fc-en">Neighbouring grey level dependence matrix · <span class="fc-lv">★★★ Advanced</span></div>
+        <div class="fc-desc">Counts how many of the surrounding voxels have a similar brightness.</div>
+      </a>
+      <a class="fam-card" href="features.html" style="--c:#475569">
+        <div class="fc-top"><span class="fc-jp">See the full list</span><span class="fc-cnt">172</span></div>
+        <div class="fc-en">Features defined in the IBSI manual</div>
+        <div class="fc-desc">Find every feature in one table, with its name and the kind of image that makes it high. We have confirmed that 165 of them match the IBSI reference values.</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Coverage table -->
+  <section id="coverage">
+    <div class="section-label">Calculation settings</div>
+    <h2>How this site calculates the features</h2>
+    <p style="font-size:.85rem;color:var(--muted);margin:-8px 0 14px">This table is for readers who want to compare their own values with the values on this site. If you are new to radiomics, skip it and go to the <a href="basics.html">introduction</a>.</p>
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:800;color:var(--fam-dark);font-size:1.02rem">Open the table of calculation methods (advanced, for checking values)</summary>
+      <div class="cmp-wrap" style="margin-top:14px">
+      <table class="cmp-table" style="--fam:#4338ca">
+        <thead><tr><th>Group</th><th>Number of features</th><th>Aggregation<br>(this site)</th><th>Page</th></tr></thead>
+        <tbody>
+          <tr><td>Shape<span class="cmp-en">Morphological features</span></td><td>29</td><td>3D</td><td><a href="shape.html">Shape</a></td></tr>
+          <tr><td>Local intensity<span class="cmp-en">Local intensity features</span></td><td>2</td><td>2D approximation</td><td><a href="first-order.html#local">Local intensity</a></td></tr>
+          <tr><td>First-order<span class="cmp-en">Intensity-based statistics</span></td><td>18</td><td>—</td><td><a href="first-order.html">First-order</a></td></tr>
+          <tr><td>IH<span class="cmp-en">Intensity histogram</span></td><td>23</td><td>—</td><td><a href="histogram.html">Histogram</a></td></tr>
+          <tr><td>IVH<span class="cmp-en">Intensity-volume histogram</span></td><td>5</td><td>—</td><td><a href="histogram.html#ivh">IVH</a></td></tr>
+          <tr><td>GLCM<span class="cmp-en">Grey level co-occurrence matrix</span></td><td>25</td><td>2D averaged</td><td><a href="glcm.html">GLCM</a></td></tr>
+          <tr><td>GLRLM<span class="cmp-en">Grey level run length matrix</span></td><td>16</td><td>2D averaged</td><td><a href="glrlm.html">GLRLM</a></td></tr>
+          <tr><td>GLSZM<span class="cmp-en">Grey level size zone matrix</span></td><td>16</td><td>2D</td><td><a href="glszm.html">GLSZM</a></td></tr>
+          <tr><td>GLDZM<span class="cmp-en">Grey level distance zone matrix</span></td><td>16</td><td>2D</td><td><a href="gldzm.html">GLDZM</a></td></tr>
+          <tr><td>NGTDM<span class="cmp-en">Neighbourhood grey tone difference matrix</span></td><td>5</td><td>2D</td><td><a href="ngtdm.html">NGTDM</a></td></tr>
+          <tr><td>NGLDM<span class="cmp-en">Neighbouring grey level dependence matrix</span></td><td>17</td><td>2D</td><td><a href="ngldm.html">NGLDM</a></td></tr>
+          <tr style="font-weight:800"><td>Total</td><td>172</td><td>—</td><td>All 11 groups</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="note" style="margin-top:12px;text-align:left">
+        <strong>What is “aggregation”?</strong> It is the way <strong>results from the whole image are combined</strong> when texture matrices are used. <strong>2D</strong>: calculate each slice separately, then average. <strong>2D averaged</strong>: also average over several directions within each slice. <strong>3D</strong>: calculate the whole volume at once. <strong>“—”</strong>: the features use no matrix and do not depend on direction or slice, so there is nothing to combine (first-order, intensity histogram and IVH).<br>
+        The 2D and 3D shown here are <strong>how this site does the calculation</strong>. By the IBSI definitions, most texture features <strong>can be calculated in 2D or in 3D</strong>. “2D” in the table does not mean that a feature works only in 2D. We mainly use 2D because it is easier to understand and faster.
+      </div>
+    </details>
+  </section>
+
+  <!-- About / credit / disclaimer -->
+  <section id="about">
+    <div class="section-label">About this site</div>
+    <h2>Who we are and how you can use this site</h2>
+    <div class="card credit-card">
+      <p style="font-size:1.05rem;font-weight:700;color:var(--fam-dark);margin-bottom:6px">Magome Laboratory, Komazawa University</p>
+      <p><strong>Radiomics Decoded</strong> is made by <strong>Magome Laboratory</strong> to support education in radiotherapy and medical image analysis. To learn more about our work, visit the
+        <a href="https://magome.wixsite.com/laboratory" target="_blank" rel="noopener">Magome Laboratory website</a>.</p>
+      <p>This site is published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. You can use it freely, for example in lecture materials and slides, if you name the source and the license. To copy the source, use “Copy citation” at the bottom of the page.</p>
+      <div class="highlight" style="--hl1:#fff7ed;--hl2:#fef3c7;--hl-border:#d97706;--hl-text:#7c2d12">
+        ⚠ This site <strong>may contain some errors</strong>. We plan to <strong>correct them as we find them</strong>. The information is for education and reference only. We do not guarantee that the calculated values are correct.
+      </div>
+      <p style="margin-bottom:0;font-size:.86rem;color:var(--muted)">The calculations are based on the feature definitions of the <a href="https://theibsi.github.io/" target="_blank" rel="noopener">Image Biomarker Standardisation Initiative (IBSI)</a>. We checked 165 of the 172 features against the reference values for the public digital phantom (<a href="verification.html">see the results</a>). We have not done the check that uses the CT phantom. This site therefore does not meet IBSI’s own requirements for software that follows its standard.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script src="../tumor_demo.js?v=13"></script>
+<script>
+/* Pass the search text to the list page without putting it in the URL or sending it to the server */
+document.getElementById('lookupForm').addEventListener('submit',function(){try{sessionStorage.setItem('radiomicsSearch',this.querySelector('input').value);}catch(e){}});
+/* Make the filter examples (LoG and wavelet) from a synthetic image */
+(function(){
+  var N=64;
+  function clamp(v){return v<0?0:v>255?255:v;}
+  var base=new Float64Array(N*N);
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    var v=128+55*Math.sin(x/5.5)*Math.cos(y/6.5);
+    var dx=x-22,dy=y-24; if(dx*dx+dy*dy<80) v+=70;
+    var ex=x-44,ey=y-42; if(ex*ex+ey*ey<46) v-=70;
+    base[y*N+x]=clamp(v);
+  }
+  function draw(id,arr){var c=document.getElementById(id);if(!c)return;var ctx=c.getContext('2d');var im=ctx.createImageData(N,N);for(var i=0;i<N*N;i++){var v=clamp(arr[i]);im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}ctx.putImageData(im,0,0);}
+  draw('ppBase',base);
+  function gauss(arr,s){var r=3,k=[],sum=0,t;for(t=-r;t<=r;t++){var w=Math.exp(-t*t/(2*s*s));k.push(w);sum+=w;}for(var i=0;i<k.length;i++)k[i]/=sum;
+    var tmp=new Float64Array(N*N),out=new Float64Array(N*N),x,y;
+    for(y=0;y<N;y++)for(x=0;x<N;x++){var a=0;for(t=-r;t<=r;t++){var xx=Math.min(N-1,Math.max(0,x+t));a+=arr[y*N+xx]*k[t+r];}tmp[y*N+x]=a;}
+    for(y=0;y<N;y++)for(x=0;x<N;x++){var b=0;for(t=-r;t<=r;t++){var yy=Math.min(N-1,Math.max(0,y+t));b+=tmp[yy*N+x]*k[t+r];}out[y*N+x]=b;}
+    return out;}
+  var bl=gauss(base,1.4),lg=new Float64Array(N*N),i,x,y;
+  for(y=0;y<N;y++)for(x=0;x<N;x++){var c0=bl[y*N+x],l=bl[y*N+Math.max(0,x-1)],rr=bl[y*N+Math.min(N-1,x+1)],u=bl[Math.max(0,y-1)*N+x],d=bl[Math.min(N-1,y+1)*N+x];lg[y*N+x]=4*c0-l-rr-u-d;}
+  var mx=1;for(i=0;i<N*N;i++){var aa=Math.abs(lg[i]);if(aa>mx)mx=aa;}
+  var lgD=new Float64Array(N*N);for(i=0;i<N*N;i++){var t=lg[i]/mx;lgD[i]=128+(t<0?-1:1)*Math.pow(Math.abs(t),1.25)*72;}
+  draw('ppLoG',lgD);
+  var wav=new Float64Array(N*N),H=N/2;
+  for(y=0;y<H;y++)for(x=0;x<H;x++){
+    var a=base[(2*y)*N+2*x],b=base[(2*y)*N+2*x+1],c=base[(2*y+1)*N+2*x],e=base[(2*y+1)*N+2*x+1];
+    wav[y*N+x]=clamp((a+b+c+e)/4);
+    wav[y*N+(x+H)]=clamp(128+((a-b+c-e)/4)*1.5);
+    wav[(y+H)*N+x]=clamp(128+((a+b-c-e)/4)*1.5);
+    wav[(y+H)*N+(x+H)]=clamp(128+((a-b-c+e)/4)*2.2);
+  }
+  draw('ppWav',wav);
+})();
+</script>
+<script>
+/* Small pictures for the workflow steps, in the same style as the filter examples */
+(function(){var N=48;function cl(v){return v<0?0:v>255?255:v;}
+ var img=new Float64Array(N*N);for(var y=0;y<N;y++)for(var x=0;x<N;x++){var dx=x-24,dy=y-23,r=Math.sqrt(dx*dx+dy*dy);img[y*N+x]=cl(60+(r<15?95:0)+22*Math.sin(x/3)*Math.cos(y/3.4));}
+ function g(id){var c=document.getElementById(id);return c?c.getContext('2d'):null;}
+ function gray(ctx){var im=ctx.createImageData(N,N);for(var i=0;i<N*N;i++){var v=cl(img[i]);im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}ctx.putImageData(im,0,0);}
+ var c1=g('wf1');if(c1)gray(c1);
+ var c2=g('wf2');if(c2){gray(c2);c2.strokeStyle='#ef4444';c2.lineWidth=2;c2.beginPath();c2.arc(24,23,15.5,0,6.283);c2.stroke();}
+ var c3=g('wf3');if(c3){var im=c3.createImageData(N,N);for(var y=0;y<N;y++)for(var x=0;x<N;x++){var i=y*N+x,dx=x-24,dy=y-23,r=Math.sqrt(dx*dx+dy*dy),v;if(r<15){v=Math.floor(img[i]/55)*70+25;}else v=22;v=cl(v);im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255;}c3.putImageData(im,0,0);}
+ var c4=g('wf4');if(c4){c4.fillStyle='#0d1117';c4.fillRect(0,0,N,N);for(var a=0;a<5;a++)for(var b=0;b<5;b++){var t=Math.abs(Math.sin(a*1.4+b*0.8));c4.fillStyle='rgb('+Math.round(70+150*t)+','+Math.round(45+55*t)+','+Math.round(120+110*t)+')';c4.fillRect(4+a*8,4+b*8,7,7);}}
+ var c5=g('wf5');if(c5){c5.fillStyle='#fff';c5.fillRect(0,0,N,N);c5.strokeStyle='#cbd5e1';c5.lineWidth=1;c5.beginPath();c5.moveTo(5,N-5);c5.lineTo(N-3,N-5);c5.moveTo(5,N-5);c5.lineTo(5,3);c5.stroke();c5.strokeStyle='#4338ca';c5.lineWidth=2;c5.beginPath();for(var p=0;p<=40;p++){var xx=p/40,yy=1/(1+Math.exp(-(xx-0.5)*12)),X=5+xx*(N-9),Y=(N-5)-yy*(N-11);if(p===0)c5.moveTo(X,Y);else c5.lineTo(X,Y);}c5.stroke();}
+})();
+</script>
+</body>
+</html>

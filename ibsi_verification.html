@@ -7,6 +7,9 @@
   <meta name="description" content="Radiomics大全の計算プログラムを、IBSIのデジタルファントムの参照値と照合した結果です。172特徴量のうち165種が有効数字3桁で一致しました。照合はページを開くたびにブラウザ内で実行されます。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/ibsi_verification.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/ibsi_verification.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/verification.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/verification.html">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/ibsi_verification.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Radiomics大全">
@@ -16,7 +19,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
    {"@type":"ListItem","position":1,"name":"ホーム","item":"https://magome-laboratory.github.io/radiomics-site/"},
@@ -25,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
   <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=13">
+  <link rel="stylesheet" href="assets.css?v=19">
   <style>
     .vf th:last-child,.vf td:last-child{white-space:nowrap}
     :root{--fam:#4338ca;--fam-dark:#312e81;--hero1:#0d3d6e;--hero2:#4338ca;--hero3:#0e7490;--hero-span:#a5f3fc;
@@ -36,7 +41,7 @@
 </head>
 <body>
 
-<div class="hero">
+<div class="hero"><a class="lang-sw" href="en/verification.html" hreflang="en" lang="en">English</a>
   <div class="hero-content">
     <h1>計算の検証<br><span>IBSI参照値との照合</span></h1>
     <p>計算プログラムが正しいかを、公開されている参照値で確かめた結果です。</p>
@@ -54,7 +59,8 @@
     <div class="card">
       <p id="vSum" role="status">計算中です。</p>
       <p>IBSI（Image Biomarker Standardisation Initiative）は、計算の正しさを確かめるための小さな画像（デジタルファントム）と、その画像から計算したときの<strong>参照値</strong>を公開しています。このページを開くと、本サイトの計算プログラムがあなたのブラウザの中でファントムを計算し、参照値と比べます。</p>
-      <p style="margin-bottom:0">判定の基準は「<strong>有効数字3桁に丸めた値が参照値と一致すること</strong>」です。IBSIの参照値が有効数字3桁で公表されているためです。</p>
+      <p>判定の基準は「<strong>有効数字3桁に丸めた値が参照値と一致すること</strong>」です。IBSIの参照値が有効数字3桁で公表されているためです。</p>
+      <p style="margin-bottom:0">下の見出しの「集約」は、画像全体の結果をどうまとめるかです。<strong>2D</strong>はスライスごとに計算して平均、<strong>2D averaged</strong>はさらに面内の複数方向でも平均、<strong>3D</strong>は立体としてまとめて計算します。</p>
     </div>
   </section>
   <section id="scope">
@@ -65,7 +71,7 @@
         <li><strong>局所強度の2種</strong>：IBSIは3Dの球で定義していますが、本サイトの実験台は2Dの円板で近似しています。</li>
         <li><strong>OMBB・MVEEの密度4種、IVH曲線下面積の1種</strong>：IBSIに参照値がなく、マニュアルは使用を勧めていません。</li>
       </ul>
-      <p style="margin-bottom:0">CTファントムを使った照合（補間や再セグメンテーションを含む処理の確認）は行っていません。そのため本サイトは、IBSIが定める「準拠ソフトウェア」には該当しません。教育用の計算プログラムとしてご利用ください。</p>
+      <p style="margin-bottom:0">IBSIには、もう1つの検証用画像「CTファントム」もあります。こちらは、ボクセルの大きさをそろえる処理（補間）や、決めた範囲から外れた輝度のボクセルを除く処理（再セグメンテーション）も含めて確かめるための画像です。本サイトでは、この照合は行っていません。そのため本サイトは、IBSIが定める「準拠ソフトウェア」には該当しません。教育用に作った計算プログラムです。</p>
     </div>
   </section>
   <section class="vf" id="first_order"><h2><a href="radiomics_intensity_stats.html">強度統計</a> <small>18値</small></h2><table class="plain"><thead><tr><th>特徴量</th><th>IBSI参照値</th><th>本サイトの計算値</th><th>判定</th></tr></thead><tbody><tr><th>Mean</th><td>2.15</td><td data-f="first_order" data-k="Mean" data-r="2.15">—</td><td>—</td></tr><tr><th>Variance</th><td>3.05</td><td data-f="first_order" data-k="Variance" data-r="3.05">—</td><td>—</td></tr><tr><th>Skewness</th><td>1.08</td><td data-f="first_order" data-k="Skewness" data-r="1.08">—</td><td>—</td></tr><tr><th>Kurtosis</th><td>-0.355</td><td data-f="first_order" data-k="Kurtosis" data-r="-0.355">—</td><td>—</td></tr><tr><th>Median</th><td>1</td><td data-f="first_order" data-k="Median" data-r="1">—</td><td>—</td></tr><tr><th>Minimum</th><td>1</td><td data-f="first_order" data-k="Minimum" data-r="1">—</td><td>—</td></tr><tr><th>10th percentile</th><td>1</td><td data-f="first_order" data-k="10th percentile" data-r="1">—</td><td>—</td></tr><tr><th>90th percentile</th><td>4</td><td data-f="first_order" data-k="90th percentile" data-r="4">—</td><td>—</td></tr><tr><th>Maximum</th><td>6</td><td data-f="first_order" data-k="Maximum" data-r="6">—</td><td>—</td></tr><tr><th>Interquartile range</th><td>3</td><td data-f="first_order" data-k="Interquartile range" data-r="3">—</td><td>—</td></tr><tr><th>Range</th><td>5</td><td data-f="first_order" data-k="Range" data-r="5">—</td><td>—</td></tr><tr><th>Mean absolute deviation</th><td>1.55</td><td data-f="first_order" data-k="Mean absolute deviation" data-r="1.55">—</td><td>—</td></tr><tr><th>Robust mean absolute deviation</th><td>1.11</td><td data-f="first_order" data-k="Robust mean absolute deviation" data-r="1.11">—</td><td>—</td></tr><tr><th>Median absolute deviation</th><td>1.15</td><td data-f="first_order" data-k="Median absolute deviation" data-r="1.15">—</td><td>—</td></tr><tr><th>Coefficient of variation</th><td>0.812</td><td data-f="first_order" data-k="Coefficient of variation" data-r="0.812">—</td><td>—</td></tr><tr><th>Quartile coefficient of dispersion</th><td>0.6</td><td data-f="first_order" data-k="Quartile coefficient of dispersion" data-r="0.6">—</td><td>—</td></tr><tr><th>Energy</th><td>567</td><td data-f="first_order" data-k="Energy" data-r="567">—</td><td>—</td></tr><tr><th>Root mean square</th><td>2.77</td><td data-f="first_order" data-k="Root mean square" data-r="2.77">—</td><td>—</td></tr></tbody></table></section>
@@ -82,15 +88,16 @@
   <section id="source">
     <h2>参照値の出典</h2>
     <div class="card"><p>Zwanenburg A, Leger S, Vallières M, Löck S. Image biomarker standardisation initiative. <a href="https://arxiv.org/abs/1612.07003" target="_blank" rel="noopener">arXiv:1612.07003</a>（<a href="https://ibsi.readthedocs.io/en/latest/03_Image_features.html" target="_blank" rel="noopener">オンライン版マニュアル</a>）</p>
+      <p>照合に使うデジタルファントムは、IBSIが<a href="https://github.com/theibsi/data_sets/tree/master/ibsi_1_digital_phantom" target="_blank" rel="noopener">公開しているデータ</a>（設計：Alex Zwanenburg）を、計算用の配列に書き直したものです（ROIの外は0にしました）。参照値は、上のマニュアルに載っている値です。どちらも<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>で公開されています。</p>
       <p style="margin-bottom:0">計算プログラム：<a href="ibsi_engine.js">ibsi_engine.js</a>（強度・テクスチャ）、<a href="ibsi_morph3d.js">ibsi_morph3d.js</a>（形状）</p></div>
   </section>
 </main>
 
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
-<script src="ibsi_engine.js?v=13"></script>
-<script src="ibsi_morph3d.js?v=13"></script>
-<script src="site.js?v=13"></script>
+<script src="ibsi_engine.js?v=16"></script>
+<script src="ibsi_morph3d.js?v=15"></script>
+<script src="site.js?v=19"></script>
 <script>
 (function(){
   /* IBSI デジタルファントム（5×4×4ボクセル、2 mm間隔。0 は ROI の外） */

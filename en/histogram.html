@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intensity Histogram Features in Radiomics: Entropy, Uniformity, IVH</title>
+  <meta name="description" content="What 23 intensity histogram features, such as entropy and uniformity, tell you about an image. Interactive demo with 8 to 64 bins, formulas and the IVH.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/histogram.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_ih.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/histogram.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/histogram.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/histogram.html">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="Intensity Histogram Features in Radiomics: Entropy, Uniformity, IVH">
+  <meta property="og:description" content="Change the image and the number of bins, and watch the histogram, the IVH curve and all 23 features respond. Plain-language meanings and formulas.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/en/histogram.html","@id":"https://magome-laboratory.github.io/radiomics-site/en/histogram.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"Intensity histogram and IVH features explained","inLanguage":"en","about":"Intensity histogram and intensity-volume histogram (IVH) features in radiomics","isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},"author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   {"@type":"ListItem","position":2,"name":"Intensity histogram features","item":"https://magome-laboratory.github.io/radiomics-site/en/histogram.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{--fam:#0e7490;--fam-dark:#155e75;--hero1:#0c4a5e;--hero2:#155e75;--hero3:#0e7490;--hero-span:#a5f3fc;
+      --hl1:#cffafe;--hl2:#e0f2fe;--hl-border:#0e7490;--hl-text:#155e75;--cmp-even:#ecfeff;--footer-bg:#155e75;}
+    #imgCanvas{width:200px;height:200px;border:2px solid var(--border)}
+    #histCanvas{width:100%;height:130px;border:1px solid var(--border);border-radius:8px;background:#fff}
+    #ivhCanvas{width:100%;height:120px;border:1px solid var(--border);border-radius:8px;background:#fff}
+    .feat-val .fval{color:#155e75}
+    .ngsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.85rem}
+    .ngsel label{white-space:nowrap}
+    .ngsel select{padding:4px 8px;border-radius:6px;border:1px solid var(--border)}
+  </style>
+</head>
+<body>
+<div class="hero"><a class="lang-sw" href="../radiomics_ih.html" hreflang="ja" lang="ja">日本語</a><div class="hero-content">
+  <div class="hero-badge"><strong>Radiomics Decoded</strong> <span class="sep">· </span><span class="nw">Based on IBSI definitions</span></div>
+  <h1>Intensity histogram features<br><span>explained</span></h1>
+  <p>What the <strong>23 intensity histogram (IH) features</strong> and the <strong>intensity-volume histogram (IVH)</strong> tell you about an image. Change the image and the number of bins, and watch the values respond.</p>
+    <a class="cta" href="#lab">▶ Try the interactive demo</a>
+  </div></div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/></svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="ih"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+  <div class="note" style="margin:24px 0 -10px"><strong>New to radiomics?</strong> Start with the <a href="basics.html">introduction</a>. It explains what radiomics is, and terms such as “ROI” and “discretization”.</div>
+
+  <section style="margin-top:32px">
+    <div class="section-label">Overview</div>
+    <h2>What is an intensity histogram (IH)?</h2>
+    <div class="card">
+      <p>An <strong>intensity histogram</strong> is a bar chart of brightness: each bar shows how many voxels fall into one range of brightness. To calculate <strong>intensity histogram features</strong>, the brightness values in the region of interest (ROI) are first grouped into <strong>levels (bins)</strong>. The features are then calculated from <strong>how many voxels fall into each level</strong>. This grouping is what makes them different from <a href="first-order.html">first-order features</a>. Besides the mean and the spread, they include <strong>entropy, uniformity and histogram gradients</strong> (how steeply the histogram rises or falls). The Image Biomarker Standardisation Initiative (IBSI) calls this group <strong>Intensity histogram</strong> and defines <strong>23 features</strong> in it.</p>
+      <div class="highlight"><strong>Entropy</strong> is often used as a sign of how uneven a tumor is inside (tumor heterogeneity). But it only looks at how many voxels have each brightness. It does not look at where those voxels are or how they are arranged.</div>
+      <p style="margin-bottom:0">This page also covers the <strong>intensity-volume histogram (IVH)</strong>, a curve that shows what percentage of the voxels are at or above a given brightness.</p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">Interactive demo</div>
+    <h2>Change the image and the number of bins, and watch the features</h2>
+    <div class="card">
+      <p class="lab-guide">Press “High noise”, then “Bimodal”, then “Uniform”. Watch how the shape of the histogram and the entropy change. “Bimodal” means that the histogram has two peaks. The image looks rough, but it has only two brightness values, so its entropy is low. “Right-skewed” means that most voxels are dark and only a few are bright.</p>
+      <div class="ngsel" style="margin-bottom:12px"><label for="ngSel">Number of bins, Ng</label>
+        <select id="ngSel"><option>8</option><option selected>16</option><option>32</option><option>64</option></select>
+        <span style="color:var(--muted);font-size:.8rem">The range from the minimum to the maximum intensity is split into Ng equal bins. This method is called a fixed bin number (FBN). The other common method, a fixed bin width, is explained under “In practice” below. Most features change when the number of bins changes.</span></div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div><label>Image pattern</label>
+            <div class="pattern-btns">
+              <button class="pat-btn" data-pat="uniform">Uniform</button>
+              <button class="pat-btn" data-pat="low-noise">Low noise</button>
+              <button class="pat-btn active" data-pat="high-noise">High noise</button>
+              <button class="pat-btn" data-pat="gradient">Gradient</button>
+              <button class="pat-btn" data-pat="bimodal">Bimodal</button>
+              <button class="pat-btn" data-pat="rskew">Right-skewed (long right tail)</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
+            <div><label style="display:block;margin-bottom:4px">Synthetic image</label><canvas role="img" aria-label="Synthetic image for the selected pattern" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div style="flex:1 1 220px"><label style="display:block;margin-bottom:4px">Intensity histogram (IH)</label><canvas role="img" aria-label="Histogram of the gray levels in the image" id="histCanvas" width="400" height="130"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">Horizontal axis: level after discretization (1 to Ng). Vertical axis: number of voxels.</div></div>
+          </div>
+          <div><label style="display:block;margin-bottom:4px">Intensity-volume histogram (IVH)</label><canvas role="img" aria-label="Curve of the intensity-volume histogram (IVH)" id="ivhCanvas" width="400" height="120"></canvas><div style="font-size:.7rem;color:var(--muted)">Horizontal axis: intensity, as a fraction of the range from minimum to maximum. Vertical axis: ν, the fraction of the volume at or above that intensity.</div></div>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px">23 intensity histogram features (IBSI name; PyRadiomics name below, if there is one)</label>
+          <div class="feat-panel" id="featPanel"></div>
+          <label style="display:block;margin:14px 0 6px">Intensity-volume histogram (IVH, 6 values)</label>
+          <div class="feat-panel" id="ivhPanel" style="grid-template-columns:1fr 1fr"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ihfeat">
+    <div class="section-label">Feature guide</div>
+    <h2>What each intensity histogram feature means</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">All 23 features are calculated from <strong>levels</strong>. These are the numbers, from 1 to <span class="nw">\(N_g\),</span> that voxels get when their brightness is grouped. Here, \(N_g\) is the number of levels. Apart from <strong>mode, entropy, uniformity and the histogram gradients</strong>, the features are the same kinds of values as the <a href="first-order.html">first-order features</a>, but calculated from levels. Click a formula to copy its LaTeX.</p>
+    <div class="note" style="margin:0 0 14px">“High” and “Low” list examples of images that give a high or a low value. “Bright” and “dark” mean <strong>bright or dark compared with the rest of the region of interest (ROI)</strong>. To see how bright the whole image is, or how widely the original intensities vary, use the <a href="first-order.html">first-order features</a>.<details class="more"><summary>More about “bright”, “dark” and “spread”</summary><p>This demo splits the range from the minimum to the maximum of the ROI into \(N_g\) equal levels before anything is calculated (fixed bin number, FBN). Making the whole image evenly brighter therefore changes nothing. Unless the image is uniform, <strong>the minimum is always 1, the maximum is always \(N_g\) and the range is always <span class="nw">\(N_g-1\).</span></strong> Variance and the other measures of spread are relative to the range from the minimum to the maximum. So they can be large even when the original intensities vary only a little.</p></details><details class="more"><summary>If there is an outlier</summary><p>A single extreme outlier is enough to move the boundaries between levels. Among the first-order features, the median and the interquartile range are robust to outliers. On this page, even these two can change a lot.</p></details><details class="more"><summary>Why the cards say “PyRadiomics: none” although firstorder_Mean exists</summary><p>Only two of these features have a match in PyRadiomics: Entropy and Uniformity. <code>firstorder_Mean</code>, <code>firstorder_Variance</code> and the others are calculated from the original intensities, before they are grouped into levels. They match the <a href="first-order.html">first-order features</a> instead.</p></details></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="mean"><div class="fc-header"><h3 class="fc-name">Mean</h3></div><div class="fc-body"><p>Whether the region contains mostly bright or mostly dark voxels. It is the average of the levels, the numbers voxels get when their brightness is grouped.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many voxels near the bright end of the ROI’s range</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many voxels near the dark end of the ROI’s range (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: X6K6</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k g_k \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(N_v\):</span> number of voxels</div></div></div></article>
+<article class="feat-card" id="variance"><div class="fc-header"><h3 class="fc-name">Variance</h3></div><div class="fc-body"><p>How much the levels (the grouped brightness values) vary. It is the standard deviation squared.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Gray levels vary a lot (bimodal, gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (0), or most voxels alike with a few exceptions (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: CH89</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k (g_k-\mu)^2 \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(N_v\):</span> number of voxels; <span class="nw">\(\mu\):</span> mean level</div></div></div></article>
+<article class="feat-card" id="skewness"><div class="fc-header"><h3 class="fc-name">Skewness</h3></div><div class="fc-body"><p>How asymmetric the histogram is. It is positive if the tail (the thin end) is longer on the bright side, negative if it is longer on the dark side, and 0 if the histogram is symmetric.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Long tail on the bright side (right-skewed)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Long tail on the dark side (a few extremely dark voxels)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 88K1</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{\mu_3}{\mu_2^{3/2}} \]<div class="fdesc"><span class="nw">\(\mu_2\):</span> variance; <span class="nw">\(\mu_3\):</span> average of the differences from the mean, each raised to the power of 3</div><div class="fmore"><b>Details</b> A value of 0 does not always mean that the histogram is symmetric. For a completely uniform image, the formula becomes 0 ÷ 0, so the value is set to 0.</div></div></div></article>
+<article class="feat-card" id="kurtosis"><div class="fc-header"><h3 class="fc-name">Kurtosis</h3><span class="fc-en">Also called: Excess kurtosis</span></div><div class="fc-body"><p>High when the image has a small number of extremely bright or dark voxels. A normal distribution gives 0.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A few extremely bright or dark voxels (right-skewed)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>No extreme values (gradient, or only two levels in equal numbers)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: C3I7</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{\mu_4}{\mu_2^{2}}-3 \]<div class="fdesc"><span class="nw">\(\mu_2\):</span> variance; <span class="nw">\(\mu_4\):</span> average of the differences from the mean, each raised to the power of 4</div><div class="fmore"><b>Details</b> It is called “excess” kurtosis because 3 is subtracted to make a normal distribution give 0. The lowest possible value is −2, for an image with only two levels in equal numbers. For a completely uniform image, the value is set to 0. PyRadiomics calculates Kurtosis from the original intensities, before they are grouped, and does not subtract 3. So adding 3 to this value does not always give the PyRadiomics value.</div></div></div></article>
+<article class="feat-card" id="median"><div class="fc-header"><h3 class="fc-name">Median</h3></div><div class="fc-body"><p>The level right in the middle when all voxels are lined up from dark to bright. Unlike the first-order Median, it can change a lot because of a single outlier, which moves the boundaries between levels.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many voxels near the bright end of the ROI’s range</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many voxels near the dark end of the ROI’s range (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: WIFQ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{median}(g) \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(\mathrm{median}\):</span> middle value</div></div></div></article>
+<article class="feat-card" id="minimum"><div class="fc-header"><h3 class="fc-name">Minimum</h3></div><div class="fc-body"><p>The level of the darkest voxel. With the grouping used on this site and in PyRadiomics, it is always 1, so it cannot be used to compare images.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Even the darkest voxel is bright (only if the levels start at the same intensity in every image)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Normally 1, because the levels start from the minimum of the ROI</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 1PR8</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \min(g) \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level</div></div></div></article>
+<article class="feat-card" id="10th-percentile"><div class="fc-header"><h3 class="fc-name">10th percentile (P10)</h3></div><div class="fc-body"><p>The level 10% of the way along when all voxels are lined up from dark to bright. It represents the dark end of the histogram.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Even the darker voxels are fairly bright (low noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many voxels near the dark end of the ROI’s range (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: GPMT</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ P_{10} \]<div class="fdesc"><span class="nw">\(P_k\):</span> k-th percentile</div></div></div></article>
+<article class="feat-card" id="90th-percentile"><div class="fc-header"><h3 class="fc-name">90th percentile (P90)</h3></div><div class="fc-body"><p>The level 90% of the way along when all voxels are lined up from dark to bright. It represents the bright end of the histogram.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many voxels near the bright end of the ROI’s range (bimodal)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Even the brighter voxels are fairly dark (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: OZ0C</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ P_{90} \]<div class="fdesc"><span class="nw">\(P_k\):</span> k-th percentile</div></div></div></article>
+<article class="feat-card" id="maximum"><div class="fc-header"><h3 class="fc-name">Maximum</h3></div><div class="fc-body"><p>The level of the brightest voxel. With a fixed bin number, it is always \(N_g\) (the number of levels), except in uniform images, so it cannot be used to compare images.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>With a fixed bin width: a wide gap between the brightest and darkest voxels</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>With a fixed bin width: a narrow gap between the brightest and darkest voxels</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 3NCY</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \max(g) \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level</div></div></div></article>
+<article class="feat-card" id="mode"><div class="fc-header"><h3 class="fc-name">Mode</h3></div><div class="fc-body"><p>The level that contains the most voxels. It is where the highest peak of the histogram is.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The most common level is a bright one</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The most common level is a dark one (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: AMMC</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \arg\max_g\,n_g \]<div class="fdesc"><span class="nw">\(n_g\):</span> number of voxels at level g</div><div class="fmore"><b>Details</b> If several levels tie, the one closest to the mean is chosen. If they are equally close, the lower one is chosen.</div></div></div></article>
+<article class="feat-card" id="interquartile-range"><div class="fc-header"><h3 class="fc-name">Interquartile range (IQR)</h3></div><div class="fc-body"><p>How widely the middle half of the voxels is spread, counted in levels, when all voxels are lined up from dark to bright.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Gray levels are widely spread (bimodal, gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many voxels have similar brightness (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: WR0O</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ P_{75}-P_{25} \]<div class="fdesc"><span class="nw">\(P_k\):</span> k-th percentile</div></div></div></article>
+<article class="feat-card" id="range"><div class="fc-header"><h3 class="fc-name">Range</h3></div><div class="fc-body"><p>The highest level minus the lowest level. With a fixed bin number, it is always the number of levels minus 1, except in uniform images, so it cannot be used to compare images.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>With a fixed bin width: a wide gap between the brightest and darkest voxels</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>With a fixed bin width: a narrow gap between the brightest and darkest voxels</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 5Z3W</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \max(g)-\min(g) \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level</div></div></div></article>
+<article class="feat-card" id="mean-absolute-deviation"><div class="fc-header"><h3 class="fc-name">Mean absolute deviation (MAD)</h3></div><div class="fc-body"><p>How much the levels vary. It is the average distance of the voxels from the mean level, ignoring plus and minus signs.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Gray levels vary a lot (bimodal, gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (0), or most voxels alike with a few exceptions (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: D2ZX</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k |g_k-\mu| \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(N_v\):</span> number of voxels; <span class="nw">\(\mu\):</span> mean level</div></div></div></article>
+<article class="feat-card" id="robust-mean-absolute-deviation"><div class="fc-header"><h3 class="fc-name">Robust mean absolute deviation (rMAD)</h3></div><div class="fc-body"><p>How much the levels vary when roughly the darkest 10% and the brightest 10% of the voxels are left out.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Gray levels vary a lot even without the extreme values (bimodal)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Similar brightness once the extreme values are left out (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: WRZB</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_{10\text{-}90}}\!\!\sum_{P_{10}\le g_k\le P_{90}}\!\!|g_k-\bar g_{10\text{-}90}| \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(P_k\):</span> k-th percentile; <span class="nw">\(N_{10\text{-}90}\):</span> number of voxels from \(P_{10}\) to <span class="nw">\(P_{90}\);</span> <span class="nw">\(\bar g_{10\text{-}90}\):</span> mean level of those voxels</div></div></div></article>
+<article class="feat-card" id="median-absolute-deviation"><div class="fc-header"><h3 class="fc-name">Median absolute deviation</h3></div><div class="fc-body"><p>How much the levels vary. It is the average distance of the voxels from the median level, not from the mean.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Gray levels vary a lot (bimodal, gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (0), or most voxels alike with a few exceptions (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 4RNL</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k |g_k-\mathrm{median}| \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(N_v\):</span> number of voxels; <span class="nw">\(\mathrm{median}\):</span> middle value</div><div class="fmore"><b>Details</b> Despite its name, it is the mean of the differences, not the median of the differences.</div></div></div></article>
+<article class="feat-card" id="coefficient-of-variation"><div class="fc-header"><h3 class="fc-name">Coefficient of variation (CoV)</h3></div><div class="fc-body"><p>How large the spread of the levels is compared with their mean (standard deviation divided by mean). Levels are bin numbers, so it is not the coefficient of variation of the original intensities.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The spread is large compared with the mean level (bimodal)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The spread is small compared with the mean level (low noise)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: CWYJ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{\sigma}{\mu} \]<div class="fdesc"><span class="nw">\(\mu\):</span> mean level; <span class="nw">\(\sigma\):</span> standard deviation of the levels</div></div></div></article>
+<article class="feat-card" id="quartile-coefficient-of-dispersion"><div class="fc-header"><h3 class="fc-name">Quartile coefficient of dispersion (QCoD)</h3></div><div class="fc-body"><p>How large the spread is compared with the levels themselves. It is calculated from the middle half of the voxels.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The spread is large compared with the levels themselves (bimodal)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The spread is small compared with the levels themselves (low noise)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: SLWD</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{P_{75}-P_{25}}{P_{75}+P_{25}} \]<div class="fdesc"><span class="nw">\(P_k\):</span> k-th percentile</div></div></div></article>
+<article class="feat-card" id="entropy"><div class="fc-header"><h3 class="fc-name">Entropy</h3></div><div class="fc-body"><p>High when many gray levels occur about equally often. It is often used as a sign of how uneven a tumor is (heterogeneity), but it ignores how the voxels are arranged. It depends strongly on how intensities are grouped.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many levels occur about equally often (gradient, high noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>A few levels dominate (uniform = 0, two levels = 1 or less)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Entropy</code></span><span>IBSI: TLU2</span><span class="fc-pynote">The formula is the same, but the values usually differ because intensities are grouped differently (PyRadiomics uses a fixed bin width of 25 by default).</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ -\sum_{g} p_g \log_2 p_g \]<div class="fdesc"><span class="nw">\(p_g\):</span> probability of level g</div><div class="fmore"><b>Details</b> Values range from 0 to <span class="nw">\(\log_2 N_g\),</span> which is 4 for 16 levels and 5 for 32. GLCM Joint entropy is a different feature: it looks at pairs of neighbors, not at single voxels.</div></div></div></article>
+<article class="feat-card" id="uniformity"><div class="fc-header"><h3 class="fc-name">Uniformity</h3></div><div class="fc-body"><p>How strongly the voxels are concentrated in a few gray levels. A uniform image gives the maximum, 1. It usually moves in the opposite direction to Entropy.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>One level dominates (uniform = 1)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many levels occur about equally often (gradient, high noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Uniformity</code></span><span>IBSI: BJ5W</span><span class="fc-pynote">The formula is the same, but the values usually differ because intensities are grouped differently (PyRadiomics uses a fixed bin width of 25 by default).</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_{g} p_g^2 \]<div class="fdesc"><span class="nw">\(p_g\):</span> probability of level g</div><div class="fmore"><b>Details</b> It is not the same as first-order Energy (<span class="nw">\(\sum x^2\),</span> the sum of the squared intensities).</div></div></div></article>
+<article class="feat-card" id="maximum-histogram-gradient"><div class="fc-header"><h3 class="fc-name">Maximum histogram gradient</h3></div><div class="fc-body"><p>How suddenly the number of voxels jumps up from one level to the next, going from dark to bright. It is the slope of the histogram at its steepest rise. With the same histogram shape, a larger ROI gives a larger value.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The histogram has a sharp rise (bimodal)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The histogram has no sharp rise (gradient, right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 12CE</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \max_g H^{\prime}(g) \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(H^{\prime}(g)\):</span> histogram gradient, the change in the number of voxels between neighboring bins (<span class="nw">\((n_{g+1}-n_{g-1})/2\);</span> at the two ends, the difference from the next bin)</div></div></div></article>
+<article class="feat-card" id="maximum-histogram-gradient-intensity"><div class="fc-header"><h3 class="fc-name">Maximum histogram gradient intensity</h3></div><div class="fc-body"><p>The level where the number of voxels rises most steeply, roughly the dark edge of a peak in the histogram. It has no useful meaning for images without a sharp rise, such as uniform, gradient and right-skewed.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The histogram rises sharply on the bright side (bimodal)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The histogram rises sharply on the dark side</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 8E6O</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \arg\max_g H^{\prime}(g) \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(H^{\prime}(g)\):</span> histogram gradient, the change in the number of voxels between neighboring bins (<span class="nw">\((n_{g+1}-n_{g-1})/2\);</span> at the two ends, the difference from the next bin)</div></div></div></article>
+<article class="feat-card" id="minimum-histogram-gradient"><div class="fc-header"><h3 class="fc-name">Minimum histogram gradient</h3></div><div class="fc-body"><p>How suddenly the number of voxels drops from one level to the next, going from dark to bright. It is the slope of the histogram at its steepest fall, so it is usually negative. The number of voxels in the ROI also affects it.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The histogram has no sharp fall (gradient = 0)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The histogram has a sharp fall (uniform, bimodal: large negative values)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: VQB3</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \min_g H^{\prime}(g) \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(H^{\prime}(g)\):</span> histogram gradient, the change in the number of voxels between neighboring bins (<span class="nw">\((n_{g+1}-n_{g-1})/2\);</span> at the two ends, the difference from the next bin)</div></div></div></article>
+<article class="feat-card" id="minimum-histogram-gradient-intensity"><div class="fc-header"><h3 class="fc-name">Minimum histogram gradient intensity</h3></div><div class="fc-body"><p>The level where the number of voxels falls most steeply, roughly the bright edge of a peak in the histogram. It has no useful meaning for images where the number never falls, such as gradient.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The histogram falls sharply on the bright side</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The histogram falls sharply on the dark side (right-skewed)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: RHQZ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \arg\min_g H^{\prime}(g) \]<div class="fdesc"><span class="nw">\(g_k\):</span> discretized gray level; <span class="nw">\(H^{\prime}(g)\):</span> histogram gradient, the change in the number of voxels between neighboring bins (<span class="nw">\((n_{g+1}-n_{g-1})/2\);</span> at the two ends, the difference from the next bin)</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="ivh">
+    <div class="section-label">Also on this page</div>
+    <h2>Intensity-volume histogram (IVH)</h2>
+    <div class="feat-cards"><div class="feat-card" style="grid-column:1/-1">
+      <div class="fc-header"><span class="fc-name">IVH features</span><span class="fc-en">Intensity-volume histogram</span></div>
+      <div class="fc-body">
+        <p>The IVH is a curve that shows <strong>what percentage of the ROI is at or above a given brightness</strong>. It works like the dose-volume histogram (DVH) used in radiotherapy, with brightness in place of dose. These values are read from the curve:</p>
+        <ul style="font-size:.86rem;margin:0 0 10px 22px">
+          <li><strong>\(V_{10}\) and \(V_{90}\)</strong> (volume at an intensity fraction): on a brightness scale from the minimum (0%) to the maximum (100%), the share of voxels at 10% or above, and at 90% or above. The demo shows it from 0 to 1 (0.25 means 25%).</li>
+          <li><strong>\(I_{10}\) and \(I_{90}\)</strong> (intensity at a volume fraction): raise a brightness threshold one level at a time. The value is the first threshold at which no more than 10% (or 90%) of the voxels are at or above it. This level may not occur in the image. <details class="more"><summary>Examples: the uniform and bimodal images</summary><p>In the uniform image, every voxel is at level 1. The share falls to 0% only when the threshold reaches 2, so both \(I_{10}\) and \(I_{90}\) are 2.</p><p>The threshold stops at the top level (16 with 16 bins). In the bimodal image, about half of the voxels are at level 16, so even there the share is still above 10%. In this case the demo shows the top level, 16, as <span class="nw">\(I_{10}\).</span></p></details></li>
+          <li><strong>\(V_{10}{-}V_{90}\) and \(I_{10}{-}I_{90}\)</strong>: the difference within each pair.</li>
+        </ul>
+        <div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>When \(I_{10}{-}I_{90}\) is large, brightness is spread widely between the minimum and the maximum of the ROI (gradient, bimodal)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>When \(I_{10}{-}I_{90}\) is small, most voxels fall in a narrow part of that range (uniform, right-skewed, low noise)</span></div></div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>Read \(V_{10}{-}V_{90}\) differently.</strong> A larger value does not mean a more uneven image. It is the fraction of voxels with medium brightness (10% to 90%, with the minimum as 0% and the maximum as 100%). It is about 0.99 for low noise, where most voxels have medium brightness. It is 0 for the bimodal image, where every voxel is either bright or dark. It is also small when most voxels are close to the minimum (about 0.35 for right-skewed, 0 for uniform). These numbers are for the default setting of 16 bins.</div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px">\(V_{10}\) on this page is <strong>not the same</strong> as \(V_{10}\) in radiotherapy, which is the volume that receives 10 Gy or more.<details class="more"><summary>Why the demo shows six values</summary><p>IBSI defines 5 IVH features: <span class="nw">\(V_x\),</span> <span class="nw">\(I_x\),</span> the volume fraction difference, the intensity difference and the area under the IVH curve. The demo shows \(V_x\) and \(I_x\) at two points, x = 10% and x = 90%. Together with the two differences, that makes 6 values. The area under the curve is left out, because IBSI gives no reference value for it and does not recommend using it.</p></details></div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>Note:</strong> PyRadiomics, a widely used library, <strong>does not include the IVH</strong>. For this reason, studies use the IVH relatively rarely. It is an official IBSI feature group, so its features are among the 172 in the <a href="features.html">features list</a>.</div>
+        <button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)" style="margin-top:10px">Show formula</button>
+        <div class="formula-box">\[ \nu(g)=\frac{1}{N_v}\#\{X_k\ge g\},\quad V_x=\nu\!\big(g_{\min}+x(g_{\max}-g_{\min})\big) \]\[ I_x=\min\{g:\nu(g)\le x\},\quad V_{10}{-}V_{90},\ I_{10}{-}I_{90} \]<div class="fdesc"><span class="nw">\(\nu(g)\):</span> fraction of the volume with intensity \(g\) or higher; <span class="nw">\(N_v\):</span> total number of voxels; <span class="nw">\(X_k\):</span> intensity of a voxel; <span class="nw">\(x\):</span> a fraction (for example, 10% or 90%); <span class="nw">\(V_x\):</span> volume at intensity fraction <span class="nw">\(x\);</span> <span class="nw">\(I_x\):</span> lowest intensity at which the volume fraction is \(x\) or less; <span class="nw">\(g_{\min},g_{\max}\):</span> minimum and maximum intensity (1 and \(N_g\) in the demo)<br>The demo looks for \(I_x\) among levels 1 to <span class="nw">\(N_g\).</span> In some images, such as bimodal, level <span class="nw">\(N_g\)</span> alone holds more than \(x\) of the volume, so no level fits. The IBSI definition has no rule for this case. This site then shows <span class="nw">\(N_g\).</span></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="bins">
+    <div class="section-label">In practice</div>
+    <h2>binWidth or binCount in PyRadiomics: which should you choose?</h2>
+    <div class="card">
+      <p>There are two ways to group intensities into levels. The demo above uses a <strong>fixed bin number</strong> (binCount, called FBN in IBSI). PyRadiomics uses a <strong>fixed bin width</strong> by default (<code>binWidth=25</code>, called FBS, fixed bin size, in IBSI).</p>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th></th><th>Fixed bin width (binWidth)</th><th>Fixed bin number (binCount)</th></tr></thead>
+        <tbody>
+          <tr><th>What you choose</th><td>The width of a level, for example 25 HU</td><td>The number of levels, for example 32</td></tr>
+          <tr><th>Works well for</th><td>Images whose values have a meaning of their own (HU in CT, SUV in PET)</td><td>Images whose values are only relative (most MRI). IBSI recommends this choice. The PyRadiomics FAQ instead suggests normalizing the image first and then using a fixed bin width.</td></tr>
+          <tr><th>Watch out for</th><td>A tumor with a wider range of intensities gets more levels, so its entropy also tends to be higher</td><td>One extreme outlier pushes all the other voxels into just a few levels (the fewer the levels, the stronger the effect)</td></tr>
+        </tbody>
+      </table></div>
+      <h3>How much one outlier changes entropy</h3>
+      <p>Take 8 voxels with CT values of 20, 30, 30, 40, 40, 40, 50 and <strong>60</strong> HU. Grouped into 4 levels of equal width, the levels hold 1, 2, 3 and 2 voxels, and the entropy is <strong>1.91</strong>. Now change the last voxel to <strong>150</strong> HU. Each level becomes wider, so the other 7 voxels all fall into level 1, and the entropy drops to <strong>0.54</strong>.</p>
+      <h3>Estimate the number of bins</h3>
+      <p>The official PyRadiomics FAQ says there is no agreed best width. As a guide, it suggests a width that gives about <strong>30 to 130</strong> bins. Enter the minimum and maximum of your ROI to see how many levels you would get.</p>
+      <div class="bincalc"><label>Minimum <input type="number" id="bcMin" value="-100" step="any"></label><label>Maximum <input type="number" id="bcMax" value="300" step="any"></label><label>binWidth <input type="number" id="bcW" value="25" min="0" step="any"></label><output id="bcOut"></output></div>
+      <div class="note"><strong>For SUV in PET, do not simply keep the default of 25.</strong> If the range of intensities in the ROI is narrower than the bin width, all the voxels fall into only 1 or 2 levels. Small differences in brightness then hardly show up in the texture features.</div>
+      <p style="margin-bottom:0;font-size:.86rem;color:var(--muted)">Source: <a href="https://pyradiomics.readthedocs.io/en/latest/faq.html" target="_blank" rel="noopener">PyRadiomics FAQ</a>. The result can differ by 1 from the number of levels PyRadiomics actually uses. This is due to rounding errors when the minimum or maximum lies exactly on the edge of a bin.</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">Summary</div>
+    <h2>How the 23 intensity histogram features respond to six image patterns</h2>
+    <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px"><strong>A longer bar means a higher value for that image.</strong> Compare bars within a row, because each row has its own scale. Tap a cell, or hover over it, to see the number. The numbers are the same as in the demo above for the same pattern and number of bins.</p></div>
+  </section>
+  <nav class="pager" aria-label="Previous and next pages"><a href="first-order.html">← Step 1: First-order features</a><a href="shape.html">Next: Step 3: Shape →</a></nav>
+</main>
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script>
+const SIZE=64;let NG=16;
+/* Restart the random numbers for every image, so the same pattern always gives the same image, even after changing the number of bins or pressing the button again */
+let seed;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;}
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pat){seed=20260810;const n=SIZE*SIZE,px=new Uint8Array(n);
+  for(let i=0;i<n;i++){const row=Math.floor(i/SIZE),col=i%SIZE;let base,nz=0;
+    switch(pat){case 'uniform':base=128;break;case 'low-noise':base=128;nz=12;break;case 'high-noise':base=128;nz=60;break;
+      case 'gradient':base=Math.round((col/(SIZE-1))*255);break;case 'bimodal':base=rnd()<0.5?70:185;break;
+      case 'rskew':base=clamp(Math.round(-60*Math.log(rnd())*0.5));break;default:base=128;}
+    px[i]=clamp(base+(nz>0?gauss(0,nz):0));}
+  return px;}
+/* The 23 IBSI intensity histogram features, in IBSI order, calculated on the discretized levels g. "en" is the key returned by ibsi_engine.js. */
+const EXPLAIN=[
+  {"en": "Mean", "py": ""},
+  {"en": "Variance", "py": ""},
+  {"en": "Skewness", "py": ""},
+  {"en": "Kurtosis", "py": ""},
+  {"en": "Median", "py": ""},
+  {"en": "Minimum", "py": ""},
+  {"en": "10th percentile", "py": ""},
+  {"en": "90th percentile", "py": ""},
+  {"en": "Maximum", "py": ""},
+  {"en": "Mode", "py": ""},
+  {"en": "Interquartile range", "py": ""},
+  {"en": "Range", "py": ""},
+  {"en": "Mean absolute deviation", "py": ""},
+  {"en": "Robust mean absolute deviation", "py": ""},
+  {"en": "Median absolute deviation", "py": ""},
+  {"en": "Coefficient of variation", "py": ""},
+  {"en": "Quartile coefficient of dispersion", "py": ""},
+  {"en": "Entropy", "py": "Entropy"},
+  {"en": "Uniformity", "py": "Uniformity"},
+  {"en": "Maximum histogram gradient", "py": ""},
+  {"en": "Maximum histogram gradient intensity", "py": ""},
+  {"en": "Minimum histogram gradient", "py": ""},
+  {"en": "Minimum histogram gradient intensity", "py": ""}
+];
+const IVHFEAT=[['V10','Volume at intensity fraction (V10)'],['V90','Volume at intensity fraction (V90)'],['I10','Intensity at volume fraction (I10)'],['I90','Intensity at volume fraction (I90)'],['V10−V90','Volume fraction difference (V10-V90)'],['I10−I90','Intensity fraction difference (I10-I90)']];
+let RANGES={};
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+function buildPanels(){
+  buildFeatPanel('featPanel',EXPLAIN);
+  document.getElementById('ivhPanel').innerHTML=IVHFEAT.map(([l,k])=>`<div class="feat-val"><span class="fname">${l}</span><span class="fval iv" data-k="${k}">—</span></div>`).join('');
+}
+function drawImage(px){const ctx=document.getElementById('imgCanvas').getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function drawHist(levels){const c=document.getElementById('histCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);const hist=new Array(NG+1).fill(0);for(const l of levels)hist[l]++;const max=Math.max(...hist),bw=W/NG;ctx.fillStyle='#0e7490';for(let g=1;g<=NG;g++){const bH=(hist[g]/max)*(H-8);ctx.fillRect((g-1)*bw,H-bH,Math.max(1,bw-1),bH);}ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();}
+function drawIVH(levels){const c=document.getElementById('ivhCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);const Nv=levels.length;ctx.strokeStyle='#0891b2';ctx.lineWidth=2;ctx.beginPath();for(let s=0;s<=100;s++){const x=s/100;const g=1+x*(NG-1);let cnt=0;for(const l of levels)if(l>=g)cnt++;const nu=cnt/Nv;const px=x*W,py=H-nu*(H-6)-3;if(s===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();}
+let currentPat='high-noise';
+function updateDisplay(){
+  const px=generatePixels(currentPat);const vals=Array.prototype.slice.call(px);
+  const levels=IBSI.discretizeFBN(vals,NG);
+  const ih=IBSI.intensityHistogram(levels,NG);
+  const ivh=IBSI.ivhFeatures(levels,NG);
+  drawImage(px);drawHist(levels);drawIVH(levels);
+  document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(ih[el.dataset.k]));
+  applyBars('featPanel',ih,RANGES);
+  document.querySelectorAll('#ivhPanel .iv').forEach(el=>el.textContent=fmt(ivh[el.dataset.k]));
+}
+const CMP=[['Uniform','uniform'],['Low noise','low-noise'],['High noise','high-noise'],['Gradient','gradient'],['Bimodal','bimodal'],['Right-skewed','rskew']];
+function buildCmpTable(){
+  const data=CMP.map(([l,p])=>IBSI.intensityHistogram(IBSI.discretizeFBN(Array.prototype.slice.call(generatePixels(p)),NG),NG));
+  RANGES=computeRanges(data);
+  let h='<thead><tr><th>Feature</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
+  h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
+}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+document.getElementById('ngSel').addEventListener('change',e=>{NG=parseInt(e.target.value);buildCmpTable();updateDisplay();});
+buildPanels();buildCmpTable();updateDisplay();
+/* binWidth calculator (same rule as PyRadiomics: bin edges are multiples of binWidth) */
+(function(){const g=id=>document.getElementById(id);function calc(){const n=IBSI.fbsBinCount(g('bcMin').value,g('bcMax').value,g('bcW').value),o=g('bcOut');
+  if(n===null){o.textContent='Enter a maximum that is not below the minimum, and a binWidth greater than 0.';return;}
+  if(n===Infinity){o.textContent='That gives too many bins to calculate. Try a larger binWidth.';return;}
+  o.innerHTML='Number of bins: <strong>'+n+'</strong>'+(n<30?'. This is below the suggested 30 to 130. Try a smaller width.':n>130?'. This is above the suggested 30 to 130. Try a larger width.':'. This is within the suggested 30 to 130.');}
+  ['bcMin','bcMax','bcW'].forEach(id=>g(id).addEventListener('input',calc));calc();})();
+</script>
+</body></html>

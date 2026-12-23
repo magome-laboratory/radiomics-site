@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ===== SEO ===== -->
+  <title>What Is Radiomics? A Beginner’s Guide with Interactive Examples</title>
+  <meta name="description" content="What is radiomics? A beginner’s guide: how CT, MRI and PET images become numbers, plus history, uses, limits, IBSI and free tools.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/basics.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_basics.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/basics.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/basics.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/basics.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="What Is Radiomics? A Beginner’s Guide with Interactive Examples">
+  <meta property="og:description" content="Two tumors: same size, same place. How can we put the difference between them into numbers? An introduction to radiomics for complete beginners.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource",
+   "name":"Introduction to radiomics",
+   "url":"https://magome-laboratory.github.io/radiomics-site/en/basics.html",
+   "@id":"https://magome-laboratory.github.io/radiomics-site/en/basics.html",
+   "inLanguage":"en",
+   "learningResourceType":"reading",
+   "educationalLevel":"beginner",
+   "isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/",
+   "teaches":"Radiomics: definition, history, workflow, clinical applications, limits and free tools",
+   "isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   "provider":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"},
+   "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+    {"@type":"ListItem","position":2,"name":"Introduction to radiomics","item":"https://magome-laboratory.github.io/radiomics-site/en/basics.html"}]}
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{
+      --fam:#0f766e;--fam-dark:#115e59;
+      --hero1:#0f3d3a;--hero2:#0f766e;--hero3:#0e7490;--hero-span:#ccfbf1;
+      --hl1:#f0fdfa;--hl2:#ccfbf1;--hl-border:#0f766e;--hl-text:#134e4a;
+      --cmp-even:#f0fdfa;--footer-bg:#134e4a;
+    }
+    .hero .lead{font-size:clamp(1rem,2.2vw,1.25rem);margin-top:8px;line-height:1.9}
+    .toc-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 0;max-width:900px;padding:0 16px}
+    .toc-chips a{font-size:.75rem;font-weight:700;color:var(--fam-dark);background:#fff;border:1px solid var(--border);border-radius:20px;padding:4px 12px;text-decoration:none}
+    .toc-chips a:hover{background:var(--fam);color:#fff}
+    /* Short definitions of terms */
+    .term-box{display:grid;gap:8px;margin:14px 0}
+    .term-box .term{background:#f8fafc;border:1px solid var(--border);border-left:4px solid var(--fam);border-radius:0 8px 8px 0;padding:9px 14px;font-size:.86rem}
+    .term-box .term b{color:var(--fam-dark)}
+    /* The two tumors */
+    .story-canvases{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px}
+    .story-canvases .canvas-box{align-items:center}
+    .story-canvases canvas{width:110px;height:110px;border:2px solid var(--border);transition:width .3s,height .3s}
+    .story-canvases.zoomed canvas{width:230px;height:230px}
+    .story-zoom{display:block;margin:10px auto 0;background:var(--fam-dark);color:#fff;border:none;border-radius:22px;padding:9px 22px;font-size:.88rem;font-weight:700;cursor:pointer}
+    .story-zoom:hover{background:var(--fam-dark)}
+    /* Tumor profile table */
+    .karte{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;margin:16px 0}
+    .karte-arrow{font-size:1.8rem;color:var(--fam);font-weight:800}
+    .karte-card{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px 18px;min-width:250px}
+    .karte-card h3{margin:0 0 8px;font-size:.85rem;color:var(--fam-dark);border-bottom:2px solid var(--fam);padding-bottom:5px}
+    .karte-card table{border-collapse:collapse;font-size:.82rem;width:100%}
+    .karte-card td{padding:4px 8px;border-bottom:1px dashed var(--border)}
+    .karte-card td:last-child{text-align:right;font-weight:800;color:var(--fam-dark);font-variant-numeric:tabular-nums}
+    .karte-card .en{font-size:.68rem;color:var(--muted);font-weight:600}
+    /* Biopsy and imaging */
+    .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:640px){.vs-grid{grid-template-columns:1fr}}
+    .vs-card{border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+    .vs-card h4{margin:0 0 10px;font-size:.95rem}
+    .vs-card ul{margin:0;padding-left:20px;font-size:.86rem}
+    .vs-card li{margin:4px 0}
+    .vs-biopsy{background:#fff7ed}.vs-biopsy h4{color:#9a3412}
+    .vs-image{background:#f0fdfa}.vs-image h4{color:var(--fam-dark)}
+    /* Timeline */
+    .timeline{list-style:none;margin:10px 0 0;padding:0;position:relative}
+    .timeline::before{content:'';position:absolute;left:74px;top:6px;bottom:6px;width:3px;background:var(--hl2);border-radius:2px}
+    .timeline li{position:relative;padding:0 0 20px 100px;min-height:34px}
+    .timeline .yr{position:absolute;left:0;top:0;width:62px;text-align:right;font-weight:800;color:var(--fam-dark);font-size:.95rem}
+    .timeline li::before{content:'';position:absolute;left:69px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--fam);border:3px solid #fff;box-shadow:0 0 0 2px var(--fam)}
+    .timeline .tl-t{font-weight:800;font-size:.92rem;color:var(--text)}
+    .timeline .tl-d{font-size:.84rem;color:var(--muted);margin-top:2px}
+    .demo-slider{max-width:340px}.demo-slider span{font-size:.8rem;white-space:nowrap}
+    .arr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:480px;margin:6px auto 14px}
+    .arr-grid figure{margin:0;text-align:center}.arr-grid canvas{width:100%;aspect-ratio:1;border:1px solid var(--border)}
+    .arr-grid figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;line-height:1.6}.arr-grid b{color:var(--fam-dark);font-size:.95rem}
+    /* Application cards */
+    .app-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .app-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--fam);border-radius:12px;padding:16px 18px}
+    .app-card h3{margin:0 0 8px;font-size:.92rem;color:var(--fam-dark)}
+    .app-card p{font-size:.83rem;margin:0}
+    .app-card .ref{display:block;font-size:.72rem;color:var(--muted);margin-top:8px}
+    /* Tools */
+    .tool-table td:first-child{font-weight:700}
+    /* Learning path */
+    .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;counter-reset:rstep}
+    .route a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 16px 14px;position:relative;transition:transform .15s,box-shadow .15s}
+    .route a:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.1)}
+    .route a::before{counter-increment:rstep;content:'Step ' counter(rstep);position:absolute;top:-11px;left:14px;background:var(--fam);color:#fff;font-weight:800;font-size:.7rem;border-radius:12px;padding:2px 10px}
+    .route h3{margin:4px 0 6px;font-size:.95rem;color:var(--fam-dark)}
+    .route p{font-size:.8rem;color:var(--muted);margin:0}
+    .lv{font-size:.72rem;font-weight:800;color:#b45309;letter-spacing:.08em}
+    /* FAQ */
+    .faq details{border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fff;overflow:hidden}
+    .faq summary{cursor:pointer;padding:13px 18px;font-weight:700;font-size:.92rem;color:var(--fam-dark);list-style:none;position:relative;padding-right:40px}
+    .faq summary::after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--fam);font-weight:800}
+    .faq details[open] summary::after{content:'−'}
+    .faq details p{padding:0 18px 14px;font-size:.87rem;margin:0}
+    sup a{color:var(--fam);text-decoration:none;font-weight:700}
+    sup a:hover{text-decoration:underline}
+    .refs li:target{background:var(--hl1);border-radius:6px;padding:4px 8px;margin-left:-8px}
+    /* References */
+    .refs{font-size:.82rem;color:var(--text);padding-left:26px}
+    .refs li{margin-bottom:9px;line-height:1.65}
+    .refs .jp{color:var(--muted)}
+  </style>
+</head>
+<body>
+
+<div class="hero"><a class="lang-sw" href="../radiomics_basics.html" hreflang="ja" lang="ja">日本語</a>
+  <div class="hero-content">
+    <div class="hero-badge">For beginners · Reading time: about 20 minutes · With references</div>
+    <h1>What is <span>radiomics?</span></h1>
+    <p class="lead">Two tumors: same size, same place. How can we compare them with numbers, not just a vague impression?<br>This page introduces radiomics, which treats images as <strong>data to measure</strong>.</p>
+    <a class="cta" href="#tldr">▶ Start reading</a>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="basics"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<div class="toc-chips">
+  <a href="#tldr">In short</a><a href="#story">Two tumors</a><a href="#what">Definition</a><a href="#why">Why it began</a><a href="#history">History</a><a href="#demo">Try it</a><a href="#flow">Workflow</a><a href="#apps">Uses</a><a href="#limits">Limits</a><a href="#tools">Getting started</a><a href="#route">Learning path</a><a href="#faq">FAQ</a><a href="#refs">References</a>
+</div>
+
+<main>
+
+  <!-- §0 TL;DR -->
+  <section id="tldr" style="margin-top:32px">
+    <div class="section-label">In short</div>
+    <h2>The short answer: what is radiomics?</h2>
+    <div class="card">
+      <div class="highlight"><strong>Radiomics</strong> is a way to analyze medical images such as CT, MRI and PET. From these images, it calculates <strong>hundreds to thousands of features</strong> (numbers that describe an image). They include information that is hard to put into numbers just by looking. Radiomics then studies how these features relate to the nature of a tumor, the effect of treatment and the prognosis<sup><a href="#ref1">[1]</a>, <a href="#ref2">[2]</a>, <a href="#ref3">[3]</a></sup>.</div>
+      <ul style="font-size:.92rem;margin:14px 0 14px 22px">
+        <li>It treats an image as <strong>data to measure</strong>, not only as something to look at.</li>
+        <li>It can examine the <strong>whole tumor</strong> without taking a tissue sample. If there are follow-up images, it can also track changes over time.</li>
+        <li>The challenge is <strong>reproducibility</strong>: do you get the same value when the conditions change? To make the calculations consistent, an international project called <strong>IBSI</strong> set standard definitions for the features. This site is based on those definitions.</li>
+      </ul>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px">Three terms you will see on this page:</p>
+      <div class="term-box">
+        <div class="term"><b>Feature</b>: one number that sums up one property of an image. Examples are the mean CT value, the volume, and the difference in brightness between neighbors. On a health checkup report, a feature would be one line, such as height, weight or BMI.</div>
+        <div class="term"><b>Biomarker</b>: an objective measure that helps doctors choose a treatment or judge the prognosis. PSA in a blood test is a well-known example. Radiomics tries to make biomarkers from images.</div>
+        <div class="term"><b>Prognosis</b>: how a disease is expected to develop. One example is the 5-year survival rate.</div>
+      </div>
+      <div class="note">The word <strong>radiomics</strong> combines “radiology” with “-omics”, an ending that stands for large-scale, comprehensive analysis.</div>
+    </div>
+  </section>
+
+  <!-- §1 Story -->
+  <section id="story">
+    <div class="section-label">Prologue</div>
+    <h2>Same size, same place, but two different tumors</h2>
+    <div class="card">
+      <p>Here is a made-up example. Two patients, A and B, each had a CT scan. Both scans showed a <strong>3 cm tumor</strong> in the lung. The size was the same, and so was the place.</p>
+      <p>Once treatment began, however, the two patients did very differently. Patient A’s tumor responded well. Patient B’s tumor was slow to shrink. Many factors affect how a patient does. Still, was there a clue in the images taken before treatment?</p>
+      <div class="story-canvases" id="storyWrap">
+        <div class="canvas-box"><label>Patient A’s tumor</label><canvas id="tumorA" width="64" height="64" aria-label="Synthetic CT image of patient A’s tumor. The inside is fairly uniform."></canvas></div>
+        <div class="canvas-box"><label>Patient B’s tumor</label><canvas id="tumorB" width="64" height="64" aria-label="Synthetic CT image of patient B’s tumor. The inside is patchy."></canvas></div>
+      </div>
+      <div style="font-size:.74rem;color:var(--muted);text-align:center">Synthetic images made for this explanation, not images of real patients</div>
+      <button class="story-zoom" id="storyZoom">Zoom in and compare</button>
+      <p style="margin-top:16px">When you zoom in, patient A’s tumor is almost uniform inside, while patient B’s tumor has brighter and darker patches. Looking at images by eye is the basis of diagnosis. But words such as “somewhat uneven” are hard to compare between hospitals or over time. They are also hard to analyze with statistics.</p>
+      <div class="highlight"><strong>Radiomics</strong> turns such differences, which are hard to compare in words alone, into <strong>numbers</strong>. It then asks whether those numbers can help with diagnosis and treatment.</div>
+    </div>
+  </section>
+
+  <!-- §2 What -->
+  <section id="what">
+    <div class="section-label">Definition</div>
+    <h2>Images are not just pictures. They are data.</h2>
+    <div class="card">
+      <p>The title of a well-known review<sup><a href="#ref3">[3]</a></sup> sums up the idea behind radiomics in one line: <strong>“Images are more than pictures, they are data.”</strong></p>
+      <p>A CT image is made of many small blocks. Each block is called a <strong>voxel</strong> (a pixel in three dimensions), and it holds one number. In CT, a voxel is roughly 0.5–1 mm wide and 1–5 mm thick, depending on the scan settings. A tumor 3 cm in diameter has a volume of about 14 cm³, so it contains <strong>thousands to tens of thousands</strong> of numbers. From these numbers, radiomics calculates features that describe the tumor.</p>
+      <div class="karte">
+        <div class="canvas-box"><label>Patient B’s tumor</label><canvas id="karteTumor" width="64" height="64" aria-label="Synthetic CT image of a tumor" style="width:104px;height:104px;border:1px solid var(--border)"></canvas></div>
+        <div class="karte-arrow">→</div>
+        <div class="karte-card">
+          <h3>Profile of the tumor (example)</h3>
+          <table>
+            <tr><td>Roundness <span class="en">Sphericity</span></td><td>0.82</td></tr>
+            <tr><td>Average brightness <span class="en">Mean</span></td><td>32 HU</td></tr>
+            <tr><td>Variety of brightness <span class="en">Entropy</span></td><td>3.9</td></tr>
+            <tr><td>Difference between neighbors <span class="en">Contrast</span></td><td>2.5</td></tr>
+            <tr><td colspan="2" style="text-align:center;color:var(--muted);border:none">… and hundreds more</td></tr>
+          </table>
+        </div>
+      </div>
+      <div style="font-size:.74rem;color:var(--muted);text-align:center">HU (Hounsfield unit) is the unit of CT values: water is 0 and air is −1000. The table shows the kind of values you can get from one tumor.</div>
+      <details class="more"><summary>How the numbers in the table were calculated</summary><p>Entropy and Contrast come from the central 36×36 pixels of the synthetic image next to the table. The intensity (the brightness value of a pixel) can range from 0 to 255. This fixed range was split into 32 levels (discretization). Roundness and the average are made-up examples. Texture values change a lot with the number of levels, so you cannot compare values unless you know how many levels were used.</p></details>
+      <p>The next step is to combine these hundreds of numbers with machine learning or statistical models. Researchers then test whether they can serve as an <strong>imaging biomarker</strong>, that is, whether they help with diagnosis or help predict prognosis and treatment response.</p>
+      <div class="note">Names such as Mean and Entropy are explained on the feature pages of this site. For now, one idea is enough: radiomics turns many properties of an image into numbers.</div>
+    </div>
+  </section>
+
+  <!-- §3 Why -->
+  <section id="why">
+    <div class="section-label">Background</div>
+    <h2>Why radiomics began: a tumor is not the same everywhere</h2>
+    <div class="card">
+      <h3 style="margin-top:0">A tumor is a mixture</h3>
+      <p>Even within one tumor, the cells can look different from place to place, and so can their genetic changes. This is called <strong>intratumor heterogeneity</strong>. Areas with little oxygen, areas that grow fast and areas that resist treatment may all be mixed together. This heterogeneity is thought to be related to treatment resistance and prognosis<sup><a href="#ref1">[1]</a></sup>. How well the unevenness in an image reflects differences in cells and genes is still being studied.</p>
+      <h3>Biopsy and imaging complement each other</h3>
+      <div class="vs-grid">
+        <div class="vs-card vs-biopsy">
+          <h4>Biopsy (testing a tissue sample)</h4>
+          <ul>
+            <li><strong>The basis of a definite diagnosis.</strong> It shows the type of cancer and its gene mutations.</li>
+            <li>It samples only a small part of the tumor.</li>
+            <li>It is a burden on the body, so it is hard to repeat many times.</li>
+          </ul>
+        </div>
+        <div class="vs-card vs-image">
+          <h4>Medical images (CT, MRI, PET)</h4>
+          <ul>
+            <li>They cover the <strong>whole tumor</strong>, including parts that cannot be sampled.</li>
+            <li>No tissue has to be removed (but CT and PET expose the patient to radiation, so scans are done only when medically needed).</li>
+            <li>If a patient is scanned several times during care, you can compare the images before and after treatment.</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:14px"><strong>Radiomics does not replace biopsy.</strong> It is seen as an aid. For example, it may help doctors choose where to take the sample, or understand the whole tumor, including the parts that cannot be sampled.</p>
+      <p>Images taken for routine care can often be analyzed as they are. This is another advantage, because a study can start without any extra scans. (Images taken under different conditions sometimes cannot be used.) Doctors have long taken numbers from images: tumor diameter, the SUV in PET (how strongly a spot takes up the tracer), and measurements for radiotherapy planning. Radiomics extends this to many more features.</p>
+      <div class="highlight">Can we find information in the images we already have that nobody has used so far? Radiomics starts from this question.</div>
+    </div>
+  </section>
+
+  <!-- §4 History -->
+  <section id="history">
+    <div class="section-label">History</div>
+    <h2>From texture analysis to radiomics</h2>
+    <div class="card">
+      <p>The idea of turning the texture of an image into numbers is about half a century old. <strong>In 2012 it was given the name “radiomics”</strong>, and the number of studies grew quickly.</p>
+      <ol class="timeline">
+        <li><span class="yr">1973</span><div class="tl-t">Texture analysis begins</div><div class="tl-d">Haralick and colleagues proposed features that turn the texture of an image into numbers<sup><a href="#ref4">[4]</a></sup>. One example is the GLCM (gray-level co-occurrence matrix), which measures texture from the brightness of neighboring pixels. You will meet it in Step 4 of the learning path. Methods like this became the foundation of today’s radiomics.</div></li>
+        <li><span class="yr">2012</span><div class="tl-t">The name “radiomics” appears</div><div class="tl-d">Lambin and colleagues proposed a framework for extracting and analyzing large numbers of features from medical images, and named it “radiomics”<sup><a href="#ref1">[1]</a></sup>. In the same year, Kumar and colleagues described the workflow and its challenges<sup><a href="#ref2">[2]</a></sup>.</div></li>
+        <li><span class="yr">2014</span><div class="tl-t">A large validation study</div><div class="tl-d">Aerts and colleagues extracted 440 features from the CT images of 1,019 patients with lung cancer or head and neck cancer. They reported that the feature values could separate patients into a longer-survival group and a shorter-survival group<sup><a href="#ref5">[5]</a></sup>. They confirmed this with data that had not been used to build the model (<strong>independent data</strong>). This study helped the field to grow. However, a re-analysis in 2019 pointed out that tumor volume had a large influence on the result<sup><a href="#ref15">[15]</a></sup>.</div></li>
+        <li><span class="yr">2016</span><div class="tl-t">“Images are data”</div><div class="tl-d">A review by Gillies and colleagues, “Images are more than pictures, they are data”<sup><a href="#ref3">[3]</a></sup>, made this way of thinking widely known.</div></li>
+        <li><span class="yr">2017</span><div class="tl-t">Free tools spread</div><div class="tl-d">The paper on <strong>PyRadiomics</strong>, an open-source Python library for extracting features, was published<sup><a href="#ref6">[6]</a></sup>. It became easier for anyone to repeat the same calculation.</div></li>
+        <li><span class="yr">2020</span><div class="tl-t">An international standard (IBSI)</div><div class="tl-d">Until then, feature definitions differed from study to study. An international initiative, <strong>IBSI</strong>, standardized them. It also published <strong>reference values</strong>, which let you check whether your own calculation is correct<sup><a href="#ref7">[7]</a></sup>. The calculations on this site are checked against these values too.</div></li>
+        <li><span class="yr">2024</span><div class="tl-t">Standard image filters (IBSI chapter 2)</div><div class="tl-d">Definitions and reference values were published for image filters such as LoG (Laplacian of Gaussian) and wavelets<sup><a href="#ref16">[16]</a></sup>.</div></li>
+        <li><span class="yr">2025</span><div class="tl-t">A revised score for study quality (RQS 2.0)</div><div class="tl-d">The Radiomics Quality Score, first proposed in 2017, was revised. It now also covers fairness, explainability, quality control and more<sup><a href="#ref17">[17]</a></sup>.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- §5 Demo -->
+  <section id="demo">
+    <div class="section-label">Try it</div>
+    <h2>See the unevenness inside a tumor as numbers</h2>
+    <div class="card">
+      <p>Move the slider to change how uneven the tumor is inside. See how much the numbers change as the image changes.</p>
+      <div class="demo-grid">
+        <div class="canvas-box"><label>Synthetic tumor image</label><canvas id="demoCanvas" width="64" height="64" role="img" aria-label="Synthetic tumor image. Its unevenness changes with the slider."></canvas></div>
+        <div>
+          <div class="noise-row demo-slider">
+            <span>Less uneven</span>
+            <input type="range" id="hetSlider" min="0" max="100" value="20" aria-label="Unevenness inside the tumor">
+            <span>More uneven</span>
+          </div>
+          <div class="demo-vals">
+            <div class="dv"><div class="l">Variety of brightness<br><a href="histogram.html#entropy">Entropy</a></div><div class="v" id="dvEnt">—</div></div>
+            <div class="dv"><div class="l">Difference between neighbors<br><a href="glcm.html#contrast">Contrast (GLCM)</a></div><div class="v" id="dvCon">—</div></div>
+          </div>
+          <p style="font-size:.86rem;margin:0">Entropy is higher when many different brightness values appear about equally often. Contrast is higher when neighboring pixels differ more in brightness.</p>
+        </div>
+      </div>
+
+      <h3>What if we rearrange the same pixels?</h3>
+      <p>The three images below contain <strong>exactly the same 1,296 pixels</strong>, arranged in different ways. (They are fixed images and do not follow the slider above.) Entropy is the same for all three, but Contrast changes a lot.</p>
+      <div class="arr-grid">
+        <figure><canvas id="arr0" role="img" aria-label="The inside of the original tumor"></canvas><figcaption>Original order<br>Entropy <b id="arrE0">—</b><br>Contrast <b id="arrC0">—</b></figcaption></figure>
+        <figure><canvas id="arr1" role="img" aria-label="The same pixels sorted by brightness"></canvas><figcaption>Sorted<br>Entropy <b id="arrE1">—</b><br>Contrast <b id="arrC1">—</b></figcaption></figure>
+        <figure><canvas id="arr2" role="img" aria-label="The same pixels in random order"></canvas><figcaption>Shuffled<br>Entropy <b id="arrE2">—</b><br>Contrast <b id="arrC2">—</b></figcaption></figure>
+      </div>
+      <div class="highlight">Entropy only looks at which pixel values there are and how many of each. It <strong>does not look at how they are arranged</strong>. To measure a difference in pattern, we need “texture features”, such as those from the GLCM.</div>
+      <p>However, <strong>the value of Entropy or Contrast alone cannot tell you the prognosis of an individual patient.</strong> Real studies combine several features in a model. Such models have been reported to separate patients into groups with a better and a worse prognosis<sup><a href="#ref5">[5]</a></sup>.</p>
+      <p>These models sometimes rely more on <strong>tumor size</strong> than on the pattern. In a re-analysis of a model of this kind, <strong>tumor volume alone</strong> explained much of the performance. The model did almost as well on images whose pixels had been shuffled<sup><a href="#ref15">[15]</a></sup>. So it is essential to check that a model predicts better than volume alone.</p>
+      <div class="note" style="margin-bottom:0">The numbers are calculated from the central 36×36 pixels of the synthetic image, with intensities from 0 to 255 grouped into 32 levels. You can see the formulas under <a href="histogram.html#entropy">Entropy (intensity histogram)</a> and <a href="glcm.html#contrast">Contrast (GLCM)</a>.</div>
+    </div>
+  </section>
+
+  <!-- §6 Workflow -->
+  <section id="flow">
+    <div class="section-label">How it works</div>
+    <h2>Five steps from an image to numbers</h2>
+    <div class="card">
+      <p>The process can generally be divided into the five steps below (based on references<sup><a href="#ref2">[2]</a>, <a href="#ref7">[7]</a></sup>).</p>
+      <ol class="mat-steps" style="margin-top:14px">
+        <li><strong>Image acquisition</strong>: Take the images with CT, MRI or PET. Image quality changes with the scanner and the scan settings, so it is important to standardize them (see Challenge 1 in <a href="#limits">Limits and challenges</a>).</li>
+        <li><strong>Segmentation</strong>: Draw an outline to decide where the tumor begins and ends. The area inside is the region of interest (<strong>ROI</strong>), the part to be analyzed. You can draw it by hand or let AI do it.</li>
+        <li><strong>Preprocessing and discretization</strong>: Make the image resolution and intensity consistent. Then group the continuous intensity values into, for example, 32 levels (<strong>discretization</strong>). It is like sorting body temperature into “normal”, “slight fever” and “high fever”. This prepares the image so that patterns can be counted. Many feature values change with the number of levels, so use the same number when you compare values.</li>
+        <li><strong>Feature extraction</strong>: Calculate hundreds of features that describe shape, brightness, texture and more. <strong>This step is the main subject of this site.</strong> The feature pages explain 172 features in 11 groups, one group at a time.</li>
+        <li><strong>Model building</strong>: Use machine learning or statistics to link the features to clinical information, such as prognosis or treatment response. The result is a prediction model, which serves as an imaging biomarker.</li>
+      </ol>
+      <div class="note"><strong>IBSI makes sure that everyone uses the same ruler.</strong> If each study calculates the “same” feature in a slightly different way, the results cannot be compared. Imagine if every brand of thermometer showed a different temperature. To solve this, an international initiative, <strong>IBSI</strong> (Image Biomarker Standardisation Initiative), set standard definitions and reference values for the features<sup><a href="#ref7">[7]</a></sup>. We checked the calculations on this site against these values. The results are on the <a href="verification.html">verification page</a>.</div>
+      <div class="note"><strong>Some PyRadiomics values differ from the IBSI values.</strong> For example, Kurtosis is 3 higher in PyRadiomics than in the IBSI definition. The way brightness is split into levels is also different. For now, just remember that values can differ between software. When you compare your own values with this site, check the <a href="features.html">features list</a>.</div>
+    </div>
+  </section>
+
+  <!-- §7 Applications -->
+  <section id="apps">
+    <div class="section-label">Applications</div>
+    <h2>What can it be used for? Four well-known studies</h2>
+    <div class="card">
+      <p>Radiomics is being studied for many purposes, from supporting diagnosis to adapting treatment to each patient. Here are four well-known studies. All of them are research results, not established daily practice. The C-index and AUC show how well a model puts patients in the right order, for example from high to low risk: 0.5 is no better than chance, and 1.0 means that all patients are in the right order. They are not the share of correct predictions, so 0.78 does not mean “right for 78% of patients”. “Validation patients” are patients whose data were not used to build the model.</p>
+      <div class="app-cards" style="margin-top:14px">
+        <div class="app-card">
+          <h3>Predicting lymph node metastasis before surgery</h3>
+          <p>A model combined features from CT images of colorectal cancer with clinical information. It predicted before surgery whether the cancer had spread to the lymph nodes. C-index 0.78 in 200 validation patients.</p>
+          <span class="ref">Huang YQ et al. <i>J Clin Oncol</i> 2016<sup><a href="#ref8">[8]</a></sup></span>
+        </div>
+        <div class="app-card">
+          <h3>Predicting prognosis (survival time)</h3>
+          <p>A combination of features from CT before treatment separated patients with lung cancer or head and neck cancer into longer- and shorter-survival groups. C-index 0.65–0.69 in the validation data.</p>
+          <span class="ref">Aerts HJWL et al. <i>Nat Commun</i> 2014<sup><a href="#ref5">[5]</a></sup></span>
+        </div>
+        <div class="app-card">
+          <h3>Predicting the effect of immunotherapy</h3>
+          <p>CT images were used to estimate how many immune cells (CD8-positive T cells) had entered the tumor. The estimate was reported to be related to the effect of immune checkpoint inhibitors. AUC 0.67 for estimating CD8 expression (retrospective study).</p>
+          <span class="ref">Sun R et al. <i>Lancet Oncol</i> 2018<sup><a href="#ref9">[9]</a></sup></span>
+        </div>
+        <div class="app-card">
+          <h3>Grouping patients by risk in radiotherapy</h3>
+          <p>Features from CT before treatment were used to predict the risk of distant metastasis in lung adenocarcinoma. The aim is to adapt the intensity of treatment to each patient. C-index 0.61 in 84 validation patients.</p>
+          <span class="ref">Coroller TP et al. <i>Radiother Oncol</i> 2015<sup><a href="#ref10">[10]</a></sup></span>
+        </div>
+      </div>
+      <div class="note" style="margin:14px 0 0">At present, these models do not perform well enough to decide treatment on their own.</div>
+    </div>
+  </section>
+
+  <!-- §8 Limits -->
+  <section id="limits">
+    <div class="section-label">Limits and challenges</div>
+    <h2>Three challenges, and how far standardization has come</h2>
+    <div class="card">
+      <h3 style="margin-top:0">Challenge 1: Reproducibility (values change with the scan conditions)</h3>
+      <p>Even for the same tumor, feature values can change with the CT scanner, the scan settings, the reconstruction settings and the way the outline is drawn. A systematic review (a paper that collects past studies and examines them together) showed that reproducibility differs greatly between features<sup><a href="#ref11">[11]</a></sup>. Entropy was reported to be relatively stable. Contrast (the difference between neighbors) and Coarseness (how coarse the pattern is) were reported to be less reproducible in general.</p>
+      <p>The solution depends on the cause. <strong>Differences in calculation methods</strong> can be reduced by using the shared IBSI definitions. <strong>Differences in scanners, scan settings and outlines</strong> cannot be solved by IBSI alone. They need a combination of measures: using the same scan settings, repeating scans to check that the values are stable, and correcting for differences between hospitals.</p>
+      <h3>Challenge 2: Overfitting (more features than patients)</h3>
+      <p>A study may have hundreds or thousands of features but only tens or hundreds of patients. This is not unusual. Suppose you test 1,000 features that have nothing to do with prognosis. With a threshold of p&lt;0.05, about 50 of them, on average, will look “significant” just by chance. If a model learns such chance relationships, it predicts well on the data at hand but fails on new patients. This is <strong>overfitting</strong>.</p>
+      <h3>Challenge 3: External validation (does it work at other hospitals?)</h3>
+      <p>Does a model built with data from one hospital also work with data from another hospital or another scanner? You have to check this with independent data. This is called <strong>external validation</strong>. It is also a core requirement in the <strong>RQS</strong> (Radiomics Quality Score), a checklist for scoring the quality of a study<sup><a href="#ref12">[12]</a></sup>.</p>
+      <h3>How radiomics relates to deep learning</h3>
+      <p>Conventional radiomics uses features that people have designed as formulas. In deep learning, the computer learns from the data how to extract features by itself<sup><a href="#ref13">[13]</a></sup>. Conventional features are easier to interpret, while deep learning can express more complex patterns. Research that combines the two is also under way.</p>
+      <div class="highlight">Radiomics may let us draw new information from images that have already been taken. But the field is still developing, and it still needs standardization and validation.</div>
+    </div>
+  </section>
+
+  <!-- §9 Tools -->
+  <section id="tools">
+    <div class="section-label">Getting started</div>
+    <h2>How to start on your own: free tools</h2>
+    <div class="card">
+      <p>You can start radiomics with <strong>free tools alone</strong>. They are also a good starting point for an undergraduate thesis or graduate research. If you have never programmed, try LIFEx or 3D Slicer first. You use both by clicking, without writing any code.</p>
+      <div class="cmp-wrap">
+        <table class="plain tool-table">
+          <thead><tr><th>Tool</th><th>Level</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://www.lifexsoft.org/" target="_blank" rel="noopener">LIFEx</a></td><td>★ Start here</td><td style="text-align:left">Software with a graphical interface, so no programming is needed<sup><a href="#ref14">[14]</a></sup>. It works with PET, CT and MRI and calculates features with a few clicks. It is free, but you must register an account, and you may use it only for research. Check the terms of use before you present results in a paper or at a conference.</td></tr>
+            <tr><td><a href="https://www.slicer.org/" target="_blank" rel="noopener">3D Slicer</a></td><td>★★ Medium</td><td style="text-align:left">A free platform for image analysis. If you add the Radiomics extension (SlicerRadiomics), you can do everything in one graphical interface, from drawing the ROI to extracting features.</td></tr>
+            <tr><td><a href="https://pyradiomics.readthedocs.io/" target="_blank" rel="noopener">PyRadiomics</a></td><td>★★★ Advanced</td><td style="text-align:left">An open-source Python library<sup><a href="#ref6">[6]</a></sup>. It is widely used in research. You write a program, which can process many images at once. Python 3.9 is the safest choice (the reason and a note for Mac users are below the table). You can look up column names in the <a href="features.html">features list</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="more"><summary>Why Python 3.9, and a note for Mac users</summary><p>The ready-made builds are for Python 3.7 to 3.9 (latest version 3.1.0, as of December 2026). There are several reports that installing with pip fails on Python 3.10 or later. The only Mac build is for Intel. There is none for Apple silicon.</p></details>
+    </div>
+  </section>
+
+  <!-- §10 Route -->
+  <section id="route">
+    <div class="section-label">Next step</div>
+    <h2>A suggested learning path through this site</h2>
+    <div class="card">
+      <p>You do not have to memorize 172 features one by one. Try the main groups in <strong>four steps</strong>. The rest use the same ideas.</p>
+      <div class="route" style="margin-top:22px">
+        <a href="first-order.html"><span class="lv">★ Start here</span><h3>First-order features</h3><p>Mean, variance, skewness and more. Basic statistics is all you need.</p></a>
+        <a href="histogram.html"><span class="lv">★★ Easy</span><h3>Intensity histogram</h3><p>Once you know what “discretization” means, texture features are easier to understand.</p></a>
+        <a href="shape.html"><span class="lv">★★ Medium</span><h3>Shape (morphology)</h3><p>Explore intuitive features, such as volume and sphericity, on rotating 3D models.</p></a>
+        <a href="glcm.html"><span class="lv">★★★ Harder</span><h3>GLCM (co-occurrence matrix)</h3><p>The classic texture matrix. Once you know it, you can understand the remaining groups.</p></a>
+      </div>
+      <p style="margin-top:18px;font-size:.86rem;color:var(--muted)">After Step 4, open the <a href="./#families">feature catalog (all 11 groups)</a> and go on to the remaining five groups: GLRLM, GLSZM, GLDZM, NGTDM and NGLDM. They all share one idea: build a matrix, then sum it up in single numbers. The other two groups, local intensity and the intensity-volume histogram, are on the pages of Steps 1 and 2.</p>
+    </div>
+  </section>
+
+  <!-- §11 FAQ -->
+  <section id="faq">
+    <div class="section-label">Common questions</div>
+    <h2>Radiomics FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Where can I look up the column names that PyRadiomics outputs?</summary>
+        <p>Paste a column name such as <code>original_glszm_SmallAreaEmphasis</code> into the <a href="features.html">features list</a>. It shows what the feature means and which images give a high value.</p>
+      </details>
+      <details>
+        <summary>How is radiomics different from AI (deep learning)?</summary>
+        <p>Conventional radiomics calculates features that people have defined with formulas (called handcrafted features). In deep learning, the computer learns from the image data how to extract features by itself. Many studies also combine the two.</p>
+      </details>
+      <details>
+        <summary>What do I need to know before I start?</summary>
+        <p>You do not need advanced mathematics for the first step. Basic statistics, such as the mean and variance, and the basics of medical images, such as CT and MRI, are enough. The <a href="first-order.html">first-order features page</a> on this site is written so that basic statistics is all you need.</p>
+      </details>
+      <details>
+        <summary>How many radiomics features are there?</summary>
+        <p>This site counts <strong>172 features in 11 groups</strong>, all from the IBSI manual. (IBSI is the international project that defined the features.) You can see them in the <a href="features.html">features list</a>. Some software also calculates the same features from filtered images. With PyRadiomics, this gives about 1,500 features per image.</p>
+        <p>The 2020 IBSI paper examined 174 features and set reference values for 169 of them. We get 172 instead of 174 only because we count differently. In the intensity-volume histogram (IVH), IBSI counts V10 and V90 separately, and also I10 and I90. This site counts each pair as one.</p>
+      </details>
+      <details>
+        <summary>Is there free radiomics software?</summary>
+        <p>Yes. <strong>LIFEx</strong> has a graphical interface and needs no programming. <strong>3D Slicer</strong> (with the Radiomics extension) covers everything from segmentation onward. <strong>PyRadiomics</strong> is the usual choice for research in Python. All three are free, but LIFEx requires registration and is only for research. 3D Slicer and PyRadiomics are open source.</p>
+      </details>
+      <details>
+        <summary>What is IBSI?</summary>
+        <p>IBSI (Image Biomarker Standardisation Initiative) is an international standardization project. Feature definitions and calculation methods used to differ from study to study. IBSI made them consistent. It set standard definitions and reference values, so that results from different software can be compared and checked.</p>
+      </details>
+      <details>
+        <summary>Is radiomics already used in clinical practice?</summary>
+        <p>It is still mainly at the research stage. It is not yet widely used in daily practice. Two problems stand in the way. Feature values change with the scan conditions, and there is not enough external validation across hospitals. Work is under way: IBSI standardizes the calculation methods, and tools such as the Radiomics Quality Score assess the quality of studies.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- §12 References -->
+  <section id="refs">
+    <div class="section-label">References</div>
+    <h2>Papers for further reading</h2>
+    <div class="card">
+      <ol class="refs">
+        <li id="ref1">Lambin P, et al. Radiomics: extracting more information from medical images using advanced feature analysis. <i>Eur J Cancer</i>. 2012;48(4):441-446. <a href="https://doi.org/10.1016/j.ejca.2011.11.036" target="_blank" rel="noopener">doi:10.1016/j.ejca.2011.11.036</a> <span class="jp">(the paper that named and proposed “radiomics”)</span></li>
+        <li id="ref2">Kumar V, et al. Radiomics: the process and the challenges. <i>Magn Reson Imaging</i>. 2012;30(9):1234-1248. <a href="https://doi.org/10.1016/j.mri.2012.06.010" target="_blank" rel="noopener">doi:10.1016/j.mri.2012.06.010</a> <span class="jp">(a review of the workflow and its challenges)</span></li>
+        <li id="ref3">Gillies RJ, Kinahan PE, Hricak H. Radiomics: Images Are More than Pictures, They Are Data. <i>Radiology</i>. 2016;278(2):563-577. <a href="https://doi.org/10.1148/radiol.2015151169" target="_blank" rel="noopener">doi:10.1148/radiol.2015151169</a></li>
+        <li id="ref4">Haralick RM, Shanmugam K, Dinstein I. Textural Features for Image Classification. <i>IEEE Trans Syst Man Cybern</i>. 1973;SMC-3(6):610-621. <a href="https://doi.org/10.1109/TSMC.1973.4309314" target="_blank" rel="noopener">doi:10.1109/TSMC.1973.4309314</a></li>
+        <li id="ref5">Aerts HJWL, et al. Decoding tumour phenotype by noninvasive imaging using a quantitative radiomics approach. <i>Nat Commun</i>. 2014;5:4006. <a href="https://doi.org/10.1038/ncomms5006" target="_blank" rel="noopener">doi:10.1038/ncomms5006</a></li>
+        <li id="ref6">van Griethuysen JJM, et al. Computational Radiomics System to Decode the Radiographic Phenotype. <i>Cancer Res</i>. 2017;77(21):e104-e107. <a href="https://doi.org/10.1158/0008-5472.CAN-17-0339" target="_blank" rel="noopener">doi:10.1158/0008-5472.CAN-17-0339</a> <span class="jp">(PyRadiomics)</span></li>
+        <li id="ref7">Zwanenburg A, et al. The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping. <i>Radiology</i>. 2020;295(2):328-338. <a href="https://doi.org/10.1148/radiol.2020191145" target="_blank" rel="noopener">doi:10.1148/radiol.2020191145</a> <span class="jp">(IBSI)</span></li>
+        <li id="ref8">Huang YQ, et al. Development and Validation of a Radiomics Nomogram for Preoperative Prediction of Lymph Node Metastasis in Colorectal Cancer. <i>J Clin Oncol</i>. 2016;34(18):2157-2164. <a href="https://doi.org/10.1200/JCO.2015.65.9128" target="_blank" rel="noopener">doi:10.1200/JCO.2015.65.9128</a></li>
+        <li id="ref9">Sun R, et al. A radiomics approach to assess tumour-infiltrating CD8 cells and response to anti-PD-1 or anti-PD-L1 immunotherapy: an imaging biomarker, retrospective multicohort study. <i>Lancet Oncol</i>. 2018;19(9):1180-1191. <a href="https://doi.org/10.1016/S1470-2045(18)30413-3" target="_blank" rel="noopener">doi:10.1016/S1470-2045(18)30413-3</a></li>
+        <li id="ref10">Coroller TP, et al. CT-based radiomic signature predicts distant metastasis in lung adenocarcinoma. <i>Radiother Oncol</i>. 2015;114(3):345-350. <a href="https://doi.org/10.1016/j.radonc.2015.02.015" target="_blank" rel="noopener">doi:10.1016/j.radonc.2015.02.015</a></li>
+        <li id="ref11">Traverso A, Wee L, Dekker A, Gillies R. Repeatability and Reproducibility of Radiomic Features: A Systematic Review. <i>Int J Radiat Oncol Biol Phys</i>. 2018;102(4):1143-1158. <a href="https://doi.org/10.1016/j.ijrobp.2018.05.053" target="_blank" rel="noopener">doi:10.1016/j.ijrobp.2018.05.053</a></li>
+        <li id="ref12">Lambin P, et al. Radiomics: the bridge between medical imaging and personalized medicine. <i>Nat Rev Clin Oncol</i>. 2017;14(12):749-762. <a href="https://doi.org/10.1038/nrclinonc.2017.141" target="_blank" rel="noopener">doi:10.1038/nrclinonc.2017.141</a> <span class="jp">(the paper that proposed the RQS, Radiomics Quality Score)</span></li>
+        <li id="ref13">Hosny A, et al. Artificial intelligence in radiology. <i>Nat Rev Cancer</i>. 2018;18(8):500-510. <a href="https://doi.org/10.1038/s41568-018-0016-5" target="_blank" rel="noopener">doi:10.1038/s41568-018-0016-5</a></li>
+        <li id="ref14">Nioche C, et al. LIFEx: A Freeware for Radiomic Feature Calculation in Multimodality Imaging to Accelerate Advances in the Characterization of Tumor Heterogeneity. <i>Cancer Res</i>. 2018;78(16):4786-4789. <a href="https://doi.org/10.1158/0008-5472.CAN-18-0125" target="_blank" rel="noopener">doi:10.1158/0008-5472.CAN-18-0125</a></li>
+        <li id="ref15">Welch ML, et al. Vulnerabilities of radiomic signature development: The need for safeguards. <i>Radiother Oncol</i>. 2019;130:2-9. <a href="https://doi.org/10.1016/j.radonc.2018.10.027" target="_blank" rel="noopener">doi:10.1016/j.radonc.2018.10.027</a> <span class="jp">(a re-analysis of a radiomics model)</span></li>
+        <li id="ref16">Whybra P, et al. The Image Biomarker Standardization Initiative: Standardized Convolutional Filters for Reproducible Radiomics and Enhanced Clinical Insights. <i>Radiology</i>. 2024;310(2):e231319. <a href="https://doi.org/10.1148/radiol.231319" target="_blank" rel="noopener">doi:10.1148/radiol.231319</a></li>
+        <li id="ref17">Lambin P, et al. Radiomics Quality Score 2.0: towards radiomics readiness levels and clinical translation for personalized medicine. <i>Nat Rev Clin Oncol</i>. 2025;22(11):831-846. <a href="https://doi.org/10.1038/s41571-025-01067-1" target="_blank" rel="noopener">doi:10.1038/s41571-025-01067-1</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Previous and next pages"><a href="./">← Home</a><a href="first-order.html">Next: Step 1: First-order features →</a></nav>
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual; the numbered references on this page"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script src="../tumor_demo.js?v=13"></script>
+<script>
+(function(){
+  var b = TumorDemo.make(0.9, 1234);
+  TumorDemo.draw('tumorA', TumorDemo.make(0.06, 42)); TumorDemo.draw('tumorB', b); TumorDemo.draw('karteTumor', b);
+  var btn = document.getElementById('storyZoom'), wrap = document.getElementById('storyWrap');
+  btn.addEventListener('click', function(){
+    btn.textContent = wrap.classList.toggle('zoomed') ? 'Back to the original size' : 'Zoom in and compare';
+  });
+})();
+</script>
+</body>
+</html>

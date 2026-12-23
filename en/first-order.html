@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First-Order Radiomics Features Explained with PyRadiomics Names</title>
+  <meta name="description" content="18 first-order features and 2 local intensity features explained: mean, skewness, kurtosis, energy and more. Demo, formulas and PyRadiomics names.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/first-order.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_intensity_stats.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/first-order.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/first-order.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/first-order.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="First-Order Radiomics Features Explained with PyRadiomics Names">
+  <meta property="og:description" content="Change the image and watch 18 first-order features and 2 local intensity features respond. Plain-language meanings and formulas, based on the IBSI definitions.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/en/first-order.html","@id":"https://magome-laboratory.github.io/radiomics-site/en/first-order.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"First-order and local intensity features explained",
+   "inLanguage":"en","educationalLevel":"beginner to advanced","about":"Radiomics intensity-based statistics and local intensity (IBSI)",
+   "isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   {"@type":"ListItem","position":2,"name":"First-order features","item":"https://magome-laboratory.github.io/radiomics-site/en/first-order.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{--fam:#1a5fa8;--fam-dark:#0d3d6e;--hero1:#0d3d6e;--hero2:#1a5fa8;--hero3:#00bcd4;--hero-span:#7ee8fa;
+      --hl1:#e8f4fd;--hl2:#d1eaf7;--hl-border:#1a5fa8;--hl-text:#0d3d6e;--cmp-even:#f8fafc;--footer-bg:#0d3d6e;}
+    #imgCanvas{width:200px;height:200px;border:2px solid var(--border)}
+    #histCanvas{width:100%;height:130px;border:1px solid var(--border);border-radius:8px;background:#fff}
+  </style>
+</head>
+<body>
+
+<div class="hero"><a class="lang-sw" href="../radiomics_intensity_stats.html" hreflang="ja" lang="ja">日本語</a>
+  <div class="hero-content">
+    <div class="hero-badge"><strong>Radiomics Decoded</strong> <span class="sep">· </span><span class="nw">Based on IBSI definitions</span></div>
+    <h1 style="word-break:keep-all">First-order features<br><span>and local intensity</span></h1>
+    <p>What <strong>18 first-order features</strong> and <strong>2 local intensity features</strong> tell you about the brightness inside a region of interest (ROI). Change the image and watch the numbers respond.</p>
+    <a class="cta" href="#lab">▶ Try the interactive demo</a>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="firstorder"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+  <div class="note" style="margin:24px 0 -10px"><strong>New to radiomics?</strong> Start with the <a href="basics.html">introduction</a>. It explains what radiomics is, and terms such as “ROI” and “discretization”.</div>
+
+  <section style="margin-top:32px">
+    <div class="section-label">Overview</div>
+    <h2>What are first-order features?</h2>
+    <div class="card">
+      <p><strong>First-order features</strong> sum up the <strong>brightness (intensity)</strong> inside a region of interest (ROI) in a few numbers, such as the mean, the spread and the asymmetry of the distribution. The name <strong>first-order</strong> is used in papers and in software such as PyRadiomics. The Image Biomarker Standardisation Initiative (IBSI) calls this group <strong>Intensity-based statistics</strong> and defines <strong>18 features</strong> in it.</p>
+      <div class="highlight">These are the most basic features. They tell you whether a tumor is bright or dark overall, and how widely its brightness varies. They do not tell you where the bright parts are or how they are arranged.</div>
+      <p>Entropy and Uniformity are calculated after discretization (grouping intensities into a fixed number of gray levels), so they are on the <a href="histogram.html">histogram page</a>. PyRadiomics puts these two in its <code>firstorder</code> group as well.</p>
+      <p style="margin-bottom:0">This page also covers <strong>local intensity</strong>, in its own section further down.</p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">Interactive demo</div>
+    <h2>Change the image and watch all 18 features</h2>
+    <div class="card">
+      <p class="lab-guide">Press “High noise”, then “Right-skewed (long right tail)”, then “Uniform”. Watch the shape of the histogram, and how Skewness and Kurtosis move.</p>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div>
+            <label>Image pattern</label>
+            <div class="pattern-btns">
+              <button class="pat-btn" data-pat="uniform">Uniform</button>
+              <button class="pat-btn" data-pat="low-noise">Low noise</button>
+              <button class="pat-btn active" data-pat="high-noise">High noise</button>
+              <button class="pat-btn" data-pat="gradient">Gradient</button>
+              <button class="pat-btn" data-pat="bimodal">Bimodal</button>
+              <button class="pat-btn" data-pat="rskew">Right-skewed (long right tail)</button>
+              <button class="pat-btn" data-pat="checker">Checkerboard</button>
+            </div>
+          </div>
+          <div>
+            <label for="noiseSlider">Added noise: <span id="noiseLabel">0</span></label>
+            <div class="noise-row" style="margin-top:4px">
+              <span style="font-size:.75rem">0</span>
+              <input type="range" id="noiseSlider" min="0" max="80" value="0" style="flex:1">
+              <span style="font-size:.75rem">80</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div><label style="display:block;margin-bottom:4px">Synthetic image</label><canvas role="img" aria-label="Synthetic image for the selected pattern" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div style="flex:1"><label style="display:block;margin-bottom:4px">Intensity histogram</label><canvas role="img" aria-label="Histogram of the intensities in the synthetic image" id="histCanvas" width="400" height="130"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">Horizontal axis: intensity (0–255). Vertical axis: number of voxels.</div></div>
+          </div>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px">18 first-order features (IBSI name, PyRadiomics name below)</label>
+          <div class="feat-panel" id="featPanel"></div>
+          <label style="display:block;margin:14px 0 6px">2 local intensity features</label>
+          <div class="feat-panel" id="localPanel" style="grid-template-columns:1fr 1fr"></div>
+          <div class="note" style="margin-top:12px">Calculated from a synthetic grayscale image of 64×64 pixels (4,096 voxels, intensity 0–255). Each bar shows where the value falls between the lowest and highest of the seven patterns without added noise. A dark mark at the end of a bar means that the value is outside this range: at the left end it is lower, at the right end it is higher.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">Feature guide</div>
+    <h2>What each first-order feature means</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">In each card, “High” and “Low” list <strong>examples of images that give a high or a low value</strong>. Click a formula to copy its LaTeX.</p>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="mean"><div class="fc-header"><h3 class="fc-name">Mean</h3></div><div class="fc-body"><p>How bright the ROI is: the average intensity of all its voxels.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright overall (a few extremely bright voxels also raise it)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Dark overall (a few extremely dark voxels also lower it)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Mean</code></span><span>IBSI: Q4LE</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mu=\dfrac{1}{N_v}\sum_{k} X_k \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity; <span class="nw">\(N_v\):</span> number of voxels; <span class="nw">\(\mu\):</span> mean</div></div></div></article>
+<article class="feat-card" id="variance"><div class="fc-header"><h3 class="fc-name">Variance</h3></div><div class="fc-body"><p>How much the brightness varies. It is the standard deviation squared.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Brightness varies a lot (such as a black-and-white checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (close to 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Variance</code></span><span>IBSI: ECT3</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_{k}(X_k-\mu)^2 \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity; <span class="nw">\(N_v\):</span> number of voxels; <span class="nw">\(\mu\):</span> mean</div></div></div></article>
+<article class="feat-card" id="skewness"><div class="fc-header"><h3 class="fc-name">Skewness</h3></div><div class="fc-body"><p>How asymmetric the histogram is. It is positive if the tail (the thin end) is longer on the bright side, negative if it is longer on the dark side, and 0 if the histogram is symmetric.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Long tail on the bright side (a few extremely bright voxels)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Long tail on the dark side (a few extremely dark voxels)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Skewness</code></span><span>IBSI: KE2A</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{\mu_3}{\mu_2^{3/2}} \]<div class="fdesc"><span class="nw">\(\mu_2\):</span> variance; <span class="nw">\(\mu_3\):</span> average of the differences from the mean, each raised to the power of 3</div><div class="fmore"><b>Details</b> A value of 0 does not always mean that the histogram is symmetric. For a completely uniform image, the formula becomes 0 ÷ 0, so the value is set to 0.</div></div></div></article>
+<article class="feat-card" id="kurtosis"><div class="fc-header"><h3 class="fc-name">Kurtosis</h3><span class="fc-en">Also called: Excess kurtosis</span></div><div class="fc-body"><p>High when the image has a small number of extremely bright or dark voxels. A normal distribution gives 0. PyRadiomics values are 3 higher than this one.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A few extremely bright or dark voxels (such as calcification or air)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>No extreme values (gradient, or only two brightness values in equal numbers)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Kurtosis</code></span><span>IBSI: IPH6</span><span class="fc-pynote">Subtract 3 from the PyRadiomics value to get this value.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{\mu_4}{\mu_2^{2}}-3 \]<div class="fdesc"><span class="nw">\(\mu_2\):</span> variance; <span class="nw">\(\mu_4\):</span> average of the differences from the mean, each raised to the power of 4</div><div class="fmore"><b>Details</b> It is called “excess” kurtosis because 3 is subtracted to make a normal distribution give 0. The lowest possible value is −2, for an image with only two brightness values in equal numbers. For a completely uniform image, both this site and PyRadiomics give 0.</div></div></div></article>
+<article class="feat-card" id="median"><div class="fc-header"><h3 class="fc-name">Median</h3></div><div class="fc-body"><p>The value right in the middle when all voxels are lined up from dark to bright. A few extremely bright or dark voxels usually have little effect on it.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Mostly bright areas</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Mostly dark areas</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Median</code></span><span>IBSI: Y12H</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{median}(X) \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity; <span class="nw">\(\mathrm{median}\):</span> middle value</div></div></div></article>
+<article class="feat-card" id="minimum"><div class="fc-header"><h3 class="fc-name">Minimum</h3></div><div class="fc-body"><p>The intensity of the darkest voxel. It depends on just one voxel in the ROI.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Even the darkest voxel is bright</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>There is a very dark voxel</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Minimum</code></span><span>IBSI: 1GSF</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \min(X) \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity</div></div></div></article>
+<article class="feat-card" id="10th-percentile"><div class="fc-header"><h3 class="fc-name">10th percentile (P10)</h3></div><div class="fc-body"><p>The intensity 10% of the way along when all voxels are lined up from dark to bright. It represents the dark end of the histogram. Outliers (a few extreme voxels) affect it less than Minimum.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Even the darker voxels are fairly bright</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many dark voxels</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_10Percentile</code></span><span>IBSI: QG58</span><span class="fc-pynote">PyRadiomics finds percentiles in a different way, so the value can differ. The difference can be large in a small ROI or when there are outliers.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ P_{10} \]<div class="fdesc"><span class="nw">\(P_k\):</span> k-th percentile</div></div></div></article>
+<article class="feat-card" id="90th-percentile"><div class="fc-header"><h3 class="fc-name">90th percentile (P90)</h3></div><div class="fc-body"><p>The intensity 90% of the way along when all voxels are lined up from dark to bright. It represents the bright end of the histogram. Outliers (a few extreme voxels) affect it less than Maximum.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many bright voxels</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Even the brighter voxels are fairly dark</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_90Percentile</code></span><span>IBSI: 8DWT</span><span class="fc-pynote">PyRadiomics finds percentiles in a different way, so the value can differ. The difference can be large in a small ROI or when there are outliers.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ P_{90} \]<div class="fdesc"><span class="nw">\(P_k\):</span> k-th percentile</div></div></div></article>
+<article class="feat-card" id="maximum"><div class="fc-header"><h3 class="fc-name">Maximum</h3></div><div class="fc-body"><p>The intensity of the brightest voxel. It depends on just one voxel in the ROI.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>There is a very bright voxel</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Even the brightest voxel is fairly dark</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Maximum</code></span><span>IBSI: 84IY</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \max(X) \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity</div></div></div></article>
+<article class="feat-card" id="interquartile-range"><div class="fc-header"><h3 class="fc-name">Interquartile range (IQR)</h3></div><div class="fc-body"><p>Line up all voxels from dark to bright and take the middle half. This value is the difference in brightness between its two ends. Outliers have little effect on it.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Brightness is widely spread (checkerboard, gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many voxels have about the same brightness (low noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_InterquartileRange</code></span><span>IBSI: SALO</span><span class="fc-pynote">PyRadiomics finds percentiles in a different way, so the value can differ. The difference can be large in a small ROI or when there are outliers.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ P_{75}-P_{25} \]<div class="fdesc"><span class="nw">\(P_k\):</span> k-th percentile</div></div></div></article>
+<article class="feat-card" id="range"><div class="fc-header"><h3 class="fc-name">Range</h3></div><div class="fc-body"><p>The difference between the brightest voxel and the darkest voxel. A single outlier is enough to make it large.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A wide gap between the brightest and darkest voxels</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>A narrow gap between the brightest and darkest voxels (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Range</code></span><span>IBSI: 2OJQ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \max(X)-\min(X) \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity</div></div></div></article>
+<article class="feat-card" id="mean-absolute-deviation"><div class="fc-header"><h3 class="fc-name">Mean absolute deviation (MAD)</h3></div><div class="fc-body"><p>How much the brightness varies. It is the average distance of the voxels from the mean, ignoring plus and minus signs.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Brightness varies a lot (such as a checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (close to 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_MeanAbsoluteDeviation</code></span><span>IBSI: 4FUA</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k |X_k-\mu| \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity; <span class="nw">\(N_v\):</span> number of voxels; <span class="nw">\(\mu\):</span> mean</div></div></div></article>
+<article class="feat-card" id="robust-mean-absolute-deviation"><div class="fc-header"><h3 class="fc-name">Robust mean absolute deviation (rMAD)</h3></div><div class="fc-body"><p>How much the brightness varies when roughly the darkest 10% and the brightest 10% of the voxels are left out. Outliers have little effect on it.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Brightness varies a lot even without the extreme values (checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Nearly uniform once the extreme values are left out (low noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_RobustMeanAbsoluteDeviation</code></span><span>IBSI: 1128</span><span class="fc-pynote">PyRadiomics finds percentiles in a different way, so the value can differ. The difference can be large in a small ROI or when there are outliers.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_{10\text{-}90}}\!\!\sum_{P_{10}\le X_k\le P_{90}}\!\!|X_k-\bar X_{10\text{-}90}| \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity; <span class="nw">\(N_{10\text{-}90}\):</span> number of voxels from \(P_{10}\) to <span class="nw">\(P_{90}\);</span> <span class="nw">\(\bar X_{10\text{-}90}\):</span> mean of those voxels; <span class="nw">\(P_k\):</span> k-th percentile</div><div class="fmore"><b>Details</b> With the method used on this site, an ROI of fewer than 10 voxels keeps its outliers: nothing is left out.</div></div></div></article>
+<article class="feat-card" id="median-absolute-deviation"><div class="fc-header"><h3 class="fc-name">Median absolute deviation</h3></div><div class="fc-body"><p>How much the brightness varies. It is the average distance of the voxels from the median, not from the mean.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Brightness varies a lot (such as a checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (close to 0)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: N72L</span><span class="fc-pynote">MeanAbsoluteDeviation is a different feature, because it uses the distance from the mean.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_v}\sum_k |X_k-\mathrm{median}| \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity; <span class="nw">\(N_v\):</span> number of voxels; <span class="nw">\(\mathrm{median}\):</span> middle value</div><div class="fmore"><b>Details</b> Despite its name, it is the mean of the differences, not the median of the differences.</div></div></div></article>
+<article class="feat-card" id="coefficient-of-variation"><div class="fc-header"><h3 class="fc-name">Coefficient of variation (CoV)</h3></div><div class="fc-body"><p>How large the spread is compared with the mean (standard deviation divided by mean). Use it where 0 means “nothing”, such as SUV (tracer uptake) on PET. It cannot be interpreted for CT values (HU), where 0 is water.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The spread is large compared with the mean (images with positive values, such as SUV)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The spread is small compared with the mean (images with positive values, such as SUV)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 7TET</span><span class="fc-pynote">You can calculate it from PyRadiomics values: √Variance ÷ Mean.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{\sigma}{\mu} \]<div class="fdesc"><span class="nw">\(\mu\):</span> mean; <span class="nw">\(\sigma\):</span> standard deviation</div><div class="fmore"><b>Details</b> If the mean is negative, the sign flips. If the mean is close to 0, the value becomes extremely large.</div></div></div></article>
+<article class="feat-card" id="quartile-coefficient-of-dispersion"><div class="fc-header"><h3 class="fc-name">Quartile coefficient of dispersion (QCoD)</h3></div><div class="fc-body"><p>How large the spread is compared with the brightness. Outliers affect it less than Coefficient of variation. Like that feature, it cannot be interpreted for CT values (HU).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The spread is large compared with the brightness (images with positive values, such as SUV)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The spread is small compared with the brightness (images with positive values, such as SUV)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 9S40</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{P_{75}-P_{25}}{P_{75}+P_{25}} \]<div class="fdesc"><span class="nw">\(P_k\):</span> k-th percentile</div></div></div></article>
+<article class="feat-card" id="energy"><div class="fc-header"><h3 class="fc-name">Energy</h3></div><div class="fc-body"><p>High when many voxels have intensities far from 0 (the sum of the squared intensities). A large ROI alone also makes it high. So do air and lung on CT, because their values are far below 0.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Intensities far from 0 (high uptake on PET, air on CT), or a large ROI</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Intensities close to 0 (water on CT), or a small ROI</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_Energy</code></span><span>IBSI: N8CA</span><span class="fc-pynote">Same value if the setting voxelArrayShift is 0 (the default). If it is not 0, that number is added to the intensities first.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sum_{k} X_k^{2} \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity</div><div class="fmore"><b>Details</b> It is not the same as Uniformity (\(\sum p^2\)). In PyRadiomics, voxelArrayShift is a setting that adds a constant to all intensities, to remove negative values such as those on CT.</div></div></div></article>
+<article class="feat-card" id="root-mean-square"><div class="fc-header"><h3 class="fc-name">Root mean square (RMS)</h3><span class="fc-en">Also called: Root mean squared</span></div><div class="fc-body"><p>How far the intensities are from 0, averaged over all voxels. It also goes up when the spread is large. Unlike Energy, it does not change just because the ROI is large.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Intensities far from 0 (high uptake on PET, air on CT)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Intensities close to 0 (water on CT)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>firstorder_RootMeanSquared</code></span><span>IBSI: 5ZWQ</span><span class="fc-pynote">Same value if the setting voxelArrayShift is 0 (the default). If it is not 0, that number is added to the intensities first.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \sqrt{\dfrac{1}{N_v}\sum_{k} X_k^{2}} \]<div class="fdesc"><span class="nw">\(X_k\):</span> voxel intensity; <span class="nw">\(N_v\):</span> number of voxels</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="local">
+    <div class="section-label">Two more features</div>
+    <h2>Local intensity features</h2>
+    <div class="feat-cards"><div class="feat-card" style="grid-column:1/-1;max-width:680px">
+      <div class="fc-header"><span class="fc-name">Intensity peaks</span><span class="fc-en">IBSI names: Local intensity peak, Global intensity peak</span></div>
+      <div class="fc-body">
+        <p><strong>Local intensity</strong> features tell you <strong>how bright the brightest part</strong> of the ROI is. A single voxel is easily affected by noise, so these features use <strong>an average that includes the voxels around it</strong>. There are two of them.</p>
+        <ul style="font-size:.86rem;margin:0 0 10px 22px">
+          <li><strong>Local intensity peak</strong>: the average around the brightest voxel</li>
+          <li><strong>Global intensity peak</strong>: the same average is calculated around every voxel in the ROI, and the highest one is used</li>
+        </ul>
+        <p>Both averages <strong>also include voxels outside the ROI</strong>. If there is a bright organ just outside the ROI, the value can be higher.</p>
+        <details class="more"><summary>When do the two values differ?</summary><p>One example is noise. A single voxel in a dark area, far from the bright region, may happen to be the brightest one. The local peak is then low, but the global peak still finds the real bright region.</p></details>
+        <details class="more" style="margin-bottom:10px"><summary>Size of the averaging area, and other rules</summary><p>In the IBSI definition, the average is taken over a <strong>sphere with a volume of 1 cm³</strong> (radius about 6.2 mm). The demo on this page uses a 2D disk with a radius of 3 pixels as an approximation. This is what “2D approximation” means in the table of calculation methods on the home page. Only voxels inside the ROI are used as the center of an average. If several voxels share the highest intensity, the local peak is the highest of their averages.</p></details>
+        <div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The bright region is about as large as the averaging area, or larger (this includes an ROI that is bright all over). For the local peak, the brightest voxel must also be inside that region</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The ROI is dark overall, or its bright part is smaller than the averaging area</span></div></div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px">The <strong>demo</strong> above shows the values of both features (local and global intensity peak).</div>
+        <div class="note" style="margin:8px 0 0;padding:6px 10px"><strong>Note:</strong> Local intensity is also an official IBSI feature group, and both features are among the 172 in the <a href="features.html">features list</a>. However, <strong>they are not in PyRadiomics</strong>, so radiomics studies do not use them very often. In PET, a value based on the same idea is called <strong>SUVpeak</strong> (the mean SUV in a sphere of about 1 cm³). It is used, for example, to assess treatment response.</div>
+        <button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)" style="margin-top:10px">Show formula</button>
+        <div class="formula-box">\[ M=\{k\in \text{ROI}: X_k=\max_{j\in \text{ROI}}X_j\} \]\[ \text{Local peak}=\max_{k\in M}\overline{X}_{\text{sphere}}(k) \]\[ \text{Global peak}=\max_{k\in \text{ROI}} \overline{X}_{\text{sphere}}(k) \]<div class="fdesc"><span class="nw">\(\overline{X}_{\text{sphere}}(k)\):</span> mean intensity in the sphere centered on voxel <span class="nw">\(k\);</span> <span class="nw">\(X_k\):</span> voxel intensity; <span class="nw">\(M\):</span> all the voxels that have the highest intensity (there may be more than one)</div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="example">
+    <div class="section-label">Worked example</div>
+    <h2>First-order features calculated from 8 CT values</h2>
+    <div class="card">
+      <p>Suppose that an ROI has only 8 voxels, with CT values of <strong>20, 30, 30, 40, 40, 40, 50, 150 HU</strong>. The last one, 150 HU, stands for an outlier such as a calcification or a metal artifact.</p>
+      <div class="cmp-wrap"><table class="plain">
+        <thead><tr><th>Feature</th><th>With the outlier<br><small>(last value 150)</small></th><th>Without the outlier<br><small>(last value 60)</small></th></tr></thead>
+        <tbody>
+          <tr><th><a href="#mean">Mean</a></th><td>50.0</td><td>38.8</td></tr>
+          <tr><th><a href="#median">Median</a></th><td>40</td><td>40</td></tr>
+          <tr><th><a href="#variance">Variance</a></th><td>1,500</td><td>136</td></tr>
+          <tr><th><a href="#skewness">Skewness</a></th><td>2.05</td><td>0.24</td></tr>
+          <tr><th><a href="#kurtosis">Kurtosis</a> (excess)</th><td>2.62</td><td>−0.60</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0">One outlier changes the mean, variance, skewness and kurtosis a lot, but the median stays the same. Before you compare first-order features on CT, check whether the ROI contains calcification, air or metal.</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">Summary</div>
+    <h2>How the 18 first-order features respond to seven image patterns</h2>
+    <div class="card">
+      <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px"><strong>A longer bar means a higher value for that image.</strong> Compare bars within a row, because each row has its own scale. Tap a cell, or hover over it, to see the number. The numbers are the same as in the demo above when you choose the same pattern and set the added noise to 0.</p>
+    </div>
+  </section>
+  <nav class="pager" aria-label="Previous and next pages"><a href="basics.html">← Introduction</a><a href="histogram.html">Next: Step 2: Histogram →</a></nav>
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script>
+const SIZE=64;
+let currentPattern='high-noise';
+/* Restart the random numbers for every image, so the same settings always give the same image */
+let seed;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;}
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pattern,noise){
+  seed=20260810;const n=SIZE*SIZE;const px=new Uint8Array(n);
+  const own={'low-noise':12,'high-noise':60}[pattern]||0;   /* noise that belongs to the pattern itself */
+  for(let i=0;i<n;i++){const row=Math.floor(i/SIZE),col=i%SIZE;let base;
+    switch(pattern){
+      case 'uniform':base=128;break;
+      case 'low-noise':base=128;break;
+      case 'high-noise':base=128;break;
+      case 'gradient':base=Math.round((col/(SIZE-1))*255);break;
+      case 'bimodal':base=rnd()<0.5?70:185;break;
+      case 'rskew':base=clamp(Math.round(-60*Math.log(rnd())*0.5));break;
+      case 'checker':{const sz=8;base=((Math.floor(row/sz)+Math.floor(col/sz))%2===0)?230:25;break;}
+      default:base=128;}
+    px[i]=clamp(base+(own>0?gauss(0,own):0));}
+  /* The added noise uses its own random numbers, after the image is finished. The slider changes only the strength of the noise, not the pattern underneath */
+  if(noise>0){seed=3141592653;for(let i=0;i<n;i++)px[i]=clamp(px[i]+gauss(0,noise));}
+  return px;
+}
+// flat feature list (label, engine key) — also used for the all-feature comparison table
+/* The 18 IBSI intensity-based statistics, in IBSI order. "en" is the key returned by ibsi_engine.js. */
+const EXPLAIN=[
+  {"en": "Mean", "py": "Mean"},
+  {"en": "Variance", "py": "Variance"},
+  {"en": "Skewness", "py": "Skewness"},
+  {"en": "Kurtosis", "py": "Kurtosis"},
+  {"en": "Median", "py": "Median"},
+  {"en": "Minimum", "py": "Minimum"},
+  {"en": "10th percentile", "py": "10Percentile"},
+  {"en": "90th percentile", "py": "90Percentile"},
+  {"en": "Maximum", "py": "Maximum"},
+  {"en": "Interquartile range", "py": "InterquartileRange"},
+  {"en": "Range", "py": "Range"},
+  {"en": "Mean absolute deviation", "py": "MeanAbsoluteDeviation"},
+  {"en": "Robust mean absolute deviation", "py": "RobustMeanAbsoluteDeviation"},
+  {"en": "Median absolute deviation", "py": ""},
+  {"en": "Coefficient of variation", "py": ""},
+  {"en": "Quartile coefficient of dispersion", "py": ""},
+  {"en": "Energy", "py": "Energy"},
+  {"en": "Root mean square", "py": "RootMeanSquared"}
+];
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=10000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(2);return v.toFixed(3);}
+let RANGES={};
+function drawImage(px){const ctx=document.getElementById('imgCanvas').getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function drawHist(px){const c=document.getElementById('histCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);const hist=new Array(256).fill(0);for(let i=0;i<px.length;i++)hist[px[i]]++;const max=Math.max(...hist),barW=W/256;ctx.fillStyle='#1a5fa8';for(let i=0;i<256;i++){const bH=(hist[i]/max)*(H-8);ctx.fillRect(i*barW,H-bH,barW,bH);}ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();}
+function updateDisplay(){const noise=parseInt(document.getElementById('noiseSlider').value);document.getElementById('noiseLabel').textContent=noise;const px=generatePixels(currentPattern,noise);const f=IBSI.firstOrderStatistics(px);const mask=new Uint8Array(SIZE*SIZE).fill(1);const loc=IBSI.localIntensity2D(px,SIZE,SIZE,mask,3);drawImage(px);drawHist(px);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);document.querySelectorAll('#localPanel .lo').forEach(el=>el.textContent=fmt(loc[el.dataset.k]));}
+const CMP_PATTERNS=[['Uniform','uniform'],['Low noise','low-noise'],['High noise','high-noise'],['Gradient','gradient'],['Bimodal','bimodal'],['Right-skewed','rskew'],['Checkerboard','checker']];
+function buildCmpTable(){
+  const data=CMP_PATTERNS.map(([label,pat])=>IBSI.firstOrderStatistics(generatePixels(pat,0)));
+  RANGES=computeRanges(data);
+  let h='<thead><tr><th>Feature</th>'+CMP_PATTERNS.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const e of EXPLAIN){h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';}
+  h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
+}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPattern=btn.dataset.pat;updateDisplay();});});
+document.getElementById('noiseSlider').addEventListener('input',updateDisplay);
+const LOCALFEAT=[['Local intensity peak','Local intensity peak'],['Global intensity peak','Global intensity peak']];
+document.getElementById('localPanel').innerHTML=LOCALFEAT.map(([l,k])=>`<div class="feat-val"><span class="fname">${l}</span><span class="fval lo" data-k="${k}">—</span></div>`).join('');
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
+</script>
+</body>
+</html>

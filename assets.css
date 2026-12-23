@@ -50,6 +50,7 @@ h3{font-size:1.05rem;color:var(--fam-dark);margin:18px 0 10px}
 
 /* Lab */
 .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.lab-grid>*{min-width:0}
 @media(max-width:760px){.lab-grid{grid-template-columns:1fr}}
 .lab-left{display:flex;flex-direction:column;gap:14px}
 .pattern-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -57,7 +58,7 @@ h3{font-size:1.05rem;color:var(--fam-dark);margin:18px 0 10px}
 .pat-btn.active,.pat-btn:hover{border-color:var(--fam);background:var(--fam);color:#fff}
 canvas{border-radius:10px;display:block;image-rendering:pixelated}
 .noise-row{display:flex;align-items:center;gap:12px;font-size:.85rem}
-.noise-row input{flex:1}
+.noise-row input{flex:1;min-width:0}
 label{font-weight:600;font-size:.85rem;color:var(--muted)}
 .canvases-row{display:flex;gap:12px;flex-wrap:wrap}
 .canvas-box{display:flex;flex-direction:column;gap:4px}
@@ -82,7 +83,13 @@ label{font-weight:600;font-size:.85rem;color:var(--muted)}
 .formula-toggle:hover{background:var(--fam);color:#fff}
 .formula-box{display:none;background:#f8fafc;border-radius:8px;padding:6px 14px;font-size:.92rem;color:var(--fam-dark);margin-top:8px;line-height:1.5;overflow-x:auto}
 .formula-box.open{display:block}
+@media (scripting:none){.formula-box{display:block}.formula-toggle{display:none}}
 .formula-box .fdesc{font-size:.78rem;color:var(--muted);font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif}
+.formula-box .fmore{overflow-wrap:anywhere;font-size:.8rem;line-height:1.7;color:var(--text);font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;border-top:1px solid var(--border);margin-top:8px;padding-top:8px}
+.formula-box .fmore b{color:var(--fam-dark);margin-right:4px}
+details.more{margin-top:8px;font-size:.92em}
+details.more summary{cursor:pointer;color:var(--fam-dark);font-weight:600}
+details.more p{margin:6px 0 0}
 
 /* Comparison table */
 .cmp-wrap{overflow-x:auto}
@@ -101,7 +108,7 @@ footer.site-footer a{color:#fff;text-decoration:underline}
 footer.site-footer .ft-lab{font-size:.95rem;color:#fff;font-weight:700;margin-bottom:4px}
 footer.site-footer .ft-refs{font-size:.78rem;color:rgba(255,255,255,.78);margin-top:10px}
 footer.site-footer .ft-disc{font-size:.78rem;color:rgba(255,255,255,.7);margin-top:10px;max-width:640px;margin-left:auto;margin-right:auto}
-footer.site-footer .ft-copy{font-size:.72rem;color:rgba(255,255,255,.75);margin-top:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+footer.site-footer .ft-copy{font-size:.78rem;color:rgba(255,255,255,.75);margin-top:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
 
 /* ---- 数式コピー（クリックでLaTeX） ---- */
 mjx-container{cursor:pointer;transition:background .12s}
@@ -161,6 +168,10 @@ mjx-container:hover{background:rgba(26,95,168,.08);border-radius:5px}
 .feat-val .fname .en{display:block;font-size:.62rem;font-weight:600;color:#5c6b80;letter-spacing:.01em}
 .f-ab{color:var(--fam);font-weight:800}
 .feat-val .fbar{height:5px;background:#e9eef3;border-radius:4px;margin-top:5px;overflow:hidden}
+.feat-val .fbar[hidden]{display:none}
+.feat-val .fbar.over{box-shadow:inset -5px 0 0 var(--text)}.feat-val .fbar.under{box-shadow:inset 5px 0 0 var(--text)}
+.feat-val .fbar.over>i{margin-right:5px;max-width:calc(100% - 6px)}
+.feat-val .fnote{font-size:.62rem;color:var(--muted);line-height:1.35;margin-top:4px}
 .feat-val .fbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fam),var(--accent));border-radius:4px;transition:width .55s cubic-bezier(.34,1.5,.5,1)}
 /* 比較表セル内の略称 */
 .cmp-table td:first-child .f-ab{margin-right:2px}
@@ -168,11 +179,11 @@ mjx-container:hover{background:rgba(26,95,168,.08);border-radius:5px}
 .fc-name .f-ab{margin-right:5px}
 
 /* ---- 前後ページナビ（折り返し時も次ページを右寄せに保つ） ---- */
-nav[aria-label="前後のページ"]{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-nav[aria-label="前後のページ"] a:last-child{margin-left:auto}
+.pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.pager a:last-child{margin-left:auto}
 @media(max-width:520px){
-  nav[aria-label="前後のページ"]{flex-direction:column}
-  nav[aria-label="前後のページ"] a:last-child{margin-left:0;text-align:right}
+  .pager{flex-direction:column}
+  .pager a:last-child{margin-left:0;text-align:right}
 }
 
 /* ---- 特徴量カード（HTMLに直接書いた解説） ---- */
@@ -211,7 +222,7 @@ code{font-family:Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .demo-vals .dv .v{font-size:1.4rem;font-weight:800;color:var(--fam-dark);font-variant-numeric:tabular-nums}
 
 /* ---- 前後ページ・フッターの操作 ---- */
-nav[aria-label="前後のページ"] a{font-weight:700;padding:12px 0}
+.pager a{font-weight:700;padding:12px 0}
 footer.site-footer .ft-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:14px}
 footer.site-footer .ft-act button{font:inherit;font-size:.82rem;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:7px 16px;cursor:pointer}
 footer.site-footer .ft-act button:hover{background:rgba(255,255,255,.28)}
@@ -224,17 +235,40 @@ footer.site-footer .ft-act button:hover{background:rgba(255,255,255,.28)}
 @media(max-width:640px){
   .sticky-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;padding:8px 12px}
   .sticky-nav::-webkit-scrollbar{display:none}
-  .hero{padding:44px 20px 52px}
+  .hero{padding:56px 20px 52px}
   .card{padding:20px 16px}
   .canvases-row{flex-wrap:nowrap}
   .canvas-box{flex:1 1 0;min-width:0}
   .lab-grid .canvas-box canvas{width:100%!important;height:auto!important;aspect-ratio:1}
   .formula-box{font-size:.8rem}
-  .demo-grid{grid-template-columns:1fr;gap:14px}
+  .demo-grid{grid-template-columns:minmax(0,1fr);gap:14px}
   #demoCanvas{width:150px;height:150px;margin:0 auto}
   #compare .cmp-table{min-width:0;width:max-content}
   #compare .cmp-table td:first-child,#compare .cmp-table th:first-child{width:108px;min-width:108px}
   #compare .cmp-table th:not(:first-child),#compare .cmp-table td:not(:first-child){width:60px;min-width:60px}
   #compare .cmp-table .cmp-en{display:none}
   .plain{font-size:.82rem}.plain th,.plain td{padding:6px 8px}
+}
+
+/* ---- 言語の切り替え（ヒーローの右上） ---- */
+.lang-sw{position:absolute;top:12px;right:16px;z-index:2;color:#fff;font-size:.78rem;font-weight:700;text-decoration:none;padding:4px 13px;border:1px solid rgba(255,255,255,.6);border-radius:20px;background:rgba(0,0,0,.25)}
+.lang-sw:hover{background:rgba(0,0,0,.45)}
+
+/* ---- 英語ページ（<html lang="en">）。欧文の書体と、日本語より詰めた行間 ---- */
+html[lang="en"] body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;line-height:1.65}
+html[lang="en"] .formula-box .fdesc,html[lang="en"] .formula-box .fmore{font-family:inherit}
+html[lang="en"] .formula-box .fdesc{margin-top:4px}
+html[lang="en"] .card>p{margin-bottom:12px}
+html[lang="en"] .fc-header{row-gap:0}
+html[lang="en"] .hero-badge{letter-spacing:.04em}
+html[lang="en"] .flist h2 small{white-space:nowrap}
+.nw{white-space:nowrap}
+@media(max-width:640px){
+  html[lang="en"] .hero-badge .sep{display:none}
+  html[lang="en"] .hero-badge .nw{display:block}
+  html[lang="en"] .vf .plain th,html[lang="en"] .vf .plain td{padding:7px 6px;overflow-wrap:anywhere}
+  html[lang="en"] .cmp-table th,html[lang="en"] .cmp-table td{padding:7px 6px}
+  html[lang="en"] .cmp-table td:first-child,html[lang="en"] .cmp-table th:first-child{width:116px;min-width:116px}
+  html[lang="en"] .cmp-table th:not(:first-child),html[lang="en"] .cmp-table td:not(:first-child){width:80px;min-width:80px}
+  html[lang="en"] .cmp-table th:not(:first-child){padding:7px 3px;font-size:.74rem}
 }

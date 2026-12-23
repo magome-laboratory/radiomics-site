@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLRLM Texture Features Explained: 16 Features with PyRadiomics Names</title>
+  <meta name="description" content="What each GLRLM texture feature means: SRE, LRE, run percentage, run entropy and 12 more. Interactive demo, formulas and PyRadiomics names.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/glrlm.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_glrlm.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/glrlm.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/glrlm.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/glrlm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="GLRLM Texture Features Explained: 16 Features with PyRadiomics Names">
+  <meta property="og:description" content="Change the image and watch the run lengths and all 16 GLRLM features respond. Plain-language meanings, formulas and PyRadiomics names.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/en/glrlm.html","@id":"https://magome-laboratory.github.io/radiomics-site/en/glrlm.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"GLRLM texture features explained",
+   "inLanguage":"en","about":"Gray level run length matrix (GLRLM) texture features in radiomics","isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   {"@type":"ListItem","position":2,"name":"GLRLM texture features","item":"https://magome-laboratory.github.io/radiomics-site/en/glrlm.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{--fam:#2e7d32;--fam-dark:#1b5e20;--hero1:#1b5e20;--hero2:#2e7d32;--hero3:#00897b;--hero-span:#a5d6a7;
+      --hl1:#e8f5e9;--hl2:#e0f2f1;--hl-border:#2e7d32;--hl-text:#1b5e20;--cmp-even:#f1f8e9;--footer-bg:#1b5e20;}
+    #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    #rlCanvas{width:100%;height:100px;border:1px solid var(--border);border-radius:8px;background:#fff}
+    .feat-val .fval{color:#1b5e20}
+  </style>
+</head>
+<body>
+
+<div class="hero"><a class="lang-sw" href="../radiomics_glrlm.html" hreflang="ja" lang="ja">日本語</a>
+  <div class="hero-content">
+    <div class="hero-badge"><strong>Radiomics Decoded</strong> <span class="sep">· </span><span class="nw">Based on IBSI definitions</span></div>
+    <h1>GLRLM texture features<br><span>explained</span></h1>
+    <p>What all 16 gray-level run length matrix features measure, and what makes each one high or low. Change the image and watch the run lengths and the numbers respond.</p>
+    <a class="cta" href="#lab">▶ Try the interactive demo</a>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="glrlm"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+  <div class="note" style="margin:24px 0 -10px"><strong>New to radiomics?</strong> Start with the <a href="basics.html">introduction</a>. It explains what radiomics is, and terms such as “ROI” and “discretization”.</div>
+
+  <section style="margin-top:32px">
+    <div class="section-label">Overview</div>
+    <h2>What is a GLRLM?</h2>
+    <div class="card">
+      <p>A <strong>gray-level run length matrix (GLRLM)</strong> is a table that shows how far the same gray level continues in a straight line. Each unbroken line of voxels with the same gray level is called a <strong>run</strong>, and its length is the <strong>run length</strong>. The table counts the runs, sorted by gray level and length. Before counting, the brightness values are grouped into a fixed number of gray levels (discretization). The Image Biomarker Standardisation Initiative (IBSI) defines <strong>16 features</strong> that turn this table into single numbers. “How it works” below uses a picture to show how the table is built.</p>
+      <div class="highlight">Many short runs mean a fine texture (high noise). Many long runs mean a coarse texture (uniform, stripes). What matters most for the GLRLM features is how many runs there are of each length.</div>
+      <p style="margin-bottom:0">Runs are counted in <strong>four directions</strong>: horizontal, vertical and two diagonals. The features are calculated for each direction and then averaged. That is why horizontal and vertical stripes give the same values in the demo below.</p><details class="more"><summary>Settings in detail</summary><p>The method is the IBSI “2D, averaged” one: build one matrix for each direction (0°, 45°, 90°, 135°), calculate the features from each matrix, then average them. Gray levels are set with a fixed bin number (FBN), which splits the range from the minimum to the maximum of the region of interest (ROI) into 32 equal bins. Averaging hides the difference between horizontal and vertical stripes, but diagonal stripes give different values.</p></details>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">Interactive demo</div>
+    <h2>Change the image and watch all 16 features</h2>
+    <div class="card">
+      <p class="lab-guide">Press “High noise”, then “Horizontal stripes”, then “Uniform”. Watch Short runs emphasis (SRE) go down and Long runs emphasis (LRE) go up.</p>
+      <div class="lab-grid">
+        <div>
+          <label>Image pattern</label>
+          <div class="pattern-btns">
+            <button class="pat-btn" data-pat="uniform">Uniform</button>
+            <button class="pat-btn active" data-pat="high-noise">High noise</button>
+            <button class="pat-btn" data-pat="low-noise">Low noise</button>
+            <button class="pat-btn" data-pat="h-stripes">Horizontal stripes</button>
+            <button class="pat-btn" data-pat="v-stripes">Vertical stripes</button>
+            <button class="pat-btn" data-pat="coarse">Coarse blocks</button>
+            <button class="pat-btn" data-pat="gradient">Gradient</button>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:12px;align-items:flex-start">
+            <div><label style="display:block;margin-bottom:4px">Synthetic image</label><canvas role="img" aria-label="Synthetic image for the selected pattern" id="imgCanvas" width="64" height="64"></canvas></div>
+            <div style="flex:1"><label style="display:block;margin-bottom:4px">Run lengths (four directions added up)</label><canvas role="img" aria-label="Bar chart of the number of runs of each length, added up over the four directions" id="rlCanvas" width="400" height="100"></canvas><div style="font-size:.7rem;color:var(--muted);margin-top:2px">x-axis: run length, y-axis: number of runs</div></div>
+          </div>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px">16 GLRLM features (IBSI name, PyRadiomics name below)</label>
+          <div class="feat-panel" id="featPanel"></div>
+          <div class="note" style="margin-top:12px">64×64 voxels, 32 gray levels, averaged over four directions. Each bar shows where the value falls between the lowest and highest of the seven patterns.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">How it works</div>
+    <h2>How to build a GLRLM, step by step</h2>
+    <div class="card">
+      <p>A GLRLM is a table of counts: how many <strong>runs</strong> (straight lines of one gray level) are there for each gray level and each length? In the matrix <span class="nw">\(r_{ij}\),</span> each cell holds the number of runs with <strong>gray level \(i\) and run length <span class="nw">\(j\).</span></strong></p>
+      <ol class="mat-steps">
+        <li>Choose a direction (for example, horizontal →).</li>
+        <li>Measure how far each gray level continues without a break. This is the run length <span class="nw">\(j\).</span></li>
+        <li>Count the runs for each pair of gray level \(i\) and run length <span class="nw">\(j\).</span> This gives the matrix <span class="nw">\(r_{ij}\).</span></li>
+        <li>Repeat for 0°, 45°, 90° and 135°, calculate the features from each matrix, and <strong>average</strong> them (IBSI “2D, averaged”).</li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">The example below is a <strong>4×4 image with three gray levels</strong>, counting runs in the horizontal direction (→). The long run in row 1 (“1 1 1 1”) goes into the column for length 4. The mixed values in row 3 (“1 2 1 2”) all go into the column for length 1.</p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell hl">1</td><td class="gcell hl">1</td><td class="gcell hl">1</td><td class="gcell hl">1</td></tr>
+            <tr><td class="gcell" style="background:#bbf7d0">2</td><td class="gcell" style="background:#bbf7d0">2</td><td class="gcell" style="background:#4ade80">3</td><td class="gcell" style="background:#4ade80">3</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell" style="background:#bbf7d0">2</td><td class="gcell">1</td><td class="gcell" style="background:#bbf7d0">2</td></tr>
+            <tr><td class="gcell" style="background:#4ade80">3</td><td class="gcell" style="background:#4ade80">3</td><td class="gcell" style="background:#4ade80">3</td><td class="gcell" style="background:#4ade80">3</td></tr>
+          </table>
+          <figcaption>1. Image (gray level \(i\))<br>Outlined: a run of level 1 and length 4</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th></th><th>j=1</th><th>j=2</th><th>j=3</th><th>j=4</th></tr>
+            <tr><th>i=1</th><td class="mcell pos">2</td><td class="mcell">0</td><td class="mcell">0</td><td class="mcell hl">1</td></tr>
+            <tr><th>i=2</th><td class="mcell pos">2</td><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell">0</td></tr>
+            <tr><th>i=3</th><td class="mcell">0</td><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell pos">1</td></tr>
+          </table>
+          <figcaption>2. Run length matrix<br>Columns: run length \(j\)</figcaption>
+        </figure>
+      </div>
+      <div class="legend-dots">
+        <span><i style="background:#fff"></i>Level 1</span><span><i style="background:#bbf7d0"></i>Level 2</span><span><i style="background:#4ade80"></i>Level 3</span>
+        <span><i style="background:var(--hl1);border-color:var(--fam)"></i>Example run and its cell</span>
+      </div>
+      <div class="note" style="margin-top:10px">Many <strong>short runs</strong> mean a fine pattern (noise). Many <strong>long runs</strong> mean a coarse pattern (stripes, uniform). The “Run lengths” chart in the demo above counts the runs of each length in all four directions. It does not separate them by gray level.</div>
+      <h3>Worked example: calculate GLRLM features by hand</h3>
+      <p>The image above has 8 runs in total: 4 of length 1, 2 of length 2 and 2 of length 4. SRE gives each run a score of 1/length², and LRE gives it a score of length². The scores are then averaged.</p>
+      <ul class="calc">
+        <li><a href="#short-runs-emphasis">Short runs emphasis (SRE)</a> = (4 × 1 + 2 × 1/4 + 2 × 1/16) / 8 = <strong>0.578</strong></li>
+        <li><a href="#long-runs-emphasis">Long runs emphasis (LRE)</a> = (4 × 1 + 2 × 4 + 2 × 16) / 8 = <strong>5.5</strong></li>
+        <li><a href="#run-percentage">Run percentage (RP)</a> = 8 runs / 16 voxels = <strong>0.5</strong></li>
+      </ul>
+      <p style="font-size:.86rem;color:var(--muted)">This covers the horizontal direction only. The full calculation repeats it for all four directions and averages the results.</p>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">Feature guide</div>
+    <h2>What each GLRLM feature means</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>Each of the 16 features sums up the matrix \(r_{ij}\) in one number.</strong> Every run counts as one, whether it is long or short. The first eight features look at whether the runs are short or long, and dark or bright. Click a formula to copy its LaTeX.</p>
+    <div class="note" style="margin:0 0 14px">“High” and “Low” list examples of images that give a high or a low value. “Bright” and “dark” mean <strong>bright or dark compared with the rest of the region of interest (ROI)</strong>.<details class="more"><summary>Before you compare with PyRadiomics values</summary><p>The same formula gives different numbers under different settings. This page uses 2D matrices and 32 bins, calculates each slice separately and averages the results. PyRadiomics defaults to 3D and a bin width of 25. Even in 2D mode it pools all slices, so with two or more slices the values usually still differ.</p></details><details class="more"><summary>More about “bright” and “dark”</summary><p>The range from the minimum to the maximum of the ROI is split into 32 levels before anything is calculated. Making the whole image evenly brighter, or stretching its contrast evenly, therefore changes nothing. In a uniform image every voxel becomes level 1, the darkest level, so the table below treats it as a dark image.</p></details></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="short-runs-emphasis"><div class="fc-header"><h3 class="fc-name">Short runs emphasis (SRE)</h3><span class="fc-en">Also called: Short run emphasis</span></div><div class="fc-body"><p>How fine the texture is (maximum 1). The shorter the runs (straight lines of one gray level), the higher the value.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The gray level changes from voxel to voxel (high noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The same gray level continues for a long way (uniform, stripes)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_ShortRunEmphasis</code></span><span>IBSI: 22OV</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{SRE}=\dfrac{1}{N_s}\sum_i\sum_j \dfrac{r_{ij}}{j^2} \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> Each run has the weight <span class="nw">\(1/j^2\):</span> 1 for length 1 and 1/4 for length 2. The shorter a run is, the more it counts.</div></div></div></article>
+<article class="feat-card" id="long-runs-emphasis"><div class="fc-header"><h3 class="fc-name">Long runs emphasis (LRE)</h3><span class="fc-en">Also called: Long run emphasis</span></div><div class="fc-body"><p>How far the same gray level continues in straight lines (runs). Even a few long runs are enough to make the value high.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The same gray level continues for a long way (uniform, stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The gray level changes from voxel to voxel across the whole image (high noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_LongRunEmphasis</code></span><span>IBSI: W4KF</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{LRE}=\dfrac{1}{N_s}\sum_i\sum_j r_{ij}\,j^2 \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> Each run has the weight <span class="nw">\(j^2\):</span> 4 for length 2 and 100 for length 10. The longer a run is, the more it counts.</div></div></div></article>
+<article class="feat-card" id="low-grey-level-run-emphasis"><div class="fc-header"><h3 class="fc-name">Low grey level run emphasis (LGLRE)</h3></div><div class="fc-body"><p>High when a large share of the runs (straight lines of one gray level) is dark. What counts is the number of dark runs, not the size of the dark area.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many dark runs (fine texture in the dark areas only)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only runs with bright or medium gray levels (low noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_LowGrayLevelRunEmphasis</code></span><span>IBSI: V3SW</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{r_{ij}}{i^2} \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> Each run has the weight <span class="nw">\(1/i^2\):</span> 1 for level 1 and 1/4 for level 2. Only runs in the few darkest levels have a strong effect. In a uniform image every voxel becomes level 1, so the value is 1, the maximum.</div></div></div></article>
+<article class="feat-card" id="high-grey-level-run-emphasis"><div class="fc-header"><h3 class="fc-name">High grey level run emphasis (HGLRE)</h3></div><div class="fc-body"><p>High when a large share of the runs (straight lines of one gray level) is bright. What counts is the number of bright runs, not the size of the bright area.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many bright runs (fine texture in the bright areas only)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many dark runs (a uniform image gives the minimum, 1)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_HighGrayLevelRunEmphasis</code></span><span>IBSI: G3QZ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j r_{ij}\,i^2 \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> Each run has the weight <span class="nw">\(i^2\).</span> In a uniform image every voxel becomes level 1, the darkest level, so the value is 1, the minimum.</div></div></div></article>
+<article class="feat-card" id="short-run-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Short run low grey level emphasis (SRLGLE)</h3></div><div class="fc-body"><p>How fine the texture is in the dark areas. The value is high when many runs (straight lines of one gray level) are both short and dark.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A fine, dark texture (many black specks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only bright runs, or only long runs</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_ShortRunLowGrayLevelEmphasis</code></span><span>IBSI: HTZT</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{r_{ij}}{i^2 j^2} \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div></div></div></article>
+<article class="feat-card" id="short-run-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Short run high grey level emphasis (SRHGLE)</h3></div><div class="fc-body"><p>How fine the texture is in the bright areas. The value is high when many runs (straight lines of one gray level) are both short and bright.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A fine, bright texture (many white specks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only dark runs, or only long runs</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_ShortRunHighGrayLevelEmphasis</code></span><span>IBSI: GD3A</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{r_{ij}\,i^2}{j^2} \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div></div></div></article>
+<article class="feat-card" id="long-run-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Long run low grey level emphasis (LRLGLE)</h3></div><div class="fc-body"><p>How far dark areas continue in a straight line. The value is high when many runs (straight lines of one gray level) are both long and dark.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Dark areas continue for a long way (evenly dark necrosis)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only short runs (noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_LongRunLowGrayLevelEmphasis</code></span><span>IBSI: IVPO</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{r_{ij}\,j^2}{i^2} \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> Each run has the weight <span class="nw">\(j^2/i^2\).</span> Of two runs with the same length, the brighter one counts less. Noise in a dark area cuts the runs short, so the value does not get very high.</div></div></div></article>
+<article class="feat-card" id="long-run-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Long run high grey level emphasis (LRHGLE)</h3></div><div class="fc-body"><p>How far bright areas continue in a straight line. The value is high when many runs (straight lines of one gray level) are both long and bright.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright areas continue for a long way (stripes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only short runs (noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_LongRunHighGrayLevelEmphasis</code></span><span>IBSI: 3KUM</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j r_{ij}\,i^2 j^2 \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> Each run has the weight (gray level × length)², so gray level and length have equally strong effects. Of two runs with the same length, the darker one counts less.</div></div></div></article>
+<article class="feat-card" id="grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name">Grey level non-uniformity (GLN)</h3><span class="fc-en">Also called: GLNU</span></div><div class="fc-body"><p>How strongly the runs (straight lines of one gray level) are concentrated in a few gray levels. A fine texture or a large ROI alone also raises it. To look only at the concentration, use the normalized version (GLNN).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many runs (noise, large ROI)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Runs are spread evenly over many gray levels (gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_GrayLevelNonUniformity</code></span><span>IBSI: R5YN</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{GLNU}=\dfrac{1}{N_s}\sum_i\Big(\sum_j r_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> Despite its name, it does not show how patchy a tumor looks. The value is “concentration in a few gray levels × number of runs”. With the same number of runs, it is higher when fewer gray levels dominate. “Large ROI” means large within one slice.</div></div></div></article>
+<article class="feat-card" id="normalised-grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name">Normalised grey level non-uniformity (GLNN)</h3><span class="fc-en">Also called: Gray level non-uniformity normalized</span></div><div class="fc-body"><p>How strongly the runs (straight lines of one gray level) are concentrated in a few gray levels (maximum 1). Despite its name, it does not show how patchy a tumor looks.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A few gray levels dominate (uniform = 1, the maximum)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Runs are spread evenly over many gray levels (gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_GrayLevelNonUniformityNormalized</code></span><span>IBSI: OVBL</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_i\Big(\sum_j r_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> It is GLN divided by the number of runs. The division is done for each direction, and the four results are then averaged.</div></div></div></article>
+<article class="feat-card" id="run-length-non-uniformity"><div class="fc-header"><h3 class="fc-name">Run length non-uniformity (RLN)</h3><span class="fc-en">Also called: RLNU</span></div><div class="fc-body"><p>How strongly the runs (straight lines of one gray level) are concentrated in a few lengths. A fine texture or a large ROI alone also raises it. To look only at the concentration, use the normalized version (RLNN).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many runs (noise, large ROI)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Few runs (uniform, coarse blocks)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_RunLengthNonUniformity</code></span><span>IBSI: W92Y</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{RLNU}=\dfrac{1}{N_s}\sum_j\Big(\sum_i r_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> Despite its name, it does not show how patchy a tumor looks. The value is “concentration in a few lengths × number of runs”. With the same number of runs, it is higher when more of them have the same length. “Large ROI” means large within one slice.</div></div></div></article>
+<article class="feat-card" id="normalised-run-length-non-uniformity"><div class="fc-header"><h3 class="fc-name">Normalised run length non-uniformity (RLNN)</h3><span class="fc-en">Also called: Run length non-uniformity normalized</span></div><div class="fc-body"><p>How similar the runs (straight lines of one gray level) are in length (maximum 1). Despite its name, it does not show how patchy a tumor looks.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Most runs have the same length (gradient, high noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Runs of many different lengths are mixed (coarse blocks)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_RunLengthNonUniformityNormalized</code></span><span>IBSI: IC23</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s^2}\sum_j\Big(\sum_i r_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(r_{ij}\):</span> number of runs with gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of runs</div><div class="fmore"><b>Details</b> It is RLN divided by the number of runs. The division is done for each direction, and the four results are then averaged. Even in a uniform image, diagonal runs get shorter near the corners, so the lengths vary. That is why the uniform image has a low value in the comparison table.</div></div></div></article>
+<article class="feat-card" id="run-percentage"><div class="fc-header"><h3 class="fc-name">Run percentage (RP)</h3></div><div class="fc-body"><p>How fine the texture is. It is the number of runs (straight lines of one gray level) divided by the number of voxels. If every run has length 1, the value is 1, the maximum.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>The gray level changes from voxel to voxel (high noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>The same gray level continues for a long way (uniform, coarse blocks)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_RunPercentage</code></span><span>IBSI: 9ZK5</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{RP}=\dfrac{N_s}{N_v} \]<div class="fdesc"><span class="nw">\(N_s\):</span> total number of runs; <span class="nw">\(N_v\):</span> total number of voxels</div></div></div></article>
+<article class="feat-card" id="grey-level-variance"><div class="fc-header"><h3 class="fc-name">Grey level variance (GLV)</h3></div><div class="fc-body"><p>How much the gray level varies from run to run (a run is a straight line of one gray level). The value is high when bright runs and dark runs are mixed.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright runs and dark runs are mixed (stripes, coarse blocks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>All runs have a similar gray level (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_GrayLevelVariance</code></span><span>IBSI: 8CE5</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{GLV}=\sum_{i,j}(i-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} i\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of all runs that have gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(\mu\):</span> mean gray level of the runs</div></div></div></article>
+<article class="feat-card" id="run-length-variance"><div class="fc-header"><h3 class="fc-name">Run length variance (RLV)</h3><span class="fc-en">Also called: Run variance</span></div><div class="fc-body"><p>How much the length varies from run to run (a run is a straight line of one gray level). The value is high when long runs and short runs are mixed. A uniform image also scores high, because its diagonal runs differ in length.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Long runs and short runs are mixed (coarse blocks)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Runs have similar lengths (gradient, noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_RunVariance</code></span><span>IBSI: SXLW</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{RLV}=\sum_{i,j}(j-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} j\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of all runs that have gray level \(i\) and run length <span class="nw">\(j\);</span> <span class="nw">\(\mu\):</span> mean run length</div><div class="fmore"><b>Details</b> Diagonal runs get shorter near the corners of the image. In the uniform image of this demo, the lengths range from 1 to 64, so it has the highest value in the comparison table.</div></div></div></article>
+<article class="feat-card" id="run-entropy"><div class="fc-header"><h3 class="fc-name">Run entropy (RE)</h3></div><div class="fc-body"><p>How many kinds of runs (straight lines of one gray level) there are. Each combination of gray level and length is one kind. The value is high when many kinds occur about equally often.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Runs vary in gray level or length (gradient, high noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Most runs are alike (stripes)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>glrlm_RunEntropy</code></span><span>IBSI: HJ9O</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ -\sum_{i,j} p_{ij}\,\log_2 p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of all runs that have gray level \(i\) and run length \(j\)</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="diff">
+    <div class="section-label">Similar features</div>
+    <h2>How do GLRLM and GLSZM differ?</h2>
+    <div class="card">
+      <p>Both look at how far the same gray level continues, but they count in different ways. The GLRLM uses the length of <strong>a straight line</strong>. The <a href="glszm.html">GLSZM</a> uses the size of <strong>a patch</strong> of voxels that touch horizontally, vertically or diagonally.</p>
+      <p style="margin-bottom:0">Use the GLSZM to look at <strong>the size of patches</strong>. Use the GLRLM to look at <strong>differences between directions</strong>. For that, however, you need the values from before the four directions are averaged.</p><details class="more"><summary>An example with thin stripes</summary><p>With the GLRLM, runs along the stripes are long and runs across them are short. Averaging over the four directions mixes the two. In a square or circular ROI, the averaged values therefore cannot tell horizontal stripes from vertical ones. With the GLSZM, each stripe simply becomes one large patch (called a zone), and direction plays no part.</p></details>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">Summary</div>
+    <h2>How the 16 GLRLM features respond to seven image patterns</h2>
+    <div class="card">
+      <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px"><strong>A longer bar means a higher value for that image.</strong> Compare bars within a row, because each row has its own scale. Tap a cell, or hover over it, to see the number. Horizontal and vertical stripes give the same values, because the four directions are averaged.</p>
+    </div>
+  </section>
+  <nav class="pager" aria-label="Previous and next pages"><a href="glcm.html">← GLCM (co-occurrence matrix)</a><a href="glszm.html">Next: GLSZM (size zone matrix) →</a></nav>
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script>
+const SIZE=64,NG=32;
+/* Restart the random numbers for every image, so the same pattern always gives the same image and values in the demo and in the table */
+let seed;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;}
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pat){seed=20260810;const n=SIZE,px=new Uint8Array(n*n);
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
+    switch(pat){case 'uniform':v=128;break;case 'high-noise':v=clamp(gauss(128,60));break;case 'low-noise':v=clamp(gauss(128,12));break;
+      case 'h-stripes':v=(Math.floor(row/6)%4)*70+10;break;case 'v-stripes':v=(Math.floor(col/6)%4)*70+10;break;
+      case 'coarse':v=((Math.floor(row/16)*4+Math.floor(col/16))%5)*50+15;break;case 'gradient':v=Math.round((col/(n-1))*255);break;default:v=128;}
+    px[i]=clamp(v);}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+/* The 16 IBSI GLRLM features, in IBSI order. "en" is the key returned by ibsi_engine.js. */
+const EXPLAIN=[
+  {"en": "Short runs emphasis", "py": "ShortRunEmphasis"},
+  {"en": "Long runs emphasis", "py": "LongRunEmphasis"},
+  {"en": "Low grey level run emphasis", "py": "LowGrayLevelRunEmphasis"},
+  {"en": "High grey level run emphasis", "py": "HighGrayLevelRunEmphasis"},
+  {"en": "Short run low grey level emphasis", "py": "ShortRunLowGrayLevelEmphasis"},
+  {"en": "Short run high grey level emphasis", "py": "ShortRunHighGrayLevelEmphasis"},
+  {"en": "Long run low grey level emphasis", "py": "LongRunLowGrayLevelEmphasis"},
+  {"en": "Long run high grey level emphasis", "py": "LongRunHighGrayLevelEmphasis"},
+  {"en": "Grey level non-uniformity", "py": "GrayLevelNonUniformity"},
+  {"en": "Normalised grey level non-uniformity", "py": "GrayLevelNonUniformityNormalized"},
+  {"en": "Run length non-uniformity", "py": "RunLengthNonUniformity"},
+  {"en": "Normalised run length non-uniformity", "py": "RunLengthNonUniformityNormalized"},
+  {"en": "Run percentage", "py": "RunPercentage"},
+  {"en": "Grey level variance", "py": "GrayLevelVariance"},
+  {"en": "Run length variance", "py": "RunVariance"},
+  {"en": "Run entropy", "py": "RunEntropy"}
+];
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+let RANGES={};
+function drawImage(px){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function drawRLDist(slice){const c=document.getElementById('rlCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);const rl=new Map();for(const[dy,dx]of IBSI.DIRS2D){const {P,maxrun}=IBSI.rlmMatrix(slice,dy,dx,NG);for(let i=0;i<NG;i++)for(let j=1;j<=maxrun;j++){if(P[i][j])rl.set(j,(rl.get(j)||0)+P[i][j]);}}if(!rl.size)return;const maxRL=Math.max(...rl.keys()),maxC=Math.max(...rl.values()),bw=W/maxRL;ctx.fillStyle='#2e7d32';for(const[j,c2]of rl){const bH=(c2/maxC)*(H-6);ctx.fillRect((j-1)*bw,H-bH,Math.max(1,bw-1),bH);}ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();}
+let currentPat='high-noise';
+function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.glrlm2Daveraged([slice],NG);drawImage(px);drawRLDist(slice);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+const CMP_PATTERNS=[['Uniform','uniform'],['Low noise','low-noise'],['High noise','high-noise'],['Horiz. stripes','h-stripes'],['Vert. stripes','v-stripes'],['Coarse blocks','coarse'],['Gradient','gradient']];
+function buildCmpTable(){
+  const data=CMP_PATTERNS.map(([label,pat])=>IBSI.glrlm2Daveraged([sliceOf(generatePixels(pat))],NG));
+  RANGES=computeRanges(data);
+  let h='<thead><tr><th>Feature</th>'+CMP_PATTERNS.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
+  h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
+}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
+</script>
+</body>
+</html>

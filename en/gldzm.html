@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLDZM Texture Features Explained: What All 16 Features Mean</title>
+  <meta name="description" content="What each GLDZM texture feature means: small and large distance emphasis, zone distance variance and 13 more. Interactive demo, formulas and examples.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/gldzm.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_gldzm.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/gldzm.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/gldzm.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/gldzm.html">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="GLDZM Texture Features Explained: What All 16 Features Mean">
+  <meta property="og:description" content="Change the image and watch the distance map and all 16 GLDZM features respond. Plain-language meanings and formulas based on the IBSI definitions.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/en/gldzm.html","@id":"https://magome-laboratory.github.io/radiomics-site/en/gldzm.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"GLDZM texture features explained","inLanguage":"en","about":"Gray level distance zone matrix (GLDZM) texture features in radiomics","isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},"author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   {"@type":"ListItem","position":2,"name":"GLDZM texture features","item":"https://magome-laboratory.github.io/radiomics-site/en/gldzm.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{--fam:#b45309;--fam-dark:#7c2d12;--hero1:#7c2d12;--hero2:#b45309;--hero3:#0e7490;--hero-span:#fde68a;
+      --hl1:#fef3c7;--hl2:#cffafe;--hl-border:#b45309;--hl-text:#7c2d12;--cmp-even:#fffbeb;--footer-bg:#7c2d12;}
+    #imgCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    #distCanvas{width:160px;height:160px;border:2px solid var(--border)}
+    .feat-val .fval{color:#7c2d12}
+  </style>
+</head>
+<body>
+<div class="hero"><a class="lang-sw" href="../radiomics_gldzm.html" hreflang="ja" lang="ja">日本語</a><div class="hero-content">
+  <div class="hero-badge"><strong>Radiomics Decoded</strong> <span class="sep">· </span><span class="nw">Based on IBSI definitions</span></div>
+  <h1>GLDZM texture features<br><span>explained</span></h1>
+  <p>What all 16 gray-level distance zone matrix features measure, and what makes each one high or low. Change the image and watch the distance map and the numbers respond.</p>
+    <a class="cta" href="#lab">▶ Try the interactive demo</a>
+  </div></div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/></svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="gldzm"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+  <div class="note" style="margin:24px 0 -10px"><strong>New to radiomics?</strong> Start with the <a href="basics.html">introduction</a>. It explains what radiomics is, and terms such as “ROI” and “discretization”.</div>
+
+  <section style="margin-top:32px">
+    <div class="section-label">Overview</div>
+    <h2>What is a GLDZM?</h2>
+    <div class="card">
+      <p>A <strong>gray-level distance zone matrix (GLDZM)</strong> is a table that counts <strong>zones</strong> (connected patches of the same gray level) by how far they are from the edge of the region of interest (ROI), the area you analyze. A voxel at the edge has distance 1, the next one inside has distance 2, and so on. The Image Biomarker Standardisation Initiative (IBSI) defines <strong>16 features</strong> that turn this table into single numbers. “How it works” below uses a picture to show how the table is built.</p>
+      <div class="highlight">A GLSZM looks at how large the zones are. A GLDZM looks at how far the zones are from the edge of the ROI.</div>
+      <p style="margin-bottom:0">The distance of a zone is the distance of its <strong>voxel closest to the edge</strong>. The <strong>zone distance map</strong> in the demo below is colored by this distance. When you change the pattern, the zones change, and so does the map.</p><details class="more"><summary>Distance and settings in detail</summary><p>Imagine peeling the ROI from the edge, one layer at a time. The distance of a voxel is the number of the layer in which it comes off. Only the neighbors above, below, left and right are used for peeling (this is called repeated erosion with 4-connectivity). Zones are found in the same way as for the GLSZM, so diagonal neighbors also count as connected (8-connectivity). The features are calculated for each slice and then averaged (the IBSI “2D” method). Gray levels are set with a fixed bin number (FBN), which splits the range from the minimum to the maximum of the ROI into 32 equal bins.</p></details>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">Interactive demo</div>
+    <h2>Change the image and watch all 16 features</h2>
+    <div class="card">
+      <p class="lab-guide">Press “Nested rings”, then “Center spot”, then “Uniform”. Watch where the zones are, and see how Small distance emphasis (SDE) and Large distance emphasis (LDE) change.</p><div class="lab-grid">
+      <div>
+        <label>Image pattern</label>
+        <div class="pattern-btns">
+          <button class="pat-btn" data-pat="uniform">Uniform</button>
+          <button class="pat-btn" data-pat="fine-noise">Fine noise</button>
+          <button class="pat-btn" data-pat="rings">Concentric rings</button>
+          <button class="pat-btn" data-pat="center">Center spot</button>
+          <button class="pat-btn active" data-pat="nested">Nested rings</button>
+          <button class="pat-btn" data-pat="spots">Spots</button>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+          <div><label style="display:block;margin-bottom:4px">Synthetic image (discretized)</label><canvas role="img" aria-label="Synthetic image for the selected pattern" id="imgCanvas" width="64" height="64"></canvas></div>
+          <div><label style="display:block;margin-bottom:4px">Zone distance map (dark: zones that touch the edge; brighter: zones farther from it)</label><canvas role="img" aria-label="Zone distance map. Each zone is colored by its distance from the edge" id="distCanvas" width="64" height="64"></canvas></div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:8px">16 GLDZM features (IBSI names)</label>
+        <div class="feat-panel" id="featPanel"></div>
+        <div class="note" style="margin-top:12px">64×64 voxels, 32 gray levels, calculated in 2D. The whole image is treated as the ROI, so “the edge” is the edge of the image. Each bar shows where the value falls between the lowest and highest of the six patterns.</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">How it works</div>
+    <h2>How to build a GLDZM, step by step</h2>
+    <div class="card">
+      <p>Split the image into <strong>zones</strong> (connected patches of one gray level). Then count the zones by gray level and distance from the edge. The result is the matrix <span class="nw">\(d_{ij}\).</span> It tells you how many zones have <strong>gray level \(i\) and distance \(j\)</strong>.</p>
+      <ol class="mat-steps">
+        <li>Find the <strong>connected zones</strong> of equal gray level (the same as for the GLSZM).</li>
+        <li>Find how far each voxel is <strong>from the edge of the ROI</strong>. Voxels at the edge have distance 1, and the distance grows toward the inside.</li>
+        <li>Find the <strong>distance \(j\)</strong> of each zone. It is the <strong>smallest</strong> distance among the voxels of the zone (the part closest to the edge).</li>
+        <li>For each combination of gray level \(i\) and distance <span class="nw">\(j\),</span> count the <strong>number of zones</strong>. This gives the matrix <span class="nw">\(d_{ij}\).</span></li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">The example below is a <strong>5×5 image with three gray levels</strong>. The single zone in the center (level 3) is far from the edge (distance 3). The two zones around it touch the edge (distance 1).</p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell" style="background:#fde68a">2</td><td class="gcell" style="background:#fde68a">2</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell" style="background:#fde68a">2</td><td class="gcell" style="background:#fde68a">2</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell">1</td><td class="gcell hl" style="background:#fca5a5">3</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">1</td></tr>
+          </table>
+          <figcaption>1. Image (gray level \(i\))<br>3 zones: levels 1, 2 and 3</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td></tr>
+            <tr><td class="mcell">1</td><td class="mcell">2</td><td class="mcell">2</td><td class="mcell">2</td><td class="mcell">1</td></tr>
+            <tr><td class="mcell">1</td><td class="mcell">2</td><td class="mcell hl">3</td><td class="mcell">2</td><td class="mcell">1</td></tr>
+            <tr><td class="mcell">1</td><td class="mcell">2</td><td class="mcell">2</td><td class="mcell">2</td><td class="mcell">1</td></tr>
+            <tr><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td><td class="mcell">1</td></tr>
+          </table>
+          <figcaption>2. Distance of each voxel from the edge<br>(the smallest value in a zone is its \(j\))</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th></th><th>j=1</th><th>j=2</th><th>j=3</th></tr>
+            <tr><th>i=1</th><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell">0</td></tr>
+            <tr><th>i=2</th><td class="mcell pos">1</td><td class="mcell">0</td><td class="mcell">0</td></tr>
+            <tr><th>i=3</th><td class="mcell">0</td><td class="mcell">0</td><td class="mcell pos">1</td></tr>
+          </table>
+          <figcaption>3. Matrix \(d_{ij}\)<br>Level 3 has one zone, at distance 3</figcaption>
+        </figure>
+      </div>
+      <div class="legend-dots">
+        <span><i style="background:#fff"></i>Level 1</span><span><i style="background:#fde68a"></i>Level 2</span><span><i style="background:#fca5a5"></i>Level 3</span>
+        <span><i style="background:var(--hl1);border-color:var(--fam)"></i>Example zone and its cell</span>
+      </div>
+      <h3>Worked example: calculate GLDZM features by hand</h3>
+      <p>The image above has 3 zones, at distances 1, 1 and 3 from the edge. The level 1 zone fills 20 of the 25 voxels, but it still counts as one zone. SDE gives each zone a score of 1/distance², and LDE gives it a score of distance². The scores are then averaged.</p>
+      <ul class="calc">
+        <li><a href="#small-distance-emphasis">Small distance emphasis (SDE)</a> = (1 + 1 + 1/9) / 3 = <strong>0.704</strong></li>
+        <li><a href="#large-distance-emphasis">Large distance emphasis (LDE)</a> = (1 + 1 + 9) / 3 = <strong>3.67</strong></li>
+        <li><a href="#zone-percentage">Zone percentage (ZP)</a> = 3 zones / 25 voxels = <strong>0.12</strong></li>
+      </ul>
+      <p style="font-size:.86rem;color:var(--muted)">If the “3” in the center grows to 3×3 voxels, its distance from the edge drops to 2. Be careful: <strong>the larger the patch in the center, the lower the LDE</strong>.</p>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">Feature guide</div>
+    <h2>What each GLDZM feature means</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>Each of the 16 features sums up the matrix \(d_{ij}\) in one number.</strong> Every zone counts as one, whether it is large or small. The first eight features look at whether zones are near the edge or far from it, and dark or bright. PyRadiomics has no GLDZM. However, if the settings are the same, the six features without “distance” in their names have the same values as the GLSZM features of the same name. Click a formula to copy its LaTeX.</p>
+    <div class="note" style="margin:0 0 14px">“High” and “Low” list examples of images that give a high or a low value. “Bright” and “dark” mean <strong>bright or dark compared with the rest of the region of interest (ROI)</strong>.<details class="more"><summary>Before you compare with PyRadiomics values</summary><p>The same formula gives different numbers under different settings. This page uses 2D matrices and 32 bins, calculates each slice separately and averages the results. PyRadiomics defaults to 3D and a bin width of 25. Even in 2D mode it pools all slices, so with two or more slices the values usually still differ.</p></details><details class="more"><summary>More about “bright” and “dark”</summary><p>The range from the minimum to the maximum of the ROI is split into 32 levels before anything is calculated. Making the whole image evenly brighter, or stretching its contrast evenly, therefore changes nothing. In a uniform image every voxel becomes level 1, the darkest level, so the table below treats it as a dark image.</p></details></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="small-distance-emphasis"><div class="fc-header"><h3 class="fc-name">Small distance emphasis (SDE)</h3></div><div class="fc-body"><p>How close the zones (connected patches of one gray level) are to the edge of the ROI. The closer they are, the higher the value.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Almost all zones touch the ROI edge (uniform = 1, the maximum)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many zones lie away from the ROI edge (spots, fine noise)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 0GBI</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{SDE}=\dfrac{1}{N_s}\sum_i\sum_j \dfrac{d_{ij}}{j^2} \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div><div class="fmore"><b>Details</b> Each zone has the weight <span class="nw">\(1/j^2\):</span> 1 for distance 1 and 1/4 for distance 2.</div></div></div></article>
+<article class="feat-card" id="large-distance-emphasis"><div class="fc-header"><h3 class="fc-name">Large distance emphasis (LDE)</h3></div><div class="fc-body"><p>How far the zones (connected patches of one gray level) are from the edge of the ROI. The distance is measured to the voxel closest to the edge, so a larger patch in the center gives a lower value.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>There is a small zone in the center (center spot)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Every zone touches the ROI edge (uniform = 1, the minimum)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: MB4I</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{LDE}=\dfrac{1}{N_s}\sum_i\sum_j d_{ij}\,j^2 \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div><div class="fmore"><b>Details</b> Each zone has the weight <span class="nw">\(j^2\):</span> 4 for distance 2 and 100 for distance 10.</div></div></div></article>
+<article class="feat-card" id="low-grey-level-zone-emphasis"><div class="fc-header"><h3 class="fc-name">Low grey level zone emphasis (LGLZE)</h3></div><div class="fc-body"><p>High when a large share of the zones (connected patches of one gray level) is dark. What counts is the number of dark zones, not the size of the dark area.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many dark zones (dark spots on a bright background)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Only zones with bright or medium gray levels</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: S1RA</span><span class="fc-pynote">PyRadiomics has no GLDZM. With the same settings, glszm_LowGrayLevelZoneEmphasis gives the same value.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{d_{ij}}{i^2} \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div><div class="fmore"><b>Details</b> Each zone has the weight <span class="nw">\(1/i^2\):</span> 1 for level 1 and 1/4 for level 2. Only zones in the few darkest levels have a strong effect. In a uniform image every voxel becomes level 1, so the value is 1, the maximum.</div></div></div></article>
+<article class="feat-card" id="high-grey-level-zone-emphasis"><div class="fc-header"><h3 class="fc-name">High grey level zone emphasis (HGLZE)</h3></div><div class="fc-body"><p>High when a large share of the zones (connected patches of one gray level) is bright. What counts is the number of bright zones, not the size of the bright area.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many bright zones (bright spots on a dark background)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Many dark zones (dark spots on a bright background)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: K26C</span><span class="fc-pynote">PyRadiomics has no GLDZM. With the same settings, glszm_HighGrayLevelZoneEmphasis gives the same value.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j d_{ij}\,i^2 \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div><div class="fmore"><b>Details</b> Each zone has the weight <span class="nw">\(i^2\).</span> In a uniform image every voxel becomes level 1, the darkest level, so the value is 1, the minimum.</div></div></div></article>
+<article class="feat-card" id="small-distance-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Small distance low grey level emphasis (SDLGLE)</h3></div><div class="fc-body"><p>High when dark zones (connected patches of one gray level) gather near the edge of the ROI.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Dark zones gather near the ROI edge (dark edge, bright center)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Hardly any dark zones near the ROI edge (fine noise)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: RUVG</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{d_{ij}}{i^2 j^2} \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div></div></div></article>
+<article class="feat-card" id="small-distance-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Small distance high grey level emphasis (SDHGLE)</h3></div><div class="fc-body"><p>High when bright zones (connected patches of one gray level) gather near the edge of the ROI.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright zones gather near the ROI edge (bright edge, dark center)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Hardly any bright zones near the ROI edge (center spot)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: DKNJ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{d_{ij}\,i^2}{j^2} \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div></div></div></article>
+<article class="feat-card" id="large-distance-low-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Large distance low grey level emphasis (LDLGLE)</h3></div><div class="fc-body"><p>High when dark zones (connected patches of one gray level) gather away from the edge of the ROI.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Dark zones gather away from the ROI edge (dark spot in the center)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Hardly any dark zones away from the ROI edge (bright spot in the center)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: A7WM</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j \dfrac{d_{ij}\,j^2}{i^2} \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div></div></div></article>
+<article class="feat-card" id="large-distance-high-grey-level-emphasis"><div class="fc-header"><h3 class="fc-name">Large distance high grey level emphasis (LDHGLE)</h3></div><div class="fc-body"><p>High when bright zones (connected patches of one gray level) gather away from the edge of the ROI.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright zones gather away from the ROI edge (bright spot in the center)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Hardly any bright zones away from the ROI edge (dark spot in the center)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: KLTH</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_s}\sum_i\sum_j d_{ij}\,i^2 j^2 \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div></div></div></article>
+<article class="feat-card" id="grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name">Grey level non-uniformity (GLN)</h3><span class="fc-en">Also called: GLNU</span></div><div class="fc-body"><p>How strongly the zones (connected patches of one gray level) are concentrated in a few gray levels. A fine texture or a large ROI alone also raises it. To look only at the concentration, use the normalized version (GLNN).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many zones (fine noise, large ROI)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Few zones (uniform = 1, the minimum)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: VFT7</span><span class="fc-pynote">PyRadiomics has no GLDZM. With the same settings, glszm_GrayLevelNonUniformity gives the same value.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{GLNU}=\dfrac{1}{N_s}\sum_i\Big(\sum_j d_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div><div class="fmore"><b>Details</b> Despite its name, it does not show how patchy a tumor looks. The value is “concentration in a few gray levels × number of zones”. With the same number of zones, it is higher when fewer gray levels dominate. “Large ROI” means large within one slice.</div></div></div></article>
+<article class="feat-card" id="normalised-grey-level-non-uniformity"><div class="fc-header"><h3 class="fc-name">Normalised grey level non-uniformity (GLNN)</h3><span class="fc-en">Also called: Gray level non-uniformity normalized</span></div><div class="fc-body"><p>How strongly the zones (connected patches of one gray level) are concentrated in a few gray levels (maximum 1). Despite its name, it does not show how patchy a tumor looks.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>A few gray levels dominate (uniform = 1, the maximum)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Zones are spread evenly over many gray levels (fine noise)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 7HP3</span><span class="fc-pynote">PyRadiomics has no GLDZM. With the same settings, glszm_GrayLevelNonUniformityNormalized gives the same value.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{GLNU_{norm}}=\dfrac{1}{N_s^2}\sum_i\Big(\sum_j d_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div><div class="fmore"><b>Details</b> It is GLN divided by the number of zones.</div></div></div></article>
+<article class="feat-card" id="zone-distance-non-uniformity"><div class="fc-header"><h3 class="fc-name">Zone distance non-uniformity</h3><span class="fc-en">Also called: ZDNU</span></div><div class="fc-body"><p>How strongly the zones (connected patches of one gray level) are concentrated at a few distances from the ROI edge. A fine texture or a large ROI alone also raises it. To look only at the concentration, use the normalized version.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many zones (fine noise, large ROI)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Few zones (uniform, center spot)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: V294</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{ZDNU}=\dfrac{1}{N_s}\sum_j\Big(\sum_i d_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div><div class="fmore"><b>Details</b> Despite its name, it does not show how patchy a tumor looks. The value is “concentration at a few distances × number of zones”. With the same number of zones, it is higher when more of them are at the same distance. “Large ROI” means large within one slice.</div></div></div></article>
+<article class="feat-card" id="normalised-zone-distance-non-uniformity"><div class="fc-header"><h3 class="fc-name">Normalised zone distance non-uniformity</h3></div><div class="fc-body"><p>How similar the zones (connected patches of one gray level) are in their distance from the ROI edge (maximum 1). Despite its name, it does not show how patchy a tumor looks.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>All zones are at the same distance from the ROI edge (uniform = 1, the maximum)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Zones are scattered from the ROI edge to the center (fine noise)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: IATH</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \mathrm{ZDNU_{norm}}=\dfrac{1}{N_s^2}\sum_j\Big(\sum_i d_{ij}\Big)^2 \]<div class="fdesc"><span class="nw">\(d_{ij}\):</span> number of zones with gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(N_s\):</span> total number of zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div><div class="fmore"><b>Details</b> It is Zone distance non-uniformity divided by the number of zones.</div></div></div></article>
+<article class="feat-card" id="zone-percentage"><div class="fc-header"><h3 class="fc-name">Zone percentage (ZP)</h3></div><div class="fc-body"><p>How fine the texture is. It is the number of zones (connected patches of one gray level) divided by the number of voxels. If every zone is a single voxel, the value is 1, the maximum.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Almost all zones are small (fine noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Almost all zones are large (lowest for a uniform image)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: VIWW</span><span class="fc-pynote">PyRadiomics has no GLDZM. With the same settings, glszm_ZonePercentage gives the same value.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{ZP}=\dfrac{N_s}{N_v} \]<div class="fdesc"><span class="nw">\(N_s\):</span> total number of zones; <span class="nw">\(N_v\):</span> total number of voxels</div></div></div></article>
+<article class="feat-card" id="grey-level-variance"><div class="fc-header"><h3 class="fc-name">Grey level variance (GLV)</h3></div><div class="fc-body"><p>How much the gray level varies from zone to zone (a zone is a connected patch of one gray level). The value is high when bright zones and dark zones are mixed.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright zones and dark zones are mixed (nested rings, center spot)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>All zones have a similar gray level (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: QK93</span><span class="fc-pynote">PyRadiomics has no GLDZM. With the same settings, glszm_GrayLevelVariance gives the same value.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{GLV}=\sum_{i,j}(i-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} i\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of all zones that have gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(\mu\):</span> mean gray level of the zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div></div></div></article>
+<article class="feat-card" id="zone-distance-variance"><div class="fc-header"><h3 class="fc-name">Zone distance variance</h3></div><div class="fc-body"><p>How much the distance from the ROI edge varies from zone to zone (a zone is a connected patch of one gray level). The value is high when zones near the edge and zones in the center are mixed.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Zones lie both at the ROI edge and in the center (center spot)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>All zones are at the same distance from the ROI edge (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 7WT1</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{ZDV}=\sum_{i,j}(j-\mu)^2\,p_{ij},\ \ \mu=\sum_{i,j} j\,p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of all zones that have gray level \(i\) and distance <span class="nw">\(j\);</span> <span class="nw">\(\mu\):</span> mean distance of the zones. The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div></div></div></article>
+<article class="feat-card" id="zone-distance-entropy"><div class="fc-header"><h3 class="fc-name">Zone distance entropy</h3></div><div class="fc-body"><p>How many kinds of zones (connected patches of one gray level) there are. Each combination of gray level and distance from the ROI edge is one kind. The value is high when many kinds occur about equally often.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Zones vary in both gray level and distance from the ROI edge (fine noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>All zones are alike (uniform = 0)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: GBDU</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \mathrm{ZDE}=-\sum_{i,j} p_{ij}\,\log_2 p_{ij} \]<div class="fdesc"><span class="nw">\(p_{ij}\):</span> fraction of all zones that have gray level \(i\) and distance <span class="nw">\(j\).</span> The distance of a zone is measured from the ROI edge to its closest voxel (1 if the zone touches the edge)</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="diff">
+    <div class="section-label">Similar features</div>
+    <h2>Six features equal the GLSZM ones, and ten exist only in the GLDZM</h2>
+    <div class="card">
+      <p>A GLDZM uses the same zones as a <a href="glszm.html">GLSZM</a>. Of the 16 features, six do not use distance: Low grey level zone emphasis, High grey level zone emphasis, Grey level non-uniformity, Normalised grey level non-uniformity, Zone percentage and Grey level variance. If the image, ROI and discretization are the same, these <strong>always have the same value as the GLSZM feature of the same name</strong>. Be careful if you use both sets in a machine learning model: you get six pairs of identical columns.</p>
+      <p>The other ten features, with “distance” in their names, come only from the GLDZM. Use them when you want to see whether patches are distributed differently at the edge and in the center of a tumor.</p>
+      <p style="margin-bottom:0"><strong>If you use PyRadiomics:</strong> PyRadiomics does not include the GLDZM (checked in the public source code, June 2025).</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">Summary</div>
+    <h2>How the 16 GLDZM features respond to six image patterns</h2>
+    <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px"><strong>A longer bar means a higher value for that image.</strong> Compare bars within a row, because each row has its own scale. Tap a cell, or hover over it, to see the number.</p></div>
+  </section>
+  <nav class="pager" aria-label="Previous and next pages"><a href="glszm.html">← GLSZM (size zone matrix)</a><a href="ngtdm.html">Next: NGTDM (neighborhood gray tone difference matrix) →</a></nav>
+</main>
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script>
+const SIZE=64,NG=32;
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function seeded(s){s=s>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function generatePixels(pat){const n=SIZE,px=new Uint8Array(n*n),rng=seeded(42);const c=(n-1)/2;
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;const r=Math.sqrt((row-c)**2+(col-c)**2);
+    switch(pat){case 'uniform':v=128;break;case 'fine-noise':v=clamp(Math.floor(rng()*256));break;
+      case 'rings':v=(Math.floor(r/5)%2===0)?60:200;break;
+      case 'center':{const sx=col-c,sy=row-c;v=(sx*sx+sy*sy<49)?220:70;break;}
+      case 'nested':{const ch=Math.max(Math.abs(row-c),Math.abs(col-c));v=(Math.floor(ch/5)%2===0)?70:200;break;}
+      case 'spots':{v=60;const sp=[[31,31,6],[22,38,4],[40,26,4],[14,16,4],[48,20,5],[30,46,6],[50,50,4],[18,44,3]];for(const s of sp){const ddy=row-s[0],ddx=col-s[1];if(ddx*ddx+ddy*ddy<s[2]*s[2]){v=210;break;}}break;}default:v=128;}
+    px[i]=clamp(v);}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+
+/* The 16 IBSI features, in IBSI order. "en" is the key returned by ibsi_engine.js. */
+const EXPLAIN=[
+  {"en": "Small distance emphasis", "py": ""},
+  {"en": "Large distance emphasis", "py": ""},
+  {"en": "Low grey level zone emphasis", "py": ""},
+  {"en": "High grey level zone emphasis", "py": ""},
+  {"en": "Small distance low grey level emphasis", "py": ""},
+  {"en": "Small distance high grey level emphasis", "py": ""},
+  {"en": "Large distance low grey level emphasis", "py": ""},
+  {"en": "Large distance high grey level emphasis", "py": ""},
+  {"en": "Grey level non-uniformity", "py": ""},
+  {"en": "Normalised grey level non-uniformity", "py": ""},
+  {"en": "Zone distance non-uniformity", "py": ""},
+  {"en": "Normalised zone distance non-uniformity", "py": ""},
+  {"en": "Zone percentage", "py": ""},
+  {"en": "Grey level variance", "py": ""},
+  {"en": "Zone distance variance", "py": ""},
+  {"en": "Zone distance entropy", "py": ""}
+];
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+let RANGES={};
+function drawImage(slice){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=Math.round((slice.g[i]-1)/(NG-1)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+function zoneDistanceMap(slice){const {w,h,g}=slice;const dm=IBSI.distanceMap2D(slice);const zd=new Float64Array(w*h);const seen=new Uint8Array(w*h);let maxd=1;
+  for(let y0=0;y0<h;y0++)for(let x0=0;x0<w;x0++){const k0=y0*w+x0;const gl=g[k0];if(gl===0||seen[k0])continue;
+    let mind=dm[k0];const comp=[k0];const stack=[k0];seen[k0]=1;
+    while(stack.length){const k=stack.pop();if(dm[k]<mind)mind=dm[k];const cy=(k/w)|0,cx=k%w;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dy&&!dx)continue;const yy=cy+dy,xx=cx+dx;if(yy>=0&&yy<h&&xx>=0&&xx<w){const kk=yy*w+xx;if(!seen[kk]&&g[kk]===gl){seen[kk]=1;stack.push(kk);comp.push(kk);}}}}
+    const d=Math.round(mind);if(d>maxd)maxd=d;for(const kk of comp)zd[kk]=d;}
+  return {zd,maxd};}
+function drawDist(slice){const c=document.getElementById('distCanvas'),ctx=c.getContext('2d');const {zd,maxd}=zoneDistanceMap(slice);const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const t=maxd>1?(zd[i]-1)/(maxd-1):0;img.data[i*4]=Math.round(25+t*70);img.data[i*4+1]=Math.round(55+t*160);img.data[i*4+2]=Math.round(85+t*130);img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+let currentPat='nested';
+function updateDisplay(){const px=generatePixels(currentPat);const slice=sliceOf(px);const f=IBSI.gldzm2D([slice],NG);drawImage(slice);drawDist(slice);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES);}
+const CMP=[['Uniform','uniform'],['Fine noise','fine-noise'],['Concentric rings','rings'],['Center spot','center'],['Nested rings','nested'],['Spots','spots']];
+function buildCmpTable(){const data=CMP.map(([l,p])=>IBSI.gldzm2D([sliceOf(generatePixels(p))],NG));RANGES=computeRanges(data);let h='<thead><tr><th>Feature</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
+</script>
+</body></html>

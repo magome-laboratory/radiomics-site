@@ -1,10 +1,12 @@
 # Radiomics大全 — レディオミクス（ラジオミクス）をインタラクティブに学ぶ
 
+**English version: [Radiomics Decoded](https://magome-laboratory.github.io/radiomics-site/en/)** — learn 172 radiomics features by changing images in your browser. Look up any PyRadiomics column name in the [features list](https://magome-laboratory.github.io/radiomics-site/en/features.html). Made by Magome Laboratory, Komazawa University. CC BY 4.0.
+
 > **▶ サイトはこちら: https://magome-laboratory.github.io/radiomics-site/**
 > （GitHub Pages で公開。リポジトリのファイルを直接開くのではなく、上のリンクからご覧ください）
 
 **Radiomics大全**は、医用画像（CT・MRI・PET）から計算する **Radiomics（レディオミクス／ラジオミクス）** の特徴量を、
-**合成画像を動かしながら学べる**日本語の無料教材です。
+**合成画像を動かしながら学べる**無料教材です（日本語版と英語版があります）。
 [IBSI](https://theibsi.github.io/)（Image Biomarker Standardisation Initiative）の定義にもとづく **11グループ・172特徴量** を、定義式と図解つきで解説しています。
 
 駒澤大学 医療健康科学部 [馬込研究室](https://magome.wixsite.com/laboratory) が教育目的で作成・公開しています。
@@ -35,7 +37,19 @@
 
 ## 引用・利用について
 
-教育・研究目的で自由にご利用いただけます。授業・講習会等でご利用の際は、出典として本サイトをご紹介いただけると嬉しいです。
+本サイトの内容（文章・図・プログラム）は、[クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.ja) で公開しています。
+出典とライセンス名（CC BY 4.0）を示せば、授業・講習会・発表・論文・資料などに、商用の場合も含めて自由に使えます。変更した場合は、その旨も書いてください。
+
+出典の書き方の例：
+
+> 駒澤大学 馬込研究室「Radiomics大全」 https://magome-laboratory.github.io/radiomics-site/ （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）
+
+次のものは馬込研究室の著作物ではありません。
+
+- 特徴量の定義と参照値：Zwanenburg ほか [IBSI リファレンスマニュアル](https://ibsi.readthedocs.io/en/latest/)（CC BY 4.0）
+- デジタルファントム：[IBSI のデータ](https://github.com/theibsi/data_sets/tree/master/ibsi_1_digital_phantom)（設計：Alex Zwanenburg、CC BY 4.0。ROIの外は0に変更）
+- `ibsi_morph3d.js` の marching cubes の表：Cory Gene Bloyd の [marchingsource.cpp](https://paulbourke.net/geometry/polygonise/marchingsource.cpp)（パブリックドメイン）と同じ表。方法は Lorensen・Cline（1987）
+
 内容の誤りを見つけた場合は Issue でお知らせください。
 
 © Magome Laboratory, Komazawa University

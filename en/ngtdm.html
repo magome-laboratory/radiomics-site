@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGTDM Texture Features Explained: Coarseness, Busyness and More</title>
+  <meta name="description" content="What the five NGTDM features mean: coarseness, contrast, busyness, complexity and strength. Interactive demo, formulas and a warning on ROI size.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/ngtdm.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_ngtdm.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/ngtdm.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/ngtdm.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/ngtdm.html">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="NGTDM Texture Features Explained: Coarseness, Busyness and More">
+  <meta property="og:description" content="Change the image and watch coarseness, busyness, complexity, strength and contrast respond. Plain-language meanings, formulas and PyRadiomics names.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/en/ngtdm.html","@id":"https://magome-laboratory.github.io/radiomics-site/en/ngtdm.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"NGTDM texture features explained","inLanguage":"en","about":"Neighborhood gray tone difference matrix (NGTDM) texture features in radiomics","isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},"author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   {"@type":"ListItem","position":2,"name":"NGTDM texture features","item":"https://magome-laboratory.github.io/radiomics-site/en/ngtdm.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{--fam:#9d174d;--fam-dark:#831843;--hero1:#831843;--hero2:#9d174d;--hero3:#db2777;--hero-span:#fbcfe8;
+      --hl1:#fce7f3;--hl2:#fbcfe8;--hl-border:#9d174d;--hl-text:#831843;--cmp-even:#fdf2f8;--footer-bg:#831843;}
+    #imgCanvas{width:200px;height:200px;border:2px solid var(--border)}
+    .feat-val .fval{color:#831843}
+  </style>
+</head>
+<body>
+<div class="hero"><a class="lang-sw" href="../radiomics_ngtdm.html" hreflang="ja" lang="ja">日本語</a><div class="hero-content">
+  <div class="hero-badge"><strong>Radiomics Decoded</strong> <span class="sep">· </span><span class="nw">Based on IBSI definitions</span></div>
+  <h1>NGTDM texture features<br><span>explained</span></h1>
+  <p>What the <strong>5 features</strong> of the neighborhood gray tone difference matrix measure, and what makes each one high or low. Change the image and watch the numbers respond.</p>
+    <a class="cta" href="#lab">▶ Try the interactive demo</a>
+  </div></div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%"><path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/></svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="ngtdm"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+  <div class="note" style="margin:24px 0 -10px"><strong>New to radiomics?</strong> Start with the <a href="basics.html">introduction</a>. It explains what radiomics is, and terms such as “ROI” and “discretization”.</div>
+
+  <section style="margin-top:32px">
+    <div class="section-label">Overview</div>
+    <h2>What is an NGTDM?</h2>
+    <div class="card">
+      <p>A <strong>neighborhood gray tone difference matrix (NGTDM)</strong> is a table that shows <strong>how much each voxel’s brightness differs from the average of the 8 voxels around it</strong>. The differences are added up separately for each gray level. The Image Biomarker Standardisation Initiative (IBSI) defines <strong>5 features</strong> that are calculated from this table.</p>
+      <div class="highlight">The idea is to compare each voxel with the average of its surroundings. In a coarse texture, the difference is small. In a fine texture, where brightness changes over short distances, it is large.</div>
+      <p style="margin-bottom:0">On this page, the brightness values are first grouped into 32 gray levels. The features are then calculated for each slice and averaged.</p>
+      <details class="more"><summary>Symbols and settings in detail</summary><p>The neighbors of a voxel are the voxels that touch it horizontally, vertically or diagonally (Chebyshev distance <span class="nw">\(\delta=1\)).</span> For gray level <span class="nw">\(i\),</span> the sum of the differences is written <span class="nw">\(s_i\),</span> the number of voxels <span class="nw">\(n_i\),</span> and the probability <span class="nw">\(p_i=n_i/N_{v,c}\).</span> Here, \(N_{v,c}\) is the number of voxels that have at least 1 neighbor. In this demo, that is every voxel in the image.</p><p>The method is the IBSI “2D” one, which uses only the 8 neighbors in the same slice. Gray levels are set with a fixed bin number (FBN), which splits the range from the minimum to the maximum of the region of interest (ROI) into \(N_g=32\) equal levels.</p></details>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">Interactive demo</div>
+    <h2>Change the image and watch all 5 features</h2>
+    <div class="card">
+      <p class="lab-guide">Press “High noise”, then “Gradient”, then “Fine checkerboard”. Watch how Coarseness and Busyness move.</p><div class="lab-grid">
+      <div class="lab-left">
+        <div><label>Image pattern</label>
+          <div class="pattern-btns">
+            <button class="pat-btn" data-pat="uniform">Uniform</button>
+            <button class="pat-btn" data-pat="low-noise">Low noise</button>
+            <button class="pat-btn active" data-pat="high-noise">High noise</button>
+            <button class="pat-btn" data-pat="coarse">Coarse blocks</button>
+            <button class="pat-btn" data-pat="fine-checker">Fine checkerboard</button>
+            <button class="pat-btn" data-pat="gradient">Gradient</button>
+          </div>
+        </div>
+        <div><label style="display:block;margin-bottom:4px">Synthetic image</label><canvas role="img" aria-label="Synthetic image for the selected pattern" id="imgCanvas" width="64" height="64"></canvas></div>
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:8px">5 NGTDM features (IBSI name, PyRadiomics name below)</label>
+        <div class="feat-panel" id="featPanel" style="grid-template-columns:1fr"></div>
+        <div class="note" style="margin-top:12px">64×64 voxels, 32 gray levels, 2D. Each voxel is compared with the average of its 8 neighbors. “M” after a number means million.</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="matrix">
+    <div class="section-label">How it works</div>
+    <h2>How to build an NGTDM, step by step</h2>
+    <div class="card">
+      <p>The NGTDM is simpler than the other matrices. It is a short table with one row for each gray level <span class="nw">\(i\).</span> The key number in each row is <strong>the sum of the differences from the neighbors’ average, <span class="nw">\(s_i\).</span></strong></p>
+      <ol class="mat-steps">
+        <li>For each voxel, find <strong>the average gray level of its 8 neighbors, \(\bar A\)</strong> (at the edge of the ROI, use only the neighbors inside the ROI).</li>
+        <li>Take the absolute difference between the voxel’s own gray level \(i\) and this average: <span class="nw">\(|i-\bar A|\).</span></li>
+        <li>Add up these differences over all voxels with the same gray level <span class="nw">\(i\).</span> The total is <span class="nw">\(s_i\).</span> Also find how many of these voxels there are, <span class="nw">\(n_i\),</span> and what share of all voxels they make up, <span class="nw">\(p_i\).</span></li>
+        <li>Calculate the 5 features from \(s_i\) and <span class="nw">\(p_i\).</span> Do this for each slice, then average the results.</li>
+      </ol>
+      <p style="font-size:.86rem;color:var(--muted);margin:10px 0 8px">The example below shows one center voxel (gray level 2). The average of its 8 neighbors is 1.75, so the difference is <span class="nw">\(|2-1.75|=0.25\).</span> The same is done for every voxel, and the results are added up.</p>
+      <div class="matfig">
+        <figure>
+          <table class="mat-grid">
+            <tr><td class="gcell">3</td><td class="gcell">2</td><td class="gcell">2</td></tr>
+            <tr><td class="gcell">2</td><td class="gcell hl" style="background:#fbcfe8">2</td><td class="gcell">1</td></tr>
+            <tr><td class="gcell">1</td><td class="gcell">1</td><td class="gcell">2</td></tr>
+          </table>
+          <figcaption>1. Center voxel (\(i=2\)) and its 8 neighbors</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <div class="note" style="margin:0;min-width:170px">\(\bar A=\dfrac{3{+}2{+}2{+}2{+}1{+}1{+}1{+}2}{8}=1.75\)<br><br>\(|i-\bar A| = |2-1.75| = 0.25\)</div>
+          <figcaption>2. Difference from the neighbors’ average</figcaption>
+        </figure>
+        <div class="mat-arrow">→</div>
+        <figure>
+          <table class="mat-grid">
+            <tr><th>i</th><th>n<sub>i</sub></th><th>s<sub>i</sub></th></tr>
+            <tr><th>1</th><td class="mcell">n₁</td><td class="mcell">s₁</td></tr>
+            <tr><th>2</th><td class="mcell pos">n₂</td><td class="mcell pos">s₂</td></tr>
+            <tr><th>3</th><td class="mcell">n₃</td><td class="mcell">s₃</td></tr>
+          </table>
+          <figcaption>3. Differences added up for each gray level<br>(this voxel adds 0.25 to \(s_2\))</figcaption>
+        </figure>
+      </div>
+      <div class="note" style="margin-top:10px">The difference from the neighbors’ average, <span class="nw">\(|i-\bar A|\),</span> is small in a coarse texture and large in a fine one. When two images have the same distribution of gray levels, the finer one usually has a lower <strong>Coarseness</strong> and a higher <strong>Busyness</strong>.</div>
+      <h3>How is this different from GLCM Contrast?</h3>
+      <p style="margin-bottom:0"><a href="glcm.html#contrast">GLCM Contrast</a> compares a voxel with one neighbor at a time. The NGTDM compares it with the <strong>average</strong> of its 8 neighbors. Unlike GLCM Contrast, it does not square these differences. The NGTDM also has a feature called Contrast, but the formula is different. In a paper, always write the name of the matrix too: “GLCM Contrast” or “NGTDM Contrast”.</p>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">Feature guide</div>
+    <h2>What each NGTDM feature means</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px"><strong>Each of the 5 features sums up the table above (\(s_i\) and \(p_i\)) in one number.</strong> Coarseness, Busyness and Strength <strong>change with the size of the ROI alone</strong>, even if the pattern is the same. Be careful when you compare ROIs of different sizes (<a href="#diff">details</a>). Click a formula to copy its LaTeX.</p>
+    <div class="note" style="margin:0 0 14px">“High” and “Low” list examples of images that give a high or a low value.<details class="more"><summary>Before you compare with PyRadiomics values</summary><p>The same formula gives different numbers under different settings. This page works in 2D with 32 bins, calculates each slice separately and averages the results. PyRadiomics defaults to 3D and a bin width of 25. Even in 2D mode it pools all slices, so with two or more slices the values usually still differ.</p></details></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="coarseness"><div class="fc-header"><h3 class="fc-name">Coarseness</h3></div><div class="fc-body"><p>How coarse the texture is. It is high when each voxel is close in brightness to the average of its neighbors. Images with few gray levels give fairly low values, even if the patches are large.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Smooth changes (gradient), or uniform images (set to the upper limit, 10⁶)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Brightness changes over very short distances (fine checkerboard), or a large ROI</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Coarseness</code></span><span>IBSI: QCDE</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{1}{\sum_{i=1}^{N_g} p_i\,s_i} \]<div class="fdesc"><span class="nw">\(s_i\):</span> sum of the differences from the neighbors’ average, for level i; <span class="nw">\(p_i\):</span> probability of level i; <span class="nw">\(N_g\):</span> number of gray levels; <span class="nw">\(i\):</span> gray level (<span class="nw">\(i_1\),</span> <span class="nw">\(i_2\):</span> two gray levels)</div><div class="fmore"><b>Details</b> If two images have the same distribution of brightness, the one with larger patches usually has the higher value. For a uniform image the denominator is 0 and the value cannot be calculated, so it is set to the upper limit of 10⁶ by convention.</div></div></div></article>
+<article class="feat-card" id="contrast"><div class="fc-header"><h3 class="fc-name">Contrast</h3></div><div class="fc-body"><p>How strong the differences in brightness are, both across the whole image and between neighbors. The formula is different from GLCM Contrast.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Clearly bright and dark voxels alternate over short distances (fine checkerboard)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Neighbors differ little (uniform = 0, gradient), or there are many gray levels (noise)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Contrast</code></span><span>IBSI: 65HE</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \Big(\dfrac{1}{N_{g,p}(N_{g,p}-1)}\sum_{i_1}\sum_{i_2} p_{i_1}p_{i_2}(i_1-i_2)^2\Big)\Big(\dfrac{1}{N_{v,c}}\sum_i s_i\Big) \]<div class="fdesc"><span class="nw">\(s_i\):</span> sum of the differences from the neighbors’ average, for level i; <span class="nw">\(p_i\):</span> probability of level i; <span class="nw">\(N_{g,p}\):</span> number of gray levels that occur; <span class="nw">\(N_{v,c}\):</span> number of voxels with at least one neighbor; <span class="nw">\(i\):</span> gray level (<span class="nw">\(i_1\),</span> <span class="nw">\(i_2\):</span> two gray levels)</div><div class="fmore"><b>Details</b> The formula divides by the number of gray levels that occur, so images with few gray levels give higher values. In noise, neighbors differ a lot, but there are many gray levels, so the value stays fairly low.</div></div></div></article>
+<article class="feat-card" id="busyness"><div class="fc-header"><h3 class="fc-name">Busyness</h3></div><div class="fc-body"><p>How rapidly brightness changes from one voxel to the next. Just having few gray levels also makes it high, so compare only images with a similar distribution of brightness.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Fine patterns with rapid changes (extremely high for fine checkerboard), or a large ROI</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Smooth changes (gradient), or uniform images (0)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Busyness</code></span><span>IBSI: NQ30</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{\sum_i p_i s_i}{\sum_{i_1}\sum_{i_2}\left|i_1 p_{i_1}-i_2 p_{i_2}\right|},\qquad p_{i_1}\neq 0,\ p_{i_2}\neq 0 \]<div class="fdesc"><span class="nw">\(s_i\):</span> sum of the differences from the neighbors’ average, for level i; <span class="nw">\(p_i\):</span> probability of level i; <span class="nw">\(i\):</span> gray level (<span class="nw">\(i_1\),</span> <span class="nw">\(i_2\):</span> two gray levels)</div><div class="fmore"><b>Details</b> A uniform image is set to 0 by convention. In special images where \(i\,p_i\) is almost the same for every gray level, the denominator is close to 0 and the value becomes extremely large. If it is exactly the same, the value cannot be calculated and “—” is shown.</div></div></div></article>
+<article class="feat-card" id="complexity"><div class="fc-header"><h3 class="fc-name">Complexity</h3></div><div class="fc-body"><p>How complex the pattern is. It is high when there are many gray levels and neighbors also differ a lot.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Many gray levels are mixed and neighbors differ a lot (noise)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Uniform images (0), or large patches made of a few gray levels (coarse blocks)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Complexity</code></span><span>IBSI: HDEZ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{1}{N_{v,c}}\sum_{i_1}\sum_{i_2}|i_1-i_2|\dfrac{p_{i_1}s_{i_1}+p_{i_2}s_{i_2}}{p_{i_1}+p_{i_2}},\qquad p_{i_1}\neq 0,\ p_{i_2}\neq 0 \]<div class="fdesc"><span class="nw">\(s_i\):</span> sum of the differences from the neighbors’ average, for level i; <span class="nw">\(p_i\):</span> probability of level i; <span class="nw">\(N_{v,c}\):</span> number of voxels with at least one neighbor; <span class="nw">\(i\):</span> gray level (<span class="nw">\(i_1\),</span> <span class="nw">\(i_2\):</span> two gray levels)</div></div></div></article>
+<article class="feat-card" id="strength"><div class="fc-header"><h3 class="fc-name">Strength</h3></div><div class="fc-body"><p>High when bright and dark areas differ a lot overall, but brightness changes smoothly between neighbors. Images with few gray levels give fairly low values, even if the patches are clear.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Smooth between neighbors, but a large difference between bright and dark overall (gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Abrupt changes between neighbors (fine checkerboard, noise), uniform images (0), or a large ROI</span></div></div><div class="fc-py"><span>PyRadiomics: <code>ngtdm_Strength</code></span><span>IBSI: 1X9X</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{\sum_{i_1}\sum_{i_2}(p_{i_1}+p_{i_2})(i_1-i_2)^2}{\sum_i s_i},\qquad p_{i_1}\neq 0,\ p_{i_2}\neq 0 \]<div class="fdesc"><span class="nw">\(s_i\):</span> sum of the differences from the neighbors’ average, for level i; <span class="nw">\(p_i\):</span> probability of level i; <span class="nw">\(i\):</span> gray level (<span class="nw">\(i_1\),</span> <span class="nw">\(i_2\):</span> two gray levels)</div><div class="fmore"><b>Details</b> A uniform image is set to 0 by convention.</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="diff">
+    <div class="section-label">Before you interpret the values</div>
+    <h2>NGTDM values change with the size of the ROI</h2>
+    <div class="card">
+      <p>Coarseness, Busyness and Strength <strong>change simply because the ROI covers a larger area within a slice</strong>, even if the pattern is exactly the same. The larger the ROI, the lower Coarseness and Strength become, and the higher Busyness becomes.</p>
+      <p>Suppose you compare tumors of different sizes. Before you conclude that their coarseness differs, check how strongly the feature correlates with tumor volume.</p><details class="more" style="margin:0 0 12px"><summary>Why the values change</summary><p>For each gray level, the differences \(s_i\) are added up, not averaged. A larger ROI has more differences to add. This site calculates each slice separately and averages the results, so stacking more copies of the same slice does not change the values.</p></details>
+      <p style="margin-bottom:0"><strong>If you use LIFEx:</strong> some versions of LIFEx list Coarseness, Contrast and Busyness under the name “NGLDM”. In the IBSI classification, these three are the NGTDM features on this page.</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">Summary</div>
+    <h2>How the 5 NGTDM features respond to six image patterns</h2>
+    <div class="card"><div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px"><strong>A longer bar means a higher value for that image.</strong> Compare bars within a row, because each row has its own scale. Tap a cell, or hover over it, to see the number. Three rows contain one extremely large value: Coarseness for the uniform image, and Contrast and Busyness for the fine checkerboard. All the other bars in these rows look short, so compare the numbers instead.</p></div>
+  </section>
+  <nav class="pager" aria-label="Previous and next pages"><a href="gldzm.html">← GLDZM (distance zone matrix)</a><a href="ngldm.html">Next: NGLDM (neighboring gray level dependence matrix) →</a></nav>
+</main>
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="../ibsi_engine.js?v=16"></script>
+<script src="../site.js?v=19"></script>
+<script>
+const SIZE=64,NG=32;
+/* Restart the random numbers for every image, so the same pattern always gives the same image and values in the demo and in the table */
+let seed;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;}
+function gauss(m,s){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)));}
+function generatePixels(pat){seed=20260810;const n=SIZE,px=new Uint8Array(n*n);
+  for(let i=0;i<n*n;i++){const row=Math.floor(i/n),col=i%n;let v;
+    switch(pat){case 'uniform':v=128;break;case 'low-noise':v=clamp(gauss(128,12));break;case 'high-noise':v=clamp(gauss(128,60));break;
+      case 'coarse':v=((Math.floor(row/16)*4+Math.floor(col/16))%5)*50+15;break;
+      case 'fine-checker':v=((row+col)%2===0)?230:25;break;case 'gradient':v=Math.round((col/(n-1))*255);break;default:v=128;}
+    px[i]=clamp(v);}
+  return px;}
+function sliceOf(px){return {w:SIZE,h:SIZE,g:IBSI.discretizeFBN(Array.prototype.slice.call(px),NG)};}
+/* The 5 IBSI NGTDM features, in IBSI order. "en" is the key returned by ibsi_engine.js. */
+const EXPLAIN=[
+  {"en": "Coarseness", "py": "Coarseness"},
+  {"en": "Contrast", "py": "Contrast"},
+  {"en": "Busyness", "py": "Busyness"},
+  {"en": "Complexity", "py": "Complexity"},
+  {"en": "Strength", "py": "Strength"}
+];
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+let RANGES={};
+function drawImage(px){const c=document.getElementById('imgCanvas'),ctx=c.getContext('2d');const img=ctx.createImageData(SIZE,SIZE);for(let i=0;i<SIZE*SIZE;i++){const v=px[i];img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255;}ctx.putImageData(img,0,0);}
+let currentPat='high-noise';
+function updateDisplay(){const px=generatePixels(currentPat);const f=IBSI.ngtdm2D([sliceOf(px)],NG);drawImage(px);document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));applyBars('featPanel',f,RANGES,currentPat==='uniform'?{'Coarseness':'Fixed value used when the denominator is 0 (not on the bar scale)'}:null);}
+const CMP=[['Uniform','uniform'],['Low noise','low-noise'],['High noise','high-noise'],['Coarse blocks','coarse'],['Fine checker','fine-checker'],['Gradient','gradient']];
+function buildCmpTable(){const data=CMP.map(([l,p])=>IBSI.ngtdm2D([sliceOf(generatePixels(p))],NG));RANGES=computeRanges(data);{const c=data.slice(1).map(d=>d['Coarseness']);RANGES['Coarseness']={min:Math.min(...c),max:Math.max(...c)};}/* Leave the fixed value 10⁶ of the uniform image out of the bar scale */let h='<thead><tr><th>Feature</th>'+CMP.map(p=>`<th>${p[0]}</th>`).join('')+'</tr></thead><tbody>';for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});}
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentPat=btn.dataset.pat;updateDisplay();});});
+buildFeatPanel('featPanel',EXPLAIN);buildCmpTable();updateDisplay();
+</script>
+</body></html>

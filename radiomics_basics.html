@@ -9,6 +9,9 @@
   <meta name="description" content="レディオミクス（ラジオミクス、Radiomics）とは、CT・MRI・PET画像から腫瘍の特徴量を大量に抽出し、予後や治療効果を予測する解析手法。2つの腫瘍の物語から、歴史・IBSI標準化・臨床応用・限界・PyRadiomics等の無料ツールまで、参考文献付きでゼロから解説します。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/radiomics_basics.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_basics.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/basics.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/basics.html">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/radiomics_basics.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Radiomics大全">
@@ -19,6 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LearningResource",
@@ -28,7 +32,7 @@
    "inLanguage":"ja",
    "learningResourceType":"reading",
    "educationalLevel":"beginner",
-   "isAccessibleForFree":true,
+   "isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/",
    "teaches":"レディオミクス（radiomics）の定義・歴史・ワークフロー・臨床応用・限界・無料ツール",
    "isPartOf":{"@type":"WebSite","name":"Radiomics大全","url":"https://magome-laboratory.github.io/radiomics-site/"},
    "provider":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"},
@@ -44,7 +48,7 @@
   <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
   <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=13">
+  <link rel="stylesheet" href="assets.css?v=19">
   <style>
     :root{
       --fam:#0f766e;--fam-dark:#115e59;
@@ -130,7 +134,7 @@
 </head>
 <body>
 
-<div class="hero">
+<div class="hero"><a class="lang-sw" href="en/basics.html" hreflang="en" lang="en">English</a>
   <div class="hero-content">
     <div class="hero-badge">はじめての人向け · 読み物 · 約20分 · 参考文献つき</div>
     <h1>レディオミクス（ラジオミクス）<span>とは？</span></h1>
@@ -159,15 +163,15 @@
       <ul style="font-size:.92rem;margin:14px 0 14px 22px">
         <li>画像を、見るだけでなく<strong>測るデータ</strong>として扱います。</li>
         <li>組織を採らずに<strong>腫瘍全体</strong>を調べられ、経過観察で撮影した画像があれば時間変化も追えます。</li>
-        <li>課題は<strong>再現性</strong>です。計算方法をそろえるため、国際プロジェクト <strong>IBSI</strong> が特徴量の定義を定めました（本サイトもこの定義にもとづきます）。</li>
+        <li>課題は<strong>再現性</strong>（条件が変わっても同じ値が出るか）です。計算方法をそろえるため、国際プロジェクト <strong>IBSI</strong> が特徴量の定義を定めました（本サイトもこの定義にもとづきます）。</li>
       </ul>
-      <div class="note">日本語では、医学物理・放射線技術分野で「<strong>レディオミクス</strong>」、一般・臨床向けの記事では「<strong>ラジオミクス</strong>」と書かれることが多く、まれに「ラディオミクス」とも書かれます。意味はすべて同じで、本サイトは「レディオミクス」を用います。radiology（放射線医学）に、網羅的な解析を意味する接尾辞 -omics を組み合わせた造語です。</div>
       <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px">このページで使う3つの言葉です。</p>
       <div class="term-box">
         <div class="term"><b>特徴量</b>＝画像の性質を1つの数値に要約したもの。例：平均CT値、体積、隣との明暗差。健康診断の結果表でいえば、身長・体重・BMIといった1行1行にあたります。</div>
         <div class="term"><b>バイオマーカー</b>＝治療方針や予後の判断材料になる客観的な指標。血液検査のPSAが有名です。レディオミクスは、画像からバイオマーカーを作ろうとする分野です。</div>
         <div class="term"><b>予後</b>＝病気の今後の見通し。例：5年生存率。</div>
       </div>
+      <div class="note">「レディオミクス」「<strong>ラジオミクス</strong>」「ラディオミクス」は、どれも同じ意味です。医学物理・放射線技術分野では「<strong>レディオミクス</strong>」、一般・臨床向けの記事では「ラジオミクス」と書かれることが多く、本サイトは「レディオミクス」を用います。radiology（放射線医学）に、網羅的な解析を意味する接尾辞 -omics を組み合わせた造語です。</div>
     </div>
   </section>
 
@@ -204,13 +208,14 @@
           <table>
             <tr><td>丸さ <span class="en">Sphericity</span></td><td>0.82</td></tr>
             <tr><td>明るさの平均 <span class="en">Mean</span></td><td>32 HU</td></tr>
-            <tr><td>値のばらつき度 <span class="en">Entropy</span></td><td>3.9</td></tr>
+            <tr><td>明るさの多様さ <span class="en">Entropy</span></td><td>3.9</td></tr>
             <tr><td>隣との明暗差 <span class="en">Contrast</span></td><td>2.5</td></tr>
             <tr><td colspan="2" style="text-align:center;color:var(--muted);border:none">… ほか数百項目</td></tr>
           </table>
         </div>
       </div>
-      <div style="font-size:.74rem;color:var(--muted);text-align:center">HU＝CT値の単位（Hounsfield Unit。水を0、空気を−1000とする）。Entropy と Contrast は左の合成画像を32段階に離散化して計算した値、丸さと平均は説明用の例です。テクスチャの値は段階数によって大きく変わるため、段階数を書かずに値だけを比べることはできません。</div>
+      <div style="font-size:.74rem;color:var(--muted);text-align:center">HU＝CT値の単位（Hounsfield Unit。水を0、空気を−1000とする）。表の数値は、1つの腫瘍からこのような値が得られるという例です。</div>
+      <details class="more"><summary>表の数値の計算条件</summary><p>Entropy と Contrast は、左の合成画像の中央36×36画素を、輝度（画素の明るさの値）0〜255の固定範囲で32段階に分けて（離散化）計算した値です。丸さと平均は説明用の例です。テクスチャの値は段階数によって大きく変わるため、段階数を書かずに値だけを比べることはできません。</p></details>
       <p>こうして得た数百の数値を、機械学習や統計モデルと組み合わせて、診断・予後予測・治療効果予測に使える<strong>画像バイオマーカー</strong>になるかを検証します。</p>
       <div class="note">Mean・Entropy などの英語名は、本サイトの各特徴量ページで正式に登場します。今は「画像のいろいろな性質を数値にする」ことだけ押さえれば十分です。</div>
     </div>
@@ -243,7 +248,7 @@
         </div>
       </div>
       <p style="margin-top:14px"><strong>レディオミクスは生検の代わりにはなりません。</strong>採取部位を選んだり、採取できない部分を含めた全体を把握したりするための補助と考えられています。</p>
-      <p>診療で撮影した画像をそのまま解析に使える場合が多く、新たな検査を追加せずに研究を始められるのも利点です（撮影条件がそろっていない画像は、解析に使えないこともあります）。画像はこれまでも、腫瘍径の計測、PETのSUV、放射線治療計画などで定量的に使われてきました。レディオミクスは、それをさらに多くの特徴量に広げる試みです。</p>
+      <p>診療で撮影した画像をそのまま解析に使える場合が多く、新たな検査を追加せずに研究を始められるのも利点です（撮影条件がそろっていない画像は、解析に使えないこともあります）。画像はこれまでも、腫瘍径の計測、PETのSUV（薬の集まりの強さ）、放射線治療計画などで定量的に使われてきました。レディオミクスは、それをさらに多くの特徴量に広げる試みです。</p>
       <div class="highlight">すでにある画像から、これまで使われていなかった情報を取り出せないか。それがレディオミクスの出発点です。</div>
     </div>
   </section>
@@ -256,11 +261,11 @@
       <p>「画像の質感を数値にする」アイデア自体は半世紀前からありました。それが<strong>2012年に「radiomics」という名前を得て</strong>、研究が急速に増えました。</p>
       <ol class="timeline">
         <li><span class="yr">1973</span><div class="tl-t">テクスチャ解析の誕生</div><div class="tl-d">Haralick らが画像の質感（テクスチャ）を数値化する特徴量を提案<sup><a href="#ref4">[4]</a></sup>。隣り合う画素の明るさの組み合わせから質感を測る GLCM（共起行列。学習ルートの Step 4 で扱う）などが、現在のレディオミクスの土台となった。</div></li>
-        <li><span class="yr">2012</span><div class="tl-t">「radiomics」命名</div><div class="tl-d">Lambin らが、医用画像から多数の特徴量を大量抽出して解析する枠組みを「radiomics」と名付けて提唱<sup><a href="#ref1">[1]</a></sup>。同年 Kumar らがワークフローと課題を整理<sup><a href="#ref2">[2]</a></sup>。</div></li>
-        <li><span class="yr">2014</span><div class="tl-t">大規模な検証</div><div class="tl-d">Aerts らが肺がん・頭頸部がん1,019例のCTから440特徴量を抽出し、画像特徴量で生存期間の長い群と短い群に分けられたことを独立データで報告<sup><a href="#ref5">[5]</a></sup>。分野が広がるきっかけとなった研究。一方、2019年の再解析では、腫瘍体積の影響が大きいことが指摘された<sup><a href="#ref15">[15]</a></sup>。</div></li>
+        <li><span class="yr">2012</span><div class="tl-t">「radiomics」命名</div><div class="tl-d">Lambin らが、医用画像からたくさんの特徴量を取り出して解析する枠組みを「radiomics」と名付けて提唱<sup><a href="#ref1">[1]</a></sup>。同年 Kumar らがワークフローと課題を整理<sup><a href="#ref2">[2]</a></sup>。</div></li>
+        <li><span class="yr">2014</span><div class="tl-t">大規模な検証</div><div class="tl-d">Aerts らが肺がん・頭頸部がん1,019例のCTから440特徴量を抽出し、その値で患者を生存期間の長い群と短い群に分けられたと報告<sup><a href="#ref5">[5]</a></sup>。モデル作りに使わなかった別のデータ（<strong>独立データ</strong>）で確かめた。分野が広がるきっかけとなった研究。一方、2019年の再解析では、腫瘍体積の影響が大きいことが指摘された<sup><a href="#ref15">[15]</a></sup>。</div></li>
         <li><span class="yr">2016</span><div class="tl-t">「画像はデータである」</div><div class="tl-d">Gillies らの総説「Images are more than pictures, they are data」<sup><a href="#ref3">[3]</a></sup>が、分野の考え方を広く知らせた。</div></li>
         <li><span class="yr">2017</span><div class="tl-t">無料ツールの普及</div><div class="tl-d">オープンソースのPython特徴量抽出ライブラリ <strong>PyRadiomics</strong> の論文が発表<sup><a href="#ref6">[6]</a></sup>。誰でも同じ計算を再現できる環境が広まる。</div></li>
-        <li><span class="yr">2020</span><div class="tl-t">国際標準化（IBSI）</div><div class="tl-d">研究ごとにバラバラだった特徴量の定義を、国際イニシアチブ <strong>IBSI</strong> が標準化し、参照値を公表<sup><a href="#ref7">[7]</a></sup>。本サイトの計算も、この参照値と照合している。</div></li>
+        <li><span class="yr">2020</span><div class="tl-t">国際標準化（IBSI）</div><div class="tl-d">研究ごとにバラバラだった特徴量の定義を、国際イニシアチブ <strong>IBSI</strong> が標準化し、正しく計算できたかを確かめるための値（<strong>参照値</strong>）を公表<sup><a href="#ref7">[7]</a></sup>。本サイトの計算も、この参照値と照合している。</div></li>
         <li><span class="yr">2024</span><div class="tl-t">画像フィルタの標準化（IBSI 第2章）</div><div class="tl-d">LoG やウェーブレットなどのフィルタについて、定義と参照値を公表<sup><a href="#ref16">[16]</a></sup>。</div></li>
         <li><span class="yr">2025</span><div class="tl-t">研究の質の評価指標を改訂（RQS 2.0）</div><div class="tl-d">2017年に提案された Radiomics Quality Score に、公平性・説明可能性・品質管理などを加えて改訂<sup><a href="#ref17">[17]</a></sup>。</div></li>
       </ol>
@@ -277,28 +282,29 @@
         <div class="canvas-box"><label>合成腫瘍画像</label><canvas id="demoCanvas" width="64" height="64" role="img" aria-label="不均一性を変えられる合成腫瘍画像。スライダーと連動します。"></canvas></div>
         <div>
           <div class="noise-row demo-slider">
-            <span>均一</span>
+            <span>むらが少ない</span>
             <input type="range" id="hetSlider" min="0" max="100" value="20" aria-label="腫瘍内部の不均一性">
             <span>むらが多い</span>
           </div>
           <div class="demo-vals">
-            <div class="dv"><div class="l">値のばらつき度<br>Entropy</div><div class="v" id="dvEnt">—</div></div>
-            <div class="dv"><div class="l">隣との明暗差<br>Contrast（GLCM）</div><div class="v" id="dvCon">—</div></div>
+            <div class="dv"><div class="l">明るさの多様さ<br><a href="radiomics_ih.html#entropy">Entropy</a></div><div class="v" id="dvEnt">—</div></div>
+            <div class="dv"><div class="l">隣との明暗差<br><a href="radiomics_glcm.html#contrast">Contrast（GLCM）</a></div><div class="v" id="dvCon">—</div></div>
           </div>
-          <p style="font-size:.86rem;margin:0">Entropy は「画素の値がどれだけ多くの段階に散らばっているか」、Contrast は「隣り合う画素の明るさがどれだけ違うか」を表します。</p>
+          <p style="font-size:.86rem;margin:0">Entropy は、いろいろな明るさがまんべんなく現れるほど大きくなります。Contrast は、隣り合う画素の明るさが違うほど大きくなります。</p>
         </div>
       </div>
 
       <h3>同じ画素を並べ替えると？</h3>
-      <p>次の3枚は、<strong>まったく同じ1,296個の画素</strong>を並べ替えたものです。Entropy は3枚とも同じですが、Contrast は大きく変わります。</p>
+      <p>次の3枚は、<strong>まったく同じ1,296個の画素</strong>を並べ替えたものです（上のスライダーとは別の、決まった画像です）。Entropy は3枚とも同じですが、Contrast は大きく変わります。</p>
       <div class="arr-grid">
         <figure><canvas id="arr0" role="img" aria-label="元の腫瘍の内部"></canvas><figcaption>元の並び<br>Entropy <b id="arrE0">—</b><br>Contrast <b id="arrC0">—</b></figcaption></figure>
         <figure><canvas id="arr1" role="img" aria-label="同じ画素を明るさの順に並べた画像"></canvas><figcaption>明るさの順<br>Entropy <b id="arrE1">—</b><br>Contrast <b id="arrC1">—</b></figcaption></figure>
         <figure><canvas id="arr2" role="img" aria-label="同じ画素をばらばらに並べた画像"></canvas><figcaption>ばらばら<br>Entropy <b id="arrE2">—</b><br>Contrast <b id="arrC2">—</b></figcaption></figure>
       </div>
       <div class="highlight">Entropy は画素の値の内訳だけを見ていて、<strong>並び方は見ていません</strong>。模様の違いを測るために、GLCMなどの「テクスチャ特徴量」が必要になります。</div>
-      <p>実際の研究では、複数の特徴量を組み合わせたモデルで、患者さんを予後の良い群・悪い群に分けられたと報告されています<sup><a href="#ref5">[5]</a></sup>。ただし、Entropy や Contrast の値だけで、1人の患者さんの予後がわかるわけではありません。また、この種のモデルの再解析では、性能の多くが<strong>腫瘍の体積だけ</strong>で説明でき、画素をばらばらに並べ替えた画像でもほぼ同じ性能が出たという報告もあります<sup><a href="#ref15">[15]</a></sup>。体積だけの場合と比べて上乗せがあるかを確かめることが欠かせません。</p>
-      <div class="note" style="margin-bottom:0">数値は、合成画像の中央36×36画素を、輝度0〜255を32段階に離散化して計算した値です。数式は<a href="radiomics_ih.html#entropy">強度ヒストグラムの Entropy</a>と<a href="radiomics_glcm.html#contrast">GLCMの Contrast</a>で確かめられます。</div>
+      <p>ただし、<strong>Entropy や Contrast の値だけで、1人の患者さんの予後がわかるわけではありません。</strong>実際の研究では複数の特徴量を組み合わせたモデルを使い、患者さんを予後の良い群・悪い群に分けられたと報告されています<sup><a href="#ref5">[5]</a></sup>。</p>
+      <p>こうしたモデルは、模様よりも<strong>腫瘍の大きさ</strong>を手がかりにしていることがあります。この種のモデルの再解析では、性能の多くが<strong>腫瘍の体積だけ</strong>で説明でき、画素をばらばらに並べ替えた画像でもほぼ同じ性能が出たという報告があります<sup><a href="#ref15">[15]</a></sup>。体積だけで予測した場合よりも良くなるかを、確かめることが欠かせません。</p>
+      <div class="note" style="margin-bottom:0">数値は、合成画像の中央36×36画素について、輝度0〜255を32段階に分けて（離散化して）計算した値です。数式は<a href="radiomics_ih.html#entropy">強度ヒストグラムの Entropy</a>と<a href="radiomics_glcm.html#contrast">GLCMの Contrast</a>で確かめられます。</div>
     </div>
   </section>
 
@@ -311,12 +317,12 @@
       <ol class="mat-steps" style="margin-top:14px">
         <li><strong>画像取得</strong>：CT・MRI・PETで撮像する。装置や撮像条件で画質が変わるため、条件の標準化が重要（→<a href="#limits">限界と課題</a>の壁1）。</li>
         <li><strong>領域抽出（セグメンテーション）</strong>：「どこからどこまでが腫瘍か」の輪郭を描き、解析対象の領域（<strong>ROI</strong>: Region of Interest）を決める。手動でも、AIによる自動でも。</li>
-        <li><strong>前処理・離散化</strong>：画像の解像度や輝度を揃え、連続的な輝度値を例えば32段階に丸める（<strong>離散化</strong>）。体温を「平熱／微熱／高熱」の3段階にまとめるのと同じで、質感の集計を可能にするための下ごしらえ。</li>
+        <li><strong>前処理・離散化</strong>：画像の解像度や輝度を揃え、連続的な輝度値を例えば32段階に丸める（<strong>離散化</strong>）。体温を「平熱／微熱／高熱」の3段階にまとめるのと同じで、質感の集計を可能にするための下ごしらえ。多くの特徴量は段階の数で値が変わるため、値を比べるときは段階数もそろえる。</li>
         <li><strong>特徴量抽出</strong>：形状・明るさ・質感（テクスチャ）など数百の特徴量を計算する。<strong>本サイトの主役はここ</strong>で、11グループ・172特徴量をグループごとのページで解説している。</li>
         <li><strong>モデル構築</strong>：特徴量と診療情報（予後・治療効果など）を機械学習・統計で結びつけ、予測モデル＝画像バイオマーカーに仕立てる。</li>
       </ol>
       <div class="note"><strong>IBSIとは「ものさし合わせ」。</strong>同じ名前の特徴量でも、計算方法が研究ごとに少しずつ違うと結果を比べられません。体温計がメーカーごとに違う値を出したら困るのと同じです。そこで国際イニシアチブ <strong>IBSI</strong>（Image Biomarker Standardisation Initiative）が特徴量の標準定義と参照値を定めました<sup><a href="#ref7">[7]</a></sup>。本サイトの計算をこの参照値と照合した結果は、<a href="ibsi_verification.html">検証ページ</a>で公開しています。</div>
-      <div class="note"><strong>PyRadiomicsの値は、一部でIBSIと異なります。</strong>たとえば Kurtosis は IBSI より常に3大きく、ビン幅固定の離散化の区切り方も異なります。本サイトの値と比べるときは注意してください。対応は<a href="radiomics_features.html">特徴量一覧</a>にまとめています。</div>
+      <div class="note"><strong>PyRadiomicsの値は、一部でIBSIと異なります。</strong>たとえば Kurtosis（尖度）は IBSI より3大きくなり、明るさを段階に分けるときの区切り方も違います。今は「ソフトによって値が違うことがある」と知っておけば十分です。自分で計算した値を本サイトと比べるときは、<a href="radiomics_features.html">特徴量一覧</a>で確かめてください。</div>
     </div>
   </section>
 
@@ -325,7 +331,7 @@
     <div class="section-label">応用</div>
     <h2>何に使えるのか：代表的な研究</h2>
     <div class="card">
-      <p>レディオミクスの応用は「診断の補助」から「治療方針の個別化」まで広がっています。代表的な研究を4つ紹介します（いずれも研究段階の成果であり、確立した日常診療ではありません）。</p>
+      <p>レディオミクスの応用は「診断の補助」から「治療方針の個別化」まで広がっています。代表的な研究を4つ紹介します（いずれも研究段階の成果であり、確立した日常診療ではありません）。C-index と AUC は、患者を、どれだけ正しい順（たとえばリスクの高い順）に並べられるかを表す数値です。0.5 が偶然と同じ、1.0 がすべて正しい順です。当たった患者の割合ではないので、0.78 は「78%の患者で当たった」という意味ではありません。「検証データ」は、モデル作りに使わなかった患者のデータです。</p>
       <div class="app-cards" style="margin-top:14px">
         <div class="app-card">
           <h3>術前のリンパ節転移予測</h3>
@@ -348,7 +354,7 @@
           <span class="ref">Coroller TP et al. <i>Radiother Oncol</i> 2015<sup><a href="#ref10">[10]</a></sup></span>
         </div>
       </div>
-      <div class="note" style="margin:14px 0 0">C-index と AUC は、0.5 が偶然と同じ、1.0 が完全な予測を表します。現時点の性能は、単独で治療方針を決められる水準ではありません。</div>
+      <div class="note" style="margin:14px 0 0">現時点の性能は、単独で治療方針を決められる水準ではありません。</div>
     </div>
   </section>
 
@@ -358,7 +364,7 @@
     <h2>3つの壁と、標準化の現状</h2>
     <div class="card">
       <h3 style="margin-top:0">壁1：再現性（撮像条件で数値が変わる）</h3>
-      <p>同じ腫瘍でも、CT装置・撮像条件・再構成条件・輪郭の描き方が変わると、特徴量の値が変わってしまうことがあります。系統的レビューでは、特徴量ごとに再現性に大きな差があることが示されています<sup><a href="#ref11">[11]</a></sup>。Entropy は比較的安定し、contrast や coarseness は再現性が低い傾向と報告されています。</p>
+      <p>同じ腫瘍でも、CT装置・撮像条件・再構成条件・輪郭の描き方が変わると、特徴量の値が変わってしまうことがあります。過去の研究をまとめて調べた論文（系統的レビュー）では、再現性は特徴量によって大きく違うことが示されています<sup><a href="#ref11">[11]</a></sup>。Entropy は比較的安定し、隣との明暗差（Contrast）や模様の粗さ（Coarseness）は再現性が低い傾向と報告されています。</p>
       <p>対策は原因ごとに異なります。<strong>計算方法の違い</strong>は、IBSIによる定義の統一で減らせます。<strong>装置・撮像条件・輪郭の違い</strong>による変動は、IBSIだけでは解決しません。撮像条件の統一、再撮影による安定性の確認、施設間の補正などを組み合わせる必要があります。</p>
       <h3>壁2：過学習（特徴量の数が症例数より多い）</h3>
       <p>数百〜数千個の特徴量に対して、症例が数十〜数百例しかないことも珍しくありません。たとえば、予後と無関係な特徴量を1,000個調べると、p&lt;0.05 の検定では平均して約50個が偶然「有意」になります。こうした偶然の関係までモデルが覚え込むと、手元のデータではよく当たるのに、新しい患者さんでは外れます。これが<strong>過学習</strong>です。</p>
@@ -375,17 +381,18 @@
     <div class="section-label">始め方</div>
     <h2>自分で始めるには：無料で使えるツール</h2>
     <div class="card">
-      <p>レディオミクスは<strong>無料ツールだけで</strong>始められます。卒業研究・大学院研究の入り口としてもおすすめです。</p>
+      <p>レディオミクスは<strong>無料ツールだけで</strong>始められます。卒業研究・大学院研究の入り口としてもおすすめです。プログラミングの経験がない方は、クリック操作で使える LIFEx か 3D Slicer から試してください。</p>
       <div class="cmp-wrap">
         <table class="plain tool-table">
           <thead><tr><th>ツール</th><th>難易度</th><th>特徴</th></tr></thead>
           <tbody>
             <tr><td><a href="https://www.lifexsoft.org/" target="_blank" rel="noopener">LIFEx</a></td><td>★ 入門</td><td style="text-align:left">プログラミング不要のGUIソフト<sup><a href="#ref14">[14]</a></sup>。PET・CT・MRIに対応し、クリック操作で特徴量を計算できる。無料だがアカウント登録が必要で、利用は研究目的に限られる。論文や学会で結果を発表する場合は、事前に利用規約を確認すること。</td></tr>
             <tr><td><a href="https://www.slicer.org/" target="_blank" rel="noopener">3D Slicer</a></td><td>★★ 中級</td><td style="text-align:left">無料の画像解析プラットフォーム。Radiomics拡張（SlicerRadiomics）を入れると、ROI描画から特徴量抽出までGUIで一貫して行える。</td></tr>
-            <tr><td><a href="https://pyradiomics.readthedocs.io/" target="_blank" rel="noopener">PyRadiomics</a></td><td>★★★ 上級</td><td style="text-align:left">オープンソースのPythonライブラリ<sup><a href="#ref6">[6]</a></sup>。研究で広く使われ、フィルタ画像を含めると1画像あたり約1,500特徴量を抽出できる。配布済みのビルドは Python 3.7〜3.9 用である（最新版 3.1.0、2026年12月時点）。Python 3.10 以降では pip でのインストールに失敗する報告が複数あるため、Python 3.9 の環境を用意するのが確実（ただし Mac 用のビルドは Intel 版だけで、Apple シリコン用は配布されていない）。出力される列名の意味は<a href="radiomics_features.html">特徴量一覧</a>で調べられる。</td></tr>
+            <tr><td><a href="https://pyradiomics.readthedocs.io/" target="_blank" rel="noopener">PyRadiomics</a></td><td>★★★ 上級</td><td style="text-align:left">オープンソースのPythonライブラリ<sup><a href="#ref6">[6]</a></sup>。研究で広く使われ、プログラムを書いて多数の画像をまとめて計算できる。Python 3.9 で使うのが確実（理由とMacの注意は表の下）。列名の意味は<a href="radiomics_features.html">特徴量一覧</a>で調べられる。</td></tr>
           </tbody>
         </table>
       </div>
+      <details class="more"><summary>Python 3.9 で使う理由と、Macの注意</summary><p>配布済みのビルドが Python 3.7〜3.9 用だからです（最新版 3.1.0、2026年12月時点）。Python 3.10 以降では、pip でのインストールに失敗する報告が複数あります。Mac 用のビルドは Intel 版だけで、Apple シリコン用は配布されていません。</p></details>
     </div>
   </section>
 
@@ -401,7 +408,7 @@
         <a href="radiomics_shape.html"><span class="lv">★★ 中級</span><h3>形状（Morphology）</h3><p>体積・球形度など直感的な特徴量を、回転する3Dモデルで確かめます。</p></a>
         <a href="radiomics_glcm.html"><span class="lv">★★★ 中上級</span><h3>GLCM 共起行列</h3><p>テクスチャ行列の代表です。残りのグループは、この応用で理解できます。</p></a>
       </div>
-      <p style="margin-top:18px;font-size:.86rem;color:var(--muted)">Step 4 まで進んだら、<a href="./#families">特徴量カタログ（全11グループ）</a>から残りの5グループ（GLRLM・GLSZM・GLDZM・NGTDM・NGLDM）へどうぞ。どれも「行列を作って1つの数値に要約する」という同じ発想です。</p>
+      <p style="margin-top:18px;font-size:.86rem;color:var(--muted)">Step 4 まで進んだら、<a href="./#families">特徴量カタログ（全11グループ）</a>から残りの5グループ（GLRLM・GLSZM・GLDZM・NGTDM・NGLDM）へどうぞ。どれも「行列を作って1つの数値に要約する」という同じ発想です。残る2グループ（局所強度・IVH）は、Step 1 と Step 2 のページにあります。</p>
     </div>
   </section>
 
@@ -428,7 +435,8 @@
       </details>
       <details>
         <summary>レディオミクスの特徴量はいくつあるのですか？</summary>
-        <p>国際的な標準化プロジェクトIBSIのリファレンスマニュアルには11グループの特徴量が定義されています（2020年のIBSI論文では174個が検討され、うち169個の参照値が確立されました）。本サイトでは、これを11グループ・172個として<a href="radiomics_features.html">一覧</a>にまとめています。174個との差は数え方の違いです（IBSIが別々に数えるIVHの V10 と V90、I10 と I90 を、本サイトではそれぞれ1つと数えています）。ソフトウェアによってはフィルタ処理した画像からも抽出するため、PyRadiomicsでは1画像あたり約1,500個の特徴量を計算できます。</p>
+        <p>IBSI（特徴量の定義を定めた国際プロジェクト）のマニュアルにあるものを、本サイトでは<strong>11グループ・172個</strong>と数え、<a href="radiomics_features.html">一覧</a>にまとめています。フィルタをかけた画像からも同じように計算するソフトウェアもあり、PyRadiomicsでは1画像あたり約1,500個になります。</p>
+        <p>2020年のIBSI論文では174個が検討され、うち169個の参照値が確立されました。174個との差は数え方の違いです（IBSIが別々に数えるIVHの V10 と V90、I10 と I90 を、本サイトではそれぞれ1つと数えています）。</p>
       </details>
       <details>
         <summary>無料で使えるレディオミクスのソフトウェアはありますか？</summary>
@@ -474,13 +482,13 @@
     </div>
   </section>
 
-  <nav aria-label="前後のページ"><a href="./">← ホーム</a><a href="radiomics_intensity_stats.html">次は Step 1：強度統計 →</a></nav>
+  <nav class="pager" aria-label="前後のページ"><a href="./">← ホーム</a><a href="radiomics_intensity_stats.html">次は Step 1：強度統計 →</a></nav>
 </main>
 
 <footer class="site-footer" data-refs="IBSI reference manual / 本文中の番号付き参考文献"></footer>
 
-<script src="ibsi_engine.js?v=13"></script>
-<script src="site.js?v=13"></script>
+<script src="ibsi_engine.js?v=16"></script>
+<script src="site.js?v=19"></script>
 <script src="tumor_demo.js?v=13"></script>
 <script>
 (function(){

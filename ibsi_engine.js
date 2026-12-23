@@ -1,5 +1,6 @@
 /* ============================================================================
  * ibsi_engine.js — IBSI の定義にもとづく特徴量計算モジュール（共有）
+ * © Magome Laboratory, Komazawa University. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
  *
  * すべての Radiomics大全 ページが読み込む共有計算モジュール。
  * IBSI (Image Biomarker Standardisation Initiative) リファレンスマニュアルの定義にもとづく。
@@ -20,6 +21,8 @@
 'use strict';
 
 const log2 = x => Math.log(x) / Math.LN2;
+/* 分母が0のときは未定義（NaN。画面では「—」と表示する） */
+const ratio = (a, b) => b === 0 ? NaN : a / b;
 
 /* ---------------------------------------------------------------------------
  * 離散化 (Fixed Bin Number, IBSI)
@@ -28,8 +31,10 @@ const log2 = x => Math.log(x) / Math.LN2;
  * ------------------------------------------------------------------------- */
 function discretizeFBN(values, Ng, opt) {
   opt = opt || {};
-  let mn = (opt.min !== undefined) ? opt.min : Math.min.apply(null, values);
-  let mx = (opt.max !== undefined) ? opt.max : Math.max.apply(null, values);
+  let mn = Infinity, mx = -Infinity;   /* 大きな画像では Math.min.apply が引数の数の上限を超えるので、1つずつ比べる */
+  for (let i = 0; i < values.length; i++) { if (values[i] < mn) mn = values[i]; if (values[i] > mx) mx = values[i]; }
+  if (opt.min !== undefined) mn = opt.min;
+  if (opt.max !== undefined) mx = opt.max;
   const out = new Int16Array(values.length);
   if (mx === mn) { out.fill(1); return out; }   /* 完全に均一な画像はレベル1（Ngに張り付かせない） */
   const range = mx - mn;
@@ -40,6 +45,22 @@ function discretizeFBN(values, Ng, opt) {
     out[i] = k;
   }
   return out;
+}
+
+/* 固定ビン幅で分けたときのビン数（PyRadiomics の区切り方: 端を幅の倍数にそろえる）。
+ * 引数は入力欄の文字列。33/1.1 を小数で割ると 29.999… になって1つ減るので、10進数の桁をそろえて整数で割る。
+ * 数として読めない、幅が0以下、最大＜最小のときは null。正確に表せる整数（約9000兆）を超えるときは Infinity */
+function fbsBinCount(min, max, width) {
+  const v = [min, max, width].map(t => {
+    const m = /^([+-]?)(\d*)\.?(\d*)(?:e([+-]?\d+))?$/i.exec(String(t).trim());
+    return m && m[2] + m[3] ? { n: BigInt((m[1] === '-' ? '-' : '') + m[2] + m[3]), d: m[3].length - (Number(m[4]) || 0) } : null;
+  });
+  if (v.some(x => !x || Math.abs(x.d) > 2000)) return null;   /* 1e-1000000 のような桁は計算できない */
+  const d = Math.max(v[0].d, v[1].d, v[2].d), a = v.map(x => x.n * BigInt('1' + '0'.repeat(d - x.d))), zero = BigInt(0), one = BigInt(1);
+  if (a[2] <= zero || a[1] < a[0]) return null;
+  const floorDiv = (p, q) => p / q - (p % q < zero ? one : zero);
+  const bins = Number(floorDiv(a[1], a[2]) - floorDiv(a[0], a[2]) + one);
+  return Number.isSafeInteger(bins) ? bins : Infinity;
 }
 
 /* nearest-rank percentile（IBSIは計算法を指定していない。PyRadiomicsは線形補間）: value at ceil(p/100 * N)-th of sorted x (1-based) */
@@ -77,8 +98,8 @@ function firstOrderStatistics(values) {
   return {
     'Mean': mean,
     'Variance': variance,
-    'Skewness': variance > 0 ? (m3 / N) / Math.pow(variance, 1.5) : 0,
-    'Kurtosis': variance > 0 ? (m4 / N) / (variance * variance) - 3 : 0,
+    'Skewness': variance > 0 && mx > mn ? (m3 / N) / Math.pow(variance, 1.5) : 0,
+    'Kurtosis': variance > 0 && mx > mn ? (m4 / N) / (variance * variance) - 3 : 0,
     'Median': median,
     'Minimum': mn,
     '10th percentile': p10,
@@ -89,8 +110,8 @@ function firstOrderStatistics(values) {
     'Mean absolute deviation': mad,
     'Robust mean absolute deviation': rmad,
     'Median absolute deviation': medad,
-    'Coefficient of variation': sd / mean,
-    'Quartile coefficient of dispersion': (p75 - p25) / (p75 + p25),
+    'Coefficient of variation': ratio(sd, Math.abs(mean) > 1e-12 * Math.sqrt(eng / N) ? mean : 0),   /* 平均が計算誤差の範囲で0なら未定義 */
+    'Quartile coefficient of dispersion': ratio(p75 - p25, p75 + p25),
     'Energy': eng,
     'Root mean square': Math.sqrt(eng / N)
   };
@@ -117,14 +138,13 @@ function intensityHistogram(levels, Ng) {
   const rmean = rs / rc; let rmad = 0; for (let i = 0; i < N; i++) if (levels[i] >= p10 && levels[i] <= p90) rmad += Math.abs(levels[i] - rmean); rmad /= rc;
   let ent = 0, uni = 0; for (let g = 0; g < Ng; g++) { if (p[g] > 0) ent -= p[g] * log2(p[g]); uni += p[g] * p[g]; }
   /* Mode (IBSI AMMC): 最大度数のビンが複数ある場合は平均に最も近いレベルを選び、
-   * 等距離なら平均より小さい側を採る */
+   * 等距離なら平均より小さい側を採る。平均の丸め誤差で等距離が崩れないよう、N倍した整数どうしで比べる */
+  let total = 0; for (let g = 0; g < Ng; g++) total += (g + 1) * H[g];
+  const away = lv => Math.abs(lv * N - total);
   let mode = 0, hm = -1;
   for (let g = 0; g < Ng; g++) {
     if (H[g] > hm) { hm = H[g]; mode = g + 1; }
-    else if (H[g] === hm) {
-      const cand = g + 1, dc = Math.abs(cand - mu), dm = Math.abs(mode - mu);
-      if (dc < dm || (dc === dm && cand < mode)) mode = cand;
-    }
+    else if (H[g] === hm && away(g + 1) < away(mode)) mode = g + 1;
   }
   // histogram gradient
   const grad = new Float64Array(Ng);
@@ -133,7 +153,8 @@ function intensityHistogram(levels, Ng) {
     else if (g === Ng - 1) grad[g] = H[Ng - 1] - H[Ng - 2];
     else grad[g] = (H[g + 1] - H[g - 1]) / 2;
   }
-  let maxg = -Infinity, maxgi = 1, ming = Infinity, mingi = 1;
+  /* ビンが1つだけのときは隣がなく、勾配は未定義（NaN） */
+  let maxg = Ng > 1 ? -Infinity : NaN, maxgi = Ng > 1 ? 1 : NaN, ming = Ng > 1 ? Infinity : NaN, mingi = maxgi;
   for (let g = 0; g < Ng; g++) { if (grad[g] > maxg) { maxg = grad[g]; maxgi = g + 1; } if (grad[g] < ming) { ming = grad[g]; mingi = g + 1; } }
   return {
     'Mean': mu, 'Variance': var_,
@@ -397,7 +418,8 @@ function ivhFeatures(levels, Ng) {
   function nu(g) { let c = 0; for (let i = 0; i < Nv; i++) if (levels[i] >= g) c++; return c / Nv; }
   function Vx(x) { return nu(Gmin + x * (Gmax - Gmin)); }
   /* IBSI (GBPN): 体積割合が x 以下となる最小の離散化強度。Gmin から昇順に走査し
-   * 最初に ν(g)≤x を満たす g を返す（IBSIファントムで I10=5, I90=2 を確認済み）。 */
+   * 最初に ν(g)≤x を満たす g を返す（IBSIファントムで I10=5, I90=2 を確認済み）。
+   * 該当する g がないとき（最大レベルだけで体積の x を超えるとき）の扱いは IBSI に決まりがなく、ここでは Gmax を返す。 */
   function Ix(x) { for (let g = Gmin; g <= Gmax; g++) if (nu(g) <= x) return g; return Gmax; }
   const V10 = Vx(0.10), V90 = Vx(0.90), I10 = Ix(0.10), I90 = Ix(0.90);
   return {
@@ -413,7 +435,7 @@ function ivhFeatures(levels, Ng) {
 /* ===========================================================================
  * Local intensity (2D illustration of the 3D 1cm³-sphere definition)
  *   values: ROI内ボクセルの元強度(画像全体), w,h, mask(1=ROI), radius(px disk)
- *   近傍は画像内なら ROI 外も含む（IBSI準拠）。
+ *   近傍は画像内なら ROI 外も含む（IBSIの定義どおり）。
  * ========================================================================= */
 function localIntensity2D(values, w, h, mask, radius) {
   const offs = [];
@@ -526,8 +548,9 @@ function ngtdmFeatures(s, n, Ng) {
   const coarseness = psum > 0 ? 1 / psum : 1e6;
   let cc = 0; for (const i1 of gls) for (const i2 of gls) cc += p[i1] * p[i2] * (i1 - i2) * (i1 - i2);
   const contrast = (Ngp > 1 ? cc / (Ngp * (Ngp - 1)) : 0) * (ssum / Nvc);
+  /* 輝度が1種類だけなら慣例で0。2種類以上で i×p がすべて等しいと分母だけが0になり、値は決まらない（個数の整数で判定する） */
   let den = 0; for (const i1 of gls) for (const i2 of gls) den += Math.abs(i1 * p[i1] - i2 * p[i2]);
-  const busyness = (den > 0 && Ngp > 1) ? psum / den : 0;
+  const busyness = Ngp < 2 ? 0 : gls.every(i => i * n[i] === gls[0] * n[gls[0]]) ? NaN : psum / den;
   let comp = 0; for (const i1 of gls) for (const i2 of gls) comp += Math.abs(i1 - i2) * (p[i1] * s[i1] + p[i2] * s[i2]) / (p[i1] + p[i2]);
   const complexity = comp / Nvc;
   let st = 0; for (const i1 of gls) for (const i2 of gls) st += (p[i1] + p[i2]) * (i1 - i2) * (i1 - i2);
@@ -613,7 +636,7 @@ function computeAll2D(image, w, h, Ng, opt) {
 }
 
 const IBSI = {
-  discretizeFBN, percentile,
+  discretizeFBN, fbsBinCount, percentile,
   firstOrderStatistics, intensityHistogram, ivhFeatures, localIntensity2D,
   glcmMatrix, glcmFeatures, glcm2Daveraged,
   rlmMatrix, rlmFeatures, glrlm2Daveraged,

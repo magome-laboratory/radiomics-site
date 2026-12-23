@@ -4,7 +4,12 @@
  *  - 共有ナビゲーション生成（nav.sticky-nav[data-active] / 特徴量グループのみ）
  *  - 共有フッター注入（footer.site-footer[data-refs]）
  *  - qualifyTable(): 比較表の数値を「小／中／大」の定性表現に変換する共有ヘルパ
+ *  - 英語ページ（<html lang="en">）では、i18n(日本語, 英語) で書いた文言がすべて英語になる
  * ========================================================================== */
+
+/* ---- 表示言語 ---- */
+var SITE_EN = /^en/i.test(document.documentElement.lang);
+function i18n(ja, en) { return SITE_EN ? en : ja; }
 
 /* ---- MathJax 設定（ロード前に定義） ---- */
 window.MathJax = {
@@ -56,19 +61,19 @@ function fallbackCopy(txt) {
   } catch (e) { return false; }
 }
 var _toastTimer = null;
-function showToast(msg) {
+function showToast(msg, ms) {
   var t = document.getElementById('mj-toast');
   if (!t) { t = document.createElement('div'); t.id = 'mj-toast'; t.className = 'mj-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1600);
+  _toastTimer = setTimeout(function () { t.classList.remove('show'); }, ms || 1600);
 }
 function copyFromContainer(c) {
   var tex = texForContainer(c);
   if (!tex) return;
   copyText(tex.trim()).then(function (ok) {
-    showToast(ok ? '数式（LaTeX）をコピーしました' : 'コピーできませんでした');
+    showToast(ok ? i18n('数式（LaTeX）をコピーしました', 'LaTeX copied') : i18n('コピーできませんでした', 'Could not copy'));
   });
 }
 function initFormulaCopy() {
@@ -88,7 +93,20 @@ function initFormulaCopy() {
 }
 
 /* ---- サイト構成（特徴量グループ — IBSI ドキュメント記載順） ---- */
-var SITE_PAGES = [
+var SITE_PAGES = SITE_EN ? [
+  { href: './',               label: 'Home',         key: 'home' },
+  { href: 'basics.html',      label: 'Intro',        key: 'basics' },
+  { href: 'features.html',    label: 'Features',     key: 'features' },
+  { href: 'shape.html',       label: 'Shape',        key: 'shape' },
+  { href: 'first-order.html', label: 'First-order',  key: 'firstorder' },
+  { href: 'histogram.html',   label: 'Histogram',    key: 'ih' },
+  { href: 'glcm.html',        label: 'GLCM',         key: 'glcm' },
+  { href: 'glrlm.html',       label: 'GLRLM',        key: 'glrlm' },
+  { href: 'glszm.html',       label: 'GLSZM',        key: 'glszm' },
+  { href: 'gldzm.html',       label: 'GLDZM',        key: 'gldzm' },
+  { href: 'ngtdm.html',       label: 'NGTDM',        key: 'ngtdm' },
+  { href: 'ngldm.html',       label: 'NGLDM',        key: 'ngldm' }
+] : [
   { href: './',                  label: 'ホーム',       key: 'home' },
   { href: 'radiomics_basics.html',label: '入門',        key: 'basics' },
   { href: 'radiomics_features.html',label: '一覧',      key: 'features' },
@@ -154,38 +172,54 @@ function buildFooter() {
   var refs = f.getAttribute('data-refs') || '';
   f.innerHTML =
     '<div class="ft-inner">' +
-      '<div class="ft-lab">駒澤大学 医療健康科学部 馬込研究室</div>' +
-      '<div>本サイト「Radiomics大全」は馬込研究室が教育目的で作成しています ・ ' +
-      '<a href="https://magome.wixsite.com/laboratory" target="_blank" rel="noopener">研究室ウェブサイト</a></div>' +
-      '<div class="ft-disc">⚠ 内容には一部誤りが含まれている可能性があります。発見した誤りは随時修正していく予定です。' +
-      '本サイトの情報は教育・参考目的であり、計算値の正確性を保証するものではありません。</div>' +
-      (refs ? '<div class="ft-refs">参考: ' + refs + '</div>' : '') +
-      '<div class="ft-act"><button type="button" id="ftShare">このページを共有</button><button type="button" id="ftCite">引用情報をコピー</button>' +
-      '<a href="https://github.com/magome-laboratory/radiomics-site/issues" target="_blank" rel="noopener">誤りを報告する（GitHub）</a></div>' +
-      '<div class="ft-copy">© 2026- Magome Laboratory, All Rights Reserved.</div>' +
+      '<div class="ft-lab">' + i18n('駒澤大学 医療健康科学部 馬込研究室', 'Magome Laboratory, Komazawa University') + '</div>' +
+      '<div>' + i18n('本サイト「Radiomics大全」は馬込研究室が教育目的で作成しています ・ ', 'Radiomics Decoded is made by Magome Laboratory for teaching · ') +
+      '<a href="https://magome.wixsite.com/laboratory" target="_blank" rel="noopener">' + i18n('研究室ウェブサイト', 'Laboratory website') + '</a></div>' +
+      '<div class="ft-disc">' + i18n('⚠ 内容には一部誤りが含まれている可能性があります。発見した誤りは随時修正していく予定です。' +
+      '本サイトの情報は教育・参考目的であり、計算値の正確性を保証するものではありません。',
+      '⚠ This page may contain errors, and we correct them as we find them. ' +
+      'It is meant for education and reference, and we do not guarantee that the calculated values are accurate.') + '</div>' +
+      (refs ? '<div class="ft-refs">' + i18n('参考: ', 'References: ') + refs + '</div>' : '') +
+      '<div class="ft-act"><button type="button" id="ftShare">' + i18n('このページを共有', 'Share this page') + '</button><button type="button" id="ftCite">' + i18n('引用情報をコピー', 'Copy citation') + '</button>' +
+      '<a href="https://github.com/magome-laboratory/radiomics-site/issues" target="_blank" rel="noopener">' + i18n('誤りを報告する（GitHub）', 'Report an error (GitHub)') + '</a></div>' +
+      '<div class="ft-copy">© 2026- Magome Laboratory, Komazawa University<br>' +
+      i18n('特に断りのないかぎり、本サイトの内容は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="license noopener">CC BY 4.0</a> で公開しています。出典とライセンス名（CC BY 4.0）を示せば、授業・発表・資料などに、商用も含めて自由に使えます。変更した場合は、その旨も書いてください。',
+      'Unless otherwise noted, content is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. You are free to reuse and adapt it, including commercially, if you credit the source, link to the license and say if you made changes.') + '</div>' +
     '</div>';
   document.getElementById('ftShare').addEventListener('click', function () {
-    if (navigator.share) { navigator.share({ title: document.title, url: location.href }).catch(function () {}); return; }
-    copyText(location.href).then(function (ok) { showToast(ok ? 'URLをコピーしました' : 'コピーできませんでした'); });
+    var s = window.pageShare ? window.pageShare() : {}, url = s.url || location.href;   /* 特徴量一覧では、今の検索語を付けたURLにする */
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).then(function () { if (s.note) showToast(s.note, 4000); }).catch(function () {}); return; }
+    copyText(url).then(function (ok) { showToast(ok ? i18n('URLをコピーしました', 'Link copied') + (s.note ? i18n('。', '. ') + s.note : '') : i18n('コピーできませんでした', 'Could not copy'), s.note ? 4000 : 0); });
   });
   document.getElementById('ftCite').addEventListener('click', function () {
-    var t = '駒澤大学 馬込研究室「' + document.title.replace(/^Radiomics大全 \| | \| Radiomics大全$/, '') + '」Radiomics大全. ' + location.href.split(/[?#]/)[0] + '（参照日: ' + new Date().toLocaleDateString('ja-JP') + '）';
-    copyText(t).then(function (ok) { showToast(ok ? '引用情報をコピーしました' : 'コピーできませんでした'); });
+    var url = location.href.split(/[?#]/)[0];
+    var t = SITE_EN ? 'Magome Laboratory, Komazawa University. "' + document.title + '". Radiomics Decoded. ' + url + ' (accessed ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '). CC BY 4.0.'
+      : '駒澤大学 馬込研究室「' + document.title.replace(/^Radiomics大全 \| | \| Radiomics大全$/, '') + '」Radiomics大全. ' + url + '（参照日: ' + new Date().toLocaleDateString('ja-JP') + '）CC BY 4.0';
+    copyText(t).then(function (ok) { showToast(ok ? i18n('引用情報をコピーしました', 'Citation copied') : i18n('コピーできませんでした', 'Could not copy')); });
   });
 }
 
+/* ---- 数値の表示 ---- */
+/* 1.53×10⁻⁵ の形にする */
+function sciNum(v, digits) {
+  var p = v.toExponential(digits).split('e');
+  return p[0] + '×10' + p[1].replace('+', '').replace(/[-0-9]/g, function (c) { return c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; });
+}
+/* 絶対値が0.001未満の値。0.0000 と丸めると本当の0と区別できないので指数で書く（1e-11未満は計算誤差とみなして0。実験台で出る意味のある最小値は 6e-8 ほど） */
+function tinyNum(v) { return Math.abs(v) < 1e-11 ? '0' : sciNum(v, 2); }
+function fmtNum(v) {
+  if (!isFinite(v)) return '';
+  var a = Math.abs(v);
+  if (a < 1e-11) return '0';
+  if (a < 1e-3 || a >= 1e5) return sciNum(v, 3);
+  return (Math.round(v * 1e4) / 1e4).toString();
+}
 /* ---- 比較表を「小／中／大」の定性表現へ変換する共有ヘルパ ----
  * table     : <table> 要素（thead + tbody、1行=1特徴量、列=各パターン）
  * opt.skipCols : 先頭の見出し列数（既定1）
  * opt.legend   : 凡例を自動挿入するか（既定true）
  * 各行ごとに、パターン間で相対比較し 小/中/大 を割り当てる。
  * 実際の数値は各セルの title 属性（マウスオーバー）で確認できる。 */
-function fmtNum(v) {
-  if (!isFinite(v)) return '';
-  var a = Math.abs(v);
-  if (a !== 0 && (a < 1e-3 || a >= 1e5)) return v.toExponential(3);
-  return (Math.round(v * 1e4) / 1e4).toString();
-}
 function qualifyTable(table, opt) {
   if (!table) return;
   opt = opt || {};
@@ -210,18 +244,20 @@ function qualifyTable(table, opt) {
     cells.forEach(function (c, i) {
       var v = nums[i];
       if (!isFinite(v)) return;
-      if (flat) { c.innerHTML = '<span class="qchip q-na" title="' + fmtNum(v) + '">同程度<span class="sr-only">（値 ' + fmtNum(v) + '）</span></span>'; return; }
+      if (flat) { c.innerHTML = '<span class="qchip q-na" title="' + fmtNum(v) + '">' + i18n('同程度', 'Same') + '<span class="sr-only">' + i18n('（値 ' + fmtNum(v) + '）', ' (value ' + fmtNum(v) + ')') + '</span></span>'; return; }
       var t = (v - mn) / span;                  // 0(最小)..1(最大)
       var col = 'rgb(' + Math.round(70 + 165 * t) + ',' + Math.round(140 - 45 * t) + ',' + Math.round(215 - 160 * t) + ')';
-      var lab = (mx - v <= scale * 1e-12) ? '<span class="qbar-lab mx">最大</span>' : (v - mn <= scale * 1e-12) ? '<span class="qbar-lab mn">最小</span>' : '';
-      c.innerHTML = '<span class="qbar" title="' + fmtNum(v) + '"><span class="qbar-fill" style="width:' + Math.max(4, t * 100).toFixed(0) + '%;background:' + col + '"></span>' + lab + '<span class="sr-only">値 ' + fmtNum(v) + '</span></span>';
+      var lab = (mx - v <= scale * 1e-12) ? '<span class="qbar-lab mx">' + i18n('最大', 'max') + '</span>' : (v - mn <= scale * 1e-12) ? '<span class="qbar-lab mn">' + i18n('最小', 'min') + '</span>' : '';
+      c.innerHTML = '<span class="qbar" title="' + fmtNum(v) + '"><span class="qbar-fill" style="width:' + Math.max(4, t * 100).toFixed(0) + '%;background:' + col + '"></span>' + lab + '<span class="sr-only">' + i18n('値 ', 'value ') + fmtNum(v) + '</span></span>';
     });
   });
   if (opt.legend !== false && table.parentNode && !table.parentNode.querySelector('.q-legend')) {
     var lg = document.createElement('div');
     lg.className = 'q-legend';
-    lg.innerHTML = 'バーは、その行（特徴量）の中での相対的な大きさです（<span style="color:#3a6fc4;font-weight:700">短い・青＝小</span>、<span style="color:#c0392b;font-weight:700">長い・赤＝大</span>）。' +
-      '<span class="q-legnote">セルをタップ（PCではマウスを乗せる）と実際の数値が表示されます</span>';
+    lg.innerHTML = i18n('バーは、その行（特徴量）の中での相対的な大きさです（<span style="color:#3a6fc4;font-weight:700">短い・青＝小</span>、<span style="color:#c0392b;font-weight:700">長い・赤＝大</span>）。色は大小だけを示し、良い・悪いを意味しません。' +
+      '<span class="q-legnote">セルをタップ（PCではマウスを乗せる）と実際の数値が表示されます</span>',
+      'Each bar compares one feature across the patterns (<span style="color:#3a6fc4;font-weight:700">short, blue = low</span>; <span style="color:#c0392b;font-weight:700">long, red = high</span>). High and low do not mean good or bad. ' +
+      '<span class="q-legnote">Tap a cell, or hover over it, to see the number.</span>');
     table.parentNode.insertBefore(lg, table);
   }
 }
@@ -232,18 +268,20 @@ function qualifyTable(table, opt) {
  *  - 実測値パネルは値の下にインタラクティブな横バー（パターン間の相対量）
  *  - 解説カードは各ページのHTMLに直接書いてある（tools/features.json から tools/build.py で生成）
  *  EXPLAIN の各要素: { ab(略称), jp(日本語), en(英語=エンジンキー) }
+ *  英語ページでは { en, py(PyRadiomicsの名前) }。英語名の下に PyRadiomics の名前を添える
  * ========================================================================== */
 /* 略称が英語名と異なる時だけ略称を前置（重複表示を避ける） */
 function fAbbr(e) { return (e.ab && e.ab !== e.en) ? '<b class="f-ab">' + e.ab + '</b> ' : ''; }
 /* 比較表・パネル用の名称セル（日本語 + 英語、略称があれば前置） */
-function featNameInline(e) { return fAbbr(e) + e.jp + '<span class="cmp-en">' + e.en + '</span>'; }
+function featNameInline(e) { return featName(e, 'cmp-en'); }
+function featName(e, sub) { return i18n(fAbbr(e) + e.jp, e.en) + '<span class="' + sub + '">' + i18n(e.en, (e.py || '').replace(/([a-z])(?=[A-Z])/g, '$1<wbr>')) + '</span>'; }   /* PyRadiomicsの長い名前は、単語の切れ目で折り返せるようにする */
 
 /* 実測値パネルを生成（値 + アニメーションバー付き） */
 function buildFeatPanel(panelId, EXPLAIN) {
   var host = document.getElementById(panelId); if (!host) return;
   host.innerHTML = EXPLAIN.map(function (e) {
     return '<div class="feat-val">' +
-      '<span class="fname">' + fAbbr(e) + e.jp + '<span class="en">' + e.en + '</span></span>' +
+      '<span class="fname">' + featName(e, 'en') + '</span>' +
       '<span class="fval" data-k="' + e.en + '">—</span>' +
       '<div class="fbar"><i></i></div></div>';
   }).join('');
@@ -253,7 +291,8 @@ function toggleFormula(btn) {
   var b = btn.nextElementSibling;
   b.classList.toggle('open');
   var open = b.classList.contains('open');
-  btn.textContent = open ? '数式を閉じる' : '数式を見る';
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;   // 「数式を見る」または「数式と補足を見る」
+  btn.textContent = open ? i18n('閉じる', 'Hide') : btn.dataset.label;
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
@@ -270,14 +309,20 @@ function computeRanges(objs) {
   });
   return r;
 }
-/* 実測値パネルのバー幅を、その特徴量の取りうる範囲に対する相対位置で更新 */
-function applyBars(panelId, fobj, ranges) {
+/* 実測値パネルのバー幅を、その特徴量の取りうる範囲に対する相対位置で更新する。
+ * 範囲を超えた値は、棒の端に濃い印を付ける。notes に { キー: 説明 } を渡すと、棒の代わりに説明を出す */
+function applyBars(panelId, fobj, ranges, notes) {
   document.querySelectorAll('#' + panelId + ' .feat-val').forEach(function (cell) {
     var fv = cell.querySelector('.fval'), bar = cell.querySelector('.fbar > i');
     if (!fv || !bar) return;
     var k = fv.getAttribute('data-k'), r = ranges && ranges[k], v = fobj ? fobj[k] : NaN;
+    var box = bar.parentNode, note = (notes && notes[k]) || '', nt = cell.querySelector('.fnote');
+    box.classList.remove('over', 'under'); box.hidden = !!note;
+    if (note && !nt) { nt = document.createElement('span'); nt.className = 'fnote'; cell.appendChild(nt); }
+    if (nt) nt.textContent = note;
     if (!r || typeof v !== 'number' || !isFinite(v) || r.max <= r.min) { bar.style.width = '0%'; return; }
     var t = (v - r.min) / (r.max - r.min);
+    if (t > 1 + 1e-9) box.classList.add('over'); else if (t < -1e-9) box.classList.add('under');
     t = Math.max(0, Math.min(1, t));
     bar.style.width = (t * 100).toFixed(1) + '%';
   });
@@ -288,8 +333,14 @@ function initCellTap() {
   document.addEventListener('click', function (e) {
     var td = e.target.closest ? e.target.closest('.cmp-table td') : null;
     var q = td && td.querySelector('.qbar,.qchip');
-    if (q && q.title) showToast('値: ' + q.title);
+    if (q && q.title) showToast(i18n('値: ', 'Value: ') + q.title);
   });
 }
 
-document.addEventListener('DOMContentLoaded', function () { buildNav(); buildFooter(); initFormulaCopy(); initCellTap(); });
+/* 言語の切り替え。いま開いている項目（#contrast など）を、もう一方の言語でも開く（id は日英で同じ） */
+function initLangSwitch() {
+  var a = document.querySelector('a.lang-sw');
+  if (a) a.addEventListener('click', function () { a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+}
+
+document.addEventListener('DOMContentLoaded', function () { initLangSwitch(); buildNav(); buildFooter(); initFormulaCopy(); initCellTap(); });

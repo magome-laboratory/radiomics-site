@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radiomics Shape Features Explained: Sphericity, Volume and 27 More</title>
+  <meta name="description" content="What all 29 radiomics shape features mean, from volume and sphericity to elongation. Rotating 3D demo, formulas and PyRadiomics names.">
+  <meta name="author" content="Magome Laboratory, Komazawa University">
+  <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/en/shape.html">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/radiomics_shape.html">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/shape.html">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/shape.html">
+  <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/en/shape.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Radiomics Decoded">
+  <meta property="og:title" content="Radiomics Shape Features Explained: Sphericity, Volume and 27 More">
+  <meta property="og:description" content="Switch between six 3D shapes and watch 29 shape features respond. Plain-language meanings, formulas and PyRadiomics names, based on the IBSI definitions.">
+  <meta property="og:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radiomics Decoded: 172 radiomics features explained">
+  <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/en/ogp.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","url":"https://magome-laboratory.github.io/radiomics-site/en/shape.html","@id":"https://magome-laboratory.github.io/radiomics-site/en/shape.html","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"interactive simulation","name":"Radiomics shape features explained",
+   "inLanguage":"en","about":"Radiomics morphology features (IBSI, 3D)","isPartOf":{"@type":"WebSite","name":"Radiomics Decoded","url":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://magome-laboratory.github.io/radiomics-site/en/"},
+   {"@type":"ListItem","position":2,"name":"Shape features","item":"https://magome-laboratory.github.io/radiomics-site/en/shape.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
+  <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
+  <link rel="stylesheet" href="../assets.css?v=19">
+  <style>
+    :root{--fam:#c62828;--fam-dark:#880e4f;--hero1:#880e4f;--hero2:#c62828;--hero3:#e64a19;--hero-span:#ffccbc;
+      --hl1:#fce4ec;--hl2:#fbe9e7;--hl-border:#c62828;--hl-text:#880e4f;--cmp-even:#fce4ec;--footer-bg:#880e4f;}
+    #shapeCanvas{width:260px;height:260px;border:2px solid var(--border);background:#0d1117;border-radius:10px}
+    .feat-val .fval{color:#880e4f}
+    .ctl-row{display:flex;align-items:center;gap:10px;font-size:.8rem;margin-top:10px}
+    .ctl-row input[type=range]{flex:1}
+  </style>
+</head>
+<body>
+
+<div class="hero"><a class="lang-sw" href="../radiomics_shape.html" hreflang="ja" lang="ja">日本語</a>
+  <div class="hero-content">
+    <div class="hero-badge"><strong>Radiomics Decoded</strong> <span class="sep">· </span><span class="nw">Based on IBSI definitions</span></div>
+    <h1>Shape features<br><span>explained</span></h1>
+    <p>What all <strong>29 shape features</strong> measure, from the size of a tumor to how round or elongated it is. Pick a 3D shape, turn it around, and watch the numbers respond.</p>
+    <a class="cta" href="#lab">▶ Try the interactive demo</a>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:56px;width:100%">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f0f4f8"/>
+</svg>
+
+<nav class="sticky-nav" aria-label="Site pages" data-active="shape"><a href="./">Home</a><a href="basics.html">Intro</a><a href="features.html">Features</a><a href="shape.html">Shape</a><a href="first-order.html">First-order</a><a href="histogram.html">Histogram</a><a href="glcm.html">GLCM</a><a href="glrlm.html">GLRLM</a><a href="glszm.html">GLSZM</a><a href="gldzm.html">GLDZM</a><a href="ngtdm.html">NGTDM</a><a href="ngldm.html">NGLDM</a></nav>
+
+<main>
+  <div class="note" style="margin:24px 0 -10px"><strong>New to radiomics?</strong> Start with the <a href="basics.html">introduction</a>. It explains what radiomics is, and terms such as “ROI” and “discretization”.</div>
+
+  <section style="margin-top:32px">
+    <div class="section-label">Overview</div>
+    <h2>What are shape features?</h2>
+    <div class="card">
+      <p><strong>Shape features</strong> describe the <strong>form</strong> of a tumor or other region of interest (ROI) in numbers: its size, how round or elongated it is, and how bumpy its surface is. The Image Biomarker Standardisation Initiative (IBSI) calls this group <strong>Morphology</strong> and defines <strong>29 features</strong> in it. They are calculated from the whole <strong>3D</strong> object, not from a single slice. Four of the 29 use brightness as well as form: Centre of mass shift, Integrated intensity, Moran’s I and Geary’s C.</p>
+      <div class="highlight">For example, Sphericity is high for a round tumor and low for an irregular one. Elongation gets lower as a tumor gets longer and thinner. Shape features turn differences like these into numbers.</div>
+      <p style="margin-bottom:0">On this page, the surface of the ROI is first replaced by a net of small triangles, called a <strong>mesh</strong>. Volume and surface area are then calculated from the mesh.</p>
+      <details class="more"><summary>How the mesh is made</summary><p>The mesh is made with a method called <strong>marching cubes</strong>. First, one layer of voxels with the value 0 is added around the ROI. The surface is then placed at 0.5, halfway between the inside of the ROI (1) and the outside (0).</p></details>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="section-label">Interactive demo</div>
+    <h2>Change the shape and watch all 29 features</h2>
+    <div class="card">
+      <p class="lab-guide">Press “Sphere”, then “Flat disk”, then “Spiculated” (a shape with spikes). Watch how Sphericity and Flatness move. Sphericity drops for both the flat disk and the spiculated shape. Flatness drops a lot for the flat disk, but only a little for the spiculated shape. Be careful with the name: a low Flatness means a flat shape, and a high Flatness means a shape that is not flat. You can turn the picture with your finger or the mouse.</p>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div>
+            <label>Shape</label>
+            <div class="pattern-btns">
+              <button class="pat-btn active" data-shape="sphere">Sphere</button>
+              <button class="pat-btn" data-shape="ellipsoid">Ellipsoid 2:1</button>
+              <button class="pat-btn" data-shape="disk">Flat disk</button>
+              <button class="pat-btn" data-shape="cube">Cube</button>
+              <button class="pat-btn" data-shape="spiculated">Spiculated</button>
+              <button class="pat-btn" data-shape="irregular">Irregular</button>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;margin-bottom:4px">Synthetic 3D ROI (marching cubes mesh)</label>
+            <canvas role="img" aria-label="Rotating 3D view of the synthetic ROI made of voxels" id="shapeCanvas" width="440" height="440"></canvas>
+            <div class="ctl-row"><span>Rotate</span><input type="range" id="yaw" min="0" max="360" value="30" aria-label="Rotation angle"><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="spin" checked>Auto-rotate</label></div>
+          </div>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px">29 shape features in 3D (IBSI name, PyRadiomics name below)</label>
+          <div class="feat-panel" id="featPanel"></div>
+          <div class="note" style="margin-top:12px"><strong>Even for “Sphere”, Sphericity is about 0.92, not 1.</strong> A sphere made of voxels has a stair-stepped surface, so its surface area comes out about 8% too large. The same thing happens with ROIs on real CT and MR images. For the same reason, Compactness 2 is about 0.79 and Asphericity is about 0.08.<br>The shapes are synthetic ROIs made in a grid of 20×20×20 voxels (1 mm spacing). Four features also use brightness: Centre of mass shift, Integrated intensity, Moran’s I and Geary’s C. For these, each shape gets gradually brighter toward one side.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="section-label">Feature guide</div>
+    <h2>What each shape feature means</h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">In each card, “High” and “Low” list <strong>examples of shapes that give a high or a low value</strong>. Click a formula to copy its LaTeX.</p>
+    <div class="note" style="margin:0 0 14px">The 10 features with <strong>“Volume density” or “Area density”</strong> in the name compare the ROI with a simple solid, such as a box or an ellipsoid. Volume density is the ratio of the two volumes. Area density is the ratio of the two surface areas. The IBSI manual does not recommend the four with OMBB or MVEE in the name, so they are shown for reference only.<details class="more"><summary>The five solids used for comparison</summary><p>AABB: a box lined up with the image axes. OMBB: the smallest box around the ROI; this box may be tilted. AEE: an ellipsoid built from the three axis lengths. MVEE: the smallest ellipsoid that covers the whole ROI. Convex hull: the tightest solid around the ROI that has no dents. For OMBB and MVEE, IBSI also has no reference values for checking a calculation.</p></details></div>
+    <div class="feat-cards" id="explainCards"><!-- cards -->
+<article class="feat-card" id="volume-mesh"><div class="fc-header"><h3 class="fc-name">Volume (mesh)</h3><span class="fc-en">Also called: Mesh volume</span></div><div class="fc-body"><p>The volume of the ROI (for example, a tumor). The surface of the ROI is first replaced by a net of small triangles (a mesh). Sphericity and the volume densities use this volume too.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Large ROI</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Small ROI</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_MeshVolume</code></span><span>IBSI: RNU0</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ V=\Big|\sum_{k=1}^{N_{fc}} V_k\Big|,\ V_k=\tfrac{1}{6}\,\mathbf{a}_k\cdot(\mathbf{b}_k\times\mathbf{c}_k) \]<div class="fdesc"><span class="nw">\(V\):</span> volume; <span class="nw">\(N_{fc}\):</span> number of triangles in the mesh; <span class="nw">\(V_k\):</span> signed volume of the tetrahedron formed by triangle \(k\) and the origin; <span class="nw">\(\mathbf{a}_k,\mathbf{b}_k,\mathbf{c}_k\):</span> the three corners of triangle \(k\)</div><div class="fmore"><b>Details</b> The mesh is made with a method called marching cubes. The volume is then calculated with a formula called the divergence theorem.</div></div></div></article>
+<article class="feat-card" id="volume-voxel-counting"><div class="fc-header"><h3 class="fc-name">Volume (voxel counting)</h3><span class="fc-en">Also called: Voxel volume</span></div><div class="fc-body"><p>The volume of the ROI (for example, a tumor). It is the number of voxels in the ROI times the volume of one voxel. For a small ROI, it is larger than Volume (mesh).</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Large ROI</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Small ROI</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_VoxelVolume</code></span><span>IBSI: YEKZ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ V=\sum_{k=1}^{N_v} V_k = N_v\,V_{\mathrm{vox}} \]<div class="fdesc"><span class="nw">\(V\):</span> volume; <span class="nw">\(N_v\):</span> number of voxels in the ROI; <span class="nw">\(V_k\):</span> volume of voxel <span class="nw">\(k\);</span> <span class="nw">\(V_{\mathrm{vox}}\):</span> volume of one voxel</div><div class="fmore"><b>Details</b> If the ROI has many small holes inside, it can instead be smaller than Volume (mesh).</div></div></div></article>
+<article class="feat-card" id="surface-area-mesh"><div class="fc-header"><h3 class="fc-name">Surface area (mesh)</h3></div><div class="fc-body"><p>How large the surface of the ROI is. The surface is replaced by a net of small triangles (a mesh), and the areas of all the triangles are added up.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Large ROI, or a bumpy surface</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Small ROI, or a smooth surface</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_SurfaceArea</code></span><span>IBSI: C0JK</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ A=\sum_{k=1}^{N_{fc}} A_k,\ A_k=\tfrac{1}{2}\,\|\mathbf{ab}_k\times\mathbf{ac}_k\| \]<div class="fdesc"><span class="nw">\(A\):</span> surface area; <span class="nw">\(N_{fc}\):</span> number of triangles in the mesh; <span class="nw">\(A_k\):</span> area of triangle <span class="nw">\(k\);</span> <span class="nw">\(\mathbf{ab}_k,\mathbf{ac}_k\):</span> two sides of that triangle</div></div></div></article>
+<article class="feat-card" id="surface-to-volume-ratio"><div class="fc-header"><h3 class="fc-name">Surface to volume ratio</h3><span class="fc-en">Also called: Surface volume ratio</span></div><div class="fc-body"><p>How much surface the ROI has for its volume (surface area divided by volume). If the shape is the same, a larger ROI gives a lower value.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Small, thin or bumpy shapes</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Large, round shapes</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_SurfaceVolumeRatio</code></span><span>IBSI: 2PR5</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{A}{V} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(A\):</span> surface area of the ROI</div></div></div></article>
+<article class="feat-card" id="compactness-1"><div class="fc-header"><h3 class="fc-name">Compactness 1</h3></div><div class="fc-body"><p>How close the shape is to a sphere. It can be calculated from Sphericity, so it holds the same information. An ideal sphere gives the highest value, about 0.053.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Shapes close to a sphere</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Bumpy or spiky (spiculated) shapes, and also smooth shapes that are flat or long and thin</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Compactness1</code></span><span>IBSI: SKGS</span><span class="fc-pynote">No longer recommended (deprecated), and not in the default output.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ C_1=\dfrac{V}{\sqrt{\pi}\,A^{3/2}} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(A\):</span> surface area of the ROI</div></div></div></article>
+<article class="feat-card" id="compactness-2"><div class="fc-header"><h3 class="fc-name">Compactness 2</h3></div><div class="fc-body"><p>How close the shape is to a sphere. It is Sphericity cubed, so it holds the same information. An ideal sphere gives 1.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Shapes close to a sphere (value near 1)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Bumpy or spiky (spiculated) shapes, and also smooth shapes that are flat or long and thin</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Compactness2</code></span><span>IBSI: BQWJ</span><span class="fc-pynote">No longer recommended (deprecated), and not in the default output.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ C_2=\dfrac{36\pi V^2}{A^3} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(A\):</span> surface area of the ROI</div></div></div></article>
+<article class="feat-card" id="spherical-disproportion"><div class="fc-header"><h3 class="fc-name">Spherical disproportion</h3></div><div class="fc-body"><p>How far the shape is from a sphere. It is 1 divided by Sphericity. An ideal sphere gives 1, and any other shape gives more than 1.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bumpy or spiky (spiculated) shapes, and also smooth shapes that are flat or long and thin</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Shapes close to a sphere (value near 1)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_SphericalDisproportion</code></span><span>IBSI: KRCK</span><span class="fc-pynote">No longer recommended (deprecated), and not in the default output.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{A}{(36\pi V^2)^{1/3}} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(A\):</span> surface area of the ROI</div></div></div></article>
+<article class="feat-card" id="sphericity"><div class="fc-header"><h3 class="fc-name">Sphericity</h3></div><div class="fc-body"><p>How close the shape is to a sphere. An ideal sphere gives 1. A sphere made of voxels has a stair-stepped surface, so it gives only about 0.9.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Round, smooth shapes (sphere)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Bumpy or spiky (spiculated) shapes, and also smooth shapes that are flat or long and thin</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Sphericity</code></span><span>IBSI: QCFX</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \dfrac{(36\pi V^2)^{1/3}}{A} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(A\):</span> surface area of the ROI</div></div></div></article>
+<article class="feat-card" id="asphericity"><div class="fc-header"><h3 class="fc-name">Asphericity</h3></div><div class="fc-body"><p>How far the shape is from a sphere. It is Spherical disproportion minus 1, so an ideal sphere gives 0.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bumpy or spiky (spiculated) shapes, and also smooth shapes that are flat or long and thin</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Shapes close to a sphere (value near 0)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 25C7</span><span class="fc-pynote">You can calculate it from the PyRadiomics Sphericity: 1/Sphericity − 1.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \Big(\dfrac{A^3}{36\pi V^2}\Big)^{1/3}-1 \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(A\):</span> surface area of the ROI</div></div></div></article>
+<article class="feat-card" id="centre-of-mass-shift"><div class="fc-header"><h3 class="fc-name">Centre of mass shift</h3></div><div class="fc-body"><p>How far the brightness is shifted to one side of the ROI: the distance between the center of the shape and the center of mass weighted by brightness. It cannot be interpreted for images with negative values, such as CT.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Bright parts are on one side (a tumor that is bright on one side only)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Brightness is even, or symmetric around the center (such as a ring)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: KLMA</span><span class="fc-pynote">CenterOfMass in the PyRadiomics diagnostics is different: it is the position of the center of the shape.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \|\,\overline{\mathbf{p}}-\mathbf{p}_{\mathrm{com}}\| \]<div class="fdesc"><span class="nw">\(\overline{\mathbf{p}}\):</span> geometric center (mean position of all voxels); <span class="nw">\(\mathbf{p}_{\mathrm{com}}\):</span> center of mass weighted by intensity</div><div class="fmore"><b>Details</b> With negative values, the center of mass can end up far outside the ROI. The value also changes if you add a constant to the whole image, even though the bright parts have not moved. If the mean of the ROI is positive, a larger constant gives a smaller value.</div></div></div></article>
+<article class="feat-card" id="maximum-3d-diameter"><div class="fc-header"><h3 class="fc-name">Maximum 3D diameter</h3></div><div class="fc-body"><p>The distance between the two points in the ROI that are farthest apart.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Large shapes, or shapes stretched in one direction</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Small, compact shapes</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Maximum3DDiameter</code></span><span>IBSI: L0JK</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \max_{a,b}\|\mathbf{v}_a-\mathbf{v}_b\| \]<div class="fdesc"><span class="nw">\(\mathbf{v}\):</span> corner point (vertex) of the mesh</div><div class="fmore"><b>Details</b> The two points are chosen from the corner points (vertices) of the surface mesh.</div></div></div></article>
+<article class="feat-card" id="major-axis-length"><div class="fc-header"><h3 class="fc-name">Major axis length</h3></div><div class="fc-body"><p>An estimate of the length of the longest axis, treating the ROI as an ellipsoid. It is not the same as a length you measure on the image.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Stretched-out shapes, or large shapes</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Small shapes</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_MajorAxisLength</code></span><span>IBSI: TDIC</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ 4\sqrt{\lambda_1} \]<div class="fdesc"><span class="nw">\(\lambda_1\):</span> variance of the voxel positions along the longest axis (the largest eigenvalue in principal component analysis)</div><div class="fmore"><b>Details</b> It is calculated from how widely the voxels are spread, so it differs from the real length. In the demo, it is about 13.3 mm for a sphere with a diameter of 15 mm, and about 16.1 mm for a cube with sides of 14 mm. The same is true of the Minor and Least axis lengths.</div></div></div></article>
+<article class="feat-card" id="minor-axis-length"><div class="fc-header"><h3 class="fc-name">Minor axis length</h3></div><div class="fc-body"><p>An estimate of the length of the second-longest axis, treating the ROI as an ellipsoid.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Wide shapes (sphere, disk)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Narrow shapes (long, thin rod)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_MinorAxisLength</code></span><span>IBSI: P9VJ</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ 4\sqrt{\lambda_2} \]<div class="fdesc"><span class="nw">\(\lambda_2\):</span> variance of the voxel positions along the second-longest axis (the second-largest eigenvalue in principal component analysis)</div></div></div></article>
+<article class="feat-card" id="least-axis-length"><div class="fc-header"><h3 class="fc-name">Least axis length</h3></div><div class="fc-body"><p>An estimate of the length of the shortest axis, treating the ROI as an ellipsoid. It shows how thick the ROI is.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Thick shapes (sphere, cube)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Thin or narrow shapes (disk; long, thin rod)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_LeastAxisLength</code></span><span>IBSI: 7J51</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ 4\sqrt{\lambda_3} \]<div class="fdesc"><span class="nw">\(\lambda_3\):</span> variance of the voxel positions along the shortest axis (the smallest eigenvalue in principal component analysis)</div></div></div></article>
+<article class="feat-card" id="elongation"><div class="fc-header"><h3 class="fc-name">Elongation</h3></div><div class="fc-body"><p>Shows whether the shape is long and thin, from 0 to 1. Despite its name, a high value means not elongated: the longer and thinner the shape, the lower the value. It is the second-longest axis length divided by the longest.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Shapes that are not elongated (sphere, cube, disk = 1)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Long, thin shapes (close to 0 for a thin rod)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Elongation</code></span><span>IBSI: Q3CK</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ \sqrt{\lambda_2/\lambda_1} \]<div class="fdesc"><span class="nw">\(\lambda_1\):</span> variance of the voxel positions along the longest axis (the largest eigenvalue in principal component analysis); <span class="nw">\(\lambda_2\):</span> variance of the voxel positions along the second-longest axis (the second-largest eigenvalue in principal component analysis)</div></div></div></article>
+<article class="feat-card" id="flatness"><div class="fc-header"><h3 class="fc-name">Flatness</h3></div><div class="fc-body"><p>Shows whether the shape is flat, from 0 to 1. Despite its name, a high value means not flat: the flatter the shape, the lower the value. It is the shortest axis length divided by the longest.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Shapes that are neither flat nor elongated (sphere, cube = 1)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Thin disks, and also thin rods (use Elongation to tell them apart)</span></div></div><div class="fc-py"><span>PyRadiomics: <code>shape_Flatness</code></span><span>IBSI: N17B</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \sqrt{\lambda_3/\lambda_1} \]<div class="fdesc"><span class="nw">\(\lambda_1\):</span> variance of the voxel positions along the longest axis (the largest eigenvalue in principal component analysis); <span class="nw">\(\lambda_3\):</span> variance of the voxel positions along the shortest axis (the smallest eigenvalue in principal component analysis)</div><div class="fmore"><b>Details</b> It is 0 if the ROI is only one slice thick.</div></div></div></article>
+<article class="feat-card" id="volume-density-aabb"><div class="fc-header"><h3 class="fc-name">Volume density (AABB)</h3></div><div class="fc-body"><p>How much of a box is filled when you put the ROI in it. This box (the AABB) is lined up with the rows, columns and slices of the image.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Box-like shapes (about 1 for a rectangular block lined up with the image axes)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Shapes that leave gaps (spikes, dents, or a long shape placed at an angle)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: PBX1</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{AABB}}} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(V_{\mathrm{AABB}}\):</span> volume of the box</div><div class="fmore"><b>Details</b> Being long and thin does not lower the value by itself, as long as the shape is lined up with the image axes. AABB stands for axis-aligned bounding box.</div></div></div></article>
+<article class="feat-card" id="area-density-aabb"><div class="fc-header"><h3 class="fc-name">Area density (AABB)</h3></div><div class="fc-body"><p>The surface area of the ROI divided by the surface area of a box around it. This box (the AABB) is lined up with the rows, columns and slices of the image.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Box-like shapes, or shapes with many fine bumps, grooves or cavities</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Round shapes, long shapes placed at an angle, and shapes with large parts that stick out</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: R59B</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{AABB}}} \]<div class="fdesc"><span class="nw">\(A\):</span> surface area of the ROI; <span class="nw">\(A_{\mathrm{AABB}}\):</span> surface area of the box</div><div class="fmore"><b>Details</b> With many fine bumps, the value can be above 1. Large parts that stick out make the surrounding box larger too, so the value goes down (in the demo, “Spiculated” is the lowest). AABB stands for axis-aligned bounding box.</div></div></div></article>
+<article class="feat-card" id="volume-density-ombb"><div class="fc-header"><h3 class="fc-name">Volume density (OMBB)</h3></div><div class="fc-body"><p>How much of a box is filled when you put the ROI in it. This box (the OMBB) is turned freely to make it as small as possible.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Box-like shapes (1 for an ideal rectangular block, at any angle)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Shapes that leave gaps (round shapes, spikes, dents)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: ZH1A</span><span class="fc-pynote">The IBSI manual does not recommend this feature.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{OMBB}}} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(V_{\mathrm{OMBB}}\):</span> volume of the box</div><div class="fmore"><b>Details</b> A rectangular block made of voxels can drop to about 0.8 when it is placed at an angle, because its surface becomes stair-stepped. OMBB stands for oriented minimum bounding box.</div></div></div></article>
+<article class="feat-card" id="area-density-ombb"><div class="fc-header"><h3 class="fc-name">Area density (OMBB)</h3></div><div class="fc-body"><p>The surface area of the ROI divided by the surface area of a box around it. This box (the OMBB) is turned freely to make it as small as possible.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Box-like shapes, or shapes with many fine bumps, grooves or cavities</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Round shapes, and shapes with large parts that stick out</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: IQYR</span><span class="fc-pynote">The IBSI manual does not recommend this feature.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{OMBB}}} \]<div class="fdesc"><span class="nw">\(A\):</span> surface area of the ROI; <span class="nw">\(A_{\mathrm{OMBB}}\):</span> surface area of the box</div><div class="fmore"><b>Details</b> Large parts that stick out make the surrounding box larger too, so the value goes down (in the demo, “Irregular” is the lowest). OMBB stands for oriented minimum bounding box.</div></div></div></article>
+<article class="feat-card" id="volume-density-aee"><div class="fc-header"><h3 class="fc-name">Volume density (AEE)</h3></div><div class="fc-body"><p>The volume of the ROI divided by the volume of an ellipsoid (the AEE) built from the three axis lengths. This ellipsoid does not cover the whole ROI, so values above 1 are normal.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Shapes close to an ellipsoid (about 1.40 for an ideal ellipsoid)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Shapes with sharp corners, dents or a narrow waist</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 6BDE</span><span class="fc-pynote">You can calculate it from the PyRadiomics volume and axis lengths (see “formula and details”).</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{AEE}}} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(V_{\mathrm{AEE}}\):</span> volume of the ellipsoid</div><div class="fmore"><b>Details</b> With PyRadiomics values, use 6×MeshVolume ÷ (π×MajorAxisLength×MinorAxisLength×LeastAxisLength). PyRadiomics calculates the axis lengths in a different way, so for a small ROI the result is slightly larger than the value on this site. For a thin ROI of about 2 slices, even a disk can give more than 1.4. AEE stands for approximate enclosing ellipsoid.</div></div></div></article>
+<article class="feat-card" id="area-density-aee"><div class="fc-header"><h3 class="fc-name">Area density (AEE)</h3></div><div class="fc-body"><p>The surface area of the ROI divided by the surface area of an ellipsoid (the AEE) built from the three axis lengths. Even for smooth shapes, long ones give higher values and flat ones give lower values.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Long, thin shapes, or bumpy and spiky (spiculated) shapes</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Flat shapes (disk)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: RDD2</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{AEE}}} \]<div class="fdesc"><span class="nw">\(A\):</span> surface area of the ROI; <span class="nw">\(A_{\mathrm{AEE}}\):</span> surface area of the ellipsoid</div><div class="fmore"><b>Details</b> An ideal sphere gives 1.25. The surface area of the ellipsoid comes from the IBSI formula (a Legendre series). Except for a sphere, it does not match the true surface area: it is too small for long shapes and too large for flat ones. In the demo, “Flat disk” gives about 1.0. Thinner disks go below 0.8. AEE stands for approximate enclosing ellipsoid.</div></div></div></article>
+<article class="feat-card" id="volume-density-mvee"><div class="fc-header"><h3 class="fc-name">Volume density (MVEE)</h3></div><div class="fc-body"><p>How much of an ellipsoid the ROI fills. This ellipsoid (the MVEE) is the smallest one that covers the whole ROI. The maximum is 1.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Shapes close to an ellipsoid (including a sphere)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Shapes with sharp corners, dents or spikes (spiculated)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: SWZ1</span><span class="fc-pynote">The IBSI manual does not recommend this feature.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{MVEE}}} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(V_{\mathrm{MVEE}}\):</span> volume of the ellipsoid</div><div class="fmore"><b>Details</b> An ideal cube gives about 0.37, and the cube in the demo gives about 0.42. MVEE stands for minimum volume enclosing ellipsoid.</div></div></div></article>
+<article class="feat-card" id="area-density-mvee"><div class="fc-header"><h3 class="fc-name">Area density (MVEE)</h3></div><div class="fc-body"><p>The surface area of the ROI divided by the surface area of the smallest ellipsoid (the MVEE) that covers the whole ROI.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Shapes close to a long, thin ellipsoid, or shapes with many fine bumps or cavities</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Shapes with sharp corners, flat shapes, and shapes with large parts that stick out</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: BRI8</span><span class="fc-pynote">The IBSI manual does not recommend this feature.</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{MVEE}}} \]<div class="fdesc"><span class="nw">\(A\):</span> surface area of the ROI; <span class="nw">\(A_{\mathrm{MVEE}}\):</span> surface area of the ellipsoid</div><div class="fmore"><b>Details</b> The surface area of the ellipsoid is calculated with the same formula as in Area density (AEE). The value is therefore too high for long shapes and too low for flat ones. Large parts that stick out make the surrounding ellipsoid larger too, so the value goes down. MVEE stands for minimum volume enclosing ellipsoid.</div></div></div></article>
+<article class="feat-card" id="volume-density-convex-hull"><div class="fc-header"><h3 class="fc-name">Volume density (convex hull)</h3></div><div class="fc-body"><p>The fewer dents the shape has, the higher the value (maximum 1). Picture the ROI wrapped tightly, so that dents and the gaps between spikes are covered over. The value is how much of this solid (the convex hull) the ROI fills.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Shapes without dents (sphere, cube)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Shapes with spikes (spiculated) or dents</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: R3ER</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{V}{V_{\mathrm{hull}}} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(V_{\mathrm{hull}}\):</span> volume of the convex hull</div><div class="fmore"><b>Details</b> A sphere made of voxels gives slightly less than 1, because its surface is stair-stepped (about 0.96 for the sphere in the demo).</div></div></div></article>
+<article class="feat-card" id="area-density-convex-hull"><div class="fc-header"><h3 class="fc-name">Area density (convex hull)</h3></div><div class="fc-body"><p>The surface area of the ROI divided by that of its convex hull, the tightest solid around the ROI that has no dents. If you are looking for dents, Volume density (convex hull) is a better choice.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Shapes with many fine bumps (above 1)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Smooth shapes without dents (about 1); long parts that stick out can bring it below 1</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 7T7F</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ \dfrac{A}{A_{\mathrm{hull}}} \]<div class="fdesc"><span class="nw">\(A\):</span> surface area of the ROI; <span class="nw">\(A_{\mathrm{hull}}\):</span> surface area of the convex hull</div><div class="fmore"><b>Details</b> If the shape has long parts that stick out, or a deep and narrow waist, the convex hull can have the larger surface area. The value then falls below 1.</div></div></div></article>
+<article class="feat-card" id="integrated-intensity"><div class="fc-header"><h3 class="fc-name">Integrated intensity</h3></div><div class="fc-body"><p>A rough total of the signal in the whole ROI (volume times mean brightness). If the mean is negative, as can happen on CT, a larger ROI gives a lower (more negative) value.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Large, bright ROI</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Small, dark ROI</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: 99N0</span><span class="fc-pynote">You can calculate it from PyRadiomics values: MeshVolume × Mean (firstorder).</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula</button><div class="formula-box">\[ V\cdot \overline{X} \]<div class="fdesc"><span class="nw">\(V\):</span> volume of the ROI (mesh); <span class="nw">\(\overline{X}\):</span> mean intensity of the ROI</div></div></div></article>
+<article class="feat-card" id="morans-i"><div class="fc-header"><h3 class="fc-name">Moran's I</h3></div><div class="fc-body"><p>How alike the brightness of nearby voxels is: the more alike, the higher the value. Even a smooth image does not get close to 1 (about 0.23–0.32 in the demo). The shape and size of the ROI also affect it.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Brightness changes smoothly (gradient)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Random noise, or a fine repeating pattern (about 0)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: N365</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ I=\dfrac{N_v}{\sum_{k\neq l}w_{kl}}\cdot\dfrac{\sum_{k\neq l}w_{kl}(X_k-\bar X)(X_l-\bar X)}{\sum_k (X_k-\bar X)^2} \]<div class="fdesc"><span class="nw">\(N_v\):</span> number of voxels; <span class="nw">\(k,l\):</span> index of each voxel; <span class="nw">\(X_k\):</span> intensity of voxel <span class="nw">\(k\);</span> <span class="nw">\(\bar X\):</span> mean intensity; <span class="nw">\(w_{kl}\):</span> weight between voxels \(k\) and \(l\) (the inverse of their distance)</div><div class="fmore"><b>Details</b> It uses every pair of voxels, not only neighbors, and weights each pair by the inverse of the distance. This is why a fine repeating pattern gives about 0, even if neighbors are alike. A checkerboard that alternates at every voxel gives a slightly negative value. In a long, thin ROI, the value also depends strongly on the direction in which the brightness changes.</div></div></div></article>
+<article class="feat-card" id="gearys-c"><div class="fc-header"><h3 class="fc-name">Geary's C</h3></div><div class="fc-body"><p>How alike the brightness of nearby voxels is: the more alike, the lower the value. Even a smooth image does not get close to 0 (about 0.59–0.72 in the demo). The shape and size of the ROI also affect it.</p><div class="bigsmall"><div class="bs-row"><span class="bs-tag bs-up">High</span><span>Random noise, or a fine repeating pattern (about 1)</span></div><div class="bs-row"><span class="bs-tag bs-down">Low</span><span>Brightness changes smoothly (gradient)</span></div></div><div class="fc-py"><span>PyRadiomics: none</span><span>IBSI: NPT7</span></div><button class="formula-toggle" aria-expanded="false" onclick="toggleFormula(this)">Show formula and details</button><div class="formula-box">\[ C=\dfrac{N_v-1}{2\sum_{k\neq l}w_{kl}}\cdot\dfrac{\sum_{k\neq l}w_{kl}(X_k-X_l)^2}{\sum_k (X_k-\bar X)^2} \]<div class="fdesc"><span class="nw">\(N_v\):</span> number of voxels; <span class="nw">\(k,l\):</span> index of each voxel; <span class="nw">\(X_k\):</span> intensity of voxel <span class="nw">\(k\);</span> <span class="nw">\(\bar X\):</span> mean intensity; <span class="nw">\(w_{kl}\):</span> weight between voxels \(k\) and \(l\) (the inverse of their distance)</div><div class="fmore"><b>Details</b> It uses every pair of voxels, not only neighbors, and weights each pair by the inverse of the distance. A checkerboard that alternates at every voxel gives slightly more than 1. In a long, thin ROI, the value also depends strongly on the direction in which the brightness changes.</div></div></div></article>
+<!-- /cards --></div>
+  </section>
+
+  <section id="pyr">
+    <div class="section-label">In practice</div>
+    <h2>How PyRadiomics shape features differ from this page</h2>
+    <div class="card">
+      <p>By default, the <code>shape</code> group of PyRadiomics gives 14 features. Of these, 11 match features on this page. The other three (Maximum2DDiameterSlice, Row and Column) are maximum diameters measured within 2D slices.</p>
+      <ul style="font-size:.92rem;margin:0 0 12px 22px">
+        <li><strong>Two names that seem to work backwards</strong>: The value is <strong>low</strong> when a shape is long and thin (Elongation) or flat (Flatness). A high value means that the shape is not elongated, or not flat. PyRadiomics works the same way.</li>
+        <li><strong>MeshVolume and VoxelVolume</strong>: Both are volumes, but the smaller the tumor, the larger the percentage difference between them. For a sphere made of voxels, the difference is about 9–18% at a radius of 2 voxels, and about 0.5% at a radius of 10 voxels. State in your paper which one you used.</li>
+        <li><strong>Axis lengths</strong>: PyRadiomics values are slightly smaller than the values on this site (by about 0.7% for an ROI of 74 voxels, and almost the same for 1,000 voxels or more).<details class="more"><summary>Why?</summary><p>To find the spread (variance) of the voxel positions, PyRadiomics divides by the number of voxels, n. This site divides by n−1. Dividing by n−1 matches the IBSI reference values.</p></details></li>
+        <li><strong>Upper limit of Sphericity</strong>: A surface made of voxels is stair-stepped, so even a sphere stays around 0.9 and does not reach 1. Thick slices lower the value further (about 0.84 for a sphere with a radius of 10 mm on CT with 0.8×0.8×3 mm voxels). Before you compare Sphericity, make the voxel sizes the same.<details class="more"><summary>More numbers</summary><p>If the voxels have the same width, height and depth, a sphere with a radius of 4 voxels or more gives 0.89–0.96. Smaller spheres vary from 0.82 to 0.96, depending on where the center falls. The 0.8×0.8×3 mm example also varies with the position of the center, from 0.83 to 0.86.</p></details></li>
+        <li><strong>Correlation with volume</strong>: Among tumors of similar shape, surface area, maximum diameter and the axis lengths rise and fall almost together with volume. If you put them in a model along with volume, you often just repeat the same information. This is not true when the shapes differ. In the demo, the ellipsoid has less than half the volume of the sphere, but its maximum diameter is longer.</li>
+      </ul>
+      <p style="margin-bottom:0">PyRadiomics does not output the other 18 of the 29 features on this page by default. Three of them (Compactness 1, Compactness 2 and Spherical disproportion) are no longer recommended (deprecated), and are calculated only if you ask for them by name. The other 15 are not in PyRadiomics at all: Asphericity, Centre of mass shift, Integrated intensity, the 10 volume and area densities, Moran’s I and Geary’s C.</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-label">Summary</div>
+    <h2>How the 29 shape features respond to six shapes</h2>
+    <div class="card">
+      <div class="cmp-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px"><strong>A longer bar means a higher value for that shape.</strong> Compare bars within a row, because each row has its own scale. Tap a cell, or hover over it, to see the number. The sphere is high in Sphericity, Elongation and Flatness: it is round, not elongated and not flat. The flat disk is low in Flatness. The spiculated and irregular shapes are low in Volume density (convex hull).</p>
+    </div>
+  </section>
+  <nav class="pager" aria-label="Previous and next pages"><a href="histogram.html">← Step 2: Histogram</a><a href="glcm.html">Next: Step 4: GLCM (co-occurrence matrix) →</a></nav>
+</main>
+
+<footer class="site-footer" data-refs="IBSI reference manual"></footer>
+
+<script src="../ibsi_morph3d.js?v=15"></script>
+<script src="../site.js?v=19"></script>
+<script>
+const N=20, SP=[1,1,1];
+function genShape(type){
+  const nx=N,ny=N,nz=N; const mask=new Uint8Array(nx*ny*nz); const img=new Float64Array(nx*ny*nz);
+  const c=(N-1)/2;
+  const idx=(x,y,z)=>z*ny*nx+y*nx+x;
+  for(let z=0;z<nz;z++)for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
+    const dx=x-c,dy=y-c,dz=z-c; let inside=false;
+    const r=Math.sqrt(dx*dx+dy*dy+dz*dz);
+    switch(type){
+      case 'sphere': inside=r<=7.5; break;
+      case 'ellipsoid': inside=(dx*dx)/(9*9)+(dy*dy)/(4.5*4.5)+(dz*dz)/(4.5*4.5)<=1; break;
+      case 'disk': inside=(dx*dx)/(8.5*8.5)+(dy*dy)/(8.5*8.5)+(dz*dz)/(3*3)<=1; break;
+      case 'cube': inside=Math.abs(dx)<=6.5&&Math.abs(dy)<=6.5&&Math.abs(dz)<=6.5; break;
+      case 'spiculated':{const th=Math.atan2(dy,dx),ph=Math.atan2(dz,Math.sqrt(dx*dx+dy*dy));const spk=1+0.4*Math.abs(Math.sin(3*th))*Math.abs(Math.cos(2*ph));inside=r<=6.0*spk;break;}
+      case 'irregular':{const th=Math.atan2(dy,dx),ph=Math.atan2(dz,Math.sqrt(dx*dx+dy*dy));const def=1+0.28*Math.sin(3*th+1)+0.22*Math.cos(2*ph)+0.15*Math.sin(5*th+ph);inside=r<=6.6*def;break;}
+    }
+    if(inside){mask[idx(x,y,z)]=1; img[idx(x,y,z)]=40+120*(x/(N-1));}
+  }
+  return {nx,ny,nz,sp:SP,mask,img};
+}
+
+/* The 29 IBSI morphology features, in IBSI order. "en" is the key returned by ibsi_morph3d.js. */
+const EXPLAIN=[
+  {"en": "Volume (mesh)", "py": "MeshVolume"},
+  {"en": "Volume (voxel counting)", "py": "VoxelVolume"},
+  {"en": "Surface area (mesh)", "py": "SurfaceArea"},
+  {"en": "Surface to volume ratio", "py": "SurfaceVolumeRatio"},
+  {"en": "Compactness 1", "py": "Compactness1"},
+  {"en": "Compactness 2", "py": "Compactness2"},
+  {"en": "Spherical disproportion", "py": "SphericalDisproportion"},
+  {"en": "Sphericity", "py": "Sphericity"},
+  {"en": "Asphericity", "py": ""},
+  {"en": "Centre of mass shift", "py": ""},
+  {"en": "Maximum 3D diameter", "py": "Maximum3DDiameter"},
+  {"en": "Major axis length", "py": "MajorAxisLength"},
+  {"en": "Minor axis length", "py": "MinorAxisLength"},
+  {"en": "Least axis length", "py": "LeastAxisLength"},
+  {"en": "Elongation", "py": "Elongation"},
+  {"en": "Flatness", "py": "Flatness"},
+  {"en": "Volume density (AABB)", "py": ""},
+  {"en": "Area density (AABB)", "py": ""},
+  {"en": "Volume density (OMBB)", "py": ""},
+  {"en": "Area density (OMBB)", "py": ""},
+  {"en": "Volume density (AEE)", "py": ""},
+  {"en": "Area density (AEE)", "py": ""},
+  {"en": "Volume density (MVEE)", "py": ""},
+  {"en": "Area density (MVEE)", "py": ""},
+  {"en": "Volume density (convex hull)", "py": ""},
+  {"en": "Area density (convex hull)", "py": ""},
+  {"en": "Integrated intensity", "py": ""},
+  {"en": "Moran's I", "py": ""},
+  {"en": "Geary's C", "py": ""}
+];
+function fmt(v){if(v===undefined||v===null||!isFinite(v))return '—';const a=Math.abs(v);if(a<1e-3)return tinyNum(v);if(a>=1000)return v.toFixed(0);if(a>=100)return v.toFixed(1);if(a>=1)return v.toFixed(3);return v.toFixed(4);}
+let RANGES={};
+
+// 3D renderer (rotate MC mesh, painter's algorithm, Lambert shading)
+let curMesh=null, curCentroid=[0,0,0], curScale=1;
+function prepMesh(mesh){
+  const V=mesh.verts; let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  for(const v of V){for(let a=0;a<3;a++){if(v[a]<mn[a])mn[a]=v[a];if(v[a]>mx[a])mx[a]=v[a];}}
+  curCentroid=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2];
+  const span=Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])||1; curScale=200/span;
+  curMesh=V;
+}
+let pitch=-0.5;
+function render(yawDeg){
+  const c=document.getElementById('shapeCanvas'),ctx=c.getContext('2d');const W=c.width,H=c.height;
+  ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+  if(!curMesh)return;
+  const yaw=yawDeg*Math.PI/180, cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp2=Math.sin(pitch);
+  const tris=[];
+  for(let t=0;t<curMesh.length;t+=3){
+    const P=[];let zc=0;
+    for(let k=0;k<3;k++){
+      let x=curMesh[t+k][0]-curCentroid[0],y=curMesh[t+k][1]-curCentroid[1],z=curMesh[t+k][2]-curCentroid[2];
+      let x1=cy*x+sy*z, z1=-sy*x+cy*z;          // yaw (Y)
+      let y2=cp*y-sp2*z1, z2=sp2*y+cp*z1;        // pitch (X)
+      P.push([x1*curScale, y2*curScale, z2*curScale]); zc+=z2;   // same scale on all three axes, so that the shading stays correct
+    }
+    // normal for shading
+    const ux=P[1][0]-P[0][0],uy=P[1][1]-P[0][1],uz=P[1][2]-P[0][2];
+    const vx=P[2][0]-P[0][0],vy=P[2][1]-P[0][1],vz=P[2][2]-P[0][2];
+    let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
+    if(nz<0){nx=-nx;ny=-ny;nz=-nz;}                 // turn every normal toward the viewer (the triangles may be wound either way)
+    let d=nx*(-0.4)+ny*0.5+nz*0.78;if(d<0)d=0;       // directional light from above at an angle
+    const sh=0.2+0.8*d;                              // ambient 0.2 + diffuse 0.8
+    tris.push({P,zc:zc/3,sh});
+  }
+  tris.sort((a,b)=>a.zc-b.zc);
+  const cx=W/2,cyy=H/2;
+  for(const tr of tris){
+    const s=tr.sh,r=Math.round(45+205*s),g=Math.round(20+95*s),b=Math.round(30+100*s);
+    ctx.beginPath();ctx.moveTo(cx+tr.P[0][0],cyy-tr.P[0][1]);ctx.lineTo(cx+tr.P[1][0],cyy-tr.P[1][1]);ctx.lineTo(cx+tr.P[2][0],cyy-tr.P[2][1]);ctx.closePath();
+    ctx.fillStyle=`rgb(${r},${g},${b})`;ctx.fill();
+  }
+}
+function sh255(s){return Math.round(s*135);}
+
+const MORPH={};   /* the shapes never change, so each one is calculated only once */
+function morphOf(t){return MORPH[t]||(MORPH[t]=IBSI_MORPH.morphology(genShape(t)));}
+let currentShape='sphere';
+function updateShape(){
+  const f=morphOf(currentShape);
+  prepMesh(f._mesh);
+  document.querySelectorAll('#featPanel .fval').forEach(el=>el.textContent=fmt(f[el.dataset.k]));
+  applyBars('featPanel',f,RANGES);
+  render(parseFloat(document.getElementById('yaw').value));
+}
+const CMP_SHAPES=[['Sphere','sphere'],['Ellipsoid 2:1','ellipsoid'],['Flat disk','disk'],['Cube','cube'],['Spiculated','spiculated'],['Irregular','irregular']];
+function buildCmpTable(){
+  const data=CMP_SHAPES.map(([label,sh])=>morphOf(sh));
+  RANGES=computeRanges(data);
+  let h='<thead><tr><th>Feature</th>'+CMP_SHAPES.map(s=>`<th>${s[0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const e of EXPLAIN)h+=`<tr><td>${featNameInline(e)}</td>`+data.map(d=>`<td data-val="${d[e.en]}">${fmt(d[e.en])}</td>`).join('')+'</tr>';
+  h+='</tbody>';const t=document.getElementById('cmpTable');t.innerHTML=h;qualifyTable(t,{skipCols:1});
+}
+
+document.querySelectorAll('.pat-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentShape=btn.dataset.shape;updateShape();});});
+document.getElementById('yaw').addEventListener('input',e=>{stopSpin();ya=parseFloat(e.target.value);render(ya);});
+let spinning=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches), ya=30, lastT=0;
+document.getElementById('spin').checked=spinning;
+function stopSpin(){spinning=false;document.getElementById('spin').checked=false;}
+/* Drag left or right with a finger or the mouse to turn the shape (vertical scrolling still works) */
+(function(){const c=document.getElementById('shapeCanvas');let x=null;c.style.touchAction='pan-y';c.style.cursor='grab';
+  c.addEventListener('pointerdown',e=>{x=e.clientX;stopSpin();c.setPointerCapture(e.pointerId);});
+  c.addEventListener('pointermove',e=>{if(x===null)return;ya=(ya+(e.clientX-x)*0.8+360)%360;x=e.clientX;document.getElementById('yaw').value=ya;render(ya);});
+  ['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>{x=null;}));})();
+document.getElementById('spin').addEventListener('change',e=>{spinning=e.target.checked;});
+function tick(ts){ var iv=(curMesh&&curMesh.length>10000)?70:33; if(spinning && ts-lastT>=iv){lastT=ts;ya=(ya+1.2*(iv/33))%360;document.getElementById('yaw').value=ya;render(ya);} requestAnimationFrame(tick);}
+buildFeatPanel('featPanel',EXPLAIN);updateShape();requestAnimationFrame(tick);
+/* Calculating all six shapes takes a few hundred ms, so do it after the first drawing to keep the page responsive */
+(window.requestIdleCallback||function(cb){setTimeout(cb,120);})(function(){buildCmpTable();updateShape();});
+</script>
+</body>
+</html>

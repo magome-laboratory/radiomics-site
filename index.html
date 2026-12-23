@@ -9,6 +9,9 @@
   <meta name="description" content="レディオミクス（ラジオミクス）の172特徴量を、合成画像を動かしながら学べる無料の教材です。GLCM・GLSZMなどの意味と計算方法、PyRadiomicsの列名との対応表、初めての方向けの入門を収録。駒澤大学 馬込研究室。">
   <meta name="author" content="Magome Laboratory, Komazawa University">
   <link rel="canonical" href="https://magome-laboratory.github.io/radiomics-site/">
+  <link rel="alternate" hreflang="ja" href="https://magome-laboratory.github.io/radiomics-site/">
+  <link rel="alternate" hreflang="en" href="https://magome-laboratory.github.io/radiomics-site/en/">
+  <link rel="alternate" hreflang="x-default" href="https://magome-laboratory.github.io/radiomics-site/en/">
   <meta property="og:url" content="https://magome-laboratory.github.io/radiomics-site/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Radiomics大全">
@@ -19,6 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:image" content="https://magome-laboratory.github.io/radiomics-site/ogp.png">
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Radiomics大全 | レディオミクス（ラジオミクス）特徴量をインタラクティブに学ぶ">
   <meta name="twitter:description" content="レディオミクスの172特徴量を、合成画像を動かしながら学べる教材。駒澤大学 馬込研究室。">
@@ -30,6 +34,7 @@
     "url":"https://magome-laboratory.github.io/radiomics-site/",
     "@id":"https://magome-laboratory.github.io/radiomics-site/",
     "inLanguage":"ja",
+    "license":"https://creativecommons.org/licenses/by/4.0/",
     "description":"レディオミクス（ラジオミクス、Radiomics）特徴量を、合成画像を動かしながら学べる教育サイト",
     "author":{"@type":"Organization","name":"Magome Laboratory, Komazawa University","url":"https://magome.wixsite.com/laboratory"},
     "about":["Radiomics","レディオミクス","ラジオミクス","Medical imaging","Texture analysis","IBSI"]
@@ -40,7 +45,7 @@
   <link rel="icon" type="image/png" sizes="256x256" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
   <link rel="icon" sizes="16x16 32x32 48x48" href="https://magome-laboratory.github.io/radiomics-site/favicon.ico">
   <link rel="apple-touch-icon" href="https://magome-laboratory.github.io/radiomics-site/favicon.png">
-  <link rel="stylesheet" href="assets.css?v=13">
+  <link rel="stylesheet" href="assets.css?v=19">
   <style>
     :root{
       --fam:#4338ca;--fam-dark:#312e81;
@@ -87,7 +92,7 @@
 </head>
 <body>
 
-<div class="hero">
+<div class="hero"><a class="lang-sw" href="en/" hreflang="en" lang="en">English</a>
   <div class="hero-content">
     <div class="hero-badge">レディオミクス（ラジオミクス）の学習サイト</div>
     <h1>Radiomics<span>大全</span></h1>
@@ -95,7 +100,7 @@
     <div class="stats">
       <a class="stat" href="radiomics_basics.html"><div class="n">約20分</div><div class="l">で読める入門</div></a>
       <a class="stat" href="radiomics_features.html"><div class="n">172</div><div class="l">特徴量の一覧</div></a>
-      <a class="stat" href="ibsi_verification.html"><div class="n">165</div><div class="l">IBSI参照値と一致</div></a>
+      <a class="stat" href="ibsi_verification.html"><div class="n">165</div><div class="l">国際標準（IBSI）の値と一致</div></a>
     </div>
     <a class="cta" href="radiomics_basics.html">はじめての方：入門を読む</a><a class="cta-ghost" href="radiomics_features.html">PyRadiomicsの列名を調べる</a>
   </div>
@@ -116,13 +121,13 @@
       <div class="demo-grid">
         <div class="canvas-box"><label>合成した腫瘍の画像</label><canvas id="demoCanvas" width="64" height="64" role="img" aria-label="不均一性を変えられる合成腫瘍画像。スライダーと連動します。"></canvas></div>
         <div>
-          <div class="noise-row demo-slider"><span>均一</span><input type="range" id="hetSlider" min="0" max="100" value="55" aria-label="腫瘍内部の不均一性"><span>むらが多い</span></div>
+          <div class="noise-row demo-slider"><span>むらが少ない</span><input type="range" id="hetSlider" min="0" max="100" value="55" aria-label="腫瘍内部の不均一性"><span>むらが多い</span></div>
           <div class="demo-vals">
-            <div class="dv"><div class="l">値のばらつき度<br>Entropy</div><div class="v" id="dvEnt">—</div></div>
-            <div class="dv"><div class="l">隣との明暗差<br>Contrast（GLCM）</div><div class="v" id="dvCon">—</div></div>
+            <div class="dv"><div class="l">明るさの多様さ<br><a href="radiomics_ih.html#entropy">Entropy</a></div><div class="v" id="dvEnt">—</div></div>
+            <div class="dv"><div class="l">隣との明暗差<br><a href="radiomics_glcm.html#contrast">Contrast（GLCM）</a></div><div class="v" id="dvCon">—</div></div>
           </div>
-          <p style="font-size:.9rem;margin:0">画像の「むら」が、2つの数値に変わりました。このように画像の性質を表す数値を<strong>特徴量</strong>と呼び、たくさんの特徴量から病気の性質を調べる方法を<strong>レディオミクス</strong>と呼びます。</p>
-          <p style="margin:10px 0 0"><a href="radiomics_basics.html"><strong>この数値の意味を入門で読む →</strong></a></p>
+          <p style="font-size:.9rem;margin:0">画像の「むら」が、2つの数値に変わりました。Entropy は、いろいろな明るさがまんべんなく現れるほど大きくなり、Contrast は、隣どうしの明るさが違うほど大きくなります。このように画像の性質を表す数値を<strong>特徴量</strong>と呼び、たくさんの特徴量から病気の性質を調べる方法を<strong>レディオミクス</strong>と呼びます。</p>
+          <p style="margin:10px 0 0"><a href="radiomics_basics.html#demo"><strong>2つの数値の違いを、並べ替えの実験で見る →</strong></a></p>
         </div>
       </div>
     </div>
@@ -133,8 +138,8 @@
     <div class="section-label">調べる</div>
     <h2>特徴量の名前から意味を調べる</h2>
     <div class="card">
-      <form action="radiomics_features.html" method="get" class="lookup"><input type="search" name="q" placeholder="例：original_glszm_SmallAreaEmphasis、エントロピー、GLCM" aria-label="特徴量の名前"><button type="submit">調べる</button></form>
-      <p style="font-size:.88rem;color:var(--muted);margin:10px 0 0">PyRadiomicsの出力（CSV）の列名、日本語名、英語名のどれでも検索できます。<a href="radiomics_features.html">全172特徴量の一覧を見る →</a></p>
+      <form action="radiomics_features.html" method="get" class="lookup" id="lookupForm"><input type="search" autocomplete="off" placeholder="例：original_glszm_SmallAreaEmphasis、エントロピー、GLCM" aria-label="特徴量の名前"><button type="submit">調べる</button></form>
+      <p style="font-size:.88rem;color:var(--muted);margin:10px 0 0">論文や解析結果で見かけた特徴量の意味を調べる欄です。はじめての方は、飛ばして次の「とは？」へ進んでください。PyRadiomics（特徴量を計算する無料ツール）の出力（CSV）の列名、日本語名、英語名のどれでも検索できます。症例IDや患者情報、測定値は入れないでください。<a href="radiomics_features.html">全172特徴量の一覧を見る →</a></p>
     </div>
   </section>
 
@@ -143,7 +148,8 @@
     <div class="section-label">はじめに</div>
     <h2>Radiomics（レディオミクス／ラジオミクス）とは？</h2>
     <div class="card">
-      <p>CT・MRI・PETなどの医用画像は、目で見て診断するだけでなく、数値データとして解析することもできます。<strong>レディオミクス（Radiomics）</strong>は、画像から多数の<strong>特徴量</strong>（画像の性質を1つの数値に要約したもの。例：平均CT値、体積、隣との明暗差）を計算し、腫瘍の性質・治療効果・予後との関係を調べる研究分野です。日本語では「レディオミクス」「ラジオミクス」のどちらの表記も使われます（意味は同じです。本サイトは「レディオミクス」を用います）。</p>
+      <p>CT・MRI・PETなどの医用画像は、目で見て診断するだけでなく、数値データとして解析することもできます。<strong>レディオミクス（Radiomics）</strong>は、画像からたくさんの<strong>特徴量</strong>を計算し、腫瘍の性質・治療効果・予後（病気の今後の見通し）との関係を調べる研究分野です。特徴量とは、画像の性質を1つの数値に要約したものです（例：平均CT値、体積、隣との明暗差）。</p>
+      <p>日本語では「ラジオミクス」とも書かれますが、意味は同じです。本サイトは「レディオミクス」を用います。</p>
       <p>たとえば同じ大きさの腫瘍でも、内部が均一なものとむらのあるもの、輪郭が滑らかなものとトゲトゲしたものがあります。こうした違いが、悪性度や治療への反応と関連する場合があると報告されています（ただし、個々の患者さんの診断や予後をこれだけで決めることはできません）。</p>
       <p style="margin-bottom:0">生まれた背景、代表的な研究、限界と課題、無料ツールでの始め方は、<a href="radiomics_basics.html"><strong>レディオミクス入門</strong></a>で解説しています。</p>
     </div>
@@ -155,13 +161,13 @@
     <h2>Radiomics のワークフロー</h2>
     <div class="card">
       <div class="workflow">
-        <div class="wf-step"><h3>画像取得</h3><canvas class="wf-img" id="wf1" width="48" height="48"></canvas><p>CT / MRI / PET で腫瘍を撮像（再構成条件の標準化が重要）。画像は<strong>ボクセル</strong>（最小単位＝3D版の画素）の集まり。</p></div>
-        <div class="wf-step"><h3>領域抽出 (ROI: Region of Interest)</h3><canvas class="wf-img" id="wf2" width="48" height="48"></canvas><p>腫瘍など関心領域を区切る（手動／自動セグメンテーション）。赤線が ROI。</p></div>
-        <div class="wf-step"><h3>前処理・離散化</h3><canvas class="wf-img" id="wf3" width="48" height="48"></canvas><p>リサンプリング・強度の正規化・グレーレベル離散化。必要に応じて画像フィルタも適用（下記）。</p></div>
-        <div class="wf-step"><h3>特徴量抽出</h3><canvas class="wf-img" id="wf4" width="48" height="48"></canvas><p>強度・テクスチャ・形状から数百の特徴量を算出。<strong>本サイトの主役</strong>。</p></div>
-        <div class="wf-step"><h3>モデル構築</h3><canvas class="wf-img" id="wf5" width="48" height="48"></canvas><p>機械学習・統計で診断/予後/治療効果を予測する画像バイオマーカーへ。</p></div>
+        <div class="wf-step"><h3>画像取得</h3><canvas class="wf-img" id="wf1" width="48" height="48"></canvas><p>CT / MRI / PET で腫瘍を撮影する。撮影や画像再構成の条件で値が変わるため、条件をそろえることが大切。画像は<strong>ボクセル</strong>（最小単位＝3D版の画素）の集まり。</p></div>
+        <div class="wf-step"><h3>領域抽出 (ROI: Region of Interest)</h3><canvas class="wf-img" id="wf2" width="48" height="48"></canvas><p>腫瘍など、調べたい範囲を囲む（手作業、またはAIなどで自動）。この範囲を ROI と呼ぶ（赤線）。</p></div>
+        <div class="wf-step"><h3>前処理・離散化</h3><canvas class="wf-img" id="wf3" width="48" height="48"></canvas><p>ボクセルの大きさや明るさの尺度をそろえ、明るさを例えば32段階にまとめる（<strong>離散化</strong>）。画像フィルタを使うこともある（下の「応用編」）。</p></div>
+        <div class="wf-step"><h3>特徴量抽出</h3><canvas class="wf-img" id="wf4" width="48" height="48"></canvas><p>形・明るさ・模様（テクスチャ）を表す特徴量を、数百個計算する。<strong>本サイトの主役</strong>。</p></div>
+        <div class="wf-step"><h3>モデル構築</h3><canvas class="wf-img" id="wf5" width="48" height="48"></canvas><p>特徴量と診療データを機械学習や統計で結びつけ、診断・予後・治療効果の予測に役立つかを調べる。</p></div>
       </div>
-      <div class="note" style="margin-top:18px">特徴量の計算方法が研究ごとに違うと、結果を比べられません。そこで国際プロジェクト <strong>IBSI（Image Biomarker Standardisation Initiative）</strong> が、特徴量の定義と参照値を定めました。本サイトの計算をこの参照値と照合した結果は、<a href="ibsi_verification.html">検証ページ</a>で公開しています。</div>
+      <div class="note" style="margin-top:18px">特徴量の計算方法が研究ごとに違うと、結果を比べられません。そこで国際プロジェクト <strong>IBSI（Image Biomarker Standardisation Initiative）</strong> が、特徴量の定義と、正しく計算できたかを確かめるための値（参照値）を定めました。本サイトの計算をこの参照値と比べた結果は、<a href="ibsi_verification.html">検証ページ</a>で公開しています。</div>
     </div>
 
     <details class="card" style="margin-top:18px">
@@ -170,11 +176,11 @@
       <div class="lab-grid">
         <div class="note" style="margin:0">
           <strong style="color:var(--fam-dark)">LoG フィルタ（Laplacian of Gaussian）</strong><br>
-          ガウスぼかしの後にラプラシアン（2階微分）を掛け、<strong>エッジや斑点状の構造を強調</strong>するフィルタです。パラメータ σ（シグマ、実際の解析では mm 単位で指定）を小さくすると細かな質感が、大きくすると粗い構造が際立ちます。σ を変えた複数枚の派生画像から特徴量を取り、マルチスケールに腫瘍内部の不均一性を捉えます。
+          画像を少しぼかしてから、まわりとの明るさの差を取り出し（ラプラシアン＝2階微分）、<strong>エッジや斑点状の構造を強調</strong>するフィルタです。σ（シグマ）はぼかしの強さで、実際の解析では mm 単位で指定します。小さくすると細かな模様が、大きくすると粗い構造が際立ちます。σ を変えた画像を何枚か作り、それぞれから特徴量を計算します。
         </div>
         <div class="note" style="margin:0">
           <strong style="color:var(--fam-dark)">ウェーブレット変換（Wavelet）</strong><br>
-          画像を<strong>低周波（おおまかな濃淡 = L）と高周波（細部・エッジ = H）</strong>に分解します。2D では各軸に L／H を掛け合わせ <strong>LL・LH・HL・HH</strong> の4成分（3D では8成分）に分け、各成分の画像から特徴量を抽出。方向や周波数ごとのテクスチャを別々に評価できます。
+          画像を<strong>低周波（おおまかな濃淡 = L）と高周波（細部・エッジ = H）</strong>に分解します。2D では縦と横のそれぞれを L と H に分けるので、<strong>LL・LH・HL・HH</strong> の4成分（3D では8成分）になります。成分ごとに特徴量を計算すると、方向や細かさごとに模様を調べられます。
         </div>
       </div>
       <div class="canvases-row" style="justify-content:center;gap:20px;align-items:flex-start;margin-top:16px">
@@ -182,7 +188,8 @@
         <div class="canvas-box"><label>LoG フィルタ（σ=1.4）</label><canvas role="img" aria-label="LoGフィルタ適用後の画像（エッジ・斑点が強調される）" id="ppLoG" width="64" height="64" style="width:104px;height:104px;border:1px solid var(--border);border-radius:8px;image-rendering:pixelated"></canvas></div>
         <div class="canvas-box"><label>ウェーブレット（4成分）</label><canvas role="img" aria-label="ウェーブレット変換後の4成分画像" id="ppWav" width="64" height="64" style="width:104px;height:104px;border:1px solid var(--border);border-radius:8px;image-rendering:pixelated"></canvas></div>
       </div>
-      <div style="font-size:.72rem;color:var(--muted);margin-top:6px;text-align:center">合成画像にフィルタを適用した例。LoG はエッジ・斑点を強調。ウェーブレットは4成分（左上 LL＝低周波／その他＝高周波）に分解（差分成分は見やすく強調表示）。図は見やすさのため縮小型の変換で示しています。PyRadiomicsなどでは、各成分が元画像と同じ大きさになる変換が使われます。LoGは、明るい斑点が明るく見えるよう符号を反転しています。</div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:6px;text-align:center">合成画像にフィルタを適用した例です。LoG では、明るさが急に変わる斑点の縁が強調されています。ウェーブレットの図は4つに分かれ、左上（LL）がおおまかな濃淡、ほかの3つが細かい変化を表します。</div>
+      <details class="more"><summary>この図の描き方</summary><p>LoGは、周囲より明るい所が明るく見えるよう符号を反転しています。この図の斑点は σ に比べて大きいため、中央は灰色のままです。ウェーブレットは、左上以外の3つを見やすく強調しています。また、図は見やすさのため縮小型の変換で示しています。PyRadiomicsなどでは、各成分が元画像と同じ大きさになる変換が使われます。</p></details>
       <div class="note" style="margin-top:12px">いずれも「<strong>フィルタ → 派生画像 → 特徴量抽出</strong>」という流れで、抽出する特徴量の種類（強度統計や GLCM など）は本サイトで学ぶものと同じです。LoGやウェーブレットなどのフィルタの定義も、IBSIの第2章として2024年に標準化されました。</div>
     </details>
   </section>
@@ -191,67 +198,67 @@
   <section id="families">
     <div class="section-label">特徴量カタログ</div>
     <h2>11グループ・172特徴量</h2>
-    <div class="route-strip"><b>おすすめの学習順：</b><a href="radiomics_basics.html">入門（radiomicsとは？）</a><span class="sep">→</span><a href="radiomics_intensity_stats.html">Step 1: 強度統計</a><span class="sep">→</span><a href="radiomics_ih.html">Step 2: ヒストグラム</a><span class="sep">→</span><a href="radiomics_shape.html">Step 3: 形状</a><span class="sep">→</span><a href="radiomics_glcm.html">Step 4: GLCM</a><span class="sep">→</span><span style="color:var(--muted)">残りのグループは応用編　※カードの①〜⑪はIBSI掲載順の通し番号です</span></div>
+    <div class="route-strip"><b>おすすめの学習順：</b><a href="radiomics_basics.html">入門（radiomicsとは？）</a><span class="sep">→</span><a href="radiomics_intensity_stats.html">Step 1: 強度統計</a><span class="sep">→</span><a href="radiomics_ih.html">Step 2: ヒストグラム</a><span class="sep">→</span><a href="radiomics_shape.html">Step 3: 形状</a><span class="sep">→</span><a href="radiomics_glcm.html">Step 4: GLCM</a><span class="sep">→</span><span style="color:var(--muted)">残りの行列のグループ（GLRLM・GLSZM・GLDZM・NGTDM・NGLDM）は応用編　※下のカードの①〜⑪はIBSIのマニュアルに載っている順番で、読む順番ではありません</span></div>
     <div class="families">
       <a class="fam-card" href="radiomics_shape.html" style="--c:#c62828">
         <div class="fc-top"><span class="fc-jp">① 形状（Morphology）</span><span class="fc-cnt">29</span></div>
         <div class="fc-en">Morphological features · <span class="fc-lv">★★ 中級</span></div>
-        <div class="fc-desc">体積・表面積・球形度・伸長度・扁平度など、ROIの幾何学的性質。</div>
+        <div class="fc-desc">体積・表面積・丸さ（球形度）・細長さなど、ROIの大きさと形を測る。</div>
       </a>
       <a class="fam-card" href="radiomics_intensity_stats.html#local" style="--c:#06b6d4">
         <div class="fc-top"><span class="fc-jp">② 局所強度</span><span class="fc-cnt">2</span></div>
         <div class="fc-en">Local intensity features · <span class="fc-lv">★★ 初中級</span></div>
-        <div class="fc-desc">局所/全体の強度ピーク。周辺ボクセルとの関係を見る。</div>
+        <div class="fc-desc">ROI内で最も明るい部分の強さ。1ボクセルだけで決めず、まわりのボクセルも含めた平均をとる。</div>
       </a>
       <a class="fam-card" href="radiomics_intensity_stats.html" style="--c:#1a5fa8">
         <div class="fc-top"><span class="fc-jp">③ 強度統計</span><span class="fc-cnt">18</span></div>
         <div class="fc-en">Intensity-based statistical features · <span class="fc-lv">★ 入門はここから</span></div>
-        <div class="fc-desc">平均・分散・歪度・尖度・エネルギーなど、輝度分布そのものの統計量。</div>
+        <div class="fc-desc">平均・分散・最大値・最小値など、ROI内の明るさをまとめた統計量。</div>
       </a>
       <a class="fam-card" href="radiomics_ih.html" style="--c:#0e7490">
         <div class="fc-top"><span class="fc-jp">④ 強度ヒストグラム</span><span class="fc-cnt">23</span></div>
         <div class="fc-en">Intensity histogram features · <span class="fc-lv">★★ 初中級</span></div>
-        <div class="fc-desc">離散化後のヒストグラムから算出。エントロピー・一様性など。</div>
+        <div class="fc-desc">明るさを段階に分け（離散化）、段階ごとの個数から計算する。エントロピーなど。</div>
       </a>
       <a class="fam-card" href="radiomics_ih.html#ivh" style="--c:#0891b2">
         <div class="fc-top"><span class="fc-jp">⑤ 強度体積ヒストグラム</span><span class="fc-cnt">5</span></div>
         <div class="fc-en">Intensity-volume histogram features · <span class="fc-lv">★★ 初中級</span></div>
-        <div class="fc-desc">線量体積ヒストグラムに着想を得た強度–体積関係の指標。</div>
+        <div class="fc-desc">「ある明るさ以上の部分が、体積の何%か」などを表す。放射線治療の線量体積ヒストグラム（DVH）に似た考え方。</div>
       </a>
       <a class="fam-card" href="radiomics_glcm.html" style="--c:#7b1fa2">
         <div class="fc-top"><span class="fc-jp">⑥ GLCM 共起行列</span><span class="fc-cnt">25</span></div>
         <div class="fc-en">Grey level co-occurrence matrix · <span class="fc-lv">★★★ 中上級</span></div>
-        <div class="fc-desc">隣接ペアの輝度共起から、コントラスト・相関・均一性など。</div>
+        <div class="fc-desc">隣り合う2つのボクセルの、明るさの組み合わせを数える。コントラストなど。</div>
       </a>
       <a class="fam-card" href="radiomics_glrlm.html" style="--c:#2e7d32">
         <div class="fc-top"><span class="fc-jp">⑦ GLRLM ランレングス</span><span class="fc-cnt">16</span></div>
         <div class="fc-en">Grey level run length matrix · <span class="fc-lv">★★★ 応用</span></div>
-        <div class="fc-desc">同じ輝度が連続する「ラン」の長さ分布から質感を測る。</div>
+        <div class="fc-desc">同じ明るさが一直線に続く並び（ラン）の長さを数える。</div>
       </a>
       <a class="fam-card" href="radiomics_glszm.html" style="--c:#92400e">
         <div class="fc-top"><span class="fc-jp">⑧ GLSZM サイズゾーン</span><span class="fc-cnt">16</span></div>
         <div class="fc-en">Grey level size zone matrix · <span class="fc-lv">★★★ 応用</span></div>
-        <div class="fc-desc">同一輝度の連結領域（ゾーン）の大きさ分布を捉える。</div>
+        <div class="fc-desc">同じ明るさでつながった領域（ゾーン）の大きさを数える。</div>
       </a>
       <a class="fam-card" href="radiomics_gldzm.html" style="--c:#b45309">
         <div class="fc-top"><span class="fc-jp">⑨ GLDZM 距離ゾーン</span><span class="fc-cnt">16</span></div>
         <div class="fc-en">Grey level distance zone matrix · <span class="fc-lv">★★★ 応用</span></div>
-        <div class="fc-desc">ゾーンの「ROI境界からの距離」を加味した行列。</div>
+        <div class="fc-desc">ゾーンが、ROIの縁からどれだけ離れているかを数える。</div>
       </a>
       <a class="fam-card" href="radiomics_ngtdm.html" style="--c:#9d174d">
         <div class="fc-top"><span class="fc-jp">⑩ NGTDM 近傍グレートーン差分</span><span class="fc-cnt">5</span></div>
         <div class="fc-en">Neighbourhood grey tone difference matrix · <span class="fc-lv">★★★ 応用</span></div>
-        <div class="fc-desc">粗さ・コントラスト・複雑さなど、近傍との差に基づく指標。</div>
+        <div class="fc-desc">まわりの平均との差を集計する。模様の粗さや複雑さなど。</div>
       </a>
       <a class="fam-card" href="radiomics_ngldm.html" style="--c:#6d28d9">
         <div class="fc-top"><span class="fc-jp">⑪ NGLDM 近傍依存行列</span><span class="fc-cnt">17</span></div>
         <div class="fc-en">Neighbouring grey level dependence matrix · <span class="fc-lv">★★★ 応用</span></div>
-        <div class="fc-desc">近傍で似た輝度がいくつ「依存」するかの分布。</div>
+        <div class="fc-desc">まわりに似た明るさのボクセルがいくつあるかを数える。</div>
       </a>
       <a class="fam-card" href="radiomics_features.html" style="--c:#475569">
         <div class="fc-top"><span class="fc-jp">一覧で見る</span><span class="fc-cnt">172</span></div>
         <div class="fc-en">Features defined in the IBSI manual</div>
-        <div class="fc-desc">165種はIBSIの参照値と一致することを確認済みです。残り7種は、IBSIに参照値がないもの（5種）と、2Dで近似している局所強度（2種）です。</div>
+        <div class="fc-desc">全特徴量の日本語名・英語名と、どんな画像で大きくなるかを、1つの表で探せます（うち165種は、IBSIの参照値と一致することを確認済み）。</div>
       </a>
     </div>
   </section>
@@ -260,8 +267,10 @@
   <section id="coverage">
     <div class="section-label">計算仕様</div>
     <h2>本サイトの計算方法</h2>
-    <p style="font-size:.85rem;color:var(--muted);margin:-8px 0 14px">この表は本サイトの計算仕様のまとめです（検証・上級者向け）。はじめての方は読み飛ばして、<a href="radiomics_basics.html">入門ページ</a>からどうぞ。</p>
-    <div class="card cmp-wrap">
+    <p style="font-size:.85rem;color:var(--muted);margin:-8px 0 14px">自分で計算した値を、本サイトの値と比べたい方のための表です。はじめての方は読み飛ばして、<a href="radiomics_basics.html">入門ページ</a>へ進んでください。</p>
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:800;color:var(--fam-dark);font-size:1.02rem">計算方法の表を開く（検証・上級者向け）</summary>
+      <div class="cmp-wrap" style="margin-top:14px">
       <table class="cmp-table" style="--fam:#4338ca">
         <thead><tr><th>グループ</th><th>特徴量数</th><th>集約方式<br>(本サイト)</th><th>ページ</th></tr></thead>
         <tbody>
@@ -279,11 +288,12 @@
           <tr style="font-weight:800"><td>合計 Total</td><td>172</td><td>—</td><td>全11グループ</td></tr>
         </tbody>
       </table>
+      </div>
       <div class="note" style="margin-top:12px;text-align:left">
         <strong>「集約方式」とは？</strong> テクスチャ行列を画像全体から<strong>どうまとめて計算するか</strong>の方式です。<strong>2D</strong>＝スライスごとに計算して平均、<strong>2D averaged</strong>＝さらに面内の複数方向でも平均、<strong>3D</strong>＝立体としてまとめて計算。<strong>「—」</strong>＝方向やスライスに依存しない（行列を作らない）ため集約の概念がない特徴量（強度統計・強度ヒストグラム・IVH）。<br>
         ※ ここに示した 2D / 3D は<strong>本サイトでの計算方法</strong>です。IBSI の定義上、ほとんどのテクスチャ特徴量は<strong>2D でも 3D でも計算でき</strong>ます。「2D」と書いた特徴量が 2D 専用という意味ではありません（本サイトは分かりやすさと速度のため主に 2D を採用しています）。
       </div>
-    </div>
+    </details>
   </section>
 
   <!-- About / credit / disclaimer -->
@@ -293,7 +303,8 @@
     <div class="card credit-card">
       <p style="font-size:1.05rem;font-weight:700;color:var(--fam-dark);margin-bottom:6px">駒澤大学 医療健康科学部　馬込研究室</p>
       <p>本サイト「<strong>Radiomics大全</strong>」は、放射線治療・医用画像解析の教育普及を目的に <strong>馬込研究室</strong> が作成しています。研究室の活動については
-        <a href="https://magome.wixsite.com/laboratory" target="_blank" rel="noopener">https://magome.wixsite.com/laboratory</a> をご覧ください。</p>
+        <a href="https://magome.wixsite.com/laboratory" target="_blank" rel="noopener">馬込研究室のウェブサイト</a>をご覧ください。</p>
+      <p>本サイトは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="license noopener">CC BY 4.0</a> で公開しています。出典とライセンス名を示せば、講義資料や発表スライドなどに自由に使えます。出典は、ページの一番下の「引用情報をコピー」で写せます。</p>
       <div class="highlight" style="--hl1:#fff7ed;--hl2:#fef3c7;--hl-border:#d97706;--hl-text:#7c2d12">
         ⚠ 本サイトの内容には<strong>一部に誤りが含まれている可能性</strong>があります。発見された誤りについては<strong>随時修正していく予定</strong>です。情報は教育・参考目的であり、計算値の正確性を保証するものではありません。
       </div>
@@ -305,10 +316,12 @@
 
 <footer class="site-footer" data-refs="IBSI reference manual"></footer>
 
-<script src="ibsi_engine.js?v=13"></script>
-<script src="site.js?v=13"></script>
+<script src="ibsi_engine.js?v=16"></script>
+<script src="site.js?v=19"></script>
 <script src="tumor_demo.js?v=13"></script>
 <script>
+/* 検索語は、URLに残さず、サーバーにも送らずに一覧ページへ渡す */
+document.getElementById('lookupForm').addEventListener('submit',function(){try{sessionStorage.setItem('radiomicsSearch',this.querySelector('input').value);}catch(e){}});
 /* 前処理フィルタの例（LoG・ウェーブレット）を合成画像から生成 */
 (function(){
   var N=64;
